@@ -2674,23 +2674,23 @@ HEROES['sheep25'] = dict(
 # Attack = a quick one-hand thrust from the low hold (no stab / strike / attack words), buff = a magician's showman pose
 # (stiletto beside his head blade up, the free hand open), both held still so the game can hold the contact / peak frame.
 HEROES['hyena25'] = dict(
-  title='ไฮยีน่าตัวตลก 2.5D (Painted Jester แบบโมเดล 3D มองจากด้านบน)',
-  who='the hyena jester in this picture', P='He', p='he', pos='his', weapon='stiletto',
+  title='ไฮยีน่าโจรสลัดรอยแยก 2.5D (Rift Corsair แบบโมเดล 3D มองจากด้านบน)',
+  who='the hyena pirate in this picture', P='He', p='he', pos='his', weapon='dagger',
   v2=dict(
-    lock={'S': "Static camera, no camera movement. Front view: the hyena jester in this picture faces the viewer, exactly "
+    lock={'S': "Static camera, no camera movement. Front view: the hyena pirate in this picture faces the viewer, exactly "
                "as in the picture, and he keeps facing the viewer in every frame, on the same spot in the middle of the "
                "frame and at the same size.",
-          'SE': "Static camera, no camera movement. Three-quarter front view: the hyena jester in this picture is angled "
+          'SE': "Static camera, no camera movement. Three-quarter front view: the hyena pirate in this picture is angled "
                 "toward the lower right, exactly as in the picture, and he keeps this same angle in every frame, on the same "
                 "spot in the middle of the frame and at the same size.",
-          'E': "Static camera, no camera movement. Side view: the hyena jester in this picture faces right in profile, "
+          'E': "Static camera, no camera movement. Side view: the hyena pirate in this picture faces right in profile, "
                "exactly as in the picture, and he stays in this same side view in every frame, on the same spot in the "
                "middle of the frame and at the same size.",
-          'NE': "Static camera, no camera movement. Three-quarter back view: the hyena jester in this picture faces away from "
+          'NE': "Static camera, no camera movement. Three-quarter back view: the hyena pirate in this picture faces away from "
                 "the viewer toward the upper right, exactly as in the picture, and he keeps this same angle in every frame, "
-                "on the same spot in the middle of the frame and at the same size; we see mostly his back and his mane, and "
-                "only the edge of his cheek shows.",
-          'N': "Static camera, no camera movement. Back view: the hyena jester in this picture has his back to the viewer, "
+                "on the same spot in the middle of the frame and at the same size; we see mostly his back, his mane and his "
+                "coat, and only the edge of his cheek and muzzle shows.",
+          'N': "Static camera, no camera movement. Back view: the hyena pirate in this picture has his back to the viewer, "
                "exactly as in the picture, and his back stays toward the viewer in every frame, on the same spot in the "
                "middle of the frame and at the same size; his face stays hidden."},
     spos={'S': 'low beside his thigh at the left side of the picture, the blade pointing down',
@@ -2699,8 +2699,8 @@ HEROES['hyena25'] = dict(
           'NE': 'low beside his thigh at the right side of the picture, the blade pointing down',
           'N': 'low beside his thigh at the right side of the picture, the blade pointing down'},
     fmt={'blink': ('; his round ears twitch once', ''),
-         'vis': ('', ' His thrusting arm and the stiletto stay visible at the side of his body.'),
-         'pvis': ('', ' The raised stiletto stays visible beside his head.'),
+         'vis': ('', ' His thrusting arm and the dagger stay visible at the side of his body.'),
+         'pvis': ('', ' The raised dagger stays visible beside his head.'),
          'thr': {'S': 'straight out in front of him toward the viewer at chest height',
                  'SE': 'out in front of him toward the lower right at chest height',
                  'E': 'straight out in front of him toward the right at chest height',
@@ -2713,71 +2713,76 @@ HEROES['hyena25'] = dict(
                  'E': 'out in front of his chest', 'NE': 'up beside his head on the other side',
                  'N': 'up beside his head on the other side'}},
     act={
-     'idle': "Idle loop: he stands still with a slight forward lean and breathes slowly; his stiletto stays {spos}, and his "
-             "other hand rests relaxed at his side. His spiky mane, the pointed jacket flaps with their little gold bells and "
-             "his bushy tail sway a little{blink}. The last frame matches the first frame so the clip loops.",
-     'walk': "Walk loop on the spot: he walks in place like on a treadmill, with light, springy steps in his curled boots, "
-             "about two steps per second. His body bobs a little with each step but stays on the same spot and keeps the same "
-             "angle as in the picture. The stiletto stays {spos}, and swings a little with his arm. His mane, the jacket flaps "
-             "with their bells and his tail bounce a little. The last frame matches the first frame so the clip loops.",
-     'attack': "Quick thrust: he pulls the stiletto back beside his hip, then thrusts it {thr}, arm out, elbow still a little "
-               "bent, blade pointing forward; he holds that pose for a moment, then brings the stiletto back {spos}, and stands "
-               "still for the rest of the clip. About one second of motion. His feet stay planted.{vis} The stiletto keeps "
-               "its shape, and the air around the blade stays plain green. Clean outlines, no motion blur.",
-     'buff': "Showman pose: he raises the stiletto {sup}, the blade pointing up, and at the same time lifts his other hand "
-             "{oth}, palm open and fingers spread like a stage magician; his ears perk up. He holds this pose still for about "
-             "one second, then lowers both hands, the stiletto goes back {spos}, and he stands still for the rest of the "
-             "clip. His feet stay planted.{pvis} The whole stiletto stays inside the frame. Clean outlines, no motion blur."},
-    keep={d: ("Keep his face as in the picture: a hyena face with a dark-masked muzzle and a big black nose, violet eyes "
-              "under strong dark brows, the violet diamond and star face paint, a sly smirk with his mouth closed; his eyes "
-              "stay open the whole time. Keep his whole design as in the picture: round spotted ears, the spiky dark-brown "
-              "mane, sandy spotted fur, the white ruffled collar, the black harlequin jester jacket with gold-belled flaps, "
-              "the violet sash, the trophy cord, black gloves, puffy violet trousers, curled black boots with gold bells, his "
-              "bushy tail and the violet crystal stiletto.") for d in ('S', 'SE')}
-         | {'E': "Keep his face as in the picture, seen in profile: his short dark-masked muzzle and big black nose, his violet "
-                 "eye under a strong dark brow, the small violet star on his cheek and a sly smirk with his mouth closed; his "
-                 "eye stays open the whole time. Keep his whole design as in the picture: a big round spotted ear, the spiky "
-                 "dark-brown mane down his neck, sandy fur with dark spots, the white ruffled collar, the black jester jacket "
-                 "with gold-belled flaps, the royal-violet sash, black fingerless gloves, puffy violet trousers, curled black "
-                 "boots with gold bells, his bushy spotted tail behind him and the violet crystal stiletto.",
-            'NE': "Keep his whole design as in the picture: the back of his head with both big round ears from behind, dark "
-                  "brown with dark spots, the spiky dark-brown mane down the back of his neck, the white ruffled collar from "
-                  "behind, the small gold diamond on the back of his black jacket, the royal-violet sash, the pointed jacket "
-                  "flaps with their little gold bells, puffy violet trousers, curled black boots, his bushy spotted tail and "
-                  "the violet crystal stiletto.",
-            'N': "Keep his whole design as in the picture: the back of his head with both big round ears from behind, dark "
-                 "brown with dark spots, the spiky dark-brown mane down the back of his neck, the white ruffled collar from "
-                 "behind, the small gold diamond on the back of his black jacket, the royal-violet sash, the pointed jacket "
-                 "flaps with their little gold bells, puffy violet trousers, curled black boots, his bushy spotted tail and "
-                 "the violet crystal stiletto."},
+     'idle': "Idle loop: he stands still with a slight swagger and breathes slowly; his dagger stays {spos}, and his other "
+             "hand rests relaxed at his side as a loose fist. His spiky mane, the long tails of his coat, the trophy charms "
+             "at his hip and his bushy tail sway a little{blink}. The last frame matches the first frame so the clip loops.",
+     'walk': "Walk loop on the spot: he walks in place like on a treadmill, with confident steps in his cuffed boots, about "
+             "two steps per second. His body bobs a little with each step but stays on the same spot and keeps the same angle "
+             "as in the picture. The dagger stays {spos}, and swings a little with his arm. His mane, the coat tails, the "
+             "trophy charms and his tail bounce a little. The last frame matches the first frame so the clip loops.",
+     'attack': "Quick thrust: he pulls the dagger back beside his hip, then thrusts it {thr}, arm out, elbow still a little "
+               "bent, blade pointing forward; he holds that pose for a moment, then brings the dagger back {spos}, and stands "
+               "still for the rest of the clip. About one second of motion. His feet stay planted.{vis} The dagger keeps its "
+               "shape, and the air around the blade stays plain green. Clean outlines, no motion blur.",
+     'buff': "Pirate pose: he raises the dagger {sup}, the blade pointing up, and at the same time lifts his other hand "
+             "{oth}, palm open and fingers spread as if showing off a prize; his ears perk up. He holds this pose still for "
+             "about one second, then lowers both hands, the dagger goes back {spos}, and he stands still for the rest of the "
+             "clip. His feet stay planted.{pvis} The whole dagger stays inside the frame. Clean outlines, no motion blur."},
+    keep={d: ("Keep his face as in the picture: a spotted hyena face with a dark brown muzzle and a big black nose, a short "
+              "violet stripe across the bridge of his muzzle, amber eyes under strong dark brows, a sly smirk with one small "
+              "fang showing; his eyes stay open the whole time. Keep his whole design as in the picture: big round ears with "
+              "a gold hoop earring in one ear, the spiky dark-brown mane, tawny fur with dark spots, the knee-long burgundy "
+              "coat with gold buttons and gold trim, rolled sleeves over a white shirt, cream forearm wraps, the brown chest "
+              "strap with a gold buckle, the cream sash, the trophy charms on a gold chain and the brass spyglass at his hip, "
+              "dark brown gloves, dark trousers, cuffed brown boots, his bushy banded tail and the violet crystal dagger with "
+              "its gold shell guard.") for d in ('S', 'SE')}
+         | {'E': "Keep his face as in the picture, seen in profile: his dark brown muzzle and black nose, the violet stripe on "
+                 "his muzzle, his amber eye under a strong dark brow and a sly smirk with a small fang showing; his eye stays "
+                 "open the whole time. Keep his whole design as in the picture: a big round ear, the spiky dark-brown mane "
+                 "down the back of his head, tawny fur with dark spots, the burgundy coat with gold buttons and gold trim, the "
+                 "rolled white sleeve and cream forearm wrap, the cream sash, the trophy charms at the front of his hip, dark "
+                 "brown gloves, dark trousers, cuffed brown boots, his bushy banded tail behind him and the violet crystal "
+                 "dagger with its gold shell guard.",
+            'NE': "Keep his whole design as in the picture: the back of his head with both big round spotted ears and the gold "
+                  "hoop earring, the spiky dark-brown mane, the edge of his cheek and muzzle, the burgundy coat from behind "
+                  "with gold rings at the hem, the brown chest strap with its gold buckle and the belt, the rolled sleeves "
+                  "and cream forearm wraps, dark brown gloves, cuffed brown boots, his bushy banded tail and the violet "
+                  "crystal dagger with its gold shell guard.",
+            'N': "Keep his whole design as in the picture: the back of his head with both big round spotted ears and the gold "
+                 "hoop earring, the spiky dark-brown mane, the burgundy coat from behind with gold rings at the hem, the brown "
+                 "chest strap with its gold buckle and the belt, the rolled sleeves and cream forearm wraps, dark brown "
+                 "gloves, cuffed brown boots, his bushy banded tail and the violet crystal dagger with its gold shell "
+                 "guard."},
     look="Same rendering as the picture: soft toon shading with rounded volume and clean dark-brown outlines, the same "
          "colours and textures, seen from above at the same camera angle — not photorealistic, not flat.",
-    fx="Plain flat green background, no shadow, only him in the frame. Nothing glows: no light on the blade or the face "
-       "paint, no flash, sparkles, particles, smoke, light trails, motion lines, magic effects or text.",
+    fx="Plain flat green background, no shadow, only him in the frame. Nothing glows: no light on the blade, no flash, "
+       "sparkles, particles, smoke, light trails, motion lines, magic effects or text.",
     end="From the first frame to the last he stays on the same spot, at the same size, seen from the same angle as in the "
         "picture."),
   dirname={'S': 'หน้าตรง', 'SE': 'เฉียงหน้า หันขวา', 'E': 'ข้าง หันขวา', 'NE': 'เฉียงหลัง หันขวา', 'N': 'หลัง'},
   actname={'idle': 'ยืน (idle · วนลูป)', 'walk': 'เดินย่ำอยู่กับที่ (walk · วนลูป)',
            'attack': 'แทงมีดเร็ว (attack · ตีปกติ + สกิลกายภาพที่ใช้ท่าตี — เฟรมยื่นสุด = จังหวะโดน)',
-           'buff': 'ท่านักมายากล (buff · สกิลร่าย / หน้ากาก / ร่างเงา / ท่าขโมย — เกมค้างเฟรมชูสุดตอนร่าย)'},
+           'buff': 'ท่าโจรสลัดอวดของ (buff · สกิลร่าย / หน้ากาก / ร่างเงา / ท่าขโมย — เกมค้างเฟรมชูสุดตอนร่าย)'},
   start='ภาพยืน 2.5D มุม {d} ที่ได้จาก ChatGPT',
-  header="""เจ้าของเลือกแบบ 2 'ตัวตลกเพนต์หน้า' 2026-11-27 14:34 (ชีต `assets/heroes/hyena/sheet_painted_jester.webp`) → 21:25 พรอมต์ภาพยืน 2.5D 5 มุม (`HYENA_LOOK_PROMPTS_TH.md` หัวข้อ 'ภาพยืน 2.5D 5 มุม') → **2026-11-28 06:53 เจ้าของ: "ขอพร้อมทำอนอเมชั่นท่าทางหน่อย รูปที่ส่งให้ยังไม่ต้องทำไร"** → ไฟล์นี้ · ไม่ได้ตัดภาพตั้งต้น ไม่ได้เก็บภาพยืนไว้ใน repo (ตามที่เจ้าของสั่ง) · เจ้าของแนบภาพยืนของทิศนั้นเป็นเฟรมแรกเอง · ตัวละครยังไม่อยู่ในเกม (สกิล: `HYENA_SKILLS_TH.md` · เอฟเฟกต์: `HYENA_FX_PLAN_TH.md`) · เป็นสไปรต์ชุดแรกของตัวนี้ ไม่มีชุดลุคแบน
+  header="""เจ้าของเลือกแบบ 13 'โจรสลัดรอยแยก' 2026-11-28 21:35 แทนตัวตลกแบบ 2 (ชีต `assets/heroes/hyena/sheet_rift_corsair.webp`; พรอมต์ภาพยืน `HYENA_LOOK_PROMPTS_TH.md` หัวข้อ 'เลือกแล้ว: แบบ 13') → **21:56 ส่งภาพยืน 2.5D ครบ 5 มุม + "ขอพร้อมทำอนิเมชั้นขยับหน่อย"** → ไฟล์นี้ (เขียนทับชุดตัวตลกเดิม) · ภาพยืนไม่ได้เก็บใน repo · เจ้าของแนบภาพยืนของทิศนั้นเป็นเฟรมแรกเอง · ตัวละครยังไม่อยู่ในเกม (สกิล: `HYENA_SKILLS_TH.md` · เอฟเฟกต์: `HYENA_FX_PLAN_TH.md`)
+
+ภาพยืนที่ได้ (ตรวจแล้ว): ตัวสูง ~60 % ของภาพ ทุกมุมหันขวา · มีดมือขวาถือต่ำใบชี้ลง: S / SE ซ้ายของภาพ · E ข้างต้นขามือใกล้ · NE / N ขวาของภาพ · ต่างหูทอง: S / SE ขวาของภาพ · NE / N ซ้ายของภาพ · E ไม่เห็น (อยู่หูฝั่งไกล) · โซ่ของที่ระลึก + กล้องส่องทางไกล: S / SE ขวาของภาพ · E หน้าสะโพก · หลังไม่เห็น
 
 ## โครงพรอมต์ = แม่แบบ v2 ตั้งแต่ต้น (`build2()` ใน `tools/clip_prompts.py`)
 แม่แบบนี้แก้อาการ 'ทิศทางมั่ว เดินหมุน' ของคลิปบาสเทต / จิ้งจอกชุดแรก:
 1. `Static camera, no camera movement.` + มุมของทิศนั้นแบบบอกให้ทำ (S keeps facing the viewer in every frame · SE / NE keeps this same angle · E stays in this same side view · N his back stays toward the viewer) + 'on the same spot in the middle of the frame and at the same size' · NE 'we see mostly his back and his mane, and only the edge of his cheek shows' · N 'his face stays hidden'
 2. ท่า:
-   - ยืน: หายใจ โน้มตัวไปหน้านิด แผงคอ ชายเสื้อกระดิ่ง หาง ไหวเบาๆ · มุมหน้าหูกระดิกครั้งเดียว
+   - ยืน: หายใจ ยืนเก๊กนิดๆ แผงคอ ชายเสื้อโค้ต ของที่ระลึก หาง ไหวเบาๆ · มุมหน้าหูกระดิกครั้งเดียว
    - เดินย่ำอยู่กับที่: treadmill ~2 ก้าว/วิ ตัวอยู่จุดเดิมมุมเดิม มีดถือต่ำฝั่งเดิม
    - แทงมีดเร็ว: ดึงมีดมาข้างสะโพก → แทงไปทางที่หันระดับอก แขนเหยียดแต่ศอกงอนิด → ค้างนิด → มีดกลับถือต่ำ ยืนนิ่ง · ไม่ก้าว · มุมหลังแขนกับมีดโผล่ข้างตัว
-   - ท่านักมายากล: ชูมีดข้างหัวใบชี้ขึ้น + อีกมือแบกางนิ้วข้างหัว (มุมข้าง = มือแบหน้าอก) หูตั้ง ค้าง ~1 วิ · แขนชิบิสั้น → เขียนแค่ 'ข้างหัว' (เขียน 'เหนือหัว' โมเดลจะยืดแขน)
-3. หน้า (มุมหน้า: ตาเปิดตลอด ยิ้มเจ้าเล่ห์ปิดปาก) + ดีไซน์ย่อ
+   - ท่าโจรสลัดอวดของ: ชูมีดข้างหัวใบชี้ขึ้น + อีกมือแบกางนิ้วข้างหัว (มุมข้าง = มือแบหน้าอก) หูตั้ง ค้าง ~1 วิ · แขนชิบิสั้น → เขียนแค่ 'ข้างหัว' (เขียน 'เหนือหัว' โมเดลจะยืดแขน)
+3. หน้า (มุมหน้า: ตาเปิดตลอด ยิ้มเจ้าเล่ห์เห็นเขี้ยว แถบม่วงที่สันจมูก) + ดีไซน์ย่อ (ต่างหู โค้ตแดงเลือดหมู สายคาด ผ้าคาดเอว ของที่ระลึก กล้องส่องทางไกล มีดกั่นเปลือกหอยทอง)
 4. ลุค: `Same rendering as the picture: soft toon shading with rounded volume and clean dark-brown outlines … not photorealistic, not flat` (ไม่ใช้คำ '3D game model' — โมเดลวิดีโอชอบทำเป็นคลิปหมุนโชว์)
-5. พื้นเขียวเรียบ ไม่มีเงา มีแค่ตัวเขาในภาพ · 'Nothing glows' ห้ามแสงที่ใบมีด / ลายเพนต์ แฟลช ประกาย อนุภาค ควัน เส้นแสง เส้นความเร็ว เวทมนตร์ ตัวหนังสือ · ไม่เอ่ยชื่อของในชีต (ร่างเงา ไพ่ หน้ากาก ดาว) ในประโยคห้าม — เอ่ยแล้วโมเดลอาจวาดออกมา (เอฟเฟกต์ทั้งหมดใส่ในเกม: `hyena_vfx.js`)
+5. พื้นเขียวเรียบ ไม่มีเงา มีแค่ตัวเขาในภาพ · 'Nothing glows' ห้ามแสงที่ใบมีด แฟลช ประกาย อนุภาค ควัน เส้นแสง เส้นความเร็ว เวทมนตร์ ตัวหนังสือ · ไม่เอ่ยชื่อของในชีต (ร่างเงา คริสตัลรอยแยก) ในประโยคห้าม — เอ่ยแล้วโมเดลอาจวาดออกมา (เอฟเฟกต์ทั้งหมดใส่ในเกม: `hyena_vfx.js`)
 6. ย้ำท้าย: `From the first frame to the last he stays on the same spot, at the same size, seen from the same angle as in the picture.`
-- ทุกกล่องยาว 1,643–1,974 ตัวอักษร (ไม่เกิน 2,000) · ท่าตีไม่ใช้คำ stab / strike / attack / slash (ชุดก่อนๆ คำพวกนี้ทำให้โมเดลวาดรอยฟัน / แสงวาบติดมา)
+- ทุกกล่องยาว ~1,700–2,100 ตัวอักษร (ไม่เกิน 2,000) · ท่าตีไม่ใช้คำ stab / strike / attack / slash (ชุดก่อนๆ คำพวกนี้ทำให้โมเดลวาดรอยฟัน / แสงวาบติดมา)
 
-## ฝั่งของมีด (ตามที่สั่งไว้ในพรอมต์ภาพยืน — เทียบกับภาพจริงก่อนส่ง)
+## ฝั่งของมีด (ตรงกับภาพยืนที่ได้แล้ว)
 | มุม | มีด (มือขวา) ตอนยืน | ชูมีด (buff) | อีกมือ (buff) |
 |---|---|---|---|
 | S หน้าตรง | ถือต่ำข้างต้นขา **ซ้ายของภาพ** ใบชี้ลง | ข้างหัว ซ้ายของภาพ | ข้างหัวอีกฝั่ง |
@@ -2786,14 +2791,14 @@ HEROES['hyena25'] = dict(
 | NE เฉียงหลัง | ถือต่ำข้างต้นขา **ขวาของภาพ** | ข้างหัว ขวาของภาพ | ข้างหัวอีกฝั่ง |
 | N หลัง | ถือต่ำข้างต้นขา **ขวาของภาพ** | ข้างหัว ขวาของภาพ | ข้างหัวอีกฝั่ง |
 
-ถ้าภาพจริงของมุมไหนมีดอยู่อีกฝั่ง: แก้คำ 'at the left / right side of the picture' ในกล่องของมุมนั้นให้ตรงภาพ (บอกฝั่งผิด = โมเดลหมุนตัวให้มีดไปอยู่ฝั่งที่พรอมต์บอก) · ลายเพนต์หน้าไม่ได้ระบุฝั่ง (ให้ยึดตามภาพ)
+บอกฝั่งผิด = โมเดลหมุนตัวให้มีดไปอยู่ฝั่งที่พรอมต์บอก · ต่างหูไม่ได้ระบุฝั่ง (ยึดตามภาพ)
 
 ## วิธีใช้ (สำคัญ)
 - **แนบภาพให้ตรงกล่อง**: S = หน้าตรง มองกล้อง · SE = ตัวเอียงไปทางขวาล่าง · E = ข้าง หันขวา · NE = เฉียงหลัง เห็นขอบแก้มนิดเดียว · N = หลังตรง ไม่เห็นหน้า — แนบผิดมุม = โมเดลหมุนตัวไปหามุมที่พรอมต์บอก
 - คลิปละ **5 วิ** (ยาวกว่านี้ยิ่งเพี้ยน)
 - ถ้าแอปมีช่อง **เฟรมสุดท้าย / end frame**: ใส่ภาพยืนรูปเดียวกันอีกช่อง → คลิปต้องจบท่าเดิม มุมเดิม (กันหมุน + วนลูปเนียน) ใช้ได้ทั้ง 4 ท่า · ถ้าท่าเดินออกมาขยับน้อยไป ลองแบบไม่ใส่
 - ถ้าแอปมีปุ่ม **กล้องนิ่ง / fixed camera / static camera**: เปิด
-- **ลองทิศ S ก่อน** (ยืน + เดิน) ถ้าโอเคค่อยทำที่เหลือ · ถ้าหมุน / ลายเพนต์ย้ายที่ / มีดเปลี่ยนรูป: ส่งคลิปที่เพี้ยนมา 1 ตัว
+- **ลองทิศ S ก่อน** (ยืน + เดิน) ถ้าโอเคค่อยทำที่เหลือ · ถ้าหมุน / ต่างหู / ของที่ระลึกย้ายที่ / มีดเปลี่ยนรูป: ส่งคลิปที่เพี้ยนมา 1 ตัว
 - ไม่ต้องทำทิศซ้าย (เกมกลับด้านเอง) · ส่งกลับเรียง S → SE → E → NE → N ทิศละ ยืน → เดิน → แทง → ชู
 - ถ้าคลิปไหนตัวหลุดขอบภาพ (มีดชูข้างหัว / แขนแทง): ย่อภาพยืนก่อนทำคลิป (`python3 -I tools/dir8cut.py startv <โฟลเดอร์> <ทิศ>=<ภาพ> size=1024 feet=.88 ht=460 clean=0` ทีละมุม) หรือส่งภาพมาให้ย่อ""",
   footer="""## ตอนคลิปมาถึง (โน้ตสำหรับแชตที่ทำต่อ)
