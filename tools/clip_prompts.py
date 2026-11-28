@@ -2892,6 +2892,230 @@ def sdoc(h):
     out += [P['footer'], '']
     return '\n'.join(out)
 
+# ---- Golden Sheep 2.5D extra pose sheets (owner 2026-11-28 22:15 'ขอพร้อมท่าเสริมของแกะ'): ChatGPT picture sheets like the
+# kitsune's / Bastet's. In char_sheep.js the basic attack is sSwing (the staff-swing clip) and almost every skill is sBurst →
+# buffAct = the ONE 'staff raise' clip (27 actives); Woolly Hop plays the walk row ×3, Light Ball holds the raise peak and then
+# the swing contact, Sun Chariot replays three swing contacts. One-view gesture sheets (front three-quarter, staff in her RIGHT
+# hand on the LEFT of the picture as in her 2.5D SE view) + hurt / KO in 4 views + sit in 8. Things the game draws itself
+# (light balls, beams, golden thread, wool shields, columns, notes, sirens, the ram, the cauldron's brew, the Fleece) are never
+# named: the air / ground stays plain green.
+_SSTY = ("Style: the same 2.5D look as the attached picture — a stylized 3D game model with solid volume and depth, rendered "
+         "with a toon shader that imitates hand-drawn art: clean dark-brown hand-drawn-looking outlines, soft cel shading in "
+         "2–3 tones that follows the 3D forms, one warm key light from the upper left with a soft cool shadow side, a thin "
+         "bright rim light along the edges, matte painted textures (soft curly wool hair, smooth horns, linen, cloth, leather, "
+         "glass and gold with soft painted highlights). Not photorealistic, not glossy plastic, not a flat 2D drawing. Keep her "
+         "chibi proportions exactly as in the picture.")
+_SLOOK = ("Her look (nothing added and nothing left out): a little sheep priestess girl with big blue eyes, rosy cheeks and a "
+          "gentle little smile; big curled golden ram horns close to the sides of her head; a gold laurel tiara with a small "
+          "blue diamond; soft pale-pink sheep ears with blue diamond earrings; curly pale-pink hair down to her shoulders. A "
+          "white drape over a dark purple top, gold arm bands and stacked gold bracelets, a brown belt with a round gold sun "
+          "buckle, a short white skirt above the knee with a pointed purple-and-gold front panel, a purple cape down to her "
+          "hips with a gold key-pattern border and a gold Ionic column between two gold laurel branches on its back, gold "
+          "ankle cuffs with blue diamonds and brown sandals.")
+_SSTAFF = ("Her staff, in every frame: a brown wooden staff about as tall as she is, with gold bands and a short gold point at "
+           "the bottom; its head is a gold laurel wreath round a deep-blue glass orb with a small blue gem under it — always "
+           "the same size and shape, never bent and never shorter; never a second staff. Unless a frame says otherwise she "
+           "holds it in her RIGHT hand.")
+_SRULE = ("Her horns, tiara and ears stay on her head in every frame. Her eyes are open unless a frame says otherwise.")
+_SVIEW = ("View: every frame shows her from the same front three-quarter view as the attached 2.5D picture — body and face "
+          "turned toward the lower right of the picture. Her RIGHT hand with the staff is on the LEFT side of the picture; "
+          "her free LEFT hand is on the right side of the picture.")
+_SVIEW4 = _KVIEW4
+_SUSE = ("Use the attached picture: the 2.5D picture of her in a front three-quarter view (turned toward the lower right) shows "
+         "exactly how she looks and how she is rendered; if more pictures of her are attached, they show her from other sides. "
+         "Copy her look and the rendering exactly, but not the standing pose.")
+_SUSEALL = _KUSEALL
+_SNOFX = ("No effects at all: no glow, no light around the orb, no sparkles, no wool tufts, no feathers, no music notes, no "
+          "hearts, no rings or halos, no light beams, no magic circles, no motion lines, no speed lines, no dust, no symbols, "
+          "no text, no numbers and no frame borders — only the sheep girl and her staff; show the movement with the pose "
+          "alone. The blue orb is plain deep-blue glass and never lights up or turns white. No green anywhere on her.")
+def _sbox(what, n, grid, pct, frames, after='', view=_SVIEW, use=_SUSE, staff=None, nofx=_SNOFX):
+    lay = ("Layout: landscape 1536×1024, " + _GRID25[grid] % n + ", the sheep girl the same size in every frame — when she "
+           "crouches, kneels or lies down she gets lower, never bigger — her whole body (both horns, the whole staff and her "
+           "feet) inside her own frame with clear empty green space around it; frames never touch or overlap. Draw her small: "
+           "standing up straight, from her horn tips to her sandals, she would be only about %d%% of a frame's height." % pct)
+    sty, cam = (_bpl(_SSTY), _bpl(_BCAM)) if use is _SUSEALL else (_SSTY, _BCAM)
+    L = ["2.5D game sprite sheet of the little golden sheep priestess — %s." % what, use, sty, cam, _SLOOK,
+         staff or _SSTAFF, _SRULE, view, lay, 'Frames:'] + ['%d. %s' % (i + 1, f) for i, f in enumerate(frames)]
+    if after:
+        L.append(after)
+    return '\n'.join(L + [_BBG, nofx])
+_SHS = {}
+_SHS['hop'] = dict(n='①', th='ท่ากระโดดตัวฟู (6 เฟรม)', prio='สำคัญ',
+  use='Woolly Hop — ตอนนี้ใช้แถวเดินเร่ง ×3 แล้วไถลไป',
+  frames='1 ย่อ → 2 ถีบตัว → 3–4 ลอย → 5 ลงพื้น → 6 ลุก · กระโดดไปข้างหน้าแบบลูกแกะ',
+  box=_sbox("a bouncy lamb-like hop forward, 6 frames", 6, '2x3', 45, [
+    "Crouch to spring: knees bent deep, body low and leaning forward, the staff held upright against her chest in both "
+    "hands, eyes toward the lower right.",
+    "Take-off: legs pushing off the ground, her body springing up and forward, the staff lifting with her, her cape and "
+    "curly hair swinging down.",
+    "Rising: in the air with both knees tucked up like a jumping lamb, the staff held upright in front of her, her cape and "
+    "hair floating up, a happy little smile.",
+    "Top of the hop: still in the air, legs tucked, the staff held out to the side in her right hand for balance, her free "
+    "left arm out to the other side.",
+    "Landing: landed lightly on both feet in a small crouch, the bottom of the staff touching the ground beside her, her "
+    "cape settling.",
+    "Rising from the landing: straightening up into her calm standing pose, the staff upright in her right hand."],
+    "Frames 2 to 4 are in the air (feet off the ground): draw them the same size as the other frames and in the middle of "
+    "their own frames — the game moves her across the ground itself. She hops forward the way she faces; she does not turn "
+    "around and does not do a flip."))
+_SHS['point'] = dict(n='②', th='ท่าชี้ไม้เท้าปล่อยเวท (4 เฟรม)', prio='สำคัญ',
+  use='Light Ball · Sunbeam of Apollo · Radiant Echo · Golden Thread · Hex of Weakness · Golden Ram · Dream Shatter',
+  frames='1 รวมพลังที่ลูกแก้ว (ค้างได้ตอนชาร์จ Light Ball) → 2 ชี้ไม้เท้าไปหน้า (= จังหวะปล่อย) → 3 ค้าง → 4 กลับท่ายืน',
+  box=_sbox("pointing her staff forward to send a spell, 4 frames", 4, '2x2', 50, [
+    "Gathering: the staff held upright close in front of her chest in both hands, the orb at her eye height, eyes on the "
+    "orb, a determined little look; she can hold this pose.",
+    "Release: the staff pointed forward toward the lower right with both hands, the orb farthest forward at chest height, "
+    "weight on her front foot, her cape and hair swinging forward.",
+    "The same release pose a moment later, almost identical — only her hair and cape moved slightly — so frames 2 and 3 "
+    "can be held.",
+    "Recovering: the staff coming back upright in her right hand, her left hand lowering, standing calm again."],
+    "The air in front of the orb stays plain green: nothing leaves it."))
+_SHS['plant'] = dict(n='③', th='ท่าปักไม้เท้าลงพื้น (4 เฟรม)', prio='สำคัญ',
+  use='Sanctuary · Purifying Light · Blessed Rain · Sleep (กล่อมมังกร) · Thread of Fate',
+  frames='1 ยกไม้เท้า → 2 ปักปลายไม้เท้าลงพื้น (= จังหวะวงเวทเกิด) → 3 ค้าง → 4 ยกกลับ',
+  box=_sbox("planting the bottom of her staff on the ground to set a holy circle there, 4 frames", 4, '2x2', 50, [
+    "Lifting: the staff raised upright in both hands, the gold point at the bottom lifted off the ground in front of her, "
+    "chin up.",
+    "Planting: the bottom of the staff set firmly on the ground in front of her feet, both hands on the staff, knees "
+    "slightly bent, eyes closed in prayer, her cape spreading out behind her.",
+    "The same planting pose a moment later, almost identical — so frames 2 and 3 can be held.",
+    "Rising: standing up straight again, the staff upright in her right hand, eyes open."],
+    "The ground where the staff touches stays plain green: no cracks, no circle, nothing comes out of it."))
+_SHS['sing'] = dict(n='④', th='ท่าร้องเพลง (4 เฟรม)', prio='สำคัญ',
+  use='Healing Hymn · Lullaby · War Song · Siren call · Charm · Chorus of Sirens',
+  frames='1 สูดหายใจ มือแตะอก → 2–3 ร้องเพลง (= จังหวะเวทเกิด สลับได้) → 4 จบเพลง',
+  box=_sbox("singing a song, 4 frames", 4, '2x2', 50, [
+    "Breathing in: her free left hand on her chest, head tilted back a little, eyes half-closed, mouth closed, the staff "
+    "upright in her right hand.",
+    "Singing: mouth open in a round singing 'O', eyes closed, head tilted to one side, her free left arm opened out to the "
+    "side with the palm up, the staff upright beside her, her cape swaying.",
+    "Singing on: the same song a moment later — head tilted to the other side, mouth open, her left hand swaying gently in "
+    "front of her chest — so frames 2 and 3 can loop.",
+    "Ending the song: mouth closed in a gentle smile, eyes open, a small bow of the head, the left hand back at her side."],
+    "Only her voice: no music notes, no sound waves, nothing coming out of her mouth."))
+_SHS['throw'] = dict(n='⑤', th='ท่าขว้างหม้อยา (4 เฟรม)', prio='ดี',
+  use="Medea's Cauldron (ขว้างหม้อยาเดือด)",
+  frames='1 ง้างมือซ้ายไปหลัง → 2 ขว้างไปหน้า (= จังหวะปล่อย) → 3 ตามแขน → 4 กลับท่ายืน',
+  box=_sbox("an underarm throw with her free hand, 4 frames", 4, '2x2', 50, [
+    "Wind-up: her free left hand swung back low behind her hip, holding nothing, body twisted back a little, the staff "
+    "upright in her right hand, eyes toward the lower right.",
+    "Throw: her left arm swung forward and up in an underarm throw toward the lower right, the hand open at shoulder "
+    "height, weight on her front foot, her cape swinging.",
+    "Follow-through: the left arm still reaching forward, the hand open, leaning forward a little.",
+    "Recovering: standing calm again, the left hand back at her side."],
+    "Her hand is empty in every frame: the game draws the thrown pot itself. The air in front of her stays plain green."))
+_SHS['bless'] = dict(n='⑥', th='ท่ากอดขนแกะให้พร (4 เฟรม)', prio='ดี',
+  use='ฮีล / โล่ / บัฟ: Divine Channel · Fleece Shield · Aegis of Athena · Hand of Asclepius · Hermes · Golden Shearing',
+  frames='1 กอดไม้เท้าห่อตัว → 2 กางแขนเปิดตัว (= จังหวะบัฟติด) → 3 ค้าง → 4 กลับท่ายืน',
+  box=_sbox("a blessing: hugging herself, then opening wide, 4 frames", 4, '2x2', 50, [
+    "Gathering: she hugs the upright staff against her chest with both arms, eyes closed, shoulders raised, knees slightly "
+    "bent, her cape wrapped round her.",
+    "Opening: both arms opened wide to the sides, the staff upright in her right hand out to the side, her free left palm "
+    "open, chest up, eyes open with a bright smile, her cape and hair flaring outward.",
+    "The same open pose a moment later, almost identical — so frames 2 and 3 can be held.",
+    "Settling: the arms coming down, the staff upright in her right hand, standing calm."]))
+_SHS['sky'] = dict(n='⑦', th='ท่าชูไม้เท้าเรียกฟ้า (4 เฟรม)', prio='ดี',
+  use='อัลติ: Blessing of Olympus · Fleece of Colchis',
+  frames='1 เงยหน้า → 2–3 ชูไม้เท้าค้าง → 4 ลดไม้เท้าชี้หน้า แล้วกลับท่ายืน',
+  box=_sbox("a sky call: raising her staff to the heavens, 4 frames", 4, '2x2', 45, [
+    "Looking up: chin raised toward the sky, the staff starting to rise in both hands in front of her.",
+    "Calling: the staff lifted straight up in both hands as far as her arms reach, the orb above her horns pointing at the "
+    "sky, standing tall on her toes, her cape and hair lifting.",
+    "The same calling pose a moment later, almost identical — so frames 2 and 3 can be held.",
+    "Bringing it down: the staff lowering forward to point toward the lower right, body leaning forward a little."],
+    "The space above her stays plain green except for the staff."))
+_SHS['hurt'] = dict(n='⑧', th='ท่าโดนตี (4 มุม)', prio='เสริม',
+  use='ทุกครั้งที่โดนตี', attach='ภาพยืน 2.5D ครบ 5 มุม',
+  frames='ภาพละ 1 ทิศ: 1 เฉียงหน้า = S + SE · 2 ข้าง = E · 3 เฉียงหลัง = NE · 4 หลัง = N',
+  box=_sbox("a hit reaction: the same flinch seen from four sides, 4 frames", 4, '2x2', 50, [
+    "Front three-quarter view: she flinches back from a hit coming from the lower right — leaning back, eyes squeezed shut, "
+    "mouth open in a small cry, ears flattened, her free left arm raised in front of her face, the staff knocked back in her "
+    "right hand.",
+    "Side view facing right: the same flinch — leaning back to the left, eyes squeezed shut, her arm raised in front of her "
+    "face, the staff knocked back.",
+    "Back three-quarter view: the same flinch seen from behind — her curly hair, both horns, the cape with the gold column, "
+    "shoulders hunched, the staff tilted.",
+    "Back view: the same flinch from behind — shoulders hunched, ears flattened, the cape, the staff tilted."],
+    view=_SVIEW4, use=_SUSEALL))
+_SHS['ko'] = dict(n='⑨', th='ท่าล้ม KO (4 มุม)', prio='เสริม',
+  use='ตอนตายในโหมดเล่น', attach='ภาพยืน 2.5D ครบ 5 มุม',
+  frames='ภาพละ 1 ทิศ · ไม้เท้าตกพื้นข้างตัว',
+  box=_sbox("knocked out: lying on the ground, the same pose seen from four sides, 4 frames", 4, '2x2', 50, [
+    "Front three-quarter view: she lies flat on her front on the ground, knocked out, her head toward the lower right "
+    "resting on her folded arms, eyes closed (dizzy little swirl-shut eyes are fine), ears drooping; the staff lies on the "
+    "ground beside her.",
+    "Side view facing right: the same pose — lying flat on her front with her head on the right, eyes closed, the staff on "
+    "the ground beside her.",
+    "Back three-quarter view: the same pose — lying flat with her head toward the upper right; we see her back, the cape "
+    "with the gold column, her horns and curly hair.",
+    "Back view: the same pose — lying flat with her head away from us; we see her hair, horns, the cape and the soles of "
+    "her sandals."],
+    "Draw her at the same scale as standing: if she stood up she would be about half of a frame's height.",
+    view=_SVIEW4, use=_SUSEALL,
+    staff=("Her staff: " + _SSTAFF.split('Her staff, in every frame: ')[1].split(' Unless a frame')[0] +
+           " In this sheet it lies on the ground beside her; she does not hold it.")))
+SHEETS['sheep25'] = dict(
+  title='แกะขนทอง 2.5D (แกะทองโฉมใหม่) — ภาพแผ่นท่าเสริม 9 แผ่น + ภาพท่านั่ง 8 มุม',
+  boxHead='## กล่องพรอมต์ (ภาษาอังกฤษ วางทีละกล่อง · ①–⑦ แนบภาพยืน 2.5D มุมเฉียงหน้า · ⑧ ⑨ ⑩ แนบครบ 5 มุม)',
+  header="""เจ้าของ 2026-11-28 22:15 "ขอพร้อมท่าเสริมของแกะ" → ภาพแผ่นท่าเสริมจาก ChatGPT แบบเดียวกับจิ้งจอก / บาสเทต / แมว 2.5D (`tools/sheet_state.py` ตัดเข้าแอตลาสได้ตรงๆ) · ภาพยืน 2.5D ของเจ้าของไม่อยู่ใน repo — เจ้าของแนบเอง
+
+## ทำไมต้องมีท่าเสริม
+คลิป 20 ตัว (`SHEEP25_CLIP_PROMPTS_TH.md`) ให้แค่ ยืน · เดิน · ฟาดไม้เท้า (ตีปกติ) · ชูไม้เท้า (buff) — ใน `char_sheep.js` เกือบทุกสกิลเป็น `sBurst` → `buffAct` = **ท่าชูไม้เท้าท่าเดียว 27 สกิล**: ลำแสง ด้ายทอง ร้องเพลง วงศักดิ์สิทธิ์ โล่ขนแกะ ขว้างหม้อ อัลติ หน้าตาเหมือนกันหมด · Woolly Hop ใช้แถวเดินเร่ง · ไม่มีท่าโดนตี / KO / นั่ง → แบ่งตามท่วงท่า 7 แผ่น + โดนตี + KO + นั่ง
+
+## วิธีใช้
+- เปิดแชต ChatGPT ใหม่ 1 แชต · ①–⑦ แนบ**ภาพยืน 2.5D มุมเฉียงหน้า** (หันขวาล่าง · ไม้เท้าอยู่ซ้ายของภาพ) · ⑧ ⑨ ⑩ แนบครบ 5 มุม
+- วางทีละกล่อง ได้รูปแล้วค่อยวางกล่องต่อไป · ทำ ①–④ ก่อน (ใช้บ่อยสุด)
+- ไม่แนบชีตออกแบบเก่าหรือภาพหน้าโหลด · ห้ามแนบไฟล์ .md นี้ให้ ChatGPT
+- มุมเดียวพอ: เกมกลับด้านเองตอนหันซ้าย · ตอนหันขึ้นใช้เฟรมคลิป · ได้แผ่นไหนส่งมาแผ่นนั้น ไม่ต้องรอคลิป
+
+## กติกาในทุกกล่อง
+- ลุค / กล้อง / หน้าตาทั้งตัว / พื้นเขียว = บรรทัดเดียวกันทุกกล่อง
+- ไม้เท้าเล่มเดียว ยาวเท่าตัว ไม่งอไม่สั้นลง · ปกติถือมือขวา ซ้ายของภาพ · ลูกแก้วฟ้าเข้มไม่เรืองแสง
+- เขาแกะ / มงกุฎ / หูอยู่บนหัวทุกเฟรม · ตาเปิดยกเว้นเฟรมที่บอก
+- ไม่วาดของที่เกมวาดเอง (ลูกแสง ลำแสง ด้ายทอง โน้ตเพลง ขนแกะลอย เสาหิน ไซเรน แกะทอง หม้อยา) → อากาศ / พื้นตรงนั้น 'plain green'""",
+  boxes=_SHS,
+  fixes="""แก้รูป (ส่งต่อท้ายในแชตเดิม):
+- ตัวแบนเหมือนภาพวาด → `Redo: make her look like the attached 2.5D picture — a 3D game model with rounded volume and soft 3D shading, clean hand-drawn outlines.`
+- เฟรมชนกัน / หลุดกรอบ → `Redo: draw her smaller so each frame, including both horns and the whole staff, fits inside its own area with green space around it.`
+- ตัวโตไม่เท่ากัน → `Redo: draw her the same size in every frame; when she crouches or kneels she gets lower, not bigger.`
+- ไม้เท้าสั้น / งอ / สองอัน → `Redo: one straight staff about as tall as she is in every frame, the same shape as in the picture.`
+- หันผิดทาง (①–⑦) → `Redo: every frame faces the lower right, the same view as the attached 2.5D picture.`
+- มือสลับข้าง → `Redo: the staff is in her right hand, on the left side of the picture; her free left hand is on the right side.`
+- หัวโต / ตัวป้อมเกิน → `Redo: keep her body proportions exactly as in the attached picture.`
+- มีเอฟเฟกต์ / โน้ตเพลง / ลูกแก้วเรือง → `Redo: remove every effect — only the sheep girl and her staff on flat green, the orb plain deep-blue glass.`
+- แก้แค่บางเฟรม → ใช้แปรงเลือกเฉพาะเฟรมนั้นใน ChatGPT""",
+  sit=dict(n='⑩', th='ท่านั่งพัก (ภาพ 8 มุม)', prio='เสริม', use='นั่งพัก (ปุ่ม Insert / 🧘) + ฟื้น ×2',
+    head='## ภาพท่านั่ง (8 มุม)',
+    attach='แนบภาพยืน 2.5D ครบ 5 มุม แล้ววางกล่องนี้ · ห้ามแนบไฟล์ .md นี้ให้ ChatGPT',
+    box='\n'.join([
+      "2.5D game sprite sheet of the little golden sheep priestess — sitting down to rest, the same pose seen from 8 "
+      "directions.",
+      _SUSEALL, _bpl(_SSTY), _bpl(_BCAM), _SLOOK,
+      "Pose (the same in all 8 pictures): she sits on the ground with her legs folded to one side, her back straight, both "
+      "hands resting on her lap, eyes calmly half-closed, a gentle smile; her staff lies on the ground beside her right "
+      "side, its orb toward her front; her cape spread on the ground behind her. " +
+      _SSTAFF.split(' Unless a frame')[0].replace('in every frame', 'lying on the ground'),
+      "Layout: landscape 1536×1024, 8 pictures in 2 rows of 4, read left to right, top row first. Each picture sits in its "
+      "own eighth of the picture, the sheep girl the same size in every picture, her whole body (both horns and the whole "
+      "staff) inside her own area with clear empty space around it — pictures never touch or overlap.",
+      "Pictures:", "1. Front view, facing us.", "2. Front three-quarter view, turned toward the lower right.",
+      "3. Side view, facing right.", "4. Back three-quarter view, turned toward the upper right.",
+      "5. Back view: we see her curly hair, both horns and the cape with the gold column.",
+      "6. Back three-quarter view, turned toward the upper left.", "7. Side view, facing left.",
+      "8. Front three-quarter view, turned toward the lower left.", _BBG, _SNOFX]),
+    fixes="""แก้รูป (ส่งต่อท้ายในแชตเดิม):
+- ภาพชนกัน / หลุดกรอบ → `Redo: draw her smaller so each picture, including both horns and the staff, fits inside its own area with green space around it.`
+- มุมซ้ำ / ไม่ครบ 8 → `Redo: 8 different directions in this order: front, front three-quarter right, side right, back three-quarter right, back, back three-quarter left, side left, front three-quarter left.`
+- ท่าไม่เหมือนกันทุกภาพ → `Redo: the same sitting pose in all 8 pictures — only the direction changes.`
+- แก้บางภาพ → ใช้แปรงเลือกเฉพาะภาพนั้นใน ChatGPT"""),
+  footer="""## พอได้รูปแล้วทำต่อยังไง (โน้ตสำหรับแชตที่ทำต่อ)
+1. รอแอตลาส 2.5D จากคลิป 20 ตัว (`assets_sheep25.js`, ท้าย `SHEEP25_CLIP_PROMPTS_TH.md`) · เก็บแผ่นดิบที่ `assets/heroes/sheep/poses25/<ท่า>.webp` ได้เลย
+2. ตัดเป็น state: `python3 -I tools/sheet_state.py tools/clips/sheep25_<ท่า>.json` (แบบ `bastet25_<ท่า>.json`) · scale = หัว (หน้า + เขา) เทียบ idle SE · anchor กลางเท้า · เฟรมลอยของ ① ใช้สะโพกเหนือเท้าต่ำสุด · `sockets` = ลูกแก้วฟ้าทุกเฟรม (`sheep_vfx.js` crook() / tip() อ่าน) · state: `hop` 6 · `point` 4 · `plant` 4 · `sing` 4 · `throw` 4 · `bless` 4 · `sky` 4 · `hurt` / `ko` (views แบบ cat25 / bastet25)
+3. ไฟล์ใหม่ `sheep_pose.js` แบบ `bastet_pose.js` (เปลี่ยนแค่เฟรม ความยาว / windup / event เท่าเดิม · ใช้ตอนหัน S SE E SW W · `?shpose=0`): hop = snHop · point = snLight (เฟรม 1 ค้างตอนชาร์จ แทน hold buff peak) saSun saEcho sbThread sbHex sbRam sbShatter · plant = saSanct saPurify saRain sbSleep sbFate · sing = saHymn sbLullaby sbSong sbSiren scCharm scSirens · throw = sbCauldron · bless = snChannel saShield saAegis saHand saHermes scShearing · sky = saOlympus sbColchis · hurt / ko แบบ cat_pose.js · ไม่เปลี่ยน: ตีปกติ (sSwing) · Sun Chariot (เล่นจังหวะฟาด 3 รอบ) · Woolly Cloud (ตัวหายในเมฆ)
+4. ท่านั่ง: pics mode → `assets/sit/sheep25_<8 ทิศ>.webp` + รายการใน `hero_sit.js` + โหลด hero_sit.js ให้แกะ
+5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?shpose=0` · fxlab hits · herosweep / lostev / combo""")
+
 if __name__ == '__main__':
     h = sys.argv[1]
     if len(sys.argv) > 2 and sys.argv[2] == 'sheets':
