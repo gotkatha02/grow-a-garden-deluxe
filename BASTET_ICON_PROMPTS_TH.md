@@ -235,3 +235,9 @@ Every tile is the same size and frame, and no tile touches another.
 2. เพิ่มธงไอคอนให้บาสเทตเหมือน `WK_ICONS_PAINTED` ของลิง (ระหว่างยังไม่มีรูป ใช้โค้ด SVG เป็นสำรอง)
 3. เพิ่มเวอร์ชันของ `sw.js` ให้รูปใหม่ขึ้นทันที
 4. เช็กในเกม: หน้าผังสกิล 4 แท็บ · ปุ่มแถบด้านล่าง · วงล้อมือถือ 844×390 · แถบสถานะ
+
+## ใส่เกมแล้ว (2026-11-29)
+ได้ครบ 5 แผ่น → ตัดด้วย `python3 -I tools/goldsheet.py <แผ่น> assets/icons/bastet <12 key ตามตาราง>` (ช่อง 12 แผ่น 1 = `spare/lotus`)
+- ไอคอนสกิล 47 + ex_ 8 ขึ้นเองจาก bIconSpec / skill_enh.js (SVG เป็นตัวสำรองตอนรูปยังโหลดไม่เสร็จ)
+- ไอคอนบัฟ 4 ตัว `assets/icons/bastet/buff/` ผ่าน `BUFF_ART` ใน char_bastet.js
+- sw.js V tl-v7 ให้แคชเก่ารีเฟรช

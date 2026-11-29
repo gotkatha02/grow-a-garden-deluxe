@@ -446,3 +446,5 @@ function bIconSpec(d){const isA=d.br==='A'||d.col==='A',isB=d.br==='B'||d.col===
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="7" fill="${bg}"/>${g}${ult}</svg>`;
   if(typeof SKILL_ICON_ART!=='undefined'){const fb='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),src='assets/icons/bastet/'+d.key+'.webp';SKILL_ICON_ART[d.name]=fb;const im=new Image();im.onload=()=>{SKILL_ICON_ART[d.name]=src;};im.src=src;}
   return ['star',col,bg];}
+/* painted buff icons (owner's sheet 5, 2026-11-29) */
+window.BUFF_ART=window.BUFF_ART||{};for(const k of ['bnGrace','baEternal','bcBless','bcAvatar'])BUFF_ART[k]='assets/icons/bastet/buff/'+k+'.webp';
