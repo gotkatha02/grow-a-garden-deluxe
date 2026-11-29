@@ -78,18 +78,20 @@ B.append(dict(id='01', th='ทุ่งหญ้า', en='Sunny Meadows', lv='1�
         ('glTreeClump', 'a clump of three leafy trees growing together, one tall and two smaller'),
         ('glBlossom', 'a fruit tree covered in a cloud of white blossom with a few green leaves'),
         ('glPoplar', 'a tall slim poplar tree with an upright narrow crown')]),
-       ('K4', 'สถานที่เด่นของทุ่ง 6 ชิ้น', 'm', 'landmarks', ': buildings show two walls and the roof, each landmark sits in the land with '
-        'the earth and grass of its own little patch of ground around its foot', 'patch', 'the wood is honey brown, the thatch straw gold', [
-        ('glMill', 'an old wooden windmill with torn cloth sails standing on its own low grassy mound, a short worn path running up the mound '
-         'to its door on the left wall'),
+       # 2026-11-29 19:44 (owner 'ของชุดแบบนี้ทำให้ลอย ให้เจนใหม่'): the first sheet gave every landmark its own round island of turf
+       # with an earth side and an outline (my 'patch' wording asked for it) → it read as a sticker. Version 3 = NO ground at all ('bare').
+       ('K4', 'สถานที่เด่นของทุ่ง 6 ชิ้น ฉบับไม่มีฐาน', 'm', 'landmarks', ': buildings show two walls and the roof', 'bare',
+        'the wood is honey brown, the thatch straw gold', [
+        ('glMill', 'an old wooden windmill with torn cloth sails on a round stone base, a wooden door in the base on the left wall'),
         ('glFarmhouse', 'a small abandoned farmhouse seen from its front corner — stone and timber walls, a wooden door on the left wall, a '
-         'shuttered window on the right wall, a sagging straw-thatch roof with a hole, a low stone wall round a tiny front yard with a bench'),
+         'shuttered window on the right wall, a sagging straw-thatch roof with a hole; a low dry-stone wall round a tiny front yard (the '
+         'yard\'s ground is NOT drawn), a wooden bench and an old cart wheel leaning on the wall'),
         ('glHayBarn', 'an open hay barn — a thatched roof on four thick wooden posts, round hay bales stacked under it'),
-        ('glStones', 'a ring of five weathered standing stones carved with spiral totem marks (no letters) on a flat grassy circle, one stone '
-         'leaning'),
-        ('glShrine', 'a small roadside shrine — a little stone house-shaped niche with a carved owl totem inside, flowers and a clay offering '
-         'bowl at its foot'),
-        ('glHives', 'three round straw beehives on a low wooden stand among flowers')]),
+        ('glStones', 'a ring of five weathered standing stones carved with spiral totem marks (no letters), one stone leaning, nothing drawn '
+         'on the ground between them'),
+        ('glShrine', 'a small roadside shrine — a little stone house-shaped niche with a carved owl totem inside, two flat stone steps and a '
+         'clay offering bowl at its foot'),
+        ('glHives', 'three round straw beehives on low wooden stands')]),
        ('K5', 'พื้นที่เป็นผืน (บ่อ ไร่ ดอกไม้ ทางเกวียน) 6 ชิ้น', 'm', 'pieces of ground', ': we look down onto each one like a patch cut out of '
         'the map — it lies FLAT on the ground and is part of the land itself; water always sits lower than the grass, in its own bed between '
         'sloped banks of brown earth and pebbles', 'chunk', 'the grass is green, the water sky blue', [
@@ -104,17 +106,34 @@ B.append(dict(id='01', th='ทุ่งหญ้า', en='Sunny Meadows', lv='1�
         ('glGarden', 'a vegetable patch of cabbages and orange pumpkins in dark soil with a small wooden fence corner'),
         ('glSpring', 'a little spring bubbling out between mossy rocks into a short stream in a shallow bed, the stream\'s far end fading out '
          'softly')]),
-       ('K6', 'ความสูงของแผ่นดิน (ขั้นเนิน ทางลาด) 6 ชิ้น', 'm', 'pieces of land', ': the land has gentle height like a real place — we see '
-        'the grassy top of each piece and its sloped front faces', 'grass', 'the grass on top is green', [
-        ('glTerraceA', 'a long low raised terrace of meadow running from the lower left to the upper right: grass on top, its front face a '
-         'sloped bank of brown earth with roots and small stones about waist high, both ends sloping gently down into the ground'),
-        ('glTerraceB', 'the same terrace running from the upper left to the lower right'),
-        ('glTerraceC', 'the front corner of the terrace, where its two sloped front faces meet'),
-        ('glRamp', 'a worn earth ramp going up the front of the terrace bank, with a few stones set in it as steps'),
-        ('glHillCave', 'a grassy hillside with a cave mouth set into its front — earth, roots and mossy stones around the dark arched opening, '
-         'wide enough for two people side by side, a thin trickle of water coming out'),
-        ('glOutcrop', 'a rocky outcrop breaking through the turf — flat grey rock slabs rising out of the ground with grass and flowers in '
-         'their cracks, much wider than tall')]),
+       # 2026-11-29 19:44 version 3: the first K6 drew raised grass islands (a grass top + a grass skirt + an outline) → they floated.
+       # Now ONLY the front face of the raised land is drawn: the grass above and below it is the map's own ground, so the ledge melts in
+       # (like the cliff faces of Ragnarok maps). Straight pieces share one face height and are cut straight at both ends to chain.
+       ('K6', 'ขอบเนิน (เฉพาะหน้าผาดิน) 6 ชิ้น', 'm', 'pieces of the edge of raised ground', ': the land has gentle height like a real place — '
+        'we see only the FRONT FACE of each raised edge', 'face', 'the grass fringe is green, the earth warm brown', [
+        ('glLedgeA', 'a straight piece of the face running from the lower left to the upper right: a bank of brown earth with roots and a few '
+         'stones, about as high as a person\'s chest, three times as long as it is high'),
+        ('glLedgeB', 'the same straight face running from the upper left to the lower right'),
+        ('glLedgeC', 'the front corner: the face running down from the upper left turns and runs up to the upper right, the corner pointing '
+         'toward us'),
+        ('glLedgeIn', 'the inner corner: the face running up from the lower left turns back and runs down to the lower right, the corner at '
+         'the back like a notch'),
+        ('glLedgeRamp', 'a straight face running from the lower left to the upper right with stone steps cut into its middle, going up through '
+         'it'),
+        ('glLedgeCave', 'a straight face running from the upper left to the lower right with a dark arched cave mouth in its middle, wide '
+         'enough for two people side by side, mossy stones round the opening, a thin trickle of water coming out')]),
+       ('K6b', 'ขอบเนิน ปลายลาด น้ำตก หินโผล่ 6 ชิ้น', 'm', 'pieces of the edge of raised ground', ': the land has gentle height like a real '
+        'place — we see only the FRONT FACE of each raised edge', 'face', 'the grass fringe is green, the earth warm brown', [
+        ('glLedgeA0', 'the LEFT end of the face running to the upper right: it starts at nothing on the ground at its left end and rises to '
+         'full height at its right end'),
+        ('glLedgeA1', 'the RIGHT end of the face running to the upper right: full height at its left end, sinking to nothing at its right end'),
+        ('glLedgeB0', 'the LEFT end of the face running to the lower right: it starts at nothing at its left end and rises to full height at '
+         'its right end'),
+        ('glLedgeB1', 'the RIGHT end of the face running to the lower right: full height at its left end, sinking to nothing at its right end'),
+        ('glLedgeFalls', 'a straight face running from the upper left to the lower right with a small waterfall pouring over its middle into a '
+         'little splash pool at its foot (the water stops at the foot of the face)'),
+        ('glOutcrop', 'not a face: grey rock slabs breaking up out of the ground — flat-topped, cracked, much wider than tall, a little moss '
+         'in the cracks — drawn alone with no ground and no grass under them')]),
        ('K7', 'พุ่มไม้ ดอกไม้ 6 ชิ้น', 'm', 'small plants', ': we look a little down onto them', 'grass', 'the flowers are white, yellow, sky blue or orange', [
         ('glBush', 'a round low leafy green bush'),
         ('glBushFlower', 'a round bush with small yellow flowers'),
@@ -985,6 +1004,16 @@ def sheet_box(b, kind, view, ft, bg, ban, items, intro=None):
         base = ('each piece is a patch of the land itself lying flat: its outer edge is %s that thins out into a soft, irregular, natural '
                 'edge (no straight cut, no frame, no rim, no raised border), the grass the same colour as the grass texture earlier in this '
                 'chat; nothing stands outside the patch, no cast shadow outside it' % b.get('edge', 'plain ground'))
+    elif ft == 'bare':
+        base = ('NO ground at all — each piece stands straight on the flat background: only its own foot (the stone base, the wooden posts, the '
+                'bottom of the stones and walls) touches the bottom of the piece; no grass, no earth, no flowers, no paving, no round base, no '
+                'platform, no mound, no rim or outline round a base, no cast shadow — my game sets it on its own grass and draws the shadow')
+    elif ft == 'face':
+        base = ('draw ONLY the front face of the raised ground — earth and rock seen at the camera angle, with a thin fringe of grass hanging '
+                'over its top edge: NOTHING above that fringe (no grass top surface — my game shows its own grass up there) and nothing below '
+                'the foot of the face except a few small stones touching it; no ground patch, no outline round the whole piece, no cast '
+                'shadow; every piece has the SAME face height where it is at full height, and every end at full height is cut straight down '
+                'so pieces join end to end into one long unbroken ledge')
     elif ft == 'patch':
         base = ('each piece stands on a small patch of its own ground — %s and a little earth round its foot — that thins out into a soft, '
                 'irregular, natural edge (no straight cut, no rim, no round base plate); no cast shadow outside it' % b.get('edge', 'grass'))
@@ -995,10 +1024,12 @@ def sheet_box(b, kind, view, ft, bg, ban, items, intro=None):
     return ('Draw SIX separate %s for the same %s map, %s: %s\n\n'
             'Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective)%s.\n\n'
             'The six %s: %s.\n\n'
-            'Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.\n\n'
+            '%s'
             'SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; %s. '
             'Background: solid flat pure %s, no gradient — never use %s on the pieces (%s). No text, letters or logo.') % (
-        kind, b['land'], src, STYLE, view, kind, lst, base, bgs, never, ban)
+        kind, b['land'], src, STYLE, view, kind, lst,
+        '' if ft in ('bare', 'face') else 'Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.\n\n',
+        base, bgs, never, ban)
 
 
 def dun_boxes(b):
@@ -1076,6 +1107,11 @@ HEAD = """# ชุดภาพแมพ iso 2.5D ของโลกใหม่ 
 - **สะพาน** (เจ้าของ 18:09 ส่งภาพสะพานไม้ยาว: 'แนวนี้ไม่ใช่แบบกิ๊กก๊อก'): ชุดสะพานยาวใช้ร่วมทุกไบโอม (BR1 พื้นสะพานต่อกันตามยาว + BR2 เสา) แทนทางข้ามแม่น้ำในผืนพื้น · สะพานเฉพาะไบโอมในร่างแรก (foBridge rkBridge voBridge swLogBridge) จะเปลี่ยนเป็นพื้นสะพานแบบเดียวกันตอนปรับไบโอมนั้น
 - ไบโอม 01 ปรับแล้ว (ใช้ S + K3–K8 ฉบับนี้ · T1–T5 + D0–D2 เหมือนเดิม) · **ไบโอม 02–10 ยังเป็นร่างแรก — ปรับแบบเดียวกันก่อนส่งทุกครั้ง**
 
+## ฉบับ 3 (เจ้าของ 19:44 'ของชุดแบบนี้ทำให้ลอย ให้เจนใหม่ได้นะ แก้จะเสียเวลาเยอะ')
+- K4 ฉบับแรกมีเกาะหญ้ากลมๆ มีขอบดิน มีเส้นขอบใต้ทุกชิ้น (คำว่า 'patch' ในกล่องเดิมสั่งให้มีเอง) → **K4 ใหม่ = ไม่มีพื้นเลย** มีแต่ตัวอาคารยืนบนพื้นหลัง เกมวางบนหญ้าของแมพเองแล้วทำเงา
+- K6 ฉบับแรกเป็นเกาะหญ้ายกสูง (หญ้าด้านบน + กระโปรงหญ้า + เส้นขอบ) → **K6 + K6b ใหม่ = วาดเฉพาะหน้าผาดินของขอบเนิน** มีหญ้าห้อยบางๆ ที่ขอบบน ไม่มีผิวหญ้าด้านบน ไม่มีหญ้าด้านล่าง (แบบหน้าผาในแมพ RO) → หญ้าบนเนินกับหญ้าล่างเป็นลายพื้นเดียวกันของแมพ เนินจึงกลืนกับพื้น · ชิ้นตรงสูงเท่ากัน ปลายตัดตรงต่อกันเป็นแนวยาว + ชิ้นปลายลาด มุมนอก มุมใน ทางขึ้น ปากถ้ำ น้ำตก
+- ระหว่างรอ: ชิ้นเดิมในเกมแก้ด้วยโค้ดแล้ว (ฐานเกาะหญ้าค่อยๆ จางเข้าหญ้าแมพ, สันหินที่ยืนโดดๆ เปลี่ยนเป็นปากถ้ำในเนินป่า)
+
 ## ลำดับแนะนำ
 01 ทุ่งหญ้า (จุดเริ่ม ผู้เล่นเห็นก่อน) → 02 ป่าใหญ่ → 03 ป่าโบราณ → 05 ทะเลทราย → 06 บึง → 07 หุบเขาหิน → 08 ภูเขาไฟ → 09 ดินแดนที่ถูกลืม → 10 ชายแดน → 04 ส่วนเพิ่ม
 ระหว่างรอ ผมสร้างแมพไบโอม 04 (หิมะ) จากชุดเดิมได้เลย
@@ -1088,6 +1124,8 @@ HEAD = """# ชุดภาพแมพ iso 2.5D ของโลกใหม่ 
 - ของใหญ่/เล็กไป → `Redo: everything smaller (bigger) — a person would be about 40 pixels tall and a door about 50 pixels.`
 - ลายพื้นเห็นรอยต่อ / มีของใหญ่ → `Redo: smaller even details all over, nothing big, and it must tile seamlessly on all four edges.`
 - แผ่นชิ้นมีพื้น/เงา → `Redo: each piece alone on the flat background, no ground patch and no shadow under it.`
+- ยังมีเกาะหญ้า/เนินใต้ชิ้น (K4) → `Redo: no ground under any piece — no grass island, no mound, no round base, no outline under it; only the building itself standing on the flat background.`
+- ขอบเนินมีหญ้าด้านบน/ด้านล่าง (K6) → `Redo: draw only the earth face of the bank with a thin fringe of grass hanging over its top edge — no grass surface on top, no grass and no outline under it.`
 - สีพื้นหลังไปติดบนชิ้น → `Redo: never use the background colour on the pieces.`
 
 ## ตอนรูปมา (ผมทำ)

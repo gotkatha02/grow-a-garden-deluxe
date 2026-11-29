@@ -55,13 +55,17 @@ SHEETS = {   # code: (cols, rows, names in reading order) — the boxes of ISO_M
  'G10': (3, 2, ['glBoulder', 'glRocks', 'glStandStone', 'glSign', 'glHay', 'glCart']),
  'GD1': (3, 2, ['glDWallW', 'glDWallN', 'glDPillar', 'glDRubble', 'glDStairs', 'glDTempleWall']),
  'GD2': (3, 2, ['glDStalag', 'glDCrystal', 'glDPool', 'glDShrooms', 'glDAltar', 'glDStatue']),
+ # extra biome-01 sheets (2026-11-29 19:23): K6 v2 height of the land, K11 waterside, K12 cave extras
+ 'GH6': (3, 2, ['glTerraceA', 'glTerraceB', 'glTerraceC', 'glRamp', 'glHillCave', 'glOutcrop']),
+ 'G11': (3, 2, ['glJetty', 'glRowboat', 'glRiverRocks', 'glWillow', 'glFishing', 'glCattails']),
+ 'GD3': (3, 2, ['glDCornerIn', 'glDCornerOut', 'glDBrazier', 'glDTorch', 'glDArch', 'glDRoots']),
  # the shared long-bridge kit (BR1 deck strip = `deck`, drawn by fieldmap.js cfg.deck)
  'BR2': (3, 2, ['brPostA', 'brPostB', 'brPier1', 'brPier2', 'brSign', 'brCoil']),
 }
 TEXS = {'GT1': 'glGrass', 'GT2': 'glMeadow', 'GT3': 'glPath', 'GT4': 'glWater', 'GT5': 'glFarm', 'GD0': 'glDFloor', 'T1': 'isoSnow', 'T2': 'isoSnowWind', 'T3': 'isoPath', 'T4': 'isoIce', 'T5': 'isoRock', 'T6': 'isoThaw', 'T7': 'isoCobble', 'T8': 'isoFlag'}
 
 
-def p(t, h=None, w=None, fd=12, cr=None, cw=None, diag=None, cap='semi', sw=0, fill=0, dsp=0, foot=0): return dict(t=t, h=h, w=w, fd=fd, cr=cr, cw=cw, diag=diag, cap=cap, sw=sw, fill=fill, dsp=dsp, foot=foot)
+def p(t, h=None, w=None, fd=12, cr=None, cw=None, diag=None, cap='semi', sw=0, fill=0, dsp=0, foot=0, purple=0, turf=None): return dict(t=t, h=h, w=w, fd=fd, cr=cr, cw=cw, diag=diag, cap=cap, sw=sw, fill=fill, dsp=dsp, foot=foot, purple=purple, turf=turf)
 P = {
  # S3 trees (forest masses, lone trees, the border): anchor = trunk base
  'isoPineL': p('tree', h=270, fd=14, cr=.075, cap='common', sw=.25, fill=1), 'isoPineM': p('tree', h=205, fd=12, cr=.08, cap='common', sw=.3, fill=1),
@@ -115,9 +119,9 @@ P = {
  'glTreeS': p('tree', h=125, fd=10, cr=.09, cap='common', sw=.45, fill=1), 'glTreeClump': p('tree', h=235, fd=40, cw=.3, cap='common', sw=.25, fill=1),
  'glBlossom': p('tree', h=175, fd=16, cr=.08, cap='mid', sw=.3), 'glPoplar': p('tree', h=225, fd=12, cr=.09, cap='common', sw=.3, fill=1),
  # landmarks on their own turf (doors ≈ 65 map px)
- 'glMill': p('big', h=360, fd=130, cw=.3, cap='unique'), 'glFarmhouse': p('big', h=270, fd=130, cw=.36, cap='unique'),
- 'glHayBarn': p('big', h=230, fd=120, cw=.36, cap='unique'), 'glStones': p('big', h=150, fd=110, cw=.36, cap='unique'),
- 'glShrine': p('big', h=170, fd=80, cw=.3, cap='unique'), 'glHives': p('prop', h=118, fd=70, cw=.36, cap='unique'),
+ 'glMill': p('big', h=360, fd=130, cw=.3, cap='unique', turf=(.42, .72, .30, .11)), 'glFarmhouse': p('big', h=270, fd=130, cw=.36, cap='unique', turf=(.52, .74, .38, .12)),
+ 'glHayBarn': p('big', h=230, fd=120, cw=.36, cap='unique', turf=(.5, .80, .40, .10)), 'glStones': p('big', h=150, fd=110, cw=.36, cap='unique', turf=(.5, .60, .42, .24)),
+ 'glShrine': p('big', h=170, fd=80, cw=.3, cap='unique', turf=(.52, .82, .34, .09)), 'glHives': p('prop', h=118, fd=70, cw=.36, cap='unique', turf=(.53, .78, .40, .09)),
  # raised land: cliff walls, mound, waterfall, cave, the small arched footbridge
  'glCliffW': p('big', h=200, fd=90, cw=.46, cap='common', fill=1), 'glCliffN': p('big', h=200, fd=80, cw=.44, cap='common', fill=1),
  'glMound': p('big', w=250, fd=100, cw=.38, cap='mid'), 'glFalls': p('big', h=200, fd=90, cw=.42, cap='unique'),
@@ -144,6 +148,18 @@ P = {
  'glDStalag': p('big', h=150, fd=60, cw=.36, cap='common'), 'glDCrystal': p('prop', h=120, fd=50, cw=.34, cap='mid'),
  'glDPool': p('prop', w=190, fd=80, cw=.42, cap='mid'), 'glDShrooms': p('prop', h=110, fd=44, cw=.3, cap='mid'),
  'glDAltar': p('big', h=230, fd=140, cw=.42, cap='unique'), 'glDStatue': p('big', h=180, fd=70, cw=.36, cap='unique'),
+ # height of the land (GH6): long earth banks (diagonal pieces → collision along their front foot), the ramp is walkable
+ 'glTerraceA': p('big', w=250, diag=.07, cap='common'), 'glTerraceB': p('big', w=250, diag=.07, cap='common'),
+ 'glTerraceC': p('big', w=200, fd=80, cw=.42, cap='common'), 'glRamp': p('big', w=190, fd=70, cap='mid'),
+ 'glHillCave': p('big', w=280, fd=110, cw=.42, cap='unique', turf=(.5, .6, .5, .34, 1)), 'glOutcrop': p('big', w=200, fd=80, cw=.4, cap='mid', turf=(.56, .62, .40, .2)),
+ # waterside (G11): rocks / reeds stand in shallow water (cut at the water line), the jetty's posts go into the water
+ 'glJetty': p('prop', h=118, fd=60, cw=.4, cap='unique'), 'glRowboat': p('prop', w=132, fd=50, cw=.42, cap='mid'),
+ 'glRiverRocks': p('prop', w=150, fd=60, cw=.42, cap='mid'), 'glWillow': p('tree', h=230, fd=30, cr=.08, cap='mid', sw=.35),
+ 'glFishing': p('prop', h=84, fd=40, cw=.4, cap='unique'), 'glCattails': p('prop', h=92, fd=34, cap='common', sw=.8, purple=1),
+ # cave extras (GD3)
+ 'glDCornerIn': p('big', h=230, fd=90, cw=.44, cap='common', fill=1), 'glDCornerOut': p('big', h=230, fd=90, cw=.44, cap='common', fill=1),
+ 'glDBrazier': p('prop', h=92, fd=36, cw=.3, cap='mid'), 'glDTorch': p('prop', h=112, fd=24, cr=.14, cap='mid', foot=1),
+ 'glDArch': p('big', h=205, fd=60, cap='mid'), 'glDRoots': p('big', h=215, fd=60, cw=.32, cap='mid', fill=1),
  # bridge kit: end posts (on the banks), piles (drawn by fieldmap.js under the deck's near edge), sign, rope coil
  'brPostA': p('prop', h=72, fd=22, cr=.16, cap='semi'), 'brPostB': p('prop', h=74, fd=22, cr=.16, cap='semi', foot=1),
  'brPier1': p('prop', h=60, fd=16, cr=.2, cap='semi'), 'brPier2': p('prop', h=62, fd=20, cw=.4, cap='semi'),
@@ -188,6 +204,9 @@ def anchor(nm, im):
     ay = (bottom(a) + 1 - d['fd'] / 2 / k) / H
     c = d['cr'] if d['cr'] else [d['cw'], round(d['fd'] * .42 / gw, 3)] if d['cw'] else None
     ax = .5
+    if d.get('turf'):   # the island faded out: the piece stands where its real foot is
+        cx, cy, rx, ry = d['turf'][:4]
+        if len(d['turf']) < 5: return cx, cy, {'c': c, 'gf': round(ry, 3)}   # 5th item = keep the foot anchor (only soften the rim)
     if d['t'] == 'prop' and d.get('foot'):   # the footing is off the picture's middle (a lamp post with its lantern out to one side)
         b = bottom(a); m = a[max(0, b - int(H * .12)):b + 1] > 40; xs = np.nonzero(m.any(0))[0]; ax = round(float((xs[0] + xs[-1]) / 2 / Wp), 3)
     return ax, round(float(ay), 3), {'c': c}
@@ -198,6 +217,25 @@ def size(nm, im):
     if d['h']: h = d['h']; w = h * im.width / im.height
     else: w = d['w']; h = w * im.height / im.width
     return w, h
+
+
+def turf(c, t):
+    """2026-11-29 (owner 'ของบางชิ้นใส่ในแมพแล้วมันลอยมาก'): a landmark ChatGPT drew standing on its own little island of turf (raised
+    grass with an earth side and an outline) reads as a sticker floating on the map. Keep the ground right round its real foot
+    (ellipse t = cx, cy, rx, ry in picture fractions) and everything standing above it; the rest of the island fades out into the
+    map's grass over ~10 % of the picture width, its grass tinted toward the ground texture as it goes."""
+    H, W = c.shape[:2]; cx, cy, rx, ry = t[:4]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    keep = (((xx - cx * W) / (rx * W)) ** 2 + ((yy - cy * H) / (ry * H)) ** 2 <= 1) | (yy < (cy - ry) * H - .1 * H)
+    d = nd.distance_transform_edt(~keep); F = .1 * W
+    f = np.clip(d / F, 0, 1); f = f * f * (3 - 2 * f)                      # 0 at the foot / above it → 1 at the island's rim
+    rgb = c[..., :3].astype(np.float32)
+    g = np.asarray(Image.open(OUT + 'glGrass.webp').convert('RGB'), np.float32).reshape(-1, 3).mean(0)
+    grass = (rgb[..., 1] > rgb[..., 2] + 12) & (rgb[..., 1] >= rgb[..., 0] * .82)
+    mix = np.where(grass, f * .55, 0)[..., None]
+    rgb = rgb * (1 - mix) + g * mix
+    o = c.copy(); o[..., :3] = rgb.clip(0, 255).astype(np.uint8); o[..., 3] = (c[..., 3] * (1 - f)).astype(np.uint8)
+    return o
 
 
 def cut_sheet(code, src):
@@ -223,7 +261,7 @@ def cut_sheet(code, src):
             f = c[..., :3].astype(np.float32); mx = np.maximum(f[..., 0], f[..., 2]); g = f[..., 1] > mx
             f[..., 1] = np.where(g, mx, f[..., 1]); lum = f.mean(-1, keepdims=True); soft = (c[..., 3] < 235)[..., None] & g[..., None]
             f = np.where(soft, f * .45 + lum * .55, f); c[..., :3] = f.clip(0, 255).astype(np.uint8)
-        if code[0] in 'GB' and code not in ('B1', 'B2', 'B3'):   # magenta sheets (biome kits, bridge kit): the keyed rim keeps a pink halo → rim pixels take the colour of the nearest solid pixel deeper in
+        if code[0] in 'GB' and code not in ('B1', 'B2', 'B3') and not P[nm].get('purple'):   # magenta sheets (biome kits, bridge kit): the keyed rim keeps a pink halo → rim pixels take the colour of the nearest solid pixel deeper in
             A = c[..., 3]; f = c[..., :3].astype(np.float32)
             dt = nd.distance_transform_edt(A >= 128)
             src = (A >= 250) & (dt > 9); rim = (A > 0) & (dt <= 9)
@@ -232,6 +270,7 @@ def cut_sheet(code, src):
                 _, (iy, ix) = nd.distance_transform_edt(~src, return_indices=True)
                 f[pink] = f[iy[pink], ix[pink]] * .85 + f[pink] * .15
                 c[..., :3] = f.clip(0, 255).astype(np.uint8); c[..., 3] = np.where(pink & (A < 128), A // 2, A)
+        if P[nm].get('turf'): c = turf(c, P[nm]['turf'])
         o = Image.fromarray(c, 'RGBA'); gw, gh = size(nm, o); cap = round(RES * gw)
         if o.width > cap: o = o.convert('RGBa').resize((cap, max(1, round(o.height * cap / o.width))), Image.LANCZOS).convert('RGBA')
         o.save(OUT + nm + '.webp', quality=90, method=6)
@@ -256,6 +295,7 @@ def cat():
             im = Image.open(f); d = P[nm]; w, h = size(nm, im); ax, ay, ex = anchor(nm, im)
             e = {'w': round(w, 1), 'h': round(h, 1), 'd': 'iso', 'ax': ax, 'ay': ay, 't': d['t'], 'c': ex['c'], 'cap': d['cap'], 'nf': 1, 'ec': 1}
             if ex.get('cs'): e['cs'] = ex['cs']
+            if ex.get('gf'): e['gf'] = ex['gf']
             if d['sw']: e['sw'] = d['sw']
             if d['fill']: e['fill'] = 1
             entries[nm] = e

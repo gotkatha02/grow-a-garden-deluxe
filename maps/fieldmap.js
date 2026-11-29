@@ -303,7 +303,7 @@ const DESERT=THEME==='desert'||THEME==='necro',GREEK=THEME==='greek',JAPAN=THEME
 const SEA_BANK=[['grD12',1],['grD14',1],['grD15',1],['jgD17',1],['jgD18',1],['egD12',1],['ocShells',.62],['ocStarfish',.66],['ocPebbles',.6],['ocConch',.7]],SEA_ROCK=['ocBoulder','ocBoulder','ocRootFingers','ocRootStump'];
 const AUTO_G=CAVE||cfg.noDetails?[]:SNOWTH?seq('snD',0,11):THEME==='jungle'?[...seq('jgD',0,11),...seq('jgD',21,23)]:THEME==='desert'&&cfg.green?seq('egD',0,11):GREEK&&!cfg.dark?seq('grD',0,11):JAPAN&&!cfg.dark?seq('jpD',0,11).filter(n=>cfg.lily||n!=='jpD07'):CAPT?seq('cpD',0,11):SEAZ?['grD06','grD07','jgD21','jgD23','egD04','egD05','grD06','jgD23','jgD03','jgD00']:[];
 /* lawns (raised garden beds with a stone kerb) get their own grass tufts and flowers */
-if(cfg.stepTex)need.add(cfg.stepTex);if(cfg.pathTex)need.add(cfg.pathTex);if(cfg.lakeBank)addAll(cfg.lakeBank.set);if(cfg.meadow)addAll(cfg.meadow);
+if(cfg.stepTex)need.add(cfg.stepTex);if(cfg.pathTex)need.add(cfg.pathTex);if(cfg.lakeBank)addAll(cfg.lakeBank.set);if(cfg.lakeEdge)addAll(cfg.lakeEdge.set);if(cfg.meadow)addAll(cfg.meadow);
 const LAWN_G=CAPT?seq('cpD',0,11):[],LAWN_F=CAPT?['cpD12','cpD13','cpD14','cpD15','cpD16','cpD17','cpD20']:[];if(cfg.lawns){addAll(LAWN_G);addAll(LAWN_F);for(const l of cfg.lawns)need.add(l.tex||cfg.ground||'cpGrass');}
 const AUTO_D=CAVE||cfg.noDetails||cfg.clean?[]:SNOWTH?seq('snD',12,23):THEME==='jungle'?seq('jgD',12,20):DESERT?seq('egD',12,23):CAPT&&!cfg.city?seq('cpD',12,23).filter(n=>(cfg.farm||!/cpD(18|19)/.test(n))&&(cfg.ruinBits||!/cpD(21|22|23)/.test(n))):JAPAN&&!cfg.dark?seq('jpD',12,23).filter(n=>(cfg.ruinBits||!/jpD(22|23)/.test(n))&&(cfg.sakura||n!=='jpD13')&&(cfg.maple||n!=='jpD14')):GREEK&&!cfg.dark?seq('grD',12,23).filter(n=>((cfg.sea&&!cfg.noShells)||!/grD1[45]/.test(n))&&(cfg.ruinBits||!/grD(17|18|21|22)/.test(n))):[];
 addAll(AUTO_G);addAll(AUTO_D);
@@ -661,9 +661,10 @@ function build(){try{
     const n=pickCap(cfg.lakeSet,x,y);const o=mk(n,x,y,{v:R(.85,1.15)});if(o){o.cast=0;o.bob=CAT[n].t==='water'?1:0;o.solid=[];o.ell=null;seaObjs.push(o);}}
   /* iso maps (2026-11-26): pieces round the lake shores (snow heaps, rocks), cfg.lakeBank={set,sp,skip,off:[a,b],v:[a,b]}: every sp px of shore,
      found along the ray from the lake centre like the docks, then pushed off the edge by off px — solid and depth-sorted like any piece */
-  if(cfg.lakes&&cfg.lakeBank){const LB=cfg.lakeBank,of=LB.off||[10,34],vv=LB.v||[.8,1.1];for(const l of cfg.lakes){if(!l.rx)continue;const n=Math.round(2*Math.PI*Math.sqrt((l.rx*l.rx+l.ry*l.ry)/2)/(LB.sp||170));
+  /* cfg.lakeEdge (2026-11-29, same fields): pieces that stand IN the water at the shore (cattails), off negative = into the lake */
+  for(const LB of [cfg.lakeBank,cfg.lakeEdge])if(cfg.lakes&&LB){const WET=LB===cfg.lakeEdge,of=LB.off||[10,34],vv=LB.v||[.8,1.1];for(const l of cfg.lakes){if(!l.rx)continue;const n=Math.round(2*Math.PI*Math.sqrt((l.rx*l.rx+l.ry*l.ry)/2)/(LB.sp||170));
     for(let k=0;k<n;k++){if(rnd()<(LB.skip??.3))continue;const a=(k+R(-.3,.3))/n*6.2832,ux=Math.cos(a),uy=Math.sin(a);let lo=0,hi=Math.max(l.rx,l.ry)*1.8;for(let t=0;t<16;t++){const m=(lo+hi)/2;inLake0(l.x+ux*m,l.y+uy*m)?lo=m:hi=m;}
-      const d=lo+R(of[0],of[1])*(uy<0?.6:1),x=l.x+ux*d,y=l.y+uy*d;if(inLake(x,y)||nearTrail(x,y,26)||inLand(x,y,30)||warps.some(w=>Math.hypot(w.x-x,w.y-y)<220)||!far(x,y,LB.gap||60))continue;
+      const d=lo+R(of[0],of[1])*(uy<0?.6:1),x=l.x+ux*d,y=l.y+uy*d;if((WET?!inLake(x,y):inLake(x,y))||nearTrail(x,y,26)||inLand(x,y,30)||warps.some(w=>Math.hypot(w.x-x,w.y-y)<220)||!far(x,y,LB.gap||60))continue;
       PX=x;PY=y;put(mk(pickCap(LB.set,x,y),x,y,{v:R(vv[0],vv[1])}));}}}
   /* sea objects */
   if(SEA&&cfg.seaSet)for(let i=0;i<W*H/90000;i++){const x=R(60,W-60),y=R(60,H-60),dd=seaDepth(x,y);if(dd<70||(SEA.reach&&dd>SEA.reach))continue;   /* sea.reach: only as far out as anyone on the shore can see */if(seaObjs.some(o=>Math.hypot(o.x-x,o.y-y)<150))continue;
@@ -1097,7 +1098,7 @@ function bakeRaw(ci,cj){if(!bakeOut){bakeOut=document.createElement('canvas');ba
     if(!AOB||AOB.col!==col){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);
       gr.addColorStop(0,`rgba(${col},1)`);gr.addColorStop(.55,`rgba(${col},.62)`);gr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=gr;x.fillRect(0,0,128,128);AOB={c,col};}
     const blob=(cx,cy,rx,ry,a)=>{if(rx<1||ry<1)return;g.globalAlpha=Math.min(1,a);g.drawImage(AOB.c,cx-rx,cy-ry,2*rx,2*ry);any=true;};
-    for(const o of sh){if(o.outside)continue;const c=CAT[o.n];if(!c||c.d!=='iso'||c.t==='flat'||!inR(o.x,o.y,o.w))continue;const foot=o.h*(1-o.ay),by=o.y+foot;
+    for(const o of sh){if(o.outside)continue;const c=CAT[o.n];if(!c||c.d!=='iso'||c.t==='flat'||!inR(o.x,o.y,o.w))continue;const foot=c.gf!=null?o.h*c.gf:o.h*(1-o.ay),by=o.y+foot;
       if(c.cs){for(const s of c.cs){const r=s[2]*o.w;blob(o.x+s[0]*o.w,o.y+s[1]*o.w+r*.7,r*2.5,r*1.5,ap*1.15);}continue;}
       let fx,fy;if(Array.isArray(c.c)){fx=c.c[0]*o.w;fy=c.c[1]*o.w;}else if(o.tree){fx=o.w*(A.tree??.24);fy=fx*.46;}else{fx=o.w*.36;fy=Math.max(4,fx*.42);}
       /* the pool sits just above the painted base, so its lower half lies on the snow in front of the piece */
