@@ -77,7 +77,7 @@ B.append(dict(id='01', th='ทุ่งหญ้า', en='Sunny Meadows', lv='1�
         ('glBlossom', 'a fruit tree covered in a cloud of white blossom with a few green leaves'),
         ('glPoplar', 'a tall slim poplar tree with an upright narrow crown')]),
        ('K4', 'สถานที่เด่นของทุ่ง 6 ชิ้น', 'm', 'landmarks', ': buildings show two walls and the roof, each landmark sits in the land with '
-        'the earth and grass of its own little patch of ground around its foot', 'grass', 'the wood is honey brown, the thatch straw gold', [
+        'the earth and grass of its own little patch of ground around its foot', 'patch', 'the wood is honey brown, the thatch straw gold', [
         ('glMill', 'an old wooden windmill with torn cloth sails standing on its own low grassy mound, a short worn path running up the mound '
          'to its door on the left wall'),
         ('glFarmhouse', 'a small abandoned farmhouse seen from its front corner — stone and timber walls, a wooden door on the left wall, a '
@@ -963,6 +963,9 @@ def sheet_box(b, kind, view, ft, bg, ban, items, intro=None):
         base = ('each piece is a patch of the land itself lying flat: its outer edge is %s that thins out into a soft, irregular, natural '
                 'edge (no straight cut, no frame, no rim, no raised border), the grass the same colour as the grass texture earlier in this '
                 'chat; nothing stands outside the patch, no cast shadow outside it' % b.get('edge', 'plain ground'))
+    elif ft == 'patch':
+        base = ('each piece stands on a small patch of its own ground — %s and a little earth round its foot — that thins out into a soft, '
+                'irregular, natural edge (no straight cut, no rim, no round base plate); no cast shadow outside it' % b.get('edge', 'grass'))
     else:
         base = 'the bottom of each piece is where it sits on the ground%s; no ground patch around it, no cast shadow' % foot(ft)
     src = intro or ('rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my '

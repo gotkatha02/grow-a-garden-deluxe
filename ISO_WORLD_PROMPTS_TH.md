@@ -151,7 +151,7 @@ The six landmarks: (1) an old wooden windmill with torn cloth sails standing on 
 
 Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
-SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a few blades of grass growing against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the wood is honey brown, the thatch straw gold). No text, letters or logo.
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each piece stands on a small patch of its own ground — plain short meadow grass and a little earth round its foot — that thins out into a soft, irregular, natural edge (no straight cut, no rim, no round base plate); no cast shadow outside it. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the wood is honey brown, the thatch straw gold). No text, letters or logo.
 ```
 
 **01-K5 พื้นที่เป็นผืน (แม่น้ำ+สะพาน บ่อ ไร่) 6 ชิ้น (พื้นบานเย็น)** → `glCrossA · glCrossB · glPond · glField · glGarden · glSpring`
