@@ -1,11 +1,12 @@
 """Before / after: same spot drawn by the last pushed version (port 8766) and the working copy (8765).
+(the ground is read from the map asked for, even when the hero has walked onto a warp since: cS starts 151 px from its gN warp)
 python3 cmp.py <map…>  → out/cmp_<map>_{old,new}.png screenshots, ground-picture difference, layout equality"""
 import asyncio,time,sys,base64,io,json,hashlib,os
 from playwright.async_api import async_playwright
 import numpy as np
 from PIL import Image
 os.makedirs('out',exist_ok=True)
-GROUND=r"""async()=>{const h=mapHosts[curMap];frame=function(){};await new Promise(r=>setTimeout(r,120));
+GROUND=r"""async(m)=>{const h=mapHosts[m]||mapHosts[curMap];frame=function(){};await new Promise(r=>setTimeout(r,120));
   const c=document.createElement('canvas');c.width=1400;c.height=900;const g=c.getContext('2d');const out=[];
   const pts=[[h.W*.5,h.H*.5],[h.W*.27,h.H*.3],[h.W*.7,h.H*.66]];
   for(const [x,y] of pts){const X=Math.max(0,Math.min(h.W-1400,Math.round(x-700))),Y=Math.max(0,Math.min(h.H-900,Math.round(y-450)));
@@ -21,7 +22,7 @@ async def one(pw,port,maps,tag,res):
         await pg.evaluate("(()=>{const b=document.querySelector('[data-m=test]');if(b)b.click();})()");await pg.wait_for_timeout(11000)
         await pg.evaluate("()=>{Q=QUALITY.high;resize();setInterval(()=>{try{perfT=-1e9;enemies.length=0;}catch(e){}},50);const h=mapHosts[curMap];const s=h.spawn&&h.spawn.start;if(s){player.x=s.x;player.y=s.y;}}")
         await pg.wait_for_timeout(2500);await pg.screenshot(path='out/cmp_%s_%s.png'%(m,tag))
-        r=await pg.evaluate(GROUND);ims=[np.asarray(Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGB')).astype(np.int16) for u in r['out']]
+        r=await pg.evaluate(GROUND,m);ims=[np.asarray(Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGB')).astype(np.int16) for u in r['out']]
         res.setdefault(m,{})[tag]={'ims':ims,'objs':hashlib.md5(r['objs'].encode()).hexdigest(),'n':r['n'],'W':r['W'],'H':r['H'],'sp':r['sp']}
     if errs: print(tag,'errors',errs[:3])
     await b.close()

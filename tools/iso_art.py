@@ -62,6 +62,18 @@ SHEETS = {   # code: (cols, rows, names in reading order) — the boxes of ISO_M
  'GL6B': (3, 2, ['glLedgeA0', 'glLedgeA1', 'glLedgeB0', 'glLedgeB1', 'glLedgeFalls', 'glOutcrop']),
  'G11': (3, 2, ['glJetty', 'glRowboat', 'glRiverRocks', 'glWillow', 'glFishing', 'glCattails']),
  'GD3': (3, 2, ['glDCornerIn', 'glDCornerOut', 'glDBrazier', 'glDTorch', 'glDArch', 'glDRoots']),
+ # biome 02 Greatwood Forest (ISO_WORLD_PROMPTS_TH.md v3, owner 2026-11-29 20:34): every sheet 3×2 on magenta
+ 'F3': (3, 2, ['foOakXL', 'foOakL', 'foTreeM', 'foTreeClump', 'foBeech', 'foFir']),
+ 'F4': (3, 2, ['foHut', 'foHollowXL', 'foRootArch', 'foGiantLog', 'foTotem', 'foSpirit']),
+ 'F4b': (3, 2, ['foShroomRed', 'foShroomBrown', 'foShroomFlat', 'foShroomOrange', 'foShroomGlow', 'foShelfLog']),
+ 'F5': (3, 2, ['foPool', 'foFairyRing', 'foFerns', 'foLeafGlade', 'foBrook', 'foClearing']),
+ 'F6': (3, 2, ['foLedgeA', 'foLedgeB', 'foLedgeC', 'foLedgeIn', 'foLedgeRamp', 'foLedgeCave']),
+ 'F6b': (3, 2, ['foLedgeA0', 'foLedgeA1', 'foLedgeB0', 'foLedgeB1', 'foLedgeFalls', 'foOutcrop']),
+ 'F7': (3, 2, ['foFern', 'foBush', 'foBerryBush', 'foGrass', 'foBluebell', 'foYellowFlower']),
+ 'F11': (3, 2, ['foFallsBig', 'foRiverRocks', 'foIrises', 'foAlder', 'foDriftLog', 'foFishTrap']),
+ 'F12': (3, 2, ['foDCornerIn', 'foDCornerOut', 'foDTorch', 'foDRootArch', 'foDEggs', 'foDMound']),
+ 'FD1': (3, 2, ['foDWallW', 'foDWallN', 'foDRootPillar', 'foDRubble', 'foDTunnel', 'foDClawRock']),
+ 'FD2': (3, 2, ['foDBones', 'foDNest', 'foDShrooms', 'foDSkull', 'foDRoots', 'foDStraw']),
  # the shared long-bridge kit (BR1 deck strip = `deck`, drawn by fieldmap.js cfg.deck)
  # biome 03 Elderroot Wilds (owner 2026-11-29 22:29, ISO_WORLD_PROMPTS_TH.md 03 v3): every sheet on magenta; K6 came 2 columns × 3 rows
  'A3': (3, 2, ['anGiant', 'anTreeL', 'anMossTree', 'anGlowTree', 'anTreeClump', 'anBronzeTree']),
@@ -79,11 +91,22 @@ SHEETS = {   # code: (cols, rows, names in reading order) — the boxes of ISO_M
  'A11': (3, 2, ['anFallsBig', 'anBridgeRuin', 'anRiverRocks', 'anLilies', 'anReeds', 'anSteps']),
  'BR2': (3, 2, ['brPostA', 'brPostB', 'brPier1', 'brPier2', 'brSign', 'brCoil']),
 }
-TEXS = {'GT1': 'glGrass', 'GT2': 'glMeadow', 'GT3': 'glPath', 'GT4': 'glWater', 'GT5': 'glFarm', 'GD0': 'glDFloor', 'T1': 'isoSnow', 'T2': 'isoSnowWind', 'T3': 'isoPath', 'T4': 'isoIce', 'T5': 'isoRock', 'T6': 'isoThaw', 'T7': 'isoCobble', 'T8': 'isoFlag',
+TEXS = {'FT1': 'foFloor', 'FT2': 'foLeaves', 'FT3': 'foTrail', 'FT4': 'foStream', 'FT5': 'foMossStone', 'FD0': 'foDFloor',
+        'GT1': 'glGrass', 'GT2': 'glMeadow', 'GT3': 'glPath', 'GT4': 'glWater', 'GT5': 'glFarm', 'GD0': 'glDFloor', 'T1': 'isoSnow', 'T2': 'isoSnowWind', 'T3': 'isoPath', 'T4': 'isoIce', 'T5': 'isoRock', 'T6': 'isoThaw', 'T7': 'isoCobble', 'T8': 'isoFlag',
         'AT1': 'anMoss', 'AT2': 'anRoots', 'AT3': 'anRoad', 'AT4': 'anWater', 'AT5': 'anGold', 'AD0': 'anDFloor'}
 
 
-def p(t, h=None, w=None, fd=12, cr=None, cw=None, diag=None, cap='semi', sw=0, fill=0, dsp=0, foot=0, purple=0, turf=None, lg=None, lr=None, desp=0, fr=0): return dict(t=t, h=h, w=w, fd=fd, cr=cr, cw=cw, diag=diag, cap=cap, sw=sw, fill=fill, dsp=dsp, foot=foot, purple=purple, turf=turf, lg=lg, lr=lr, desp=desp, fr=fr)
+def p(t, h=None, w=None, fd=12, cr=None, cw=None, diag=None, cap='semi', sw=0, fill=0, dsp=0, foot=0, purple=0, turf=None, lg=None, lr=None, desp=0, fr=0,
+      sl=0, gap=(), topa=(), rc=12, legs=None, mid=0, feather=0):
+    """biome 02 additions: sl = a FACE piece (raised ground edge, waterfall face) cut into sl vertical slices, each sorted at the
+    highest point of its own foot (so a hero walking along the foot is never drawn behind the face) with collision circles (radius
+    rc game px) along the real foot line — except in the `gap` ranges (fractions of the width: the ramp's steps, the cave mouth);
+    slices in a `topa` range are anchored at their top instead (steps you walk on). legs = an arch: collision circles of radius
+    legs × w on its two feet only (walk under it). mid = a flat piece anchored at its middle. feather = a flat ground patch whose
+    outer rim fades out over that fraction of its width (its grass tinted toward the forest floor) so it melts into the map.
+    (lg / lr / desp / fr: the meadow's baked ledge faces of cfg.ledges — see the ledge notes further down.)"""
+    return dict(t=t, h=h, w=w, fd=fd, cr=cr, cw=cw, diag=diag, cap=cap, sw=sw, fill=fill, dsp=dsp, foot=foot, purple=purple, turf=turf,
+                lg=lg, lr=lr, desp=desp, fr=fr, sl=sl, gap=gap, topa=topa, rc=rc, legs=legs, mid=mid, feather=feather)
 P = {
  # S3 trees (forest masses, lone trees, the border): anchor = trunk base
  'isoPineL': p('tree', h=270, fd=14, cr=.075, cap='common', sw=.25, fill=1), 'isoPineM': p('tree', h=205, fd=12, cr=.08, cap='common', sw=.3, fill=1),
@@ -235,6 +258,48 @@ P = {
  'brPostA': p('prop', h=72, fd=22, cr=.16, cap='semi'), 'brPostB': p('prop', h=74, fd=22, cr=.16, cap='semi', foot=1),
  'brPier1': p('prop', h=60, fd=16, cr=.2, cap='semi'), 'brPier2': p('prop', h=62, fd=20, cw=.4, cap='semi'),
  'brSign': p('prop', h=96, fd=26, cr=.1, cap='mid'), 'brCoil': p('prop', h=58, fd=40, cw=.4, cap='mid'),
+ # ---- biome 02 Greatwood Forest (2A–2E fields, 2F Beast Den, 2X Forest King's Lair)
+ # F3 trees (forest masses, the border, lone trees)
+ 'foOakXL': p('tree', h=290, fd=34, cr=.07, cap='common', sw=.2, fill=1), 'foOakL': p('tree', h=245, fd=22, cr=.075, cap='common', sw=.25, fill=1),
+ 'foTreeM': p('tree', h=185, fd=16, cr=.08, cap='common', sw=.3, fill=1), 'foTreeClump': p('tree', h=250, fd=40, cw=.3, cap='common', sw=.25, fill=1),
+ 'foBeech': p('tree', h=240, fd=14, cr=.07, cap='common', sw=.3, fill=1), 'foFir': p('tree', h=235, fd=12, cr=.08, cap='common', sw=.25, fill=1),
+ # F4 landmarks (drawn bare: no ground under them) — the hut's door ≈ 65 map px
+ 'foHut': p('big', h=205, fd=100, cw=.4, cap='unique'), 'foHollowXL': p('big', h=265, fd=120, cw=.42, cap='unique'),
+ 'foRootArch': p('big', h=215, fd=60, cap='mid', legs=.12), 'foGiantLog': p('big', w=300, diag=.075, cap='mid'),
+ 'foTotem': p('prop', h=175, fd=30, cr=.16, cap='unique'), 'foSpirit': p('prop', h=140, fd=50, cw=.34, cap='mid'),
+ # F4b giant mushrooms (mushroom groves: 'tree' so they fill a grove like trees; the flat one = a stem you walk round)
+ 'foShroomRed': p('tree', h=165, fd=24, cr=.1, cap='common', sw=.15, fill=1), 'foShroomBrown': p('tree', h=150, fd=30, cw=.3, cap='common', sw=.15, fill=1),
+ 'foShroomFlat': p('tree', h=160, fd=20, cr=.07, cap='mid', sw=.12), 'foShroomOrange': p('tree', h=130, fd=30, cw=.3, cap='common', sw=.2, fill=1),
+ 'foShroomGlow': p('prop', h=72, fd=24, cap='common', sw=.3), 'foShelfLog': p('prop', w=150, diag=.1, cap='mid'),
+ # F5 pieces of ground (flat, in the ground layer, rims faded into the forest floor); the pool / brook water is blocked
+ 'foPool': p('flat', w=300, fd=88, cw=.3, cap='mid', mid=1, feather=.07), 'foFairyRing': p('flat', w=270, cap='mid', mid=1, feather=.08),
+ 'foFerns': p('flat', w=230, cap='common', mid=1, feather=.1), 'foLeafGlade': p('flat', w=290, cap='common', mid=1, feather=.1),
+ 'foBrook': p('flat', w=330, cap='mid', mid=1, feather=.07), 'foClearing': p('flat', w=300, cap='mid', mid=1, feather=.08),
+ # F6 / F6b raised forest ground: FACE pieces chained into a terrace edge (fieldmap.js places the slices: ISO_FACE in maps/iso-cat.js)
+ 'foLedgeA': p('big', w=197, sl=6, cap='common'), 'foLedgeB': p('big', w=197, sl=6, cap='common'),
+ 'foLedgeC': p('big', w=165, sl=5, cap='common'), 'foLedgeIn': p('big', w=168, sl=5, cap='common'),
+ 'foLedgeRamp': p('big', w=172, sl=6, gap=((.3, .72),), topa=((.3, .72),), cap='mid'), 'foLedgeCave': p('big', w=144, sl=5, cap='unique'),
+ 'foLedgeA0': p('big', w=139, sl=4, cap='common'), 'foLedgeA1': p('big', w=136, sl=4, cap='common'),
+ 'foLedgeB0': p('big', w=135, sl=4, cap='common'), 'foLedgeB1': p('big', w=129, sl=4, cap='common'),
+ 'foLedgeFalls': p('big', w=133, sl=4, cap='unique'), 'foOutcrop': p('big', w=210, fd=80, cw=.4, cap='mid'),
+ # F7 small plants (walk through)
+ 'foFern': p('prop', h=58, fd=16, cap='common', sw=.6), 'foBush': p('prop', h=54, fd=20, cap='common', sw=.4),
+ 'foBerryBush': p('prop', h=58, fd=22, cap='common', sw=.4), 'foGrass': p('prop', h=56, fd=14, cap='common', sw=1),
+ 'foBluebell': p('prop', h=36, fd=10, cap='common', sw=.8), 'foYellowFlower': p('prop', h=32, fd=10, cap='common', sw=.8),
+ # F11 waterside: the big falls is a face (2D Forest Falls); rocks / irises / drift log / fish trap stand in the water (cut at its line)
+ 'foFallsBig': p('big', w=220, sl=6, cap='unique'), 'foRiverRocks': p('prop', w=150, fd=60, cw=.42, cap='mid'),
+ 'foIrises': p('prop', h=82, fd=30, cap='common', sw=.7), 'foAlder': p('tree', h=215, fd=30, cr=.08, cap='mid', sw=.3),
+ 'foDriftLog': p('prop', w=150, diag=.1, cap='mid'), 'foFishTrap': p('prop', h=84, fd=40, cw=.38, cap='unique'),
+ # F12 / FD1 / FD2 the Beast Den under the forest (2F) and the Forest King's Lair (2X)
+ 'foDCornerIn': p('big', h=230, fd=90, cw=.44, cap='common', fill=1), 'foDCornerOut': p('big', h=230, fd=90, cw=.44, cap='common', fill=1),
+ 'foDTorch': p('prop', h=112, fd=24, cr=.14, cap='mid', foot=1), 'foDRootArch': p('big', h=205, fd=60, cap='mid', legs=.12),
+ 'foDEggs': p('prop', h=66, fd=40, cw=.4, cap='mid'), 'foDMound': p('big', h=150, fd=60, cw=.34, cap='mid', fill=1),
+ 'foDWallW': p('big', h=230, fd=90, cw=.46, cap='common', fill=1), 'foDWallN': p('big', h=230, fd=80, cw=.42, cap='common', fill=1),
+ 'foDRootPillar': p('big', h=235, fd=60, cw=.32, cap='mid', fill=1), 'foDRubble': p('prop', w=170, fd=44, cw=.42, cap='common'),
+ 'foDTunnel': p('big', h=200, fd=90, cw=.42, cap='unique'), 'foDClawRock': p('prop', h=110, fd=60, cw=.4, cap='mid'),
+ 'foDBones': p('prop', w=120, fd=40, cw=.36, cap='common'), 'foDNest': p('big', w=380, fd=170, cw=.42, cap='unique'),
+ 'foDShrooms': p('prop', h=100, fd=40, cw=.3, cap='mid'), 'foDSkull': p('prop', w=160, fd=60, cw=.4, cap='mid'),
+ 'foDRoots': p('prop', w=150, fd=50, cw=.34, cap='mid'), 'foDStraw': p('prop', w=110, fd=40, cap='common'),
 }
 
 
@@ -265,9 +330,87 @@ def ends(a):
     return low(x0, x0 + k), low(x1 - k, x1)
 
 
+def face_prof(a):
+    """per painted column: top and foot (lowest painted row) of a face piece"""
+    m = a > 60; has = m.any(0); xs = np.nonzero(has)[0]
+    top = np.full(a.shape[1], -1); foot = np.full(a.shape[1], -1)
+    top[has] = m[:, has].argmax(0); foot[has] = a.shape[0] - 1 - m[::-1, has].argmax(0)
+    return xs[0], xs[-1], top, foot
+
+
+def face_ends(a):
+    """the two chaining points of a face piece = its foot at the left and at the right end (lowest painted pixel within the first /
+    last 2.5 % of its columns): the next piece's left point goes on this piece's right point"""
+    x0, x1, top, foot = face_prof(a); k = max(2, int((x1 - x0) * .025))
+    def pick(c0, c1):
+        best = None
+        for x in range(c0, c1 + 1):
+            if foot[x] >= 0 and (best is None or foot[x] > best[1]): best = (x, int(foot[x]))
+        return best
+    l = pick(x0, x0 + k); r = pick(x1 - k, x1); return (x0, l[1]), (x1, r[1])
+
+
+def face_slices(nm, im):
+    """cut a face piece into vertical slices (1 px overlap so no seam shows): each slice is sorted at the highest point of its own
+    foot (a hero in front of the face is always drawn in front of it), or at its top inside a `topa` range (steps you walk on),
+    and gets collision circles along the real foot line except inside the `gap` ranges. Returns (slices, L, R) in picture px."""
+    d = P[nm]; a = np.asarray(im)[..., 3]; H, Wp = a.shape; gw, gh = size(nm, im); k = gw / Wp
+    x0, x1, top, foot = face_prof(a); L, R2_ = face_ends(a); n = d['sl']; inr = lambda f, rs: any(r0 <= f <= r1 for r0, r1 in rs)
+    out = []; bnd = [round(x0 + (x1 + 1 - x0) * i / n) for i in range(n + 1)]
+    for i in range(n):
+        c0, c1 = bnd[i], bnd[i + 1]; cols = [x for x in range(c0, c1) if foot[x] >= 0]
+        if not cols: continue
+        fr = ((c0 + c1) / 2 - x0) / (x1 - x0); e = max(5, round((x1 - x0) * .012))
+        inn = [x for x in cols if x0 + e <= x <= x1 - e] or cols   # the outermost columns of a cut end can be short: not used for the sort point
+        ya = min(top[x] for x in inn) + 2 if inr(fr, d['topa']) else min(foot[x] for x in inn)
+        q0, q1 = max(0, c0 - 1), min(Wp, c1 + 1); r0 = max(0, min(top[x] for x in cols) - 2); r1 = min(H, max(foot[x] for x in cols) + 3)
+        axp = (c0 + c1) / 2; cs = []; up = []; step = max(1, int(11 / k)); r = d['rc'] / k
+        C = lambda xx, yy: [round((xx - axp) / (q1 - q0), 3), round((yy - ya) / (q1 - q0), 3), round(d['rc'] / ((q1 - q0) * k), 3)]
+        for x in range(c0 + step // 2, c1, step):
+            if foot[x] < 0 or inr((x - x0) / (x1 - x0), d['gap']): continue
+            yy = foot[x] - r * .55; cs.append(C(x, yy))
+            while yy > top[x] + r * .6:   # more rows up to the top edge: the whole face is solid
+                yy = max(top[x] + r * .6, yy - r * 1.35); up.append(C(x, yy))
+        out.append(dict(name='%s_s%d' % (nm, i), box=(q0, r0, q1, r1), axp=axp, ayp=ya, typ=min(top[x] for x in inn), cs=cs + up, aon=len(cs),
+                        gw=(q1 - q0) * k, gh=(r1 - r0) * k))
+    return out, L, R2_
+
+
+def bleed_ends(c):
+    """a face piece is cut straight at both ends and ChatGPT outlines those cuts: the outermost columns take the colours of the
+    columns just inside, so two pieces put end to end show no dark seam"""
+    a = c[..., 3]; cols = np.nonzero((a > 40).any(0))[0]; x0, x1 = cols[0], cols[-1]; n = max(3, round((x1 - x0) * .014))
+    o = c.copy()
+    for side, src in ((range(x0, x0 + n), x0 + n), (range(x1 - n + 1, x1 + 1), x1 - n)):
+        ok = a[:, src] > 100
+        for x in side: o[ok, x, :] = c[ok, src, :]   # the whole column, alpha too: the cut end is as tall as the face
+    return o
+
+
+def feather(c, frac):
+    """a flat ground patch: its outer rim fades out over frac × its width and the rim's grass leans toward the forest floor"""
+    H, W = c.shape[:2]; A = c[..., 3] > 20
+    d = nd.distance_transform_edt(A); F = frac * W; f = np.clip(d / F, 0, 1); f = f * f * (3 - 2 * f)
+    rgb = c[..., :3].astype(np.float32); tex = OUT + 'foFloor.webp'
+    if os.path.exists(tex):
+        g = np.asarray(Image.open(tex).convert('RGB'), np.float32).reshape(-1, 3).mean(0)
+        grass = (rgb[..., 1] > rgb[..., 2] + 10) & (rgb[..., 1] >= rgb[..., 0] * .8)
+        mix = np.where(grass, (1 - f) * .5, 0)[..., None]; rgb = rgb * (1 - mix) + g * mix
+    o = c.copy(); o[..., :3] = rgb.clip(0, 255).astype(np.uint8); o[..., 3] = (c[..., 3] * f).astype(np.uint8); return o
+
+
 def anchor(nm, im):
     """(ax, ay, extra catalog fields) for a piece, from its picture"""
     d = P[nm]; a = np.asarray(im)[..., 3]; H, Wp = a.shape; gw, gh = size(nm, im); k = gh / H   # game px per picture px
+    if d.get('sl'):   # a face piece: placed as slices (face_slices); the whole picture only serves the preview
+        L, R2_ = face_ends(a); return round(L[0] / Wp, 3), round(L[1] / H, 3), {'c': None}
+    if d.get('legs'):   # an arch: two circles on its feet, walk under it
+        b = bottom(a); band = a[max(0, b - int(H * .1)):b + 1] > 40; cols = np.nonzero(band.any(0))[0]
+        runs = np.split(cols, np.nonzero(np.diff(cols) > 3)[0] + 1); lft, rgt = runs[0], runs[-1]
+        ay = (b + 1 - d['fd'] / 2 / k) / H; ax = .5
+        lb = lambda r: int(np.nonzero((a[:, r.min():r.max() + 1] > 40).any(1))[0].max())
+        cs = [[round(((r.min() + r.max()) / 2 - ax * Wp) / Wp, 3), round((lb(r) - d['legs'] * Wp * .5 - ay * H) / Wp, 3), d['legs']] for r in (lft, rgt)]
+        return ax, round(float(ay), 3), {'cs': cs, 'c': None}
     if d['diag']:
         (xl, yl), (xr, yr) = ends(a); mx, my = (xl + xr) / 2, (yl + yr) / 2 - 6 / k
         cs = [[round(((xl + (xr - xl) * t) - mx) / Wp, 3), round(((yl + (yr - yl) * t) - 6 / k - my) / Wp, 3), d['diag']] for t in (.14, .38, .62, .86)]
@@ -275,12 +418,21 @@ def anchor(nm, im):
     ay = (bottom(a) + 1 - d['fd'] / 2 / k) / H
     c = d['cr'] if d['cr'] else [d['cw'], round(d['fd'] * .42 / gw, 3)] if d['cw'] else None
     ax = .5
+    if d.get('mid'):   # flat patch: anchored at the middle of what is painted
+        ys, xs = np.nonzero(a > 128); return round(float(xs.mean() / Wp), 3), round(float(ys.mean() / H), 3), {'c': c}
     if d.get('turf'):   # the island faded out: the piece stands where its real foot is
         cx, cy, rx, ry = d['turf'][:4]
         if len(d['turf']) < 5: return cx, cy, {'c': c, 'gf': round(ry, 3)}   # 5th item = keep the foot anchor (only soften the rim)
     if d['t'] == 'prop' and d.get('foot'):   # the footing is off the picture's middle (a lamp post with its lantern out to one side)
         b = bottom(a); m = a[max(0, b - int(H * .12)):b + 1] > 40; xs = np.nonzero(m.any(0))[0]; ax = round(float((xs[0] + xs[-1]) / 2 / Wp), 3)
     return ax, round(float(ay), 3), {'c': c}
+
+
+def face_h(nm, im):
+    """median face height (top → foot) in the middle 60 % of a face piece, in game px"""
+    a = np.asarray(im)[..., 3]; x0, x1, top, foot = face_prof(a); gw, gh = size(nm, im)
+    xs = [x for x in range(int(x0 + (x1 - x0) * .2), int(x0 + (x1 - x0) * .8)) if foot[x] >= 0]
+    return float(np.median([foot[x] - top[x] for x in xs])) * gw / a.shape[1]
 
 
 def size(nm, im):
@@ -394,7 +546,7 @@ def cut_sheet(code, src):
             f = c[..., :3].astype(np.float32); mx = np.maximum(f[..., 0], f[..., 2]); g = f[..., 1] > mx
             f[..., 1] = np.where(g, mx, f[..., 1]); lum = f.mean(-1, keepdims=True); soft = (c[..., 3] < 235)[..., None] & g[..., None]
             f = np.where(soft, f * .45 + lum * .55, f); c[..., :3] = f.clip(0, 255).astype(np.uint8)
-        if code[0] in 'GBA' and code not in ('B1', 'B2', 'B3') and not P[nm].get('purple'):   # magenta sheets (biome kits, bridge kit): the keyed rim keeps a pink halo → rim pixels take the colour of the nearest solid pixel deeper in
+        if code[0] in 'GBAF' and code not in ('B1', 'B2', 'B3') and not P[nm].get('purple'):   # magenta sheets (biome kits, bridge kit): the keyed rim keeps a pink halo → rim pixels take the colour of the nearest solid pixel deeper in
             A = c[..., 3]; f = c[..., :3].astype(np.float32)
             dt = nd.distance_transform_edt(A >= 128)
             src = (A >= 250) & (dt > 9); rim = (A > 0) & (dt <= 9)
@@ -412,9 +564,17 @@ def cut_sheet(code, src):
                 f[pink] = f[iy[pink], ix[pink]]; c[..., :3] = f.clip(0, 255).astype(np.uint8)
         if P[nm].get('fr'): c = fringe(c, P[nm]['fr'] if isinstance(P[nm]['fr'], str) else 'glGrass')
         if P[nm].get('turf'): c = turf(c, P[nm]['turf'])
+        if P[nm].get('feather'): c = feather(c, P[nm]['feather'])
+        if P[nm].get('sl'): c = bleed_ends(c)
         o = Image.fromarray(c, 'RGBA'); gw, gh = size(nm, o); cap = round(RES * gw)
         if o.width > cap: o = o.convert('RGBa').resize((cap, max(1, round(o.height * cap / o.width))), Image.LANCZOS).convert('RGBA')
         o.save(OUT + nm + '.webp', quality=90, method=6)
+        if P[nm].get('sl'):
+            for f0 in os.listdir(OUT):
+                if f0.startswith(nm + '_s') and f0.endswith('.webp'): os.remove(OUT + f0)
+            sls, L, R2_ = face_slices(nm, o)
+            for q in sls: o.crop(q['box']).save(OUT + q['name'] + '.webp', quality=90, method=6)
+            print('   %d slices · L %s R %s · face height %.0f game px' % (len(sls), L, R2_, face_h(nm, o)))
         touch = [s for s, v in (('left', x0 <= 0), ('top', y0 <= 0), ('right', x1 >= w), ('bottom', y1 >= h)) if v]
         print('%-16s %4dx%-4d game %3dx%-3d anchor %.3f,%.3f%s' % ((nm, o.width, o.height, gw, gh) + anchor(nm, o)[:2] + ((('  touches ' + ','.join(touch)) if touch else ''),)))
 
@@ -441,6 +601,19 @@ def cat():
             if d['fill']: e['fill'] = 1
             if d.get('lg'): e['lg'] = ledge_geo(nm, im)
             entries[nm] = e
+    faces = {}
+    for code, (cols, rows, names) in SHEETS.items():
+        for nm in names:
+            if not P[nm].get('sl') or not os.path.exists(OUT + nm + '.webp'): continue
+            im = Image.open(OUT + nm + '.webp'); d = P[nm]; gw, gh = size(nm, im); k = gw / im.width
+            sls, L, R2_ = face_slices(nm, im); S = []
+            for q in sls:
+                q0, r0, q1, r1 = q['box']
+                entries[q['name']] = {'w': round(q['gw'], 1), 'h': round(q['gh'], 1), 'd': 'iso', 'ax': round((q['axp'] - q0) / (q1 - q0), 3),
+                                      'ay': round((q['ayp'] - r0) / (r1 - r0), 3), 't': 'big', 'c': None, 'cs': q['cs'], 'aon': q['aon'], 'cap': d['cap'], 'nf': 1, 'ec': 1,
+                                      'fs': 1}
+                S.append([q['name'], round((q['axp'] - L[0]) * k, 1), round((q['ayp'] - L[1]) * k, 1), round((q['typ'] - L[1]) * k, 1)])
+            faces[nm] = {'R': [round((R2_[0] - L[0]) * k, 1), round((R2_[1] - L[1]) * k, 1)], 'h': round(face_h(nm, im), 1), 's': S}
     for t in TEXS.values():
         if os.path.exists(OUT + t + '.webp'): entries[t] = {'t': 'tex', 'd': 'iso'}
     # the long bridge deck strip (BR1, cut by hand: planks across, 18 planks = one repeat along x; fieldmap.js cfg.bridges draws it)
@@ -449,7 +622,11 @@ def cat():
           '   Edit the P table in tools/iso_art.py and run it again; do not edit this file. Pictures: maps/iso/<name>.webp.\n'
           '   nf:1 = never mirrored (lit from the upper left like the 2.5D heroes) · ec:1 = collision centred on the anchor (the footprint middle)\n'
           '   · fill:1 = may stand side by side in a forest mass. */\n'
-          'Object.assign(window.VK_CAT=window.VK_CAT||{},' + json.dumps(entries, separators=(',', ':')) + ');\n')
+          'Object.assign(window.VK_CAT=window.VK_CAT||{},' + json.dumps(entries, separators=(',', ':')) + ');\n'
+          '/* face pieces (raised ground edges): R = the right chaining point and s = the slices [name, dx, dy, ty], all from the piece\'s\n'
+          '   LEFT chaining point (its foot at the left end) in map px (ty = the slice\'s top edge = where the upper ground starts); h = face\n'
+          '   height. Slice entries carry fs:1 (fieldmap.js keeps props and trees off the whole face, not only its lower half) */\n'
+          'window.ISO_FACE=Object.assign(window.ISO_FACE||{},' + json.dumps(faces, separators=(',', ':')) + ');\n')
     open(R + 'maps/iso-cat.js', 'w').write(js)
     print('maps/iso-cat.js:', len(entries), 'entries')
 
@@ -471,6 +648,17 @@ def preview(out, codes):
     for yy in range(0, Hh, 24):
         for xx in range(0, W, 24): dr.rectangle((xx, yy, xx + 23, yy + 23), fill=(205, 196, 176) if (xx // 24 + yy // 24) % 2 else (58, 64, 74))
     for x, y, n, im, (ax, ay, ex), gw, gh in places:
+        if P[n].get('sl'):   # face piece: every slice's sort point (red) + its collision circles (yellow), the chaining points (green)
+            sh.paste(im, (x, y), im); src = Image.open(OUT + n + '.webp').convert('RGBA'); s0 = im.width / src.width
+            sls, L, R2_ = face_slices(n, src)
+            for q in sls:
+                q0, r0, q1, r1 = q['box']; ww = (q1 - q0) * s0; px, py = x + q['axp'] * s0, y + q['ayp'] * s0
+                for cx, cy, cr in q['cs']:
+                    qx, qy, rr = px + cx * ww, py + cy * ww, cr * ww; dr.ellipse((qx - rr, qy - rr, qx + rr, qy + rr), outline=(255, 220, 40), width=1)
+                dr.line((x + q0 * s0, py, x + q1 * s0, py), fill=(230, 30, 30), width=1); dr.ellipse((px - 3, py - 3, px + 3, py + 3), fill=(230, 30, 30))
+            for pt in (L, R2_): qx, qy = x + pt[0] * s0, y + pt[1] * s0; dr.ellipse((qx - 5, qy - 5, qx + 5, qy + 5), fill=(40, 220, 90))
+            dr.text((x, y + im.height + 2), '%s %d×%d face %.0f' % (n, gw, gh, face_h(n, src)), fill=(255, 240, 170), font=F, stroke_width=2, stroke_fill=(20, 16, 12))
+            continue
         sh.paste(im, (x, y), im); px, py = x + ax * im.width, y + ay * im.height; w = gw * K
         c = ex.get('c')
         if isinstance(c, (int, float)): r = c * gw * .9 * K; dr.ellipse((px - r, py - r, px + r, py + r), outline=(255, 220, 40), width=2)

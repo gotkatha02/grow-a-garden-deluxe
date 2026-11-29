@@ -572,6 +572,9 @@ function mk(n,x,y,o={}){if(!n)return null;const c=CAT[n],im0=IMG[n];if(!c||!im0|
   const k=c.c;ob.solid=[];ob.ell=null;
   /* c.cs: collision as circles [dx,dy,r] in units of the width (arches, gates, poles: walk between the posts) */
   if(c.cs)for(const s of c.cs)ob.solid.push([x+s[0]*w*(ob.flip?-1:1),y+s[1]*w,s[2]*w]);
+  /* 2026-11-29 iso flat pieces that are water (a forest pool): they lie on the ground layer but still block; face slices (fs:1, the raised
+     forest ground of maps/iso-forest.js) keep props and trees off their whole height in landB, not only the lower half */
+  if(c.d==='iso'&&c.t==='flat'&&(c.c||c.cs))ob.gsol=1;
   if(typeof k==='number')ob.solid.push([x,y-(c.ec?0:k*w*.5),k*w*.9]);
   else if(Array.isArray(k))ob.ell=[x,y-(c.ec?0:k[1]*w),k[0]*w,k[1]*w];
   else if(k==='log')ob.solid.push([x-w*.22,y-h*.08,w*.13],[x+w*.2,y-h*.12,w*.13]);
@@ -650,7 +653,7 @@ function build(){try{
   for(const l0 of cfg.land||[])note(l0.n,l0.x,l0.y);
   for(const l0 of cfg.land||[]){const c=CAT[l0.n];if(!c)continue;const l=Object.assign({},l0);
     if(/Dock/.test(l.n)&&cfg.lakes&&c.t==='flat'){let L0=null,bd=1e9;for(const k of cfg.lakes){const d=Math.hypot(l.x-k.x,l.y-k.y);if(d<bd){bd=d;L0=k;}}const ux=(l.x-L0.x)/(bd||1),uy=(l.y-L0.y)/(bd||1);let lo=0,hi=Math.max(L0.rx,L0.ry)*1.8;for(let n=0;n<16;n++){const m=(lo+hi)/2;inLake0(L0.x+ux*m,L0.y+uy*m)?lo=m:hi=m;}l.x=L0.x+ux*(lo-c.w*.2);l.y=L0.y+uy*(lo-c.w*.2)+c.h*.3;l.flip=ux<0;docks.push([l.x,l.y-c.h*.3,c.w*.42,c.h*.3]);}if(l.coast!=null&&SEA)[l.x,l.y]=coastAt(l.x,l.y,l.coast);const o=mk(l.n,l.x,l.y,{noflip:!l.flip,flip:!!l.flip,v:l.v||1,land:1,sway:l.sway??undefined,walk:l.walk,smolder:l.smolder,smx:l.smx,nowc:l.nowc});if(!o)continue;
-    if(c.t==='flat'){o.x0=o.x-o.ax*o.w;o.y0=o.y-o.ay*o.h;ground.push(o);}else{objs.push(o);landB.push([o.x,o.y,o.w*.5,o.h*Math.min(.55,o.ay)]);}if(l.r)clearings.push([l.x,l.y-(o.h*.3),l.r]);}
+    if(c.t==='flat'){o.x0=o.x-o.ax*o.w;o.y0=o.y-o.ay*o.h;ground.push(o);}else{objs.push(o);landB.push([o.x,o.y,o.w*.5,o.h*(c.fs?o.ay:Math.min(.55,o.ay))]);}if(l.r)clearings.push([l.x,l.y-(o.h*.3),l.r]);}
   /* shore rocks never pile into a placed building */
   for(let i=objs.length-1;i>=0;i--){const o=objs[i];if(!o.coastal)continue;if(objs.some(b=>b.land&&b.w>140&&Math.abs(b.x-o.x)<b.w*.5+20&&o.y>b.y-b.h*.5&&o.y<b.y+50))objs.splice(i,1);}
   if(B){const o=mk(cfg.bridgeImg||'bridgeSP',B[0],B[1]+(cfg.bridgeDy||0),{noflip:true});if(o){o.x0=o.x-o.ax*o.w;o.y0=o.y-o.ay*o.h;ground.push(o);}}
@@ -857,6 +860,7 @@ function build(){try{
     /* re-stamp remaining solids, then refresh reachability */
     if(WALLS){const old=WV.slice();wallFinish();for(let k=0;k<grid.length;k++)if(old[k]&&!WV[k])grid[k]=0;}
     for(const o of objs){for(const s of o.solid)stamp(s[0],s[1],s[2]);if(o.ell)stampE(...o.ell,1,4);}for(const o of objs)if(o.walk)for(const w of o.walk)stampE(o.x+w[0]*(o.flip?-1:1),o.y+w[1],w[2],w[3],0,4);
+    for(const o of ground)if(o.gsol){for(const s of o.solid)stamp(s[0],s[1],s[2]);if(o.ell)stampE(...o.ell,1,4);}
     if(LEDGES.length)ledgeGrid();
     reach.fill(0);{const q=new Int32Array(N);let h=0,t=0;const s0=((spawnPt.y/CELL)|0)*COLS+((spawnPt.x/CELL)|0);if(!grid[s0]){q[t++]=s0;reach[s0]=1;}
       while(h<t){const i=q[h++],x=i%COLS,y=(i/COLS)|0;for(const j of [x>0?i-1:-1,x<COLS-1?i+1:-1,y>0?i-COLS:-1,y<ROWS-1?i+COLS:-1])if(j>=0&&!grid[j]&&!reach[j]){reach[j]=1;q[t++]=j;}}}}
@@ -914,6 +918,7 @@ function buildGrid(){if(WALLS){for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){co
   for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const x=i*CELL+6,y=j*CELL+6;if(!PAVES.length&&!CANALS.length&&!ROADS.length&&!SQUARES.length)break;if(inCanal(x,y))grid[j*COLS+i]=1;else if(inPave(x,y,-2)&&!(WALLS&&WV[j*COLS+i]))grid[j*COLS+i]=0;}
   for(const p of stream)stamp(p[0],p[1],p[4]/2+4);
   for(const o of objs){for(const s of o.solid)stamp(s[0],s[1],s[2]);if(o.ell)stampE(...o.ell,1,4);}for(const o of objs)if(o.walk)for(const w of o.walk)stampE(o.x+w[0]*(o.flip?-1:1),o.y+w[1],w[2],w[3],0,4);
+  for(const o of ground)if(o.gsol){for(const s of o.solid)stamp(s[0],s[1],s[2]);if(o.ell)stampE(...o.ell,1,4);}
   if(B)for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const x=i*CELL+6,y=j*CELL+6;if(onBridge(x,y))grid[j*COLS+i]=0;}
   for(const d of docks)stampE(d[0],d[1],d[2],d[3],0,4);
   for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const x=i*CELL+6,y=j*CELL+6;if(!WALLS&&laneD(x,y)<46&&!isSea(x,y))grid[j*COLS+i]=0;}
@@ -1199,7 +1204,7 @@ function bakeRaw(ci,cj){if(!bakeOut){bakeOut=document.createElement('canvas');ba
       gr.addColorStop(0,`rgba(${col},1)`);gr.addColorStop(.55,`rgba(${col},.62)`);gr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=gr;x.fillRect(0,0,128,128);AOB={c,col};}
     const blob=(cx,cy,rx,ry,a)=>{if(rx<1||ry<1)return;g.globalAlpha=Math.min(1,a);g.drawImage(AOB.c,cx-rx,cy-ry,2*rx,2*ry);any=true;};
     for(const o of sh){if(o.outside)continue;const c=CAT[o.n];if(!c||c.d!=='iso'||c.t==='flat'||!inR(o.x,o.y,o.w))continue;const foot=c.gf!=null?o.h*c.gf:o.h*(1-o.ay),by=o.y+foot;
-      if(c.cs){for(const s of c.cs){const r=s[2]*o.w;blob(o.x+s[0]*o.w,o.y+s[1]*o.w+r*.7,r*2.5,r*1.5,ap*1.15);}continue;}
+      if(c.cs){for(const s of (c.aon?c.cs.slice(0,c.aon):c.cs)){const r=s[2]*o.w;blob(o.x+s[0]*o.w,o.y+s[1]*o.w+r*.7,r*2.5,r*1.5,ap*1.15);}continue;}
       let fx,fy;if(Array.isArray(c.c)){fx=c.c[0]*o.w;fy=c.c[1]*o.w;}else if(o.tree){fx=o.w*(A.tree??.24);fy=fx*.46;}else{fx=o.w*.36;fy=Math.max(4,fx*.42);}
       /* the pool sits just above the painted base, so its lower half lies on the snow in front of the piece */
       blob(o.x+fx*.08,o.y+foot*.55,fx*1.3,Math.max(fy*1.25,foot*.75,8),o.big?ap*.75:ap);
