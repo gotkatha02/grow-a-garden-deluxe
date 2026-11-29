@@ -41,10 +41,12 @@ B.append(dict(id='01', th='ทุ่งหญ้า', en='Sunny Meadows', lv='1�
     'Along the top edge: rolling green hills rising in soft grassy steps with earthy edges and trees on top, closing the map (no bare rock wall).',
     'Middle: a wide open meadow of soft grass with patches of wildflowers — keep it clear and roomy, players fight here. A worn dirt path runs '
     'diagonally from the bottom-left corner to the top-right corner, with a branch up the ramp to the farm.',
-    'Right: a gentle river running from the top edge to the right edge, set LOWER than the meadow in its own bed between sloped banks of '
-    'brown earth and pebbles with reeds, the water sitting down in the bed. Where the path crosses it, a sturdy wooden bridge: both ends rest '
-    'firmly on stone footings dug into the banks, its posts stand in the water with small ripples around them, and the bridge throws its '
-    'shadow onto the water below.',
+    'Right: a wide gentle river running from the top edge to the right edge, set LOWER than the meadow in its own bed between sloped banks of '
+    'brown earth and pebbles with reeds, the water sitting down in the bed. The path crosses it on a LONG, WIDE, HEAVY plank bridge like a '
+    'real bridge for a crowd (never a flimsy little footbridge): about as wide as five people side by side, thick weathered grey-brown '
+    'planks laid across it with their ends sticking out unevenly, a round log beam along each side and thick olive-tan rope lashed in a '
+    'chunky criss-cross X over every plank, thick wooden piles standing in the water under both sides with ripples round them, two tall '
+    'rope-wrapped posts at each end where the deck rests on the banks, and the bridge\'s shadow lying on the water below.',
     'Middle left, beside the path: a farm field of green crop rows edged by a low dry-stone wall with a gap for the path, round hay bales '
     'beside it.',
     'Around the edges: big leafy oaks alone and in clumps, an apple tree, a white-blossom tree, hedgerows, a ring of five old standing '
@@ -88,15 +90,13 @@ B.append(dict(id='01', th='ทุ่งหญ้า', en='Sunny Meadows', lv='1�
         ('glShrine', 'a small roadside shrine — a little stone house-shaped niche with a carved owl totem inside, flowers and a clay offering '
          'bowl at its foot'),
         ('glHives', 'three round straw beehives on a low wooden stand among flowers')]),
-       ('K5', 'พื้นที่เป็นผืน (แม่น้ำ+สะพาน บ่อ ไร่) 6 ชิ้น', 'm', 'pieces of ground', ': we look down onto each one like a patch cut out of '
+       ('K5', 'พื้นที่เป็นผืน (บ่อ ไร่ ดอกไม้ ทางเกวียน) 6 ชิ้น', 'm', 'pieces of ground', ': we look down onto each one like a patch cut out of '
         'the map — it lies FLAT on the ground and is part of the land itself; water always sits lower than the grass, in its own bed between '
         'sloped banks of brown earth and pebbles', 'chunk', 'the grass is green, the water sky blue', [
-        ('glCrossA', 'a river crossing: a short straight stretch of river running from the lower left to the upper right, sunk between sloped '
-         'earth-and-pebble banks with reeds, and a sturdy wooden bridge crossing it from the upper left to the lower right — both bridge ends '
-         'rest firmly on stone footings dug into the banks and continue as a short dirt path onto the grass, two thick posts stand in the '
-         'water with small ripples, the bridge\'s shadow lies on the water. The river\'s two open ends fade out softly'),
-        ('glCrossB', 'the same river crossing turned the other way: the river runs from the upper left to the lower right and the bridge '
-         'crosses it from the lower left to the upper right'),
+        ('glFlowers', 'a big patch of wildflowers growing thick in the grass — white daisies, buttercup yellow, sky-blue and a little orange '
+         'flowers in soft drifts, a few taller ones in the middle'),
+        ('glRuts', 'an old cart track: two worn wheel ruts of brown earth with small puddles of rainwater, grass growing on the strip between '
+         'them, running diagonally from the lower left to the upper right and fading out softly at both ends'),
         ('glPond', 'a small round pond sunk into the meadow between soft sloped banks of earth and grass, reeds on one side, a few lily pads '
          'with a white flower, two flat stones at the edge'),
         ('glField', 'a farm field: rows of green crops in brown soil running diagonally from the lower left to the upper right, edged on two '
@@ -1048,9 +1048,10 @@ HEAD = """# ชุดภาพแมพ iso 2.5D ของโลกใหม่ 
 - เมือง T1–T5 ยังไม่ทำ (เจ้าของจะออกแบบธีมเมืองใหม่เอง) · ไบโอม 04 หิมะใช้ชุดเดิม + ขอเพิ่มหมู่บ้านร้าง/ถ้ำน้ำแข็ง
 
 ## ฉบับ 2 (เจ้าของ 17:56 'สะพานพอเอามาวางแล้วน่าจะลอยๆ อยากให้เป็นแบบของจริงแบบแรคนารอค · ของบางชิ้นเหมือนแมพหิมะแค่เปลี่ยนธีม')
-- ของที่เป็น "ส่วนหนึ่งของแผ่นดิน" เจนเป็น **ผืนพื้น** ทั้งชิ้น ไม่ใช่ของตั้ง: ทางข้ามแม่น้ำ = แม่น้ำจมต่ำกว่าหญ้า มีตลิ่งดินลาด + สะพานที่ปลายทั้งสองวางบนฐานหินฝังตลิ่ง เสาปักน้ำ เงาสะพานตกบนน้ำ (2 ทิศ) · บ่อ · ไร่ · แปลงผัก · ตาน้ำ → ขอบนอกเป็นหญ้าที่บางลงจนหมด เกมวางบนชั้นพื้นแล้วทำขอบให้นุ่มกลืนกับลายหญ้า
+- ของที่เป็น "ส่วนหนึ่งของแผ่นดิน" เจนเป็น **ผืนพื้น** ทั้งชิ้น ไม่ใช่ของตั้ง: บ่อ · ไร่ · แปลงผัก · ตาน้ำ · ดงดอกไม้ · ทางเกวียน → ขอบนอกเป็นหญ้าที่บางลงจนหมด เกมวางบนชั้นพื้นแล้วทำขอบให้นุ่มกลืนกับลายหญ้า
 - แผ่นดินมี **ความสูง** แบบ RO: ขั้นเนินยาว 2 ทิศ + มุม + ทางลาด (แทนผาหินแบบแมพหิมะ), ปากถ้ำฝังอยู่ในเนิน, หินโผล่จากพื้นหญ้า
 - **ชิ้นเฉพาะไบโอม** แทนชุดเดียวกับหิมะ (ท่อนไม้ ตอ หินเหยียบ ฯลฯ ตัดออก): ไบโอม 01 ได้กังหันบนเนิน บ้านไร่มีลาน โรงฟาง วงหินตั้ง ศาลข้างทาง รังผึ้ง
+- **สะพาน** (เจ้าของ 18:09 ส่งภาพสะพานไม้ยาว: 'แนวนี้ไม่ใช่แบบกิ๊กก๊อก'): ชุดสะพานยาวใช้ร่วมทุกไบโอม (BR1 พื้นสะพานต่อกันตามยาว + BR2 เสา) แทนทางข้ามแม่น้ำในผืนพื้น · สะพานเฉพาะไบโอมในร่างแรก (foBridge rkBridge voBridge swLogBridge) จะเปลี่ยนเป็นพื้นสะพานแบบเดียวกันตอนปรับไบโอมนั้น
 - ไบโอม 01 ปรับแล้ว (ใช้ S + K3–K8 ฉบับนี้ · T1–T5 + D0–D2 เหมือนเดิม) · **ไบโอม 02–10 ยังเป็นร่างแรก — ปรับแบบเดียวกันก่อนส่งทุกครั้ง**
 
 ## ลำดับแนะนำ
@@ -1070,14 +1071,84 @@ HEAD = """# ชุดภาพแมพ iso 2.5D ของโลกใหม่ 
 ## ตอนรูปมา (ผมทำ)
 - ตัดด้วย `tools/iso_art.py` (เพิ่มตาราง SHEETS / P ต่อไบโอม · ชื่อชิ้นตามที่เขียนไว้ใต้ชื่อกล่อง) → `maps/iso/<ชื่อ>.webp` + `maps/iso-cat.js`
 - ลายพื้น: `seamless_tex.py` + บีบแนวตั้ง ×0.62
-- ผืนพื้น (K5): วางบนชั้นพื้น ขอบ alpha นุ่ม ~30 px · แม่น้ำ = ลายน้ำ T4 ตัดตามเส้นแม่น้ำ + ตลิ่ง/เงาด้วยโค้ด, ช่วงตรงที่ทางเดินข้ามวางผืนทางข้าม (ทิศตามแม่น้ำ) ให้น้ำปลายผืนกลืนกับน้ำโค้ด · ขั้นเนิน (K6): หน้าลาดเป็นเส้นชน เดินขึ้นได้ตรงทางลาด
+- ผืนพื้น (K5): วางบนชั้นพื้น ขอบ alpha นุ่ม ~30 px · แม่น้ำ = ลายน้ำ T4 ตัดตามเส้นแม่น้ำ + ตลิ่ง/เงาด้วยโค้ด · สะพาน = BR1 วางตามแนวข้ามน้ำ (cfg.bridges) + เงาบนน้ำ + ตอม่อ/เสาหัวสะพานจาก BR2 + ช่องเดินผ่านน้ำ · ขั้นเนิน (K6): หน้าลาดเป็นเส้นชน เดินขึ้นได้ตรงทางลาด
 - สร้างแมพของแต่ละช่องในผังทีละไบโอม (กติกาวางของแบบ isoField: ป่าเป็นผืน ขอบนุ่ม, ของเล็กอยู่ที่ของมันควรอยู่, เงาติดพื้น) แล้วเปลี่ยนช่องในโลก (`tools/world/build_v1.py` MAP) จากแมพเก่าเป็นแมพใหม่ · ภาพจากในเกมส่งให้ดูก่อนทุกไบโอม
 
 """
 
 
+# ---------------------------------------------------------------------------------------------------------------------------
+# shared bridge kit (owner 2026-11-29 18:09: his RO screenshot of a long plank bridge over a lake + 'สะพานที่อยากได้คือแนวนี้ไม่ใช่แบบ
+# กิ๊กก๊อก'). The deck is a top-down strip (seamless lengthwise) that the game lays along any path over water, tilts to the camera,
+# gives a thickness band + a shadow on the water; posts / piles are upright pieces planted along it. Described in words only — never
+# attach or commit his screenshot (other people's art).
+# ---------------------------------------------------------------------------------------------------------------------------
+BRIDGE_DECK = (
+    'Draw ONE long wooden bridge deck for my 2.5D fantasy MMORPG, seen STRAIGHT FROM ABOVE like a ground texture (the game lays it flat '
+    'over the water and tilts it to its camera itself). Painted like my game in the attached pictures: a hand-painted stylized game '
+    'texture, soft painted shading in 2–3 tones, matte, warm slightly retro storybook colours; not photorealistic, not pixel art.\n\n'
+    'THE BRIDGE — big, heavy and solid, a real bridge strong enough for a crowd, never a flimsy little footbridge. The deck runs straight '
+    'from the left edge of the picture to the right edge and is made of about 22 thick, wide wooden planks laid side by side ACROSS it '
+    '(each plank runs from the top side of the deck to the bottom side): weathered grey-brown wood with clear grain, knots, a few cracks '
+    'and old nail holes, every plank a slightly different shade and a slightly different length, so the plank ends stick out unevenly '
+    'past both sides. Under the plank ends a long round log beam runs along each side, and a thick twisted rope (dull olive-tan hemp) '
+    'ties every plank to the log in a chunky criss-cross X lashing, knot after knot, all along both sides. Narrow dark gaps between the '
+    'planks. From side to side the deck is about as wide as five people standing side by side and fills about the middle third of the '
+    'picture height.\n\n'
+    'LIGHT: soft even light from straight above, only small soft shadows in the gaps between the planks and under the rope (the game '
+    'turns the bridge in every direction, so no strong light from one side).\n\n'
+    'SEAMLESS LENGTHWISE: the left and right edges join perfectly so the deck repeats end to end with no seam — the planks, the logs and '
+    'the rope lashing carry on across the edge at the same height. Straight and level: no curve, no posts, no railing, no water, no '
+    'ground, no shadow outside the deck.\n\n'
+    'FORMAT: 1536×1024 landscape. Everything above and below the deck is solid flat pure magenta (#FF00FF), no gradient — never use '
+    'magenta, pink or purple on the bridge. No text, letters or logo.')
+BRIDGE_POSTS = (
+    'Draw SIX separate bridge pieces for my 2.5D fantasy MMORPG — the posts and supports of a long, heavy plank bridge (thick weathered '
+    'grey-brown timber, thick twisted rope of dull olive-tan hemp), rendered exactly like the single pieces in my attached kit picture: '
+    + STYLE + '\n\n'
+    'Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top '
+    'of each post and two of its sides.\n\n'
+    'The six pieces: (1) a tall thick square timber post for a bridge end, weathered, its top cut at a slant, a thick rope wound round '
+    'its middle with a big knot and a loose rope end hanging; (2) the same post with a short iron arm and a small iron lantern hanging '
+    'from it; (3) a thick round log pile — the top of a pile standing in water: flat sawn top showing tree rings, a band of rope round '
+    'it, its bottom cut straight across where the water line will be; (4) two piles of different heights lashed together with rope, '
+    'bottoms cut straight across the same way; (5) a sturdy wooden signpost with two blank arrow boards (no letters); (6) a little heap '
+    'of supplies left at a bridge end: a big coil of thick rope, a small wooden crate and a wooden bucket.\n\n'
+    'Big and solid, never flimsy: heavy timbers and thick rope. Like a real place: every piece is built to stand in the land or the '
+    'water — nothing floats.\n\n'
+    'SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each '
+    'piece is where it stands; no ground patch, no water, no ripples, no cast shadow. Background: solid flat pure magenta (#FF00FF), no '
+    'gradient — never use magenta, pink or purple on the pieces. No text, letters or logo.')
+BRIDGE = [('BR1', 'พื้นสะพานยาว (ลายต่อกันตามยาว · พื้นบานเย็น)', BRIDGE_DECK, ['brDeck']),
+          ('BR2', 'เสาหัวสะพาน เสาตอม่อ ป้าย กองเชือก 6 ชิ้น (พื้นบานเย็น)', BRIDGE_POSTS,
+           ['brPostA', 'brPostB', 'brPier1', 'brPier2', 'brSign', 'brCoil'])]
+
+
+def md_bridge(only=None):
+    L = ['## ชุดสะพานยาว (ใช้ได้ทุกไบโอมที่มีน้ำ)',
+         'เจ้าของ 18:09 ส่งภาพสะพานไม้ยาวข้ามทะเลสาบในเกมอื่น + "สะพานที่อยากได้คือแนวนี้ไม่ใช่แบบกิ๊กก๊อก" → สะพานกว้าง หนัก ยาวข้ามน้ำ '
+         '(ห้ามแนบ/เก็บภาพนั้น — บรรยายเป็นคำแล้ว). ไม่เจนสะพานเป็นชิ้นเดียว แต่เจน **พื้นสะพานมองจากบน ลายต่อกันตามยาว** '
+         'ให้เกมวางตามแนวทางเดินข้ามน้ำยาวเท่าไหร่ ทิศไหนก็ได้ + เสาตั้งแยก',
+         'ส่งในแชตเดียวกับไบโอม 01 หลังภาพ S ผ่าน (หรือแชตใหม่ แนบ `iso_style_ref.jpg` + `iso_kit_ref.jpg`)',
+         'เกมทำเอง: บีบพื้นสะพานตามมุมกล้อง หมุนตามแนว ตัดหัวท้ายตรงร่องไม้ · แถบความหนาไม้ด้านหน้า · เงาสะพานบนน้ำ · ตอม่อ (BR2-3/4) '
+         'ปักใต้ขอบทั้งสองข้างเป็นระยะ มีวงน้ำรอบเสา · เสาหัวสะพาน (BR2-1/2) คู่ละปลาย ปลายพื้นวางบนตลิ่งต่อเป็นทางดิน · '
+         'เดินบนสะพานได้ (ตัดช่องเดินผ่านน้ำตามแนวสะพาน)', '']
+    for code, th, txt, names in BRIDGE:
+        if only and code not in only:
+            continue
+        L.append('**%s %s** → `%s`' % (code, th, ' · '.join(names)))
+        L.append('```')
+        L.append(txt)
+        L.append('```')
+        L.append('')
+    return '\n'.join(L)
+
+
 def main():
     a = sys.argv[1:]
+    if a and a[0] == 'single' and a[1] == 'br':
+        print(md_bridge(set(a[2].split(',')) if len(a) > 2 else None))
+        return
     if a and a[0] == 'single':
         bid = a[1]
         only = set(a[2].split(',')) if len(a) > 2 else None
@@ -1085,9 +1156,9 @@ def main():
         print(md_biome(b, only))
         return
     order = ['01', '02', '03', '05', '06', '07', '08', '09', '10', '04']
-    doc = HEAD + '\n'.join(md_biome(next(x for x in B if x['id'] == i)) for i in order)
+    doc = HEAD + md_bridge() + '\n' + '\n'.join(md_biome(next(x for x in B if x['id'] == i)) for i in order)
     open(R + 'ISO_WORLD_PROMPTS_TH.md', 'w').write(doc)
-    n = sum(len(boxes(b)) for b in B)
+    n = sum(len(boxes(b)) for b in B) + len(BRIDGE)
     print('ISO_WORLD_PROMPTS_TH.md', n, 'boxes', len(doc), 'chars')
 
 
