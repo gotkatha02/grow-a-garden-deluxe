@@ -36,6 +36,8 @@ const zl=(name,id,fb)=>({get label(){const z=window.MAP_ZONE&&MAP_ZONE[id];retur
 /* 2026-11-25 'วาร์ปอยู่กลางแมพ … ควรอยู่ริมๆขอบๆแมพ': the warps stand at the map edge (180 px in), the main path runs on to the town warp
    and the runestone-shrine branch on up to the Rune Field warp */
 const WE=180,warps=[{id:'toT',x:6495*F,y:WE,to:'frostheim',at:'toF1',label:'ฟรอสต์เฮล์ม'},Object.assign(zl('หมู่บ้านไวกิ้งร้าง','vikF5','18–26'),{id:'toF5',x:515*F,y:5400*F-WE,to:'vikF5',at:'toF1'}),Object.assign(zl('ทุ่งหินรูน','vikF3','10–18'),{id:'toF3',x:1950*F,y:WE,to:'vikF3',at:'toF1'})];
+/* WORLD V1 (owner 2026-11-29): the warps come from the world grid (maps/world.js) — same edge rule, 180 px in */
+if(window.WORLD_WARPS&&WORLD_WARPS.snowpine){warps.length=0;for(const w of WORLD_WARPS.snowpine)warps.push(Object.assign({},w));}
 for(const n of NAMES){const im=new Image();im.onload=()=>{if(++loaded===NAMES.length)build();};im.onerror=()=>{failed=true;};im.src=base+n+'.webp';IMG[n]=im;}
 
 /* ---------- deterministic helpers ---------- */

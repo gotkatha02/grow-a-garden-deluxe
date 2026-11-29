@@ -7,7 +7,7 @@
    ===================================================================== */
 (function(){
 if(typeof PS==='undefined'||!window.AFItems)return;
-const KEY='af_prog_v1_'+CHAR,TOWN_MAPS=['frostheim','aztT','grkT','egyT','jpnT','capT'],DEATH_EXP=.02;
+const KEY='af_prog_v1_'+CHAR,TOWN_MAPS=window.WORLD?WORLD.towns.slice():['frostheim','aztT','grkT','egyT','jpnT','capT'],DEATH_EXP=.02;   /* WORLD V1 2026-11-29: the 5 towns of the grid */
 const HOME_MAP=(typeof HERO_TOWN!=='undefined'&&HERO_TOWN[CHAR])||'frostheim';
 const P={mode:null,save:{map:HOME_MAP},dead:false};
 try{Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
@@ -34,7 +34,8 @@ function startPlay(){testMode=false;if(P.roll)ROLL=typeof rollFrom12==='function
   fitStats();if(typeof skValidate==='function')skValidate();applyStats();
   /* a ?map=… in the link wins over the saved map (2026-11-26: before, play mode always went back to the saved map, so test-map links did nothing) */
   const qm=(()=>{try{return new URLSearchParams(location.search).get('map');}catch(e){return null;}})();
-  const map=qm&&MAPDEF[qm]?qm:(P.map!==undefined?P.map:HOME_MAP);if(map&&MAPDEF[map]&&curMap!==map)enterMap(map);
+  const WF=id=>window.WORLD?WORLD.fix(id):id;if(P.save&&P.save.map)P.save.map=WF(P.save.map);if(P.save&&!TOWN_MAPS.includes(P.save.map))P.save.map=HOME_MAP;   /* WORLD V1: maps / towns that left the world → Totem City */
+  const map=qm&&MAPDEF[qm]?qm:(P.map!==undefined?WF(P.map):HOME_MAP);if(map&&MAPDEF[map]&&curMap!==map)enterMap(map);
   if(P.lv&&P.map===curMap&&P.x!=null){player.x=P.x;player.y=P.y;cam.x=player.x;cam.y=player.y;}
   player.hp=Math.max(1,Math.round(player.maxHp*(P.hp??1)));player.mp=Math.round(player.maxMp*(P.mp??1));
   buildLevels();buildHotbar();if(!P.lv){if(!P.roll)setTimeout(()=>openRollWin(r=>{P.roll=r;save();}),400);chatLog('sys',`เริ่มการผจญภัย! ได้ <b>${pointsAt(1)} Status Point</b> — เปิดหน้าต่าง Status (Alt+A) เพื่ออัปสเตตัส · Skill (K) เมื่อได้ Skill Point`);P.lv=1;}

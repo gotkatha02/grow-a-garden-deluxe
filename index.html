@@ -684,7 +684,7 @@ document.write('<script src="vfx_layer.js"><\/script>');if(c==='jaguar'){window.
 <script src="maps/forest-objects.js"></script>
 <script src="maps/forest-ambience.js"></script>
 <script src="maps/forest-host.js"></script>
-<script src="maps/snowpine.js?v=3"></script>
+<script src="maps/snowpine.js?v=4"></script>
 <script src="maps/viking-catalog.js"></script>
 <script src="maps/craft-halls.js?v=8"></script>
 <script src="maps/fieldmap.js?v=21"></script>
@@ -701,7 +701,9 @@ document.write('<script src="vfx_layer.js"><\/script>');if(c==='jaguar'){window.
 <script src="maps/iso-cat.js?v=2"></script>
 <script src="maps/iso-maps.js?v=6"></script>
 <script src="level_cap.js?v=1"></script>
-<script src="maps/level-zones.js?v=2"></script>
+<script src="maps/world-v1-data.js?v=1"></script>
+<script src="maps/world.js?v=1"></script>
+<script src="maps/level-zones.js?v=3"></script>
 <script src="maps/monster-roster.js"></script>
 <script src="skill_rules.js?v=5"></script>
 <script src="skill_enh.js"></script>
@@ -5874,7 +5876,7 @@ const MAPDEF={
   forest:{name:'ป่าสนฤดูหนาว',MS:1.6,mk:()=>createForestHost('maps/')},
   snowpine:{name:'ป่าสนหิมะใหญ่',MS:1.0,mk:()=>createSnowPineHost('maps/snowpine/')}};
 const NAV_MAPS={forest:1,snowpine:1};
-MAPDEF.snowpine.name='ป่าสนหิมะ Snow Pine Woods';MAPDEF.snowpine.lv=window.MAP_ZONE&&MAP_ZONE.snowpine?MAP_ZONE.snowpine.join('–'):'1–8';
+MAPDEF.snowpine.name=window.WORLD&&WORLD.slotOf.snowpine?(s=>s.th+' '+s.en)(WORLD.slots[WORLD.slotOf.snowpine]):'ป่าสนหิมะ Snow Pine Woods';MAPDEF.snowpine.lv=window.MAP_ZONE&&MAP_ZONE.snowpine?MAP_ZONE.snowpine.join('–'):'1–8';
 for(const id in (window.VK_MAPS||{})){const c=VK_MAPS[id];MAPDEF[id]={name:c.name,lv:c.lv,MS:1.0,cz:c.camZoom,czm:c.camZoomMob,mk:()=>createFieldHost('maps/',c)};NAV_MAPS[id]=1;}
 /* ---- field monsters (Viking zone): variants of the existing models with their own name, level and stats ---- */
 const VK_VAR={};
@@ -6011,7 +6013,7 @@ function mapTick(rdt){
   if(curMap==='village')h.update(rdt);else h.update(gameTime*1000);
   if(mapArrive&&mapArrive.id===curMap&&mapArrive.start){mapArrive=null;[player.x,player.y]=M2W(h.spawn.start);cam.x=player.x;cam.y=player.y;mapLastValid={x:player.x,y:player.y};}
   if(mapArrive&&mapArrive.id===curMap&&h.warpById){const w=h.warpById(mapArrive.warp);mapArrive=null;if(w){const W2=h.W/2,H2=h.H/2,d=Math.hypot(W2-w.x,H2-w.y)||1;let q={x:w.x+(W2-w.x)/d*130,y:w.y+(H2-w.y)/d*130};if(h.blocked(q.x,q.y))q=h.nav.nearest(q)||q;[player.x,player.y]=M2W(q);cam.x=player.x;cam.y=player.y;mapLastValid={x:player.x,y:player.y};player.moveT=null;player.moveQ=null;}}
-  if(h.warpAt){const w=h.warpAt(W2M(player.x,player.y));if(!w)mapWarpLock=false;else if(!mapWarpLock&&!mapFadeDir){mapWarpLock=true;if(w.locked||!w.to||!MAPDEF[w.to])msg((window.warpName&&w.label?window.warpName(w.label):w.label)||'ยังไปไม่ได้');else mapTravel(w.to,{warp:w.at});}}
+  if(h.warpAt){const w=h.warpAt(W2M(player.x,player.y));if(!w)mapWarpLock=false;else if(!mapWarpLock&&!mapFadeDir){mapWarpLock=true;if(w.locked||!w.to||!MAPDEF[w.to])msg((window.warpName&&w.label?window.warpName(w.label):w.label)||'ยังไปไม่ได้');else if(window.WORLD&&WORLD.gateMsg(w))msg(WORLD.gateMsg(w));else mapTravel(w.to,{warp:w.at});}}
   if(!mapFadeDir&&h.exitHit(p)){
     if(curMap==='village')mapTravel('forest',mapHosts.forest?mapHosts.forest.spawn.fromVillage:{x:765,y:156});
     else if(curMap==='snowpine')mapTravel('village',{x:1400,y:1780});
@@ -6050,7 +6052,7 @@ function mapMini(Wm,Hm,X,Y){const h=mapHost();const s=mapMS();
   const h3=document.createElement('h3');h3.textContent='MAP';const seg=document.createElement('div');seg.className='seg';seg.id='mapsel';
   const VK_ORDER=['frostheim','snowpine','vikF2','vikF3','vikF4','vikF5','vikF6','vikD1a','vikD1b','vikH1','vikH2','vikD2a','vikD2b','vikD2c','vikE1','vikE2'];
   seg.innerHTML='<button data-m="village">หมู่บ้านหิมะ (เดิม)</button><button data-m="forest">ป่าสน (เดิม)</button><button id="mapnight">ช่วงค่ำ</button><button id="mapdbg">เส้นชน</button>'+
-    '<select id="vkmap" style="width:100%;margin-top:6px;padding:5px;border-radius:6px"><option value="">— เลือกแมพ —</option>'+[['โซนไวกิ้ง',VK_ORDER],['โซนแอซเท็ก',window.AZ_ORDER||[]],['โซนอียิปต์',window.EG_ORDER||[]],['โซนกรีก',window.GR_ORDER||[]],['โซนญี่ปุ่น',window.JP_ORDER||[]],['เขตเมืองหลวง',window.CP_ORDER||[]],['แมพทดลอง (ยังไม่เปิด)',['isoTown','isoField','isoSnow','seaF1']]].map(([g,L])=>`<optgroup label="${g}">`+L.filter(k=>MAPDEF[k]).map(k=>`<option value="${k}">${MAPDEF[k].name}${MAPDEF[k].lv&&MAPDEF[k].lv!=='เมือง'?' · Lv '+MAPDEF[k].lv:''}</option>`).join('')+'</optgroup>').join('')+'</select>';
+    '<select id="vkmap" style="width:100%;margin-top:6px;padding:5px;border-radius:6px"><option value="">— เลือกแมพ —</option>'+(window.WORLD?[['เมือง',WORLD.towns],...Object.keys(WORLD.data.biomes).map(b=>[WORLD.data.biomes[b].th,Object.keys(WORLD.slots).filter(c=>WORLD.slots[c].b==b).flatMap(c=>WORLD.slots[c].maps)]),['ไม่อยู่ในโลกใหม่',WORLD.unused]]:[['โซนไวกิ้ง',VK_ORDER],['โซนแอซเท็ก',window.AZ_ORDER||[]],['โซนอียิปต์',window.EG_ORDER||[]],['โซนกรีก',window.GR_ORDER||[]],['โซนญี่ปุ่น',window.JP_ORDER||[]],['เขตเมืองหลวง',window.CP_ORDER||[]]]).concat([['แมพทดลอง (ยังไม่เปิด)',['isoTown','isoField','isoSnow','seaF1']]]).map(([g,L])=>`<optgroup label="${g}">`+L.filter(k=>MAPDEF[k]).map(k=>`<option value="${k}">${MAPDEF[k].name}${MAPDEF[k].lv&&MAPDEF[k].lv!=='เมือง'?' · Lv '+MAPDEF[k].lv:''}</option>`).join('')+'</optgroup>').join('')+'</select>';
   setTimeout(()=>{const sel=document.getElementById('vkmap');if(sel)sel.onchange=()=>{if(sel.value)mapTravel(sel.value,null);sel.value='';};},0);
   panel.after(h3);h3.after(seg);
   seg.querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>mapTravel(b.dataset.m||null,null));
@@ -6060,7 +6062,9 @@ function mapMini(Wm,Hm,X,Y){const h=mapHost();const s=mapMS();
 /* home towns (RO style: each hero theme starts in its own town).
    Start map: ?map=… if given → else this hero's last map → else the hero's home town. */
 const HERO_TOWN={wolf:'frostheim',rhino:'frostheim',owl:'frostheim',jaguar:'aztT',croc:'aztT',axolotl:'aztT',cat:'jpnT',hippo:'egyT',sheep:'grkT',dragon:'jpnT',lion:'grkT',kitsune:'jpnT',bastet:'egyT',anubis:'egyT',raven:'frostheim',wukong:'jpnT',drake:'grkT'};
-{const q=(()=>{try{const u=new URLSearchParams(location.search).get('map');if(u!=null)return u;const s=localStorage.getItem('af_map_'+CHAR);return s?s:(HERO_TOWN[CHAR]||'frostheim');}catch(e){return HERO_TOWN[CHAR]||null;}})();enterMap(q&&MAPDEF[q]?q:(HERO_TOWN[CHAR]||'frostheim'),null);}
+/* WORLD V1 (owner 2026-11-29): towns are no longer tied to a land — every hero starts in Totem City (T1) */
+if(window.WORLD)for(const k in HERO_TOWN)HERO_TOWN[k]=WORLD.T1;
+{const q=(()=>{try{const u=new URLSearchParams(location.search).get('map');if(u!=null)return u;const s=localStorage.getItem('af_map_'+CHAR);return s?(window.WORLD?WORLD.fix(s):s):(HERO_TOWN[CHAR]||'frostheim');}catch(e){return HERO_TOWN[CHAR]||null;}})();enterMap(q&&MAPDEF[q]?q:(HERO_TOWN[CHAR]||'frostheim'),null);}
 addEventListener('wheel',e=>{if(!curMap||e.target!==cvs)return;mapZoom=clamp(mapZoom*(e.deltaY>0?.9:1.11),.7,1.6);},{passive:true});
 window.mapTest={enterMap,mapTravel,mapRouteTo,W2M,M2W,get cur(){return curMap},get host(){return mapHost()},set night(v){mapNight=v},set zoom(v){mapZoom=v}};
 
@@ -6136,14 +6140,14 @@ window.AF={levelUp:()=>{if(PS.lv<LV_CAP){PS.lv++;applyStats();player.hp=player.m
 <script src="svg_vfx.js"></script>
 <script src="vfx_rework.js?v=3"></script>
 <script src="croc_vfx.js?v=2"></script>
-<script src="worldmap.js?v=3"></script>
+<script src="worldmap.js?v=4"></script>
 <script src="gem_data.js?v=8"></script>
 <script src="drop_table.js?v=3"></script>
 <script src="pet_data.js?v=1"></script>
 <script src="rune_data.js?v=2"></script>
 <script src="items.js?v=32"></script>
 <script src="market.js?v=6"></script>
-<script src="npcs.js?v=15"></script>
+<script src="npcs.js?v=16"></script>
 <script src="monsters.js?v=2"></script>
 <script src="monster25.js?v=1"></script>
 <script src="monster-sprites.js?v=6"></script>
@@ -6157,8 +6161,8 @@ window.AF={levelUp:()=>{if(PS.lv<LV_CAP){PS.lv++;applyStats();player.hp=player.m
 <script src="map_bosses_azt.js?v=2"></script>
 <script src="mini_boss_data.js?v=1"></script>
 <script src="mini_bosses.js?v=2"></script>
-<script src="boss_fenrir.js?v=8"></script>
-<script src="progress.js?v=3"></script>
+<script src="boss_fenrir.js?v=9"></script>
+<script src="progress.js?v=4"></script>
 <script src="roles.js?v=6"></script>
 <script src="char_create.js?v=22"></script>
 <script src="skill_shapes.js?v=5"></script>
@@ -6223,7 +6227,7 @@ if(CHAR==='wukong'||CHAR==='jaguar'||(CHAR==='wolf'&&window.WLF25)||(CHAR==='bas
 <script src="fx_manifest.js?v=2"></script>
 <script src="fx_cfg.js?v=1"></script>
 <script src="testroom.js?v=2"></script>
-<script src="guide.js?v=13"></script>
+<script src="guide.js?v=14"></script>
 <script src="unlocks.js?v=2"></script>
 <script src="fashion_aura.js?v=4"></script>
 <script src="fashion_companion.js?v=2"></script>

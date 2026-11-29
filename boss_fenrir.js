@@ -19,7 +19,7 @@ if(typeof enemyAI!=='function'||!window.MSPR||!MSPR.Fenrir)return;
 /* respawn (owner 2026-11-22 18:44 → DROP_TABLE_TH.md §11): play mode 60 min (MVP), test mode 5 min · the timer is world state (window.BOSS_T,
    map_bosses.js: shared by every hero of the save mode, kept over a reload — before, a reload brought him straight back) */
 const PLAYM=!!(window.BOSS_T&&BOSS_T.play),RESP_MIN=PLAYM?60:5;
-const MAP='vikD2c',HOME={x:1800,y:1530},RESPAWN_MS=RESP_MIN*60*1000,LV=window.LVC?LVC.n(80):80;   /* design Lv 80 → 49 under the Lv 60 cap (level_cap.js) */
+const MAP='vikD2c',HOME={x:1800,y:1530},RESPAWN_MS=RESP_MIN*60*1000,LV=window.WORLD&&window.MAP_ZONE&&MAP_ZONE[MAP]?MAP_ZONE[MAP][1]:window.LVC?LVC.n(80):80;   /* WORLD V1 (2026-11-29): the top of its map's band, like the map bosses */   /* design Lv 80 → 49 under the Lv 60 cap (level_cap.js) */
 const NAME='Fenrir',CL=MSPR.Fenrir.clip;
 const BAL={hpMul:2.2,atkMul:1,claw:1.15,leap:1.6,breath:.42,orb:1.8,howl:.8,leash:1150,aggroR:420,maxHounds:4};
 const T=(k,f)=>(f+.5)/CL[k].fps;              // time of animation frame f

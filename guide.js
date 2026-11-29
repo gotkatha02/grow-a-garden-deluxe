@@ -384,7 +384,7 @@ function adj(){const E={};const add=(a,b)=>{(E[a]=E[a]||new Set()).add(b);(E[b]=
   for(const id in VKM())for(const w of (VKM()[id].warps||[]))if(w.to)add(id,w.to);return E;}
 function bfs(from,to){const E=adj();const prev={[from]:null},qq=[from];while(qq.length){const a=qq.shift();if(a===to)break;for(const b of (E[a]||[]))if(!(b in prev)){prev[b]=a;qq.push(b);}}
   if(!(to in prev))return null;const path=[];for(let x=to;x!=null;x=prev[x])path.unshift(x);return path;}
-const TOWNS_M=['frostheim','aztT','grkT','egyT','jpnT','capT'];
+const TOWNS_M=window.WORLD?WORLD.towns.slice():['frostheim','aztT','grkT','egyT','jpnT','capT'];
 const kindOf=id=>TOWNS_M.includes(id)?'town':/D\d|cata|rift/.test(id)?'dun':'field';
 function distFrom(id){const m=G('curMap');const p=m&&bfs(m,id);return p?p.length:99;}
 function navTarget(kind){const L=lv(),Z=window.MAP_ZONE||{},home=(G('HERO_TOWN')||{})[CHAR]||'frostheim';

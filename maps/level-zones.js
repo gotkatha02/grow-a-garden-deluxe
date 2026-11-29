@@ -51,6 +51,8 @@ for(const p in TOWN){const town=TOWN[p],dist={[town]:0},par={},q=[town];
   rest.forEach((id,i)=>{ZONE[id]=[Math.round(lo+i*w),Math.min(hi,Math.round(lo+(i+1)*w+3))];});
   for(const s in LATE){const id=p+s;if(MAPS[id])ZONE[id]=LATE[s];}}
 Object.assign(ZONE,FIXED);
+/* WORLD V1 (owner 2026-11-29): the 75-slot world sets every map's level itself (maps/world.js, 1–99 design scale) */
+if(window.WORLD){for(const k in ZONE)delete ZONE[k];for(const k in ROUTES)delete ROUTES[k];for(const id in WORLD.zone)ZONE[id]=WORLD.zone[id].slice();}
 /* LEVEL CAP 60 (owner 2026-11-22, level_cap.js): every band above is on the old 1–99 design scale → spread evenly over 1–60 */
 const LC=window.LVC,CAP=LC?LC.CAP:99;
 if(LC)for(const id in ZONE){const a=LC.n(ZONE[id][0]);ZONE[id]=[a,Math.max(a,LC.n(ZONE[id][1]))];}

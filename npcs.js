@@ -413,7 +413,7 @@ function kafraMain(K){const sv=window.AFProgress&&AFProgress.savePoint;
     {t:'🌀 บริการวาร์ป',f:()=>kafraWarp(K)},
     {t:'📦 เปิดคลังเก็บของ',f:()=>{kafraClose();AFItems.openStorage();}},
     {t:'ยกเลิก',f:kafraClose}]);}
-function kafraWarp(K){const L=Object.values(KAFRA).filter(o=>o.map!==K.map&&MAPDEF[o.map]);
+function kafraWarp(K){const L=Object.values(KAFRA).filter(o=>o.map!==K.map&&MAPDEF[o.map]&&!(window.VK_MAPS&&VK_MAPS[o.map]&&VK_MAPS[o.map].unused));   /* WORLD V1: towns that left the world are not offered */
   kafraShow(K,`จะไปเมืองไหนดี${K.m?'ครับ':'คะ'}? <small style="color:#8a6a4a">(Zeny ${zeny().toLocaleString('en-US')})</small>`,L.map(o=>{const c=WARP_COST(o.map);return {t:(o.hq?'🏛 ':'')+tname(o.map),r:c.toLocaleString('en-US')+'z',off:zeny()<c,
       f:()=>{if(zeny()<c){return;}AFItems.zeny=zeny()-c;kafraClose();chatLog('sys',`วาร์ปไป <b>${tname(o.map)}</b> (−${c}z)`);mapTravel(o.map,null);}};}).concat([{t:'↩ กลับ',f:()=>kafraMain(K)}]));}
 function kafraTalk(K){pendK=null;const p=kafraPos(K),[nx,ny]=M2W(p);faceTo&&faceTo(Math.atan2(ny-player.y,nx-player.x));turnTo(K,'side',player.x>nx);
