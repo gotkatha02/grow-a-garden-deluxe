@@ -112,7 +112,7 @@ class S6Forks{constructor(o){Object.assign(this,{t:0,life:.55,layer:'ground',R:1
   update(dt){this.t+=dt;this.k+=dt;if(this.k>.045){this.k=0;const [cx,cy]=P(this.x,this.y,0);this.p=this.f.map(f=>{const L=this.R*f.l,[bx,by]=P(this.x+Math.cos(f.an)*L,this.y+Math.sin(f.an)*L,0);return jag(cx,cy,bx,by,8,16);});}return this.t<this.life;}
   draw(){const k=this.t/this.life,a=1-k,g=eOut(cl(this.t/.12,0,1));if(!this.p)return;for(const p of this.p){const n=Math.max(2,Math.round(p.length*g));boltDraw(p.slice(0,n),2.2,a,'#6fc6ff');}}}
 class S6Dome{constructor(o){Object.assign(this,{t:0,life:.4,layer:'top',R:160},o);}update(dt){this.t+=dt;return this.t<this.life;}
-  draw(){const k=this.t/this.life,r=this.R*(.35+.85*eOut(k)),[cx,cy]=P(this.x,this.y,0);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(1-k)*.85;
+  draw(){const k=this.t/this.life,r=this.R*(.35+.85*eOut(k)),[cx,cy]=P(this.x,this.y,0);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(1-k)*(this.a||.85);
     const g=ctx.createRadialGradient(cx,cy-r*.3,0,cx,cy-r*.2,r);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.45,'rgba(190,235,255,.6)');g.addColorStop(1,'rgba(80,160,255,0)');ctx.fillStyle=g;
     ctx.beginPath();ctx.ellipse(cx,cy,r,r*.9,0,Math.PI,0);ctx.ellipse(cx,cy,r,r*K,0,0,Math.PI);ctx.fill();ctx.restore();}}
 
@@ -129,7 +129,7 @@ class S6Prison{constructor(pr){this.pr=pr;this.x=pr.x;this.y=pr.y;this.R=pr.r;th
       addFx(new S6Pillar({c:this,x:px,y:py,w:R*R_(.5,.66)*(Math.sin(an)<0?1.05:.92),v:i%4,fx:i%2,delay:i*.025,ph:R_(0,1.6),lean:Math.cos(an)*.12}));}
     this.ts=sys('top');this.gs=sys('ground');G.flare(this.ts,this.x,this.y,30,R*1.8,'#9fe2ff',.35);G.ring(this.gs,this.x,this.y,R*.3,R*1.25,'#bfeeff',.45);G.smoke(this.ts,this.x,this.y,0,8,'#ffffff|#8cc0e8',R*.8,R,.9,15);G.shards(this.ts,this.x,this.y,12,14,R*1.6,260);}
   update(dt){this.t+=dt;const X=this.x,Y=this.y,R=this.R;if(!this.end&&(!this.pr.alive||this.t>this.maxT)){this.end=this.t;
-      G.flare(this.ts,X,Y,30,R*2,'#bff0ff',.3);G.shards(this.ts,X,Y,30,30,R*2.2,320,1.1);G.smoke(this.ts,X,Y,6,10,'#ffffff|#8cc0e8',R,R*1.2,.8,20);G.glints(this.ts,X,Y,10,12,R);}
+      const pl=window.__S6SH&&gameTime-window.__S6SH<.3;if(!pl){G.flare(this.ts,X,Y,30,R*1.2,'#9fe0ff',.2);G.smoke(this.gs,X,Y,0,6,'#cfe8ff|#4f86c0',R*.6,R*.8,.7,16);}G.shards(this.ts,X,Y,30,30,R*2.2,320,1.1);G.glints(this.ts,X,Y,10,12,R);}
     if(this.ts)this.ts.keep=this.gs.keep=this.t+.2;
     if(!this.end){emit(this,'es',26,dt,()=>{const an=R_(0,TAU),d=R*Math.sqrt(Math.random())*.95;this.ts.add({im:tx('flake'),x:X+Math.cos(an)*d,y:Y+Math.sin(an)*d,z:R_(70,120),vz:R_(-55,-30),vx:R_(-8,8),s0:R_(5,9),s1:R_(4,6),life:R_(1.2,1.8),fi:.2,fo:.4,rot:R_(0,6),vr:R_(-3,3)});});
       emit(this,'eg',5,dt,()=>G.glints(this.ts,X,Y,20,1,R*.9));
@@ -149,10 +149,10 @@ W3.mjolnir=(x,y,R)=>{W3.bolt&&W3.bolt(x,y,320);addFx(new S6Dome({x,y,R:R*1.1}));
   const S=sys('top'),Gs=sys('ground');G.flare(S,x,y,40,R*2.4,'#bfeaff',.4);G.shards(S,x,y,20,32,R*2.4,360,1.2);G.sparks(S,x,y,20,30,'#cff4ff',380,260,.55);G.smoke(S,x,y,4,12,'#ffffff|#8cc0e8',R*.8,R*1.2,1,25);G.glints(S,x,y,10,16,R);
   Gs.add({im:tx('floor',null,0),x,y,z:0,s0:R*.6,s1:R*2.6,life:1.6,fo:.5,flat:1,rot:R_(0,6)});typeof shake==='function'&&shake(6);return true;};
 W3.prison=pr=>{addFx(new S6Prison(pr));return true;};
-W3.shatterWave=(x,y,r)=>{const S=sys('top'),Gs=sys('ground');addFx(new S6Dome({x,y,R:r*1.1,life:.3}));addFx(new CRing({x,y,r0:r*.3,r1:r*1.6,life:.45,col:'#dff6ff'}));addFx(new CRing({x,y,r0:r*.2,r1:r*1.1,life:.35,col:'#9fdcff'}));
+W3.shatterWave=(x,y,r)=>{const S=sys('top'),Gs=sys('ground');window.__S6SH=gameTime;addFx(new S6Dome({x,y,R:r*.8,life:.22,a:.45}));addFx(new CRing({x,y,r0:r*.3,r1:r*1.6,life:.45,col:'#dff6ff'}));addFx(new CRing({x,y,r0:r*.2,r1:r*1.1,life:.35,col:'#9fdcff'}));
   Gs.add({im:tx('floor',null,1),x,y,z:0,s0:r*.6,s1:r*2.8,life:1.2,fo:.55,flat:1,rot:R_(0,6)});
   for(let i=0;i<12;i++){const an=i/12*TAU+R_(-.1,.1),d=r*R_(.9,1.25);crys({x:x+Math.cos(an)*d,y:y+Math.sin(an)*d,w:r*R_(.3,.45),v:i%4,rise:.06,life:.6,fo:.5,delay:i*.012,fx:i%2});}
-  G.flare(S,x,y,30,r*2.2,'#bff0ff',.32);G.shards(S,x,y,20,40,r*2.6,340,1.1);G.sparks(S,x,y,20,24,'#dff8ff',320,220,.45);G.smoke(S,x,y,4,14,'#ffffff|#8cc0e8',r,r*1.3,.9,20);G.glints(S,x,y,10,16,r*1.2);
+  G.flare(S,x,y,30,r*1.1,'#7fd0ff',.18);G.shards(S,x,y,20,40,r*2.6,340,1.1);G.sparks(S,x,y,20,24,'#9fe0ff',320,220,.45);G.smoke(Gs,x,y,0,8,'#cfe8ff|#4f86c0',r*.6,r*.8,.7,18);G.glints(S,x,y,10,10,r*1.2);
   typeof shake==='function'&&shake(2.5);return true;};
 window.WV6={S6Tempest,S6Ragna,S6Prison};
 })();
