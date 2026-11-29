@@ -191,21 +191,38 @@ B.append(dict(id='01', th='ทุ่งหญ้า', en='Sunny Meadows', lv='1�
             'behind it and two stone braziers with calm flames'),
            ('glDStatue', 'a broken stone statue of a guardian bear, one arm fallen beside it')])))
 
-B.append(dict(id='02', th='ป่าใหญ่', en='Greatwood Forest', lv='11–20', px='fo', land='great forest',
+B.append(dict(id='02', th='ป่าใหญ่', en='Greatwood Forest', lv='11–20', px='fo', land='great forest', edge='soft mossy forest grass', v2=1,
+  ref=dict(files='`iso_meadow_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg`',
+           p13='picture 1 is a real screenshot of my sunny meadow map (a river sunk in its bed and a long plank bridge), picture 3 shows '
+               'single pieces from my snowy map at their real sizes',
+           other='the meadow and the snowy map', never='their open meadow, farm, windmill, snow, pines or Viking buildings'),
   maps='2A ชายป่า · 2B ป่าโอ๊ก · 2C ป่าเห็ด · 2D น้ำตกกลางป่า · 2E ป่าลึก · ดัน 2F ถ้ำสัตว์อสูร · บอส 2X รังราชาแห่งป่า',
-  scene=['Greatwood Forest, a deep old forest of huge oaks and giant mushrooms, on a golden afternoon',
-    'COLOURS: rich forest greens with sunlit yellow-green tops and cool deep teal shadows, mossy green, warm brown bark and roots, autumn-orange '
-    'fallen leaves on the paths, giant mushrooms in red, orange, cream and brown, clear blue-teal stream water.',
-    'Upper left: the dense wall of the forest — big old oaks packed together with thick roots and ferns.',
-    'Along the top edge: a mossy rock ledge with a waterfall pouring into a stream that runs down toward the right.',
-    'Middle: a sunny open glade of short grass and moss with fallen leaves — keep it clear and roomy, players fight here. A forest trail of '
-    'dark packed earth runs diagonally from the bottom-left corner to the top-right corner, with a branch toward the woodcutter\'s camp.',
-    'Right: a patch of giant mushrooms — a red-capped one with white spots taller than a person, a cluster of brown ones, a wide flat cream '
-    'one — and a fairy ring of small orange mushrooms on the grass; the stream crosses here with a rope-and-plank bridge.',
-    'Middle left, beside the trail: a woodcutter\'s camp — a small log hut with a mossy roof and a chimney, a pile of cut logs, a chopping '
-    'stump with an axe in it, a carved wooden totem post with a bear and an owl face (no letters).',
-    'Around the edges: huge oaks alone and in clumps, a hollow old tree, ferns, round bushes, mossy boulders, a fallen giant trunk.',
-    'Lower right corner: the stream leaves the map between mossy rocks. Lower left: the trail comes in between oaks.'],
+  # 2026-11-29 19:47 (owner 'ขอพร้อมทำไบโอมใหม่ดีกว่า ใบโอมต่อไปจากทุ่งหญ้า'): written straight in version 3 like biome 01 —
+  # landmarks + giant mushrooms 'bare', ground pieces 'chunk', height = face-only ledges, the long heavy plank bridge in the scene
+  # (the bridge kit BR1 / BR2 is shared), no rope-and-plank footbridge piece.
+  scene=['Greatwood Forest, a deep old forest of huge oaks and giant mushrooms, on a golden afternoon with soft sunbeams between the trees',
+    'COLOURS: rich forest greens with sunlit yellow-green tops and cool deep teal shadows, soft mossy green, warm brown bark, dark brown earth '
+    'banks laced with roots, autumn-orange fallen leaves on the trails, giant mushrooms in red, orange, cream and brown, clear blue-teal '
+    'stream water.',
+    'Upper left: a raised forest terrace — its front edge is a sloped bank of dark brown earth laced with thick tree roots and mossy stones, '
+    'ferns hanging over its top, and a worn ramp of roots and flat stones leads up it. On the terrace the forest grows thick: huge old oaks '
+    'packed together, a hollow tree as big as a house with a dark opening in its trunk.',
+    'Along the top edge: the land rises in one more mossy step; a waterfall pours over the edge of that bank into a pool sunk at its foot, '
+    'and from the pool a stream winds down toward the lower right, set LOWER than the forest floor in its own bed between sloped banks of '
+    'dark earth, moss and pebbles, with ferns and blue water irises along it.',
+    'Middle: a sunny open glade of short grass and moss with drifts of fallen leaves — keep it clear and roomy, players fight here. A forest '
+    'trail of dark packed earth runs diagonally from the bottom-left corner to the top-right corner, with a branch to the woodcutter\'s camp.',
+    'Right: the trail crosses the stream on a LONG, WIDE, HEAVY plank bridge like a real bridge for a crowd (never a flimsy little '
+    'footbridge): about as wide as five people side by side, thick weathered grey-brown planks laid across it with their ends sticking out '
+    'unevenly, a round log beam along each side and thick olive-tan rope lashed in a chunky criss-cross X over every plank, thick wooden '
+    'piles standing in the water under both sides with ripples round them, two tall rope-wrapped posts at each end where the deck rests on '
+    'the banks, and the bridge\'s shadow lying on the water below. Beyond the stream: a grove of giant mushrooms — a red-capped one with '
+    'white spots taller than a person, a cluster of brown ones, a wide flat cream one — and a fairy ring of small orange mushrooms in the moss.',
+    'Middle left, beside the trail: a woodcutter\'s camp in a small clearing — a log hut with a mossy shingle roof and a stone chimney, a '
+    'neat pile of cut logs, a chopping stump with an axe in it, a carved wooden totem post with a bear face and an owl face (no letters).',
+    'Around the edges: huge oaks alone and in clumps, a fallen giant trunk lying in the ferns, round bushes, berry bushes, mossy boulders '
+    'half sunk in the ground.',
+    'Lower right corner: the stream leaves the map between mossy rocks standing in the water. Lower left: the trail comes in between oaks.'],
   tex=[('T1', 'foFloor', 'พื้นป่ามอส (พื้นหลัก)', 'FOREST FLOOR',
         'soft short grass mixed evenly with moss, a few small fallen leaves and tiny twigs, sunlit yellow-green tops over deep cool green. '
         'Nothing big or eye-catching (it repeats many times across a big map): no rocks, no path, no roots, no flowers.'),
@@ -221,37 +238,71 @@ B.append(dict(id='02', th='ป่าใหญ่', en='Greatwood Forest', lv='11
        ('T5', 'foMossStone', 'หินปูมอส', 'MOSSY STONE GROUND',
         'flat old stone slabs half covered in thick soft moss, small ferns in the cracks, a few roots. Even all over: no edge, no big boulder.')],
   kit=[('K3', 'ต้นไม้ 6 ต้น', 'm', 'trees', ': we look a little down onto the leafy crowns', 'tree', 'the leaves are green', [
-        ('foOakXL', 'a huge old oak with a wide heavy crown of deep green leaves, a thick gnarled trunk and big roots'),
-        ('foOakL', 'a tall forest oak'),
-        ('foTreeM', 'a medium leafy tree'),
-        ('foTreeClump', 'a clump of three forest trees growing together'),
-        ('foHollow', 'an old hollow tree with a dark hole in its trunk near the ground, a few leaves left'),
+        ('foOakXL', 'a huge old oak with a wide heavy crown of deep green leaves, a thick gnarled trunk and big roots spreading at its foot'),
+        ('foOakL', 'a tall forest oak with a round crown'),
+        ('foTreeM', 'a medium leafy tree with a smaller round crown'),
+        ('foTreeClump', 'a clump of three forest trees growing together, one tall and two smaller'),
+        ('foBeech', 'a tall smooth grey-barked beech tree with a crown of bright golden-green leaves'),
         ('foFir', 'a tall dark-green fir tree')]),
-       ('K4', 'เห็ดยักษ์ 6 ชิ้น', 'm', 'giant mushrooms', ': we look a little down onto the caps', 'moss',
+       ('K4', 'สถานที่เด่นของป่า 6 ชิ้น (ไม่มีฐาน)', 'm', 'landmarks', ': buildings show two walls and the roof', 'bare',
+        'the moss is green, the wood warm brown', [
+        ('foHut', 'a small woodcutter\'s log hut seen from its front corner — a wooden door on the left wall, a small shuttered window on the '
+         'right wall, a mossy wooden-shingle roof, a stone chimney, a log bench against the right wall'),
+        ('foHollowXL', 'a giant hollow old tree trunk as wide as a house, broken off above head height, a dark arched opening big enough to walk '
+         'into in its lower-left side, huge roots spreading at its foot, ferns and moss on its broken top'),
+        ('foRootArch', 'an arch made by the roots of a giant tree, big enough for three people to walk under side by side, both ends growing '
+         'down into the ground, the space under it empty'),
+        ('foGiantLog', 'a fallen giant tree trunk lying from the lower left to the upper right, mossy, with big orange shelf fungus, its broken '
+         'end showing pale wood, big enough to walk around'),
+        ('foTotem', 'a tall carved wooden totem post with a bear face below and an owl face above (no letters), a few feathers tied on, three '
+         'stones at its foot'),
+        ('foSpirit', 'a small forest spirit shrine — a little wooden spirit house with a mossy roof on a thick post, two flat stone steps and a '
+         'clay offering bowl at its foot')]),
+       ('K4b', 'เห็ดยักษ์ 6 ชิ้น (ไม่มีฐาน)', 'm', 'giant mushrooms', ': we look a little down onto the caps', 'bare',
         'the caps are red, orange, cream, brown or glowing sky blue', [
-        ('foShroomRed', 'a giant red-capped mushroom with white spots, taller than a person'),
+        ('foShroomRed', 'a giant red-capped mushroom with white spots, taller than a person, a thick cream stem with a skirt'),
         ('foShroomBrown', 'a cluster of three giant brown mushrooms of different heights'),
         ('foShroomFlat', 'a giant pale cream mushroom with a wide flat cap a person could stand under'),
-        ('foFairyRing', 'a ring of small orange mushrooms on the ground, lying low'),
-        ('foShelfLog', 'a short mossy log with big orange shelf fungus growing on it'),
-        ('foShroomGlow', 'a cluster of small glowing sky-blue mushrooms')]),
-       ('K5', 'ค่ายคนตัดไม้ 6 ชิ้น', 'm', 'objects', ': buildings show two walls and the roof', 'moss', 'the moss on roofs is green', [
-        ('foHut', 'a small woodcutter\'s log hut seen from its front corner — a wooden door on the left wall, a small shuttered window on the '
-         'right wall, a mossy wooden-shingle roof, a stone chimney'),
-        ('foLogPile', 'a neat pile of cut logs'),
-        ('foChop', 'a chopping stump with an axe stuck in it and wood chips around it'),
-        ('foBridge', 'a rope-and-plank bridge running from lower left to upper right, made to lie over a stream (its two ends rest on the ground)'),
-        ('foTotem', 'a carved wooden totem post with a bear face and an owl face (no letters)'),
-        ('foGiantLog', 'a fallen giant tree trunk lying on the ground from lower left to upper right, mossy, big enough to walk around')]),
-       ('K6', 'ผา น้ำตก ซุ้มราก ปากถ้ำ 6 ชิ้น', 'm', 'pieces of land', ': we see the top of each piece and its two front faces', 'moss',
-        'the moss and ferns are green, the water blue', [
-        ('foLedgeW', 'a wide section of a mossy rock ledge wall, about four times a person\'s height, ferns and roots hanging over its top'),
-        ('foLedgeN', 'a narrow section of the same ledge wall'),
-        ('foFall', 'a waterfall pouring from a mossy rock ledge into a small round pool of blue water at its foot'),
-        ('foRootArch', 'an arch made by the roots of a giant tree, big enough to walk under'),
-        ('foCave', 'a beast cave entrance — a mound of mossy rock with a dark arched opening in its lower-left face, wide enough for two people, '
-         'deep claw marks on the rock and a few bones at the entrance'),
-        ('foHill', 'a grassy forest hillock with ferns and a mossy rock, much wider than tall')]),
+        ('foShroomOrange', 'a cluster of tall orange trumpet-shaped mushrooms'),
+        ('foShroomGlow', 'a cluster of small mushrooms with softly glowing sky-blue caps'),
+        ('foShelfLog', 'a short mossy log with big orange shelf fungus growing along it')]),
+       ('K5', 'พื้นที่เป็นผืน (บ่อ ลำธาร วงเห็ด ใบไม้) 6 ชิ้น', 'm', 'pieces of ground', ': we look down onto each one like a patch cut out of '
+        'the map — it lies FLAT on the ground and is part of the land itself; water always sits lower than the forest floor, in its own bed '
+        'between sloped banks of dark earth, moss and pebbles', 'chunk', 'the moss is green, the water blue-teal', [
+        ('foPool', 'a small round forest pool sunk between soft sloped banks of dark earth and moss, ferns on one side, a few floating leaves, '
+         'one mossy rock at the edge'),
+        ('foFairyRing', 'a fairy ring: a circle of small orange mushrooms growing in the moss, the grass inside the ring a little greener'),
+        ('foFerns', 'a big patch of ferns and moss growing thick and low over the ground'),
+        ('foLeafGlade', 'a soft drift of fallen autumn leaves in orange, rust and gold with acorns and small twigs'),
+        ('foBrook', 'a short brook sunk in a shallow bed between mossy banks with pebbles, running diagonally from the lower left to the upper '
+         'right, both ends fading out softly'),
+        ('foClearing', 'a small trampled clearing of bare earth and leaves with a stone fire ring of burnt logs (no flames) and a log seat')]),
+       ('K6', 'ขอบเนินป่า (เฉพาะหน้าผาดินมีราก) 6 ชิ้น', 'm', 'pieces of the edge of raised forest ground', ': the land has gentle height like '
+        'a real place — we see only the FRONT FACE of each raised edge', 'face', 'the moss and ferns are green, the earth dark brown', [
+        ('foLedgeA', 'a straight piece of the face running from the lower left to the upper right: a bank of dark brown earth laced with thick '
+         'tree roots and a few mossy stones, ferns hanging over its top, about as high as a person\'s chest, three times as long as it is high'),
+        ('foLedgeB', 'the same straight face running from the upper left to the lower right'),
+        ('foLedgeC', 'the front corner: the face running down from the upper left turns and runs up to the upper right, the corner pointing '
+         'toward us'),
+        ('foLedgeIn', 'the inner corner: the face running up from the lower left turns back and runs down to the lower right, the corner at '
+         'the back like a notch'),
+        ('foLedgeRamp', 'a straight face running from the lower left to the upper right with rough steps of flat stones and thick roots going '
+         'up through its middle'),
+        ('foLedgeCave', 'a straight face running from the upper left to the lower right with a dark arched beast-cave mouth in its middle, '
+         'wide enough for two people side by side, roots hanging over the opening, deep claw marks in the earth beside it, a few bones at '
+         'its foot')]),
+       ('K6b', 'ขอบเนินป่า ปลายลาด น้ำตก หินโผล่ 6 ชิ้น', 'm', 'pieces of the edge of raised forest ground', ': the land has gentle height like '
+        'a real place — we see only the FRONT FACE of each raised edge', 'face', 'the moss and ferns are green, the earth dark brown', [
+        ('foLedgeA0', 'the LEFT end of the face running to the upper right: it starts at nothing on the ground at its left end and rises to '
+         'full height at its right end'),
+        ('foLedgeA1', 'the RIGHT end of the face running to the upper right: full height at its left end, sinking to nothing at its right end'),
+        ('foLedgeB0', 'the LEFT end of the face running to the lower right: it starts at nothing at its left end and rises to full height at '
+         'its right end'),
+        ('foLedgeB1', 'the RIGHT end of the face running to the lower right: full height at its left end, sinking to nothing at its right end'),
+        ('foLedgeFalls', 'a straight face running from the upper left to the lower right with a small waterfall pouring over its middle into a '
+         'little splash pool at its foot (the water stops at the foot of the face)'),
+        ('foOutcrop', 'not a face: old grey rock slabs breaking up out of the ground, thickly covered in moss and small ferns — flat-topped, '
+         'cracked, much wider than tall — drawn alone with no ground and no grass under them')]),
        ('K7', 'พุ่มไม้ เฟิร์น ดอกไม้ 6 ชิ้น', 'm', 'small plants', ': we look a little down onto them', 'moss',
         'the flowers are blue, white or yellow', [
         ('foFern', 'a big clump of green ferns'),
@@ -260,14 +311,33 @@ B.append(dict(id='02', th='ป่าใหญ่', en='Greatwood Forest', lv='11
         ('foGrass', 'a tuft of tall forest grass with tiny white flowers'),
         ('foBluebell', 'a small cluster of blue bellflowers'),
         ('foYellowFlower', 'a small cluster of little yellow forest flowers')]),
-       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'm', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
-        'above at an angle', 'moss', 'the moss is green', [
-        ('foLog', 'a fallen mossy log running from lower left to upper right'),
-        ('foStump', 'a mossy tree stump with small mushrooms'),
-        ('foSteps', 'three flat mossy stepping stones lying flat in a short row'),
-        ('foMossRocks', 'a few low mossy rocks lying close together'),
-        ('foBones', 'a small scatter of animal bones and a broken antler'),
-        ('foShrine', 'a little wooden spirit house on a short post, with a tiny offering bowl')])],
+       ('K8', 'ของเล็กในป่า 6 ชิ้น', 'm', 'small objects', '', 'moss', 'the moss is green', [
+        ('foLogPile', 'a neat pile of cut logs, the cut ends pale'),
+        ('foChop', 'a chopping stump with an axe stuck in it and wood chips around it'),
+        ('foLog', 'a fallen mossy log running from the lower left to the upper right'),
+        ('foStump', 'a mossy tree stump with small mushrooms on it'),
+        ('foMossRocks', 'a few low mossy boulders close together'),
+        ('foBones', 'a small scatter of animal bones and a broken antler')]),
+       ('K11', 'ของริมลำธาร 6 ชิ้น', 'm', 'waterside pieces', ': we look down onto them, the water around them is NOT drawn', 'none',
+        'the moss is green, the irises blue, the stones grey', [
+        ('foFallsBig', 'a big waterfall: a high mossy rock face about twice a person\'s height running from the upper left to the lower right, '
+         'water pouring over its middle in two white ribbons with ferns and roots round it — the water stops at the foot of the face, no pool '
+         'drawn, no grass on top'),
+        ('foRiverRocks', 'a cluster of three mossy boulders that stand in shallow water — cut flat at the water line, a thin ring of white foam '
+         'drawn round their foot'),
+        ('foIrises', 'a big clump of blue water irises and reeds standing in shallow water — cut flat at the water line'),
+        ('foAlder', 'an alder tree leaning out over the water, its twisted roots reaching down to where the water line would be'),
+        ('foDriftLog', 'a mossy drift log lying half in the water — cut flat at the water line, a little foam round it'),
+        ('foFishTrap', 'a woven wicker fish trap tied between two wooden stakes standing in the water — cut flat at the water line')]),
+       ('K12', 'ของเพิ่มในถ้ำสัตว์อสูร 6 ชิ้น', 'm', 'cave pieces', ': we see the top of each piece and its two front faces', 'rubble',
+        'the moss is green, the mushrooms sky blue, the fire warm orange', [
+        ('foDCornerIn', 'the inside corner of the cave wall, where a wall running from the lower left to the upper right meets one running '
+         'from the upper left to the lower right — rough earth and rock with thick roots hanging down, about four times a person\'s height'),
+        ('foDCornerOut', 'the outside corner of the same cave wall, sticking out towards us'),
+        ('foDTorch', 'a hunter\'s torch: a bundle of sticks bound to a post, a warm orange fire burning at its top'),
+        ('foDRootArch', 'an archway of thick twisted roots, wide enough for three people, the space through it empty'),
+        ('foDEggs', 'a clutch of three big speckled beast eggs in a small heap of straw'),
+        ('foDMound', 'a tall lumpy pillar of packed earth and stones with a few roots, about twice a person\'s height')])],
   dun=dict(name='the Beast Cave under the forest (dungeon 2F) and the Forest King\'s Nest boss room (2X)', bg='m',
     ban='the moss is green',
     tex=('BEAST CAVE FLOOR', 'packed brown earth with thin roots, scattered straw and dry leaves, deep claw scratches and a few small pebbles. '
@@ -279,7 +349,7 @@ B.append(dict(id='02', th='ป่าใหญ่', en='Greatwood Forest', lv='11
            ('foDRubble', 'a LOW edge of earth, roots and rocks only knee-high, wide, for the front edge of a cave room (it must never hide a '
             'person standing behind it)'),
            ('foDTunnel', 'a dark tunnel opening framed by roots in a rock wall'),
-           ('foDClawRock', 'a big boulder with deep glowing-free claw scratches across it')],
+           ('foDClawRock', 'a big boulder with deep claw scratches across it')],
     props=[('foDBones', 'a pile of bones and skulls of forest animals'),
            ('foDNest', 'THE BOSS ROOM CENTREPIECE: a giant beast nest of woven branches, straw and leaves, as wide as a house, with a few huge '
             'feathers and bones in it'),
@@ -967,18 +1037,17 @@ def foot(f):
 
 def scene_box(b):
     s = b['scene']
+    r = b.get('ref', {})
     bul = '\n'.join('• ' + x for x in s[2:])
     return ('Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no '
             'monsters, no animals, no UI, no text.\n\n'
-            'LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 '
-            'shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree '
+            'LOOK: exactly the rendering of my game in the attached pictures — %s: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree '
             'and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from '
             'the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the '
             'main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous '
             'painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits '
             'firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, '
-            'no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, '
-            'pines or Viking buildings.\n\n'
+            'no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from %s: copy its rendering, camera and sizes, never %s.\n\n'
             'CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, '
             'grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 '
             'degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a '
@@ -986,7 +1055,7 @@ def scene_box(b):
             'Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.\n\n'
             '%s\n\nSCENE — %s:\n%s\n\n'
             'FORMAT: 1536×1024 landscape; the scene fills the whole picture to every edge (no frame, no border, no vignette, no sky). Never '
-            'any text, letters, numbers, logo or UI.') % (s[1], s[0], bul)
+            'any text, letters, numbers, logo or UI.') % (r.get('p13', 'picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes'), r.get('other', 'the snowy map'), r.get('never', 'its snow, pines or Viking buildings'), s[1], s[0], bul)
 
 
 def tex_box(b, t, title, desc):
@@ -1072,7 +1141,7 @@ def md_biome(b, only=None):
     else:
         if not b.get('v2'):
             L.append('⚠️ ร่างแรก — จะปรับแบบฉบับ 2 (ผืนพื้น · ความสูง · ชิ้นเฉพาะไบโอม) ก่อนส่ง')
-        L.append('แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · '
+        L.append('แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป ' + b.get('ref', {}).get('files', '`iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg`') + ' → ส่งภาพมาให้ผมดูก่อน · '
                  'ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)')
     L.append('')
     for code, th, txt, names, _ in boxes(b):
