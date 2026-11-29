@@ -30,22 +30,26 @@ BG = {'g': ('green (#00FF00)', 'green'), 'm': ('magenta (#FF00FF)', 'magenta, pi
 # ---------------------------------------------------------------------------------------------------------------------------
 B = []
 
-B.append(dict(id='01', th='ทุ่งหญ้า', en='Sunny Meadows', lv='1–10', px='gl', land='sunny meadow',
+B.append(dict(id='01', th='ทุ่งหญ้า', en='Sunny Meadows', lv='1–10', px='gl', land='sunny meadow', edge='plain short meadow grass', v2=1,
   maps='1A ทุ่งหญ้าเริ่มต้น · 1B ทุ่งดอกไม้ · 1C ริมแม่น้ำ · 1D ฟาร์มร้าง · 1E เนินเขาเขียว · ดัน 1F ถ้ำใต้ดิน · บอส 1X วิหารศิลา',
   scene=['Sunny Meadows, the green land where every adventure starts, on a bright spring afternoon',
-    'COLOURS: lush fresh greens with sunlit yellow-green tops and cool teal-green shadows, warm light-brown earth paths, clear sky-blue water, '
-    'small wildflowers in white, buttercup yellow, sky blue and a little orange, warm grey-brown stone, honey-coloured wood.',
-    'Upper left: a gentle grassy hill with a few mossy rocks and an abandoned farm on it — an old wooden windmill with torn cloth sails, a '
-    'small stone-and-timber farmhouse with a sagging thatched roof, a broken rail fence, a stone well.',
-    'Along the top edge: a low cliff of layered warm grey-brown rock with grass and flowers on its top, and leafy trees, closing the map.',
-    'Middle: a wide open meadow of soft grass with patches of short clover and wildflowers — keep it clear and roomy, players fight here. '
-    'A worn dirt path runs diagonally from the bottom-left corner to the top-right corner, with a branch toward the farm.',
-    'Right: a gentle clear river coming in from the top edge and leaving at the right edge, smooth stones and reeds on its banks, a small '
-    'wooden footbridge where the path crosses it, a few lily pads.',
-    'Middle left, beside the path: an overgrown old field with low furrows, a scarecrow, a stack of round hay bales, an old cart.',
-    'Around the edges: big leafy oaks alone and in clumps, a white-blossom fruit tree, round bushes, mossy boulders, a carved standing stone '
-    'with a spiral totem mark (no letters), a wooden signpost with blank boards.',
-    'Lower right corner: the meadow ends at a grassy cliff edge dropping to a lower meadow. Lower left: the path comes in between trees.'],
+    'COLOURS: lush fresh greens with sunlit yellow-green tops and cool teal-green shadows, warm brown earth banks and paths, clear sky-blue water, '
+    'small wildflowers in white, buttercup yellow, sky blue and a little orange, warm grey stone, honey-coloured wood.',
+    'Upper left: the abandoned farm stands on a raised grassy terrace — the terrace\'s front edge is a low sloped bank of brown earth with '
+    'roots and stones, and a worn earth ramp leads up it. On the terrace: an old wooden windmill on a little mound, a stone-and-timber '
+    'farmhouse with a sagging thatched roof and a small walled yard, a stone well, a scarecrow.',
+    'Along the top edge: rolling green hills rising in soft grassy steps with earthy edges and trees on top, closing the map (no bare rock wall).',
+    'Middle: a wide open meadow of soft grass with patches of wildflowers — keep it clear and roomy, players fight here. A worn dirt path runs '
+    'diagonally from the bottom-left corner to the top-right corner, with a branch up the ramp to the farm.',
+    'Right: a gentle river running from the top edge to the right edge, set LOWER than the meadow in its own bed between sloped banks of '
+    'brown earth and pebbles with reeds, the water sitting down in the bed. Where the path crosses it, a sturdy wooden bridge: both ends rest '
+    'firmly on stone footings dug into the banks, its posts stand in the water with small ripples around them, and the bridge throws its '
+    'shadow onto the water below.',
+    'Middle left, beside the path: a farm field of green crop rows edged by a low dry-stone wall with a gap for the path, round hay bales '
+    'beside it.',
+    'Around the edges: big leafy oaks alone and in clumps, an apple tree, a white-blossom tree, hedgerows, a ring of five old standing '
+    'stones carved with spiral totem marks (no letters), beehives, a wooden signpost with blank boards.',
+    'Lower right corner: the meadow steps down a low grassy terrace to a small pond sunk between soft banks, with lily pads and reeds.'],
   tex=[('T1', 'glGrass', 'หญ้าเขียว (พื้นหลัก)', 'LUSH GRASS',
         'short soft lush grass spread evenly over the whole square — sunlit yellow-green blade tips over deeper cool green, a few tiny clover '
         'leaves and a very few tiny white and yellow flowers. The tufts are the same size everywhere and nothing is big or eye-catching (it '
@@ -68,52 +72,63 @@ B.append(dict(id='01', th='ทุ่งหญ้า', en='Sunny Meadows', lv='1�
   kit=[('K3', 'ต้นไม้ 6 ต้น', 'm', 'trees', ': we look a little down onto the leafy crowns', 'tree', 'the leaves are green, the blossom white', [
         ('glOakL', 'a big leafy oak with a broad round crown of bright green leaves in soft clumps, a thick trunk with a few roots'),
         ('glTreeM', 'a medium leafy tree with a smaller round crown'),
-        ('glTreeS', 'a slim young leafy tree about twice a person\'s height'),
+        ('glApple', 'an apple tree with a round crown and small red apples'),
         ('glTreeClump', 'a clump of three leafy trees growing together, one tall and two smaller'),
         ('glBlossom', 'a fruit tree covered in a cloud of white blossom with a few green leaves'),
         ('glPoplar', 'a tall slim poplar tree with an upright narrow crown')]),
-       ('K4', 'หิน ป้าย ของไร่ 6 ชิ้น', 'm', 'objects', '', 'grass', 'the moss is green', [
-        ('glBoulder', 'a big grey-brown boulder with soft green moss on its top, about as tall as a person'),
-        ('glRocks', 'a cluster of three smaller mossy rocks'),
-        ('glStone', 'a tall standing stone of warm grey rock with a carved spiral totem mark (no letters) and a little moss'),
-        ('glSign', 'a wooden signpost with two blank arrow-shaped boards (nothing written on them)'),
-        ('glHay', 'a stack of three round golden hay bales'),
-        ('glCart', 'an old wooden farm cart with one broken wheel, tilted, a little hay in it')]),
-       ('K5', 'ฟาร์มร้าง 6 ชิ้น', 'm', 'objects', ': buildings show two walls and the roof', 'grass', 'the wood is honey brown, the thatch straw gold', [
-        ('glWindmill', 'an old wooden windmill seen from its front corner — a stone base, a wooden tower, four torn cloth sails, a small door on '
-         'its left wall'),
+       ('K4', 'สถานที่เด่นของทุ่ง 6 ชิ้น', 'm', 'landmarks', ': buildings show two walls and the roof, each landmark sits in the land with '
+        'the earth and grass of its own little patch of ground around its foot', 'grass', 'the wood is honey brown, the thatch straw gold', [
+        ('glMill', 'an old wooden windmill with torn cloth sails standing on its own low grassy mound, a short worn path running up the mound '
+         'to its door on the left wall'),
         ('glFarmhouse', 'a small abandoned farmhouse seen from its front corner — stone and timber walls, a wooden door on the left wall, a '
-         'shuttered window on the right wall, a sagging straw-thatch roof with a hole'),
-        ('glFenceA', 'a wooden rail fence of four posts and two rails, running from lower left to upper right, a few weeds at its posts'),
-        ('glFenceB', 'the same fence running from upper left to lower right'),
-        ('glWell', 'an old round stone well with a small wooden roof and a bucket on a rope'),
-        ('glScarecrow', 'a scarecrow on a post in a ragged straw hat and a patched shirt')]),
-       ('K6', 'ผา เนิน น้ำตก ปากถ้ำ สะพาน 6 ชิ้น', 'm', 'pieces of land', ': we see the grassy top of each piece and its two front faces', 'grass',
-        'the grass on top is green, the water sky blue', [
-        ('glCliffW', 'a wide section of low cliff wall — five columns of layered warm grey-brown rock standing side by side, about three times '
-         'a person\'s height, a thick carpet of grass with a few flowers along their flat tops, small plants in the cracks'),
-        ('glCliffN', 'a narrow section of the same cliff wall, two columns'),
-        ('glHill', 'a gentle grassy hillock with two mossy rocks on it, much wider than tall'),
-        ('glFall', 'a small waterfall pouring down a mossy rock step into a little round pool of clear sky-blue water at its foot'),
-        ('glCave', 'a cave entrance — a mound of mossy rock with a dark arched opening in its lower-left face, wide enough for two people side '
-         'by side, grass and a few hanging vines over the opening'),
-        ('glBridge', 'a wooden footbridge with rails running from lower left to upper right, made to lie over a narrow river (its two ends rest '
-         'on the ground)')]),
+         'shuttered window on the right wall, a sagging straw-thatch roof with a hole, a low stone wall round a tiny front yard with a bench'),
+        ('glHayBarn', 'an open hay barn — a thatched roof on four thick wooden posts, round hay bales stacked under it'),
+        ('glStones', 'a ring of five weathered standing stones carved with spiral totem marks (no letters) on a flat grassy circle, one stone '
+         'leaning'),
+        ('glShrine', 'a small roadside shrine — a little stone house-shaped niche with a carved owl totem inside, flowers and a clay offering '
+         'bowl at its foot'),
+        ('glHives', 'three round straw beehives on a low wooden stand among flowers')]),
+       ('K5', 'พื้นที่เป็นผืน (แม่น้ำ+สะพาน บ่อ ไร่) 6 ชิ้น', 'm', 'pieces of ground', ': we look down onto each one like a patch cut out of '
+        'the map — it lies FLAT on the ground and is part of the land itself; water always sits lower than the grass, in its own bed between '
+        'sloped banks of brown earth and pebbles', 'chunk', 'the grass is green, the water sky blue', [
+        ('glCrossA', 'a river crossing: a short straight stretch of river running from the lower left to the upper right, sunk between sloped '
+         'earth-and-pebble banks with reeds, and a sturdy wooden bridge crossing it from the upper left to the lower right — both bridge ends '
+         'rest firmly on stone footings dug into the banks and continue as a short dirt path onto the grass, two thick posts stand in the '
+         'water with small ripples, the bridge\'s shadow lies on the water. The river\'s two open ends fade out softly'),
+        ('glCrossB', 'the same river crossing turned the other way: the river runs from the upper left to the lower right and the bridge '
+         'crosses it from the lower left to the upper right'),
+        ('glPond', 'a small round pond sunk into the meadow between soft sloped banks of earth and grass, reeds on one side, a few lily pads '
+         'with a white flower, two flat stones at the edge'),
+        ('glField', 'a farm field: rows of green crops in brown soil running diagonally from the lower left to the upper right, edged on two '
+         'sides by a low dry-stone wall with a gap'),
+        ('glGarden', 'a vegetable patch of cabbages and orange pumpkins in dark soil with a small wooden fence corner'),
+        ('glSpring', 'a little spring bubbling out between mossy rocks into a short stream in a shallow bed, the stream\'s far end fading out '
+         'softly')]),
+       ('K6', 'ความสูงของแผ่นดิน (ขั้นเนิน ทางลาด) 6 ชิ้น', 'm', 'pieces of land', ': the land has gentle height like a real place — we see '
+        'the grassy top of each piece and its sloped front faces', 'grass', 'the grass on top is green', [
+        ('glTerraceA', 'a long low raised terrace of meadow running from the lower left to the upper right: grass on top, its front face a '
+         'sloped bank of brown earth with roots and small stones about waist high, both ends sloping gently down into the ground'),
+        ('glTerraceB', 'the same terrace running from the upper left to the lower right'),
+        ('glTerraceC', 'the front corner of the terrace, where its two sloped front faces meet'),
+        ('glRamp', 'a worn earth ramp going up the front of the terrace bank, with a few stones set in it as steps'),
+        ('glHillCave', 'a grassy hillside with a cave mouth set into its front — earth, roots and mossy stones around the dark arched opening, '
+         'wide enough for two people side by side, a thin trickle of water coming out'),
+        ('glOutcrop', 'a rocky outcrop breaking through the turf — flat grey rock slabs rising out of the ground with grass and flowers in '
+         'their cracks, much wider than tall')]),
        ('K7', 'พุ่มไม้ ดอกไม้ 6 ชิ้น', 'm', 'small plants', ': we look a little down onto them', 'grass', 'the flowers are white, yellow, sky blue or orange', [
         ('glBush', 'a round low leafy green bush'),
         ('glBushFlower', 'a round bush with small yellow flowers'),
-        ('glTallGrass', 'a tuft of tall grass with a few seed heads'),
-        ('glDaisy', 'a small cluster of white daisies with green leaves'),
-        ('glWildflower', 'a small cluster of buttercup-yellow and sky-blue wildflowers'),
+        ('glHedge', 'a short hedgerow of three round bushes in a row running from the lower left to the upper right'),
+        ('glWheat', 'a tuft of wild wheat with golden heads'),
+        ('glWildflower', 'a small cluster of white daisies, buttercup-yellow and sky-blue wildflowers'),
         ('glReeds', 'a clump of cattail reeds for a river bank')]),
-       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'm', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
-        'above at an angle', 'grass', 'the moss and lily pads are green', [
-        ('glLog', 'a fallen mossy log lying on the ground, running from lower left to upper right, with a small shelf fungus'),
-        ('glStump', 'an old tree stump with a few small brown mushrooms and roots'),
-        ('glShroom', 'a cluster of red-capped mushrooms with white spots'),
-        ('glSteps', 'three flat grey stepping stones lying flat in a short row, grass at their edges'),
-        ('glLily', 'a few round lily pads with one white water lily, lying flat (for the river or a pond)'),
-        ('glPebbles', 'a small pile of smooth river pebbles with a broken clay pot'),])],
+       ('K8', 'ของในไร่ 6 ชิ้น', 'm', 'farm objects', '', 'grass', 'the wood is honey brown, the hay gold', [
+        ('glScarecrow', 'a scarecrow on a post in a ragged straw hat and a patched shirt'),
+        ('glWell', 'an old round stone well with a small wooden roof and a bucket on a rope'),
+        ('glSign', 'a wooden signpost with two blank arrow-shaped boards (nothing written on them)'),
+        ('glHay', 'a stack of three round golden hay bales'),
+        ('glFenceA', 'a wooden rail fence of four posts and two rails, running from the lower left to the upper right, a few weeds at its posts'),
+        ('glFenceB', 'the same fence running from the upper left to the lower right')])],
   dun=dict(name='the Underground Cave under the meadow (dungeon 1F) and the Stone Temple boss room (1X)', bg='m',
     ban='the moss is green, the crystals sky blue',
     tex=('CAVE FLOOR', 'damp grey-brown rock floor of flat cracked slabs with gravel between them, a few small shallow puddles and a few tiny '
@@ -921,7 +936,7 @@ def scene_box(b):
             'main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous '
             'painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits '
             'firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, '
-            'no blur, no depth of field. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, '
+            'no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, '
             'pines or Viking buildings.\n\n'
             'CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, '
             'grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 '
@@ -944,6 +959,10 @@ def sheet_box(b, kind, view, ft, bg, ban, items, intro=None):
     lst = '; '.join('(%d) %s' % (i + 1, d) for i, (_, d) in enumerate(items))
     if ft == 'tree':
         base = ('each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow')
+    elif ft == 'chunk':
+        base = ('each piece is a patch of the land itself lying flat: its outer edge is %s that thins out into a soft, irregular, natural '
+                'edge (no straight cut, no frame, no rim, no raised border), the grass the same colour as the grass texture earlier in this '
+                'chat; nothing stands outside the patch, no cast shadow outside it' % b.get('edge', 'plain ground'))
     else:
         base = 'the bottom of each piece is where it sits on the ground%s; no ground patch around it, no cast shadow' % foot(ft)
     src = intro or ('rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my '
@@ -951,6 +970,7 @@ def sheet_box(b, kind, view, ft, bg, ban, items, intro=None):
     return ('Draw SIX separate %s for the same %s map, %s: %s\n\n'
             'Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective)%s.\n\n'
             'The six %s: %s.\n\n'
+            'Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.\n\n'
             'SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; %s. '
             'Background: solid flat pure %s, no gradient — never use %s on the pieces (%s). No text, letters or logo.') % (
         kind, b['land'], src, STYLE, view, kind, lst, base, bgs, never, ban)
@@ -994,6 +1014,8 @@ def md_biome(b, only=None):
         L.append('ชุดหิมะ iso มีแล้ว 42 ชิ้น + ลายพื้น 6 แบบ (ISO_MAP_TH.md §9–10) → ขอเพิ่มแค่หมู่บ้านร้าง (4D) + ดันถ้ำน้ำแข็ง (4F) + ห้องบัลลังก์ (4X). '
                  'แชตใหม่: แนบ `iso_style_ref.jpg` + `iso_kit_ref.jpg` (ไม่ต้องมีภาพลองลุค — ภาพแมพหิมะคือแบบอยู่แล้ว)')
     else:
+        if not b.get('v2'):
+            L.append('⚠️ ร่างแรก — จะปรับแบบฉบับ 2 (ผืนพื้น · ความสูง · ชิ้นเฉพาะไบโอม) ก่อนส่ง')
         L.append('แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · '
                  'ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)')
     L.append('')
@@ -1022,6 +1044,12 @@ HEAD = """# ชุดภาพแมพ iso 2.5D ของโลกใหม่ 
 - ต่อไบโอม: 1 ภาพลองลุค + 5 ลายพื้น + 6 แผ่นของตั้ง (36 ชิ้น) + ดันเจี้ยน (1 ลายพื้น + 12 ชิ้น รวมชิ้นกลางห้องบอส)
 - เมือง T1–T5 ยังไม่ทำ (เจ้าของจะออกแบบธีมเมืองใหม่เอง) · ไบโอม 04 หิมะใช้ชุดเดิม + ขอเพิ่มหมู่บ้านร้าง/ถ้ำน้ำแข็ง
 
+## ฉบับ 2 (เจ้าของ 17:56 'สะพานพอเอามาวางแล้วน่าจะลอยๆ อยากให้เป็นแบบของจริงแบบแรคนารอค · ของบางชิ้นเหมือนแมพหิมะแค่เปลี่ยนธีม')
+- ของที่เป็น "ส่วนหนึ่งของแผ่นดิน" เจนเป็น **ผืนพื้น** ทั้งชิ้น ไม่ใช่ของตั้ง: ทางข้ามแม่น้ำ = แม่น้ำจมต่ำกว่าหญ้า มีตลิ่งดินลาด + สะพานที่ปลายทั้งสองวางบนฐานหินฝังตลิ่ง เสาปักน้ำ เงาสะพานตกบนน้ำ (2 ทิศ) · บ่อ · ไร่ · แปลงผัก · ตาน้ำ → ขอบนอกเป็นหญ้าที่บางลงจนหมด เกมวางบนชั้นพื้นแล้วทำขอบให้นุ่มกลืนกับลายหญ้า
+- แผ่นดินมี **ความสูง** แบบ RO: ขั้นเนินยาว 2 ทิศ + มุม + ทางลาด (แทนผาหินแบบแมพหิมะ), ปากถ้ำฝังอยู่ในเนิน, หินโผล่จากพื้นหญ้า
+- **ชิ้นเฉพาะไบโอม** แทนชุดเดียวกับหิมะ (ท่อนไม้ ตอ หินเหยียบ ฯลฯ ตัดออก): ไบโอม 01 ได้กังหันบนเนิน บ้านไร่มีลาน โรงฟาง วงหินตั้ง ศาลข้างทาง รังผึ้ง
+- ไบโอม 01 ปรับแล้ว (ใช้ S + K3–K8 ฉบับนี้ · T1–T5 + D0–D2 เหมือนเดิม) · **ไบโอม 02–10 ยังเป็นร่างแรก — ปรับแบบเดียวกันก่อนส่งทุกครั้ง**
+
 ## ลำดับแนะนำ
 01 ทุ่งหญ้า (จุดเริ่ม ผู้เล่นเห็นก่อน) → 02 ป่าใหญ่ → 03 ป่าโบราณ → 05 ทะเลทราย → 06 บึง → 07 หุบเขาหิน → 08 ภูเขาไฟ → 09 ดินแดนที่ถูกลืม → 10 ชายแดน → 04 ส่วนเพิ่ม
 ระหว่างรอ ผมสร้างแมพไบโอม 04 (หิมะ) จากชุดเดิมได้เลย
@@ -1039,6 +1067,7 @@ HEAD = """# ชุดภาพแมพ iso 2.5D ของโลกใหม่ 
 ## ตอนรูปมา (ผมทำ)
 - ตัดด้วย `tools/iso_art.py` (เพิ่มตาราง SHEETS / P ต่อไบโอม · ชื่อชิ้นตามที่เขียนไว้ใต้ชื่อกล่อง) → `maps/iso/<ชื่อ>.webp` + `maps/iso-cat.js`
 - ลายพื้น: `seamless_tex.py` + บีบแนวตั้ง ×0.62
+- ผืนพื้น (K5): วางบนชั้นพื้น ขอบ alpha นุ่ม ~30 px · แม่น้ำ = ลายน้ำ T4 ตัดตามเส้นแม่น้ำ + ตลิ่ง/เงาด้วยโค้ด, ช่วงตรงที่ทางเดินข้ามวางผืนทางข้าม (ทิศตามแม่น้ำ) ให้น้ำปลายผืนกลืนกับน้ำโค้ด · ขั้นเนิน (K6): หน้าลาดเป็นเส้นชน เดินขึ้นได้ตรงทางลาด
 - สร้างแมพของแต่ละช่องในผังทีละไบโอม (กติกาวางของแบบ isoField: ป่าเป็นผืน ขอบนุ่ม, ของเล็กอยู่ที่ของมันควรอยู่, เงาติดพื้น) แล้วเปลี่ยนช่องในโลก (`tools/world/build_v1.py` MAP) จากแมพเก่าเป็นแมพใหม่ · ภาพจากในเกมส่งให้ดูก่อนทุกไบโอม
 
 """

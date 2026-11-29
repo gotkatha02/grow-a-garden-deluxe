@@ -11,6 +11,12 @@
 - ต่อไบโอม: 1 ภาพลองลุค + 5 ลายพื้น + 6 แผ่นของตั้ง (36 ชิ้น) + ดันเจี้ยน (1 ลายพื้น + 12 ชิ้น รวมชิ้นกลางห้องบอส)
 - เมือง T1–T5 ยังไม่ทำ (เจ้าของจะออกแบบธีมเมืองใหม่เอง) · ไบโอม 04 หิมะใช้ชุดเดิม + ขอเพิ่มหมู่บ้านร้าง/ถ้ำน้ำแข็ง
 
+## ฉบับ 2 (เจ้าของ 17:56 'สะพานพอเอามาวางแล้วน่าจะลอยๆ อยากให้เป็นแบบของจริงแบบแรคนารอค · ของบางชิ้นเหมือนแมพหิมะแค่เปลี่ยนธีม')
+- ของที่เป็น "ส่วนหนึ่งของแผ่นดิน" เจนเป็น **ผืนพื้น** ทั้งชิ้น ไม่ใช่ของตั้ง: ทางข้ามแม่น้ำ = แม่น้ำจมต่ำกว่าหญ้า มีตลิ่งดินลาด + สะพานที่ปลายทั้งสองวางบนฐานหินฝังตลิ่ง เสาปักน้ำ เงาสะพานตกบนน้ำ (2 ทิศ) · บ่อ · ไร่ · แปลงผัก · ตาน้ำ → ขอบนอกเป็นหญ้าที่บางลงจนหมด เกมวางบนชั้นพื้นแล้วทำขอบให้นุ่มกลืนกับลายหญ้า
+- แผ่นดินมี **ความสูง** แบบ RO: ขั้นเนินยาว 2 ทิศ + มุม + ทางลาด (แทนผาหินแบบแมพหิมะ), ปากถ้ำฝังอยู่ในเนิน, หินโผล่จากพื้นหญ้า
+- **ชิ้นเฉพาะไบโอม** แทนชุดเดียวกับหิมะ (ท่อนไม้ ตอ หินเหยียบ ฯลฯ ตัดออก): ไบโอม 01 ได้กังหันบนเนิน บ้านไร่มีลาน โรงฟาง วงหินตั้ง ศาลข้างทาง รังผึ้ง
+- ไบโอม 01 ปรับแล้ว (ใช้ S + K3–K8 ฉบับนี้ · T1–T5 + D0–D2 เหมือนเดิม) · **ไบโอม 02–10 ยังเป็นร่างแรก — ปรับแบบเดียวกันก่อนส่งทุกครั้ง**
+
 ## ลำดับแนะนำ
 01 ทุ่งหญ้า (จุดเริ่ม ผู้เล่นเห็นก่อน) → 02 ป่าใหญ่ → 03 ป่าโบราณ → 05 ทะเลทราย → 06 บึง → 07 หุบเขาหิน → 08 ภูเขาไฟ → 09 ดินแดนที่ถูกลืม → 10 ชายแดน → 04 ส่วนเพิ่ม
 ระหว่างรอ ผมสร้างแมพไบโอม 04 (หิมะ) จากชุดเดิมได้เลย
@@ -28,6 +34,7 @@
 ## ตอนรูปมา (ผมทำ)
 - ตัดด้วย `tools/iso_art.py` (เพิ่มตาราง SHEETS / P ต่อไบโอม · ชื่อชิ้นตามที่เขียนไว้ใต้ชื่อกล่อง) → `maps/iso/<ชื่อ>.webp` + `maps/iso-cat.js`
 - ลายพื้น: `seamless_tex.py` + บีบแนวตั้ง ×0.62
+- ผืนพื้น (K5): วางบนชั้นพื้น ขอบ alpha นุ่ม ~30 px · แม่น้ำ = ลายน้ำ T4 ตัดตามเส้นแม่น้ำ + ตลิ่ง/เงาด้วยโค้ด, ช่วงตรงที่ทางเดินข้ามวางผืนทางข้าม (ทิศตามแม่น้ำ) ให้น้ำปลายผืนกลืนกับน้ำโค้ด · ขั้นเนิน (K6): หน้าลาดเป็นเส้นชน เดินขึ้นได้ตรงทางลาด
 - สร้างแมพของแต่ละช่องในผังทีละไบโอม (กติกาวางของแบบ isoField: ป่าเป็นผืน ขอบนุ่ม, ของเล็กอยู่ที่ของมันควรอยู่, เงาติดพื้น) แล้วเปลี่ยนช่องในโลก (`tools/world/build_v1.py` MAP) จากแมพเก่าเป็นแมพใหม่ · ภาพจากในเกมส่งให้ดูก่อนทุกไบโอม
 
 ## ไบโอม 01 ทุ่งหญ้า · Sunny Meadows (Lv 1–10)
@@ -38,20 +45,20 @@
 ```
 Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no monsters, no animals, no UI, no text.
 
-LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
+LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
 
 CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a round thing on the ground is an ellipse 1.6 times wider than tall; no perspective (far things are not smaller), no fisheye. Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.
 
-COLOURS: lush fresh greens with sunlit yellow-green tops and cool teal-green shadows, warm light-brown earth paths, clear sky-blue water, small wildflowers in white, buttercup yellow, sky blue and a little orange, warm grey-brown stone, honey-coloured wood.
+COLOURS: lush fresh greens with sunlit yellow-green tops and cool teal-green shadows, warm brown earth banks and paths, clear sky-blue water, small wildflowers in white, buttercup yellow, sky blue and a little orange, warm grey stone, honey-coloured wood.
 
 SCENE — Sunny Meadows, the green land where every adventure starts, on a bright spring afternoon:
-• Upper left: a gentle grassy hill with a few mossy rocks and an abandoned farm on it — an old wooden windmill with torn cloth sails, a small stone-and-timber farmhouse with a sagging thatched roof, a broken rail fence, a stone well.
-• Along the top edge: a low cliff of layered warm grey-brown rock with grass and flowers on its top, and leafy trees, closing the map.
-• Middle: a wide open meadow of soft grass with patches of short clover and wildflowers — keep it clear and roomy, players fight here. A worn dirt path runs diagonally from the bottom-left corner to the top-right corner, with a branch toward the farm.
-• Right: a gentle clear river coming in from the top edge and leaving at the right edge, smooth stones and reeds on its banks, a small wooden footbridge where the path crosses it, a few lily pads.
-• Middle left, beside the path: an overgrown old field with low furrows, a scarecrow, a stack of round hay bales, an old cart.
-• Around the edges: big leafy oaks alone and in clumps, a white-blossom fruit tree, round bushes, mossy boulders, a carved standing stone with a spiral totem mark (no letters), a wooden signpost with blank boards.
-• Lower right corner: the meadow ends at a grassy cliff edge dropping to a lower meadow. Lower left: the path comes in between trees.
+• Upper left: the abandoned farm stands on a raised grassy terrace — the terrace's front edge is a low sloped bank of brown earth with roots and stones, and a worn earth ramp leads up it. On the terrace: an old wooden windmill on a little mound, a stone-and-timber farmhouse with a sagging thatched roof and a small walled yard, a stone well, a scarecrow.
+• Along the top edge: rolling green hills rising in soft grassy steps with earthy edges and trees on top, closing the map (no bare rock wall).
+• Middle: a wide open meadow of soft grass with patches of wildflowers — keep it clear and roomy, players fight here. A worn dirt path runs diagonally from the bottom-left corner to the top-right corner, with a branch up the ramp to the farm.
+• Right: a gentle river running from the top edge to the right edge, set LOWER than the meadow in its own bed between sloped banks of brown earth and pebbles with reeds, the water sitting down in the bed. Where the path crosses it, a sturdy wooden bridge: both ends rest firmly on stone footings dug into the banks, its posts stand in the water with small ripples around them, and the bridge throws its shadow onto the water below.
+• Middle left, beside the path: a farm field of green crop rows edged by a low dry-stone wall with a gap for the path, round hay bales beside it.
+• Around the edges: big leafy oaks alone and in clumps, an apple tree, a white-blossom tree, hedgerows, a ring of five old standing stones carved with spiral totem marks (no letters), beehives, a wooden signpost with blank boards.
+• Lower right corner: the meadow steps down a low grassy terrace to a small pond sunk between soft banks, with lily pads and reeds.
 
 FORMAT: 1536×1024 landscape; the scene fills the whole picture to every edge (no frame, no border, no vignette, no sky). Never any text, letters, numbers, logo or UI.
 ```
@@ -121,70 +128,82 @@ LOOK: a hand-painted stylized game texture exactly like that map picture — sof
 FORMAT: 1024×1024 square, the texture fills it edge to edge. No text, no letters, no logo, no frame.
 ```
 
-**01-K3 ต้นไม้ 6 ต้น (พื้นบานเย็น)** → `glOakL · glTreeM · glTreeS · glTreeClump · glBlossom · glPoplar`
+**01-K3 ต้นไม้ 6 ต้น (พื้นบานเย็น)** → `glOakL · glTreeM · glApple · glTreeClump · glBlossom · glPoplar`
 ```
 Draw SIX separate trees for the same sunny meadow map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we look a little down onto the leafy crowns.
 
-The six trees: (1) a big leafy oak with a broad round crown of bright green leaves in soft clumps, a thick trunk with a few roots; (2) a medium leafy tree with a smaller round crown; (3) a slim young leafy tree about twice a person's height; (4) a clump of three leafy trees growing together, one tall and two smaller; (5) a fruit tree covered in a cloud of white blossom with a few green leaves; (6) a tall slim poplar tree with an upright narrow crown.
+The six trees: (1) a big leafy oak with a broad round crown of bright green leaves in soft clumps, a thick trunk with a few roots; (2) a medium leafy tree with a smaller round crown; (3) an apple tree with a round crown and small red apples; (4) a clump of three leafy trees growing together, one tall and two smaller; (5) a fruit tree covered in a cloud of white blossom with a few green leaves; (6) a tall slim poplar tree with an upright narrow crown.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the leaves are green, the blossom white). No text, letters or logo.
 ```
 
-**01-K4 หิน ป้าย ของไร่ 6 ชิ้น (พื้นบานเย็น)** → `glBoulder · glRocks · glStone · glSign · glHay · glCart`
+**01-K4 สถานที่เด่นของทุ่ง 6 ชิ้น (พื้นบานเย็น)** → `glMill · glFarmhouse · glHayBarn · glStones · glShrine · glHives`
 ```
-Draw SIX separate objects for the same sunny meadow map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+Draw SIX separate landmarks for the same sunny meadow map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
 
-Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): buildings show two walls and the roof, each landmark sits in the land with the earth and grass of its own little patch of ground around its foot.
 
-The six objects: (1) a big grey-brown boulder with soft green moss on its top, about as tall as a person; (2) a cluster of three smaller mossy rocks; (3) a tall standing stone of warm grey rock with a carved spiral totem mark (no letters) and a little moss; (4) a wooden signpost with two blank arrow-shaped boards (nothing written on them); (5) a stack of three round golden hay bales; (6) an old wooden farm cart with one broken wheel, tilted, a little hay in it.
+The six landmarks: (1) an old wooden windmill with torn cloth sails standing on its own low grassy mound, a short worn path running up the mound to its door on the left wall; (2) a small abandoned farmhouse seen from its front corner — stone and timber walls, a wooden door on the left wall, a shuttered window on the right wall, a sagging straw-thatch roof with a hole, a low stone wall round a tiny front yard with a bench; (3) an open hay barn — a thatched roof on four thick wooden posts, round hay bales stacked under it; (4) a ring of five weathered standing stones carved with spiral totem marks (no letters) on a flat grassy circle, one stone leaning; (5) a small roadside shrine — a little stone house-shaped niche with a carved owl totem inside, flowers and a clay offering bowl at its foot; (6) three round straw beehives on a low wooden stand among flowers.
 
-SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a few blades of grass growing against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green). No text, letters or logo.
-```
-
-**01-K5 ฟาร์มร้าง 6 ชิ้น (พื้นบานเย็น)** → `glWindmill · glFarmhouse · glFenceA · glFenceB · glWell · glScarecrow`
-```
-Draw SIX separate objects for the same sunny meadow map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
-
-Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): buildings show two walls and the roof.
-
-The six objects: (1) an old wooden windmill seen from its front corner — a stone base, a wooden tower, four torn cloth sails, a small door on its left wall; (2) a small abandoned farmhouse seen from its front corner — stone and timber walls, a wooden door on the left wall, a shuttered window on the right wall, a sagging straw-thatch roof with a hole; (3) a wooden rail fence of four posts and two rails, running from lower left to upper right, a few weeds at its posts; (4) the same fence running from upper left to lower right; (5) an old round stone well with a small wooden roof and a bucket on a rope; (6) a scarecrow on a post in a ragged straw hat and a patched shirt.
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a few blades of grass growing against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the wood is honey brown, the thatch straw gold). No text, letters or logo.
 ```
 
-**01-K6 ผา เนิน น้ำตก ปากถ้ำ สะพาน 6 ชิ้น (พื้นบานเย็น)** → `glCliffW · glCliffN · glHill · glFall · glCave · glBridge`
+**01-K5 พื้นที่เป็นผืน (แม่น้ำ+สะพาน บ่อ ไร่) 6 ชิ้น (พื้นบานเย็น)** → `glCrossA · glCrossB · glPond · glField · glGarden · glSpring`
+```
+Draw SIX separate pieces of ground for the same sunny meadow map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we look down onto each one like a patch cut out of the map — it lies FLAT on the ground and is part of the land itself; water always sits lower than the grass, in its own bed between sloped banks of brown earth and pebbles.
+
+The six pieces of ground: (1) a river crossing: a short straight stretch of river running from the lower left to the upper right, sunk between sloped earth-and-pebble banks with reeds, and a sturdy wooden bridge crossing it from the upper left to the lower right — both bridge ends rest firmly on stone footings dug into the banks and continue as a short dirt path onto the grass, two thick posts stand in the water with small ripples, the bridge's shadow lies on the water. The river's two open ends fade out softly; (2) the same river crossing turned the other way: the river runs from the upper left to the lower right and the bridge crosses it from the lower left to the upper right; (3) a small round pond sunk into the meadow between soft sloped banks of earth and grass, reeds on one side, a few lily pads with a white flower, two flat stones at the edge; (4) a farm field: rows of green crops in brown soil running diagonally from the lower left to the upper right, edged on two sides by a low dry-stone wall with a gap; (5) a vegetable patch of cabbages and orange pumpkins in dark soil with a small wooden fence corner; (6) a little spring bubbling out between mossy rocks into a short stream in a shallow bed, the stream's far end fading out softly.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each piece is a patch of the land itself lying flat: its outer edge is plain short meadow grass that thins out into a soft, irregular, natural edge (no straight cut, no frame, no rim, no raised border), the grass the same colour as the grass texture earlier in this chat; nothing stands outside the patch, no cast shadow outside it. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the grass is green, the water sky blue). No text, letters or logo.
+```
+
+**01-K6 ความสูงของแผ่นดิน (ขั้นเนิน ทางลาด) 6 ชิ้น (พื้นบานเย็น)** → `glTerraceA · glTerraceB · glTerraceC · glRamp · glHillCave · glOutcrop`
 ```
 Draw SIX separate pieces of land for the same sunny meadow map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
 
-Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the grassy top of each piece and its two front faces.
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): the land has gentle height like a real place — we see the grassy top of each piece and its sloped front faces.
 
-The six pieces of land: (1) a wide section of low cliff wall — five columns of layered warm grey-brown rock standing side by side, about three times a person's height, a thick carpet of grass with a few flowers along their flat tops, small plants in the cracks; (2) a narrow section of the same cliff wall, two columns; (3) a gentle grassy hillock with two mossy rocks on it, much wider than tall; (4) a small waterfall pouring down a mossy rock step into a little round pool of clear sky-blue water at its foot; (5) a cave entrance — a mound of mossy rock with a dark arched opening in its lower-left face, wide enough for two people side by side, grass and a few hanging vines over the opening; (6) a wooden footbridge with rails running from lower left to upper right, made to lie over a narrow river (its two ends rest on the ground).
+The six pieces of land: (1) a long low raised terrace of meadow running from the lower left to the upper right: grass on top, its front face a sloped bank of brown earth with roots and small stones about waist high, both ends sloping gently down into the ground; (2) the same terrace running from the upper left to the lower right; (3) the front corner of the terrace, where its two sloped front faces meet; (4) a worn earth ramp going up the front of the terrace bank, with a few stones set in it as steps; (5) a grassy hillside with a cave mouth set into its front — earth, roots and mossy stones around the dark arched opening, wide enough for two people side by side, a thin trickle of water coming out; (6) a rocky outcrop breaking through the turf — flat grey rock slabs rising out of the ground with grass and flowers in their cracks, much wider than tall.
 
-SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a few blades of grass growing against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the grass on top is green, the water sky blue). No text, letters or logo.
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a few blades of grass growing against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the grass on top is green). No text, letters or logo.
 ```
 
-**01-K7 พุ่มไม้ ดอกไม้ 6 ชิ้น (พื้นบานเย็น)** → `glBush · glBushFlower · glTallGrass · glDaisy · glWildflower · glReeds`
+**01-K7 พุ่มไม้ ดอกไม้ 6 ชิ้น (พื้นบานเย็น)** → `glBush · glBushFlower · glHedge · glWheat · glWildflower · glReeds`
 ```
 Draw SIX separate small plants for the same sunny meadow map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we look a little down onto them.
 
-The six small plants: (1) a round low leafy green bush; (2) a round bush with small yellow flowers; (3) a tuft of tall grass with a few seed heads; (4) a small cluster of white daisies with green leaves; (5) a small cluster of buttercup-yellow and sky-blue wildflowers; (6) a clump of cattail reeds for a river bank.
+The six small plants: (1) a round low leafy green bush; (2) a round bush with small yellow flowers; (3) a short hedgerow of three round bushes in a row running from the lower left to the upper right; (4) a tuft of wild wheat with golden heads; (5) a small cluster of white daisies, buttercup-yellow and sky-blue wildflowers; (6) a clump of cattail reeds for a river bank.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a few blades of grass growing against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the flowers are white, yellow, sky blue or orange). No text, letters or logo.
 ```
 
-**01-K8 ของเล็กบนพื้น 6 ชิ้น (พื้นบานเย็น)** → `glLog · glStump · glShroom · glSteps · glLily · glPebbles`
+**01-K8 ของในไร่ 6 ชิ้น (พื้นบานเย็น)** → `glScarecrow · glWell · glSign · glHay · glFenceA · glFenceB`
 ```
-Draw SIX separate small objects for the same sunny meadow map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+Draw SIX separate farm objects for the same sunny meadow map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
 
-Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective). Things that lie flat on the ground look squashed, like a flat stone seen from above at an angle.
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
 
-The six small objects: (1) a fallen mossy log lying on the ground, running from lower left to upper right, with a small shelf fungus; (2) an old tree stump with a few small brown mushrooms and roots; (3) a cluster of red-capped mushrooms with white spots; (4) three flat grey stepping stones lying flat in a short row, grass at their edges; (5) a few round lily pads with one white water lily, lying flat (for the river or a pond); (6) a small pile of smooth river pebbles with a broken clay pot.
+The six farm objects: (1) a scarecrow on a post in a ragged straw hat and a patched shirt; (2) an old round stone well with a small wooden roof and a bucket on a rope; (3) a wooden signpost with two blank arrow-shaped boards (nothing written on them); (4) a stack of three round golden hay bales; (5) a wooden rail fence of four posts and two rails, running from the lower left to the upper right, a few weeds at its posts; (6) the same fence running from the upper left to the lower right.
 
-SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a few blades of grass growing against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss and lily pads are green). No text, letters or logo.
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a few blades of grass growing against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the wood is honey brown, the hay gold). No text, letters or logo.
 ```
 
 **01-D0 พื้นดันเจี้ยน** → `glDFloor`
@@ -208,6 +227,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six wall pieces: (1) a wide section of cave wall — rough grey-brown rock columns with a little moss, about four times a person's height, showing its top and two front faces, with roots hanging over its top; (2) a narrow section of the same cave wall; (3) a free-standing rock pillar from floor to ceiling height, as tall as the walls; (4) a LOW edge of broken rocks and rubble only knee-high, wide, for the front edge of a cave room (it must never hide a person standing behind it); (5) rough stone stairs going down into a dark arched opening in a rock wall; (6) a wide section of an ancient temple wall of big carved grey stone blocks with a carved totem frieze (no letters), moss in the joints, about four times a person's height.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the crystals sky blue). No text, letters or logo.
 ```
 
@@ -219,18 +240,21 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six dungeon objects: (1) a cluster of stalagmites rising from the floor; (2) a cluster of glowing sky-blue crystals growing from the floor; (3) a small underground pool lying flat — dark blue water ringed by flat stones; (4) a cluster of big glowing pale-blue mushrooms; (5) THE BOSS ROOM CENTREPIECE: an ancient stone altar on a round stepped stone dais, with a tall carved totem pillar behind it and two stone braziers with calm flames; (6) a broken stone statue of a guardian bear, one arm fallen beside it.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the crystals sky blue). No text, letters or logo.
 ```
 
 ## ไบโอม 02 ป่าใหญ่ · Greatwood Forest (Lv 11–20)
 ช่องในผัง: 2A ชายป่า · 2B ป่าโอ๊ก · 2C ป่าเห็ด · 2D น้ำตกกลางป่า · 2E ป่าลึก · ดัน 2F ถ้ำสัตว์อสูร · บอส 2X รังราชาแห่งป่า
+⚠️ ร่างแรก — จะปรับแบบฉบับ 2 (ผืนพื้น · ความสูง · ชิ้นเฉพาะไบโอม) ก่อนส่ง
 แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)
 
 **02-S ภาพลองลุค (ส่งกล่องนี้ก่อน)**
 ```
 Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no monsters, no animals, no UI, no text.
 
-LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
+LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
 
 CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a round thing on the ground is an ellipse 1.6 times wider than tall; no perspective (far things are not smaller), no fisheye. Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.
 
@@ -321,6 +345,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six trees: (1) a huge old oak with a wide heavy crown of deep green leaves, a thick gnarled trunk and big roots; (2) a tall forest oak; (3) a medium leafy tree; (4) a clump of three forest trees growing together; (5) an old hollow tree with a dark hole in its trunk near the ground, a few leaves left; (6) a tall dark-green fir tree.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the leaves are green). No text, letters or logo.
 ```
 
@@ -331,6 +357,8 @@ Draw SIX separate giant mushrooms for the same great forest map, rendered exactl
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we look a little down onto the caps.
 
 The six giant mushrooms: (1) a giant red-capped mushroom with white spots, taller than a person; (2) a cluster of three giant brown mushrooms of different heights; (3) a giant pale cream mushroom with a wide flat cap a person could stand under; (4) a ring of small orange mushrooms on the ground, lying low; (5) a short mossy log with big orange shelf fungus growing on it; (6) a cluster of small glowing sky-blue mushrooms.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the caps are red, orange, cream, brown or glowing sky blue). No text, letters or logo.
 ```
@@ -343,6 +371,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six objects: (1) a small woodcutter's log hut seen from its front corner — a wooden door on the left wall, a small shuttered window on the right wall, a mossy wooden-shingle roof, a stone chimney; (2) a neat pile of cut logs; (3) a chopping stump with an axe stuck in it and wood chips around it; (4) a rope-and-plank bridge running from lower left to upper right, made to lie over a stream (its two ends rest on the ground); (5) a carved wooden totem post with a bear face and an owl face (no letters); (6) a fallen giant tree trunk lying on the ground from lower left to upper right, mossy, big enough to walk around.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss on roofs is green). No text, letters or logo.
 ```
 
@@ -353,6 +383,8 @@ Draw SIX separate pieces of land for the same great forest map, rendered exactly
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
 
 The six pieces of land: (1) a wide section of a mossy rock ledge wall, about four times a person's height, ferns and roots hanging over its top; (2) a narrow section of the same ledge wall; (3) a waterfall pouring from a mossy rock ledge into a small round pool of blue water at its foot; (4) an arch made by the roots of a giant tree, big enough to walk under; (5) a beast cave entrance — a mound of mossy rock with a dark arched opening in its lower-left face, wide enough for two people, deep claw marks on the rock and a few bones at the entrance; (6) a grassy forest hillock with ferns and a mossy rock, much wider than tall.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss and ferns are green, the water blue). No text, letters or logo.
 ```
@@ -365,6 +397,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six small plants: (1) a big clump of green ferns; (2) a round low leafy bush; (3) a bush with clusters of bright red berries; (4) a tuft of tall forest grass with tiny white flowers; (5) a small cluster of blue bellflowers; (6) a small cluster of little yellow forest flowers.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the flowers are blue, white or yellow). No text, letters or logo.
 ```
 
@@ -375,6 +409,8 @@ Draw SIX separate small objects for the same great forest map, rendered exactly 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective). Things that lie flat on the ground look squashed, like a flat stone seen from above at an angle.
 
 The six small objects: (1) a fallen mossy log running from lower left to upper right; (2) a mossy tree stump with small mushrooms; (3) three flat mossy stepping stones lying flat in a short row; (4) a few low mossy rocks lying close together; (5) a small scatter of animal bones and a broken antler; (6) a little wooden spirit house on a short post, with a tiny offering bowl.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green). No text, letters or logo.
 ```
@@ -400,6 +436,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six wall pieces: (1) a wide section of cave wall — rough earth-and-rock wall with thick tree roots hanging down its face, about four times a person's height, showing its top and two front faces; (2) a narrow section of the same cave wall; (3) a thick pillar of twisted tree roots from floor to ceiling height; (4) a LOW edge of earth, roots and rocks only knee-high, wide, for the front edge of a cave room (it must never hide a person standing behind it); (5) a dark tunnel opening framed by roots in a rock wall; (6) a big boulder with deep glowing-free claw scratches across it.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green). No text, letters or logo.
 ```
 
@@ -411,18 +449,21 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six dungeon objects: (1) a pile of bones and skulls of forest animals; (2) THE BOSS ROOM CENTREPIECE: a giant beast nest of woven branches, straw and leaves, as wide as a house, with a few huge feathers and bones in it; (3) a cluster of big glowing sky-blue mushrooms; (4) the huge skull of a horned beast lying on the floor; (5) a tangle of thick roots coming out of the floor; (6) a heap of straw and leaves with a few eggshells.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green). No text, letters or logo.
 ```
 
 ## ไบโอม 03 ป่าโบราณ · Elderroot Wilds (Lv 21–30)
 ช่องในผัง: 3A ป่าต้นไม้ยักษ์ · 3B ทางเดินรากไม้ · 3C ป่าเรืองแสง · 3D ซากหมู่บ้าน · 3E ซากวิหาร · ดัน 3F เขาวงกตรากไม้ · บอส 3X วิหารพฤกษา
+⚠️ ร่างแรก — จะปรับแบบฉบับ 2 (ผืนพื้น · ความสูง · ชิ้นเฉพาะไบโอม) ก่อนส่ง
 แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)
 
 **03-S ภาพลองลุค (ส่งกล่องนี้ก่อน)**
 ```
 Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no monsters, no animals, no UI, no text.
 
-LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
+LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
 
 CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a round thing on the ground is an ellipse 1.6 times wider than tall; no perspective (far things are not smaller), no fisheye. Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.
 
@@ -513,6 +554,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six trees: (1) a GIANT ancient tree with a trunk as wide as a house and huge buttress roots spreading on the ground, its wide crown flattened so the whole tree fits in the cell; (2) a tall ancient tree with a thick trunk and a high crown; (3) an old tree draped with long hanging grey-green moss; (4) a tree with small glowing pale-cyan fruit hanging like lanterns; (5) a clump of two ancient trees whose roots grow together; (6) a dead hollow giant tree stump with an opening big enough to walk into.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the leaves are green, the glow pale cyan). No text, letters or logo.
 ```
 
@@ -523,6 +566,8 @@ Draw SIX separate ruins for the same ancient forest map, rendered exactly like t
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
 
 The six ruins: (1) a broken stone pillar carved with animal faces (bear, owl, wolf), mossy; (2) a crumbled mossy stone wall section running from lower left to upper right; (3) the same wall section running from upper left to lower right; (4) the toppled stone head of a guardian statue (an owl) half sunk into the ground, mossy; (5) an old stone archway gate wrapped in roots, big enough to walk through; (6) a mossy stone lantern with a soft pale-cyan glow inside.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green). No text, letters or logo.
 ```
@@ -535,6 +580,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six objects: (1) a ruined stone cottage seen from its front corner, its roof collapsed and a young tree growing up through it, a doorway on the left wall; (2) a ruined wooden hut on stilts with a broken ladder and a sagging roof; (3) a broken round stone well overgrown with roots; (4) a small mossy altar with a carved totem stone and two stone offering bowls (no letters); (5) an old broken wooden cart overgrown with moss and vines; (6) a broken wooden fence section with vines, running from lower left to upper right.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss and the tree are green). No text, letters or logo.
 ```
 
@@ -545,6 +592,8 @@ Draw SIX separate pieces of land for the same ancient forest map, rendered exact
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
 
 The six pieces of land: (1) a wide wall of giant twisted roots and trunks, about four times a person's height, for the edge of the map; (2) a narrow section of the same root wall; (3) a giant root arch over a path, big enough to walk under; (4) a section of mossy grey-green rock cliff with ferns on its top; (5) a small waterfall pouring out of a tangle of roots into a little pool of glowing teal water; (6) a root tunnel entrance — a dark round opening into a mound of interwoven roots, wide enough for two people (the entrance of a root maze).
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the water teal). No text, letters or logo.
 ```
@@ -557,6 +606,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six small plants: (1) a giant fern taller than a person's waist; (2) a cluster of glowing pale-cyan bell flowers; (3) a round bush with golden leaves; (4) a shrub draped in hanging moss; (5) a small cluster of white star-shaped flowers; (6) a tuft of tall grass whose seed heads glow softly gold.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the glow is pale cyan or gold). No text, letters or logo.
 ```
 
@@ -567,6 +618,8 @@ Draw SIX separate small objects for the same ancient forest map, rendered exactl
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective). Things that lie flat on the ground look squashed, like a flat stone seen from above at an angle.
 
 The six small objects: (1) a fallen mossy giant branch running from lower left to upper right; (2) a stump with glowing pale-cyan mushrooms; (3) a few broken carved stone fragments half sunk in moss; (4) three flat mossy stepping stones of an old road, lying flat; (5) a small heap of bronze leaves and acorns; (6) a small cairn of stacked flat stones with a carved totem mark on the top one.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green). No text, letters or logo.
 ```
@@ -592,6 +645,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six wall pieces: (1) a wide wall of thick interwoven living roots, about four times a person's height, showing its top and two front faces; (2) a narrow section of the same root wall; (3) a pillar of twisted roots from floor to ceiling height; (4) a LOW tangle of roots only knee-high, wide, for the front edge of a room (it must never hide a person behind it); (5) a doorway arch of roots in a root wall, dark inside; (6) a wide root wall section with glowing pale-cyan fungus growing on it.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the glow pale cyan or amber). No text, letters or logo.
 ```
 
@@ -603,18 +658,21 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six dungeon objects: (1) a giant glowing seed pod as tall as a person; (2) THE BOSS ROOM CENTREPIECE: a stone altar under a wall of living roots, with a glowing amber heart-shaped seed held in the roots above it; (3) a cluster of glowing pale-cyan mushrooms; (4) a carved wooden totem pillar half swallowed by roots (no letters); (5) a small pool of glowing teal water lying flat; (6) a cluster of thorny vines.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the glow pale cyan or amber). No text, letters or logo.
 ```
 
 ## ไบโอม 05 ทะเลทราย · Sunscar Desert (Lv 41–50)
 ช่องในผัง: 5A ชายทะเลทราย · 5B เนินทราย · 5C โอเอซิส · 5D เมืองที่ถูกฝัง · 5E หุบเขาสุสาน · ดัน 5F สุสานใต้ดิน · บอส 5X มหาวิหารทราย
+⚠️ ร่างแรก — จะปรับแบบฉบับ 2 (ผืนพื้น · ความสูง · ชิ้นเฉพาะไบโอม) ก่อนส่ง
 แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)
 
 **05-S ภาพลองลุค (ส่งกล่องนี้ก่อน)**
 ```
 Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no monsters, no animals, no UI, no text.
 
-LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
+LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
 
 CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a round thing on the ground is an ellipse 1.6 times wider than tall; no perspective (far things are not smaller), no fisheye. Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.
 
@@ -705,6 +763,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six trees and desert plants: (1) a tall date palm with a crown of green fronds and orange dates; (2) a medium palm leaning a little; (3) a clump of three palms growing together; (4) a dry thorn tree with a wide flat crown of small leaves; (5) a tall column cactus with two arms; (6) a dead bleached tree with twisted bare branches.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the palm leaves are green). No text, letters or logo.
 ```
 
@@ -715,6 +775,8 @@ Draw SIX separate ruins for the same desert map, rendered exactly like the map p
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
 
 The six ruins: (1) a broken sandstone column; (2) two standing sandstone columns with a stone beam across their tops, a gateway to walk through; (3) the half-buried giant stone head of an ancient king with a cracked crown; (4) a sandstone obelisk carved with a sun disc and animal symbols (no writing); (5) a toppled sandstone statue of a guardian lion lying on its side; (6) a half-buried sandstone wall section running from lower left to upper right.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little sand drifted against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the stone is sandstone orange and bone white). No text, letters or logo.
 ```
@@ -727,6 +789,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six objects: (1) a striped canvas trader tent with its front flap tied open; (2) stacked wooden crates and rolled carpets; (3) three big clay water jars; (4) a desert stone well with a wooden frame, a rope and a bucket; (5) a camel saddle with bags and a rolled blanket lying on the sand; (6) a small sandstone shrine with a gold sun disc on top.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little sand drifted against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the canvas is cream with red and blue stripes). No text, letters or logo.
 ```
 
@@ -737,6 +801,8 @@ Draw SIX separate pieces of land for the same desert map, rendered exactly like 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
 
 The six pieces of land: (1) a wide section of layered orange-red sandstone cliff, about four times a person's height, with sand drifted against its foot; (2) a narrow section of the same cliff; (3) a tall sandstone rock pillar, wider at the top; (4) a big soft sand dune with a smooth curved crest, much wider than tall; (5) the entrance of an underground tomb — a carved sandstone doorway with steps going down into darkness, half buried in sand; (6) a low rocky sandstone outcrop with a small dark hollow in it.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little sand drifted against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the rock is orange-red sandstone). No text, letters or logo.
 ```
@@ -749,6 +815,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six small plants: (1) a dry desert shrub with small grey-green leaves; (2) a tuft of dry desert grass; (3) a small round barrel cactus with a yellow flower; (4) a spiky aloe plant; (5) a clump of reeds for the oasis bank; (6) a small desert bush with orange flowers.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little sand drifted against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the flowers are yellow or orange). No text, letters or logo.
 ```
 
@@ -759,6 +827,8 @@ Draw SIX separate small objects for the same desert map, rendered exactly like t
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective). Things that lie flat on the ground look squashed, like a flat stone seen from above at an angle.
 
 The six small objects: (1) a bleached animal skull and a few ribs half in the sand; (2) a half-buried broken clay pot; (3) three flat sandstone stepping stones lying flat in a short row, sand at their edges; (4) a small pile of sand-worn rocks; (5) a broken wooden wagon wheel lying flat; (6) a small soft drift of sand with a curved crest.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little sand drifted against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the bones are white, the clay terracotta). No text, letters or logo.
 ```
@@ -784,6 +854,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six wall pieces: (1) a wide section of tomb wall — big carved sandstone blocks with painted bands of animals and sun discs (no writing), about four times a person's height, showing its top and two front faces; (2) a narrow section of the same tomb wall; (3) a thick sandstone pillar carved with lotus tops, floor to ceiling; (4) a LOW edge of fallen sandstone blocks only knee-high, wide, for the front edge of a room (it must never hide a person behind it); (5) sandstone stairs going down into a dark doorway; (6) a broken pillar with sand pouring down from a crack above it into a small heap.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the stone is sandstone, the gold warm yellow). No text, letters or logo.
 ```
 
@@ -795,18 +867,21 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six dungeon objects: (1) a stone sarcophagus with its carved lid; (2) a standing bronze brazier with a calm flame; (3) a tall statue of an animal-headed guardian holding a staff; (4) a group of urns and jars with animal-head lids; (5) THE BOSS ROOM CENTREPIECE: a great golden sun altar on a stepped sandstone dais, a big gold sun disc standing behind it; (6) a small heap of gold coins, a goblet and a jewelled box.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the stone is sandstone, the gold warm yellow). No text, letters or logo.
 ```
 
 ## ไบโอม 06 บึงต้องสาป · Gloomfen Marsh (Lv 51–60)
 ช่องในผัง: 6A ชายบึง · 6B บึงพิษ · 6C ป่าหมอก · 6D สุสานจมน้ำ · 6E บึงวิญญาณ · ดัน 6F ถ้ำใต้บึง · บอส 6X วิหารต้องสาป
+⚠️ ร่างแรก — จะปรับแบบฉบับ 2 (ผืนพื้น · ความสูง · ชิ้นเฉพาะไบโอม) ก่อนส่ง
 แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)
 
 **06-S ภาพลองลุค (ส่งกล่องนี้ก่อน)**
 ```
 Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no monsters, no animals, no UI, no text.
 
-LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
+LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
 
 CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a round thing on the ground is an ellipse 1.6 times wider than tall; no perspective (far things are not smaller), no fisheye. Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.
 
@@ -897,6 +972,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six trees: (1) a big twisted swamp tree on arching roots, with long grey-green moss hanging from its branches; (2) a dead black tree with crooked bare branches; (3) a medium tree standing on tall stilt roots; (4) a clump of two twisted swamp trees; (5) a drooping willow whose long branches nearly reach the ground; (6) a broken rotten trunk with shelf fungus.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the leaves and moss are green and grey). No text, letters or logo.
 ```
 
@@ -907,6 +984,8 @@ Draw SIX separate objects for the same cursed swamp map, rendered exactly like t
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
 
 The six objects: (1) a leaning old tombstone with a rounded top, cracked; (2) a small group of three old grave markers carved like little totem posts (no letters); (3) a small stone mausoleum with a rusty iron door, half sunk into the mud; (4) a rusty iron graveyard fence section running from lower left to upper right; (5) the same fence running from upper left to lower right; (6) a stone statue of a hooded weeping spirit figure.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little mud against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the lichen on the stone is grey, not green). No text, letters or logo.
 ```
@@ -919,6 +998,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six objects: (1) an old swamp shack on wooden stilts seen from its front corner — a door on the left wall, a small window on the right wall, a patched roof, a rickety ladder; (2) a cursed totem stake with simple glowing violet markings (no letters); (3) a black iron cauldron bubbling over a small fire; (4) a ring of four wooden poles topped with animal skulls; (5) a rotting rowboat half sunk, tilted; (6) a crooked pole with a hanging lantern with a pale ghostly flame.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little mud against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the curse glow is violet). No text, letters or logo.
 ```
 
@@ -929,6 +1010,8 @@ Draw SIX separate pieces of land for the same cursed swamp map, rendered exactly
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
 
 The six pieces of land: (1) a wide wall of twisted roots and dead trunks with mist at its foot, about four times a person's height, for the edge of the map; (2) a narrow section of the same wall; (3) a low mossy rock mound with reeds; (4) a long muddy bank with reeds, running from lower left to upper right; (5) the entrance of a cave under the swamp — a dark dripping hole under a mound of roots and mud, wide enough for two people; (6) a big fallen trunk used as a bridge, running from lower left to upper right.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little mud against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss and reeds are green). No text, letters or logo.
 ```
@@ -941,6 +1024,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six small plants: (1) a clump of cattail reeds; (2) a tuft of tall marsh grass; (3) a few lily pads with yellow flowers, lying flat; (4) a cluster of glowing yellow-green mushrooms; (5) a thorny bramble bush; (6) a cluster of pitcher plants.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little mud against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the flowers are yellow, the glow yellow-green). No text, letters or logo.
 ```
 
@@ -951,6 +1036,8 @@ Draw SIX separate small objects for the same cursed swamp map, rendered exactly 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective). Things that lie flat on the ground look squashed, like a flat stone seen from above at an angle.
 
 The six small objects: (1) a rotten log running from lower left to upper right; (2) a stump with pale fungus; (3) a skull and a few bones half in the mud; (4) three flat stepping stones lying flat in mud; (5) a broken lantern lying on its side; (6) a few loose floating planks lying flat.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little mud against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green). No text, letters or logo.
 ```
@@ -976,6 +1063,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six wall pieces: (1) a wide section of dripping dark cave wall with roots and long drips of slime, about four times a person's height, showing its top and two front faces; (2) a narrow section of the same wall; (3) a rock pillar wrapped in roots, floor to ceiling; (4) a LOW edge of wet rocks only knee-high, wide, for the front edge of a room (it must never hide a person behind it); (5) slimy stone steps going down into a dark doorway; (6) a wide section of a sunken temple wall of carved dark stone with faint violet markings (no letters).
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the stone has grey lichen, the curse glow is violet). No text, letters or logo.
 ```
 
@@ -987,18 +1076,21 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six dungeon objects: (1) THE BOSS ROOM CENTREPIECE: a cursed stone altar on a dais with a big violet crystal glowing above it and chains hanging from two pillars; (2) a pile of bones and skulls; (3) a cluster of glowing yellow-green mushrooms; (4) a broken idol statue with a hooded head; (5) a small pool of dark water lying flat; (6) a rusty iron cage standing on the floor.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the stone has grey lichen, the curse glow is violet). No text, letters or logo.
 ```
 
 ## ไบโอม 07 หุบเขาหิน · Redrock Canyons (Lv 61–70)
 ช่องในผัง: 7A เชิงเขา · 7B หุบเขาหินแดง · 7C หน้าผาสูง · 7D เหมืองร้าง · 7E ยอดเขา · ดัน 7F เหมืองใต้พิภพ · บอส 7X ป้อมยักษ์ศิลา
+⚠️ ร่างแรก — จะปรับแบบฉบับ 2 (ผืนพื้น · ความสูง · ชิ้นเฉพาะไบโอม) ก่อนส่ง
 แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)
 
 **07-S ภาพลองลุค (ส่งกล่องนี้ก่อน)**
 ```
 Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no monsters, no animals, no UI, no text.
 
-LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
+LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
 
 CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a round thing on the ground is an ellipse 1.6 times wider than tall; no perspective (far things are not smaller), no fisheye. Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.
 
@@ -1089,6 +1181,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six trees: (1) a tall hardy mountain pine; (2) a twisted juniper growing out of a small rock; (3) a dead grey tree with broken branches; (4) a clump of two pines; (5) a small young pine; (6) a gnarled old oak with a small crown.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the needles are dark green). No text, letters or logo.
 ```
 
@@ -1099,6 +1193,8 @@ Draw SIX separate objects for the same rocky canyon map, rendered exactly like t
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
 
 The six objects: (1) a big red boulder about as tall as a person; (2) a cluster of three smaller red rocks; (3) a balanced stack of three rounded rocks; (4) the giant stone fist of a fallen stone giant, half buried; (5) the broken stone helmet of a stone giant, half buried; (6) a cairn of stacked stones with a carved totem marker on top (no letters).
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little dust and gravel against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the rock is red, tan and grey). No text, letters or logo.
 ```
@@ -1111,6 +1207,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six objects: (1) an ore cart full of rocks standing on a short piece of rail track, running from lower left to upper right; (2) a short piece of rail track lying on the ground, running from lower left to upper right; (3) a wooden winch crane with a rope and a hook; (4) crates and barrels of ore; (5) a miners' canvas tent; (6) a wooden post with a hanging lantern and a pickaxe rack.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little dust and gravel against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the wood is weathered grey-brown). No text, letters or logo.
 ```
 
@@ -1121,6 +1219,8 @@ Draw SIX separate pieces of land for the same rocky canyon map, rendered exactly
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
 
 The six pieces of land: (1) a wide section of layered red canyon wall, about four times a person's height; (2) a narrow section of the same wall; (3) a tall red rock spire; (4) a natural stone arch big enough to walk under; (5) a mine entrance — a dark opening framed by heavy timber beams in a red rock face, rail tracks going in; (6) a rope-and-plank bridge running from lower left to upper right, made to lie over a ravine.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little dust and gravel against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the rock is red-orange). No text, letters or logo.
 ```
@@ -1133,6 +1233,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six small plants: (1) a dry mountain shrub; (2) a tuft of dry grass; (3) a thorny bush; (4) a small cluster of yellow mountain flowers; (5) a small cluster of white woolly star flowers; (6) a cluster of small rock succulents.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little dust and gravel against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the flowers are yellow or white). No text, letters or logo.
 ```
 
@@ -1143,6 +1245,8 @@ Draw SIX separate small objects for the same rocky canyon map, rendered exactly 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective). Things that lie flat on the ground look squashed, like a flat stone seen from above at an angle.
 
 The six small objects: (1) a pickaxe and a shovel lying on the ground; (2) a broken piece of rail lying flat; (3) three flat rock slabs lying flat in a short row; (4) a small pile of broken red rocks; (5) a few ore chunks with blue and gold crystal glints; (6) the bones of a large animal half in the dust.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little dust and gravel against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the ore glints blue and gold). No text, letters or logo.
 ```
@@ -1168,6 +1272,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six wall pieces: (1) a wide section of mine wall — dark rock with heavy timber supports, about four times a person's height, showing its top and two front faces; (2) a narrow section of the same wall; (3) a timber support column holding up the ceiling; (4) a LOW edge of rubble and broken beams only knee-high, wide, for the front edge of a room (it must never hide a person behind it); (5) a mine shaft with a wooden ladder going down into darkness; (6) a wide section of a giants' fortress wall of huge rough stone blocks, about four times a person's height.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the crystals are blue and gold). No text, letters or logo.
 ```
 
@@ -1179,18 +1285,21 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six dungeon objects: (1) a glowing ore vein — blue and gold crystals bursting from a rock; (2) a mine cart full of glowing ore; (3) barrels of black powder with a coil of fuse; (4) a collapsed heap of rocks and beams; (5) THE BOSS ROOM CENTREPIECE: a giant stone throne of a stone giant on a stepped dais, two huge carved stone pillars beside it; (6) a giant stone anvil with a huge hammer leaning on it.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the crystals are blue and gold). No text, letters or logo.
 ```
 
 ## ไบโอม 08 ภูเขาไฟ · Emberforge Volcano (Lv 71–80)
 ช่องในผัง: 8A ทุ่งเถ้าถ่าน · 8B ป่าหินดำ · 8C แม่น้ำลาวา · 8D โรงตีเหล็กร้าง · 8E ปากปล่องไฟ · ดัน 8F ถ้ำแมกมา · บอส 8X วิหารอัคคี
+⚠️ ร่างแรก — จะปรับแบบฉบับ 2 (ผืนพื้น · ความสูง · ชิ้นเฉพาะไบโอม) ก่อนส่ง
 แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)
 
 **08-S ภาพลองลุค (ส่งกล่องนี้ก่อน)**
 ```
 Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no monsters, no animals, no UI, no text.
 
-LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
+LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
 
 CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a round thing on the ground is an ellipse 1.6 times wider than tall; no perspective (far things are not smaller), no fisheye. Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.
 
@@ -1281,6 +1390,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six trees: (1) a charred dead tree with black bare branches; (2) a petrified black stone tree; (3) a dead tree with glowing orange ember cracks in its bark; (4) a clump of three charred dead trees; (5) a rare tree with red-orange leaves like flames; (6) a cluster of burnt stumps.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the leaves of the fire tree are red-orange). No text, letters or logo.
 ```
 
@@ -1291,6 +1402,8 @@ Draw SIX separate objects for the same volcanic map, rendered exactly like the m
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
 
 The six objects: (1) a big black basalt boulder about as tall as a person; (2) a cluster of hexagonal basalt columns of different heights; (3) a cluster of glossy black obsidian spikes; (4) a cluster of glowing red-orange fire crystals; (5) a small steaming vent mound with a soft orange glow inside; (6) a cairn of black lava rocks with a carved totem marker (no letters).
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little grey ash against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the crystals are red-orange, the obsidian glossy black). No text, letters or logo.
 ```
@@ -1303,6 +1416,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six objects: (1) an abandoned stone forge building seen from its front corner — a door on the left wall, a cold furnace mouth on the right wall, a big stone chimney; (2) a giant iron anvil on a stone block with a hammer; (3) a big leather-and-wood forge bellows; (4) a rack of rusty swords and axes; (5) a stone bridge with low walls, running from lower left to upper right, made to lie over a lava river; (6) a brazier with a calm flame on a stone pillar.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little grey ash against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the iron is rusty brown). No text, letters or logo.
 ```
 
@@ -1313,6 +1428,8 @@ Draw SIX separate pieces of land for the same volcanic map, rendered exactly lik
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
 
 The six pieces of land: (1) a wide section of jagged black basalt cliff with thin glowing lava cracks, about four times a person's height; (2) a narrow section of the same cliff; (3) a lava fall pouring down a black cliff into a small glowing lava pool; (4) a tall group of basalt columns; (5) a low crater rim mound of black rock with a glow rising from behind it, much wider than tall; (6) a magma cave entrance — a dark opening in a black rock mound with a glow deep inside, wide enough for two people.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little grey ash against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the lava glows orange). No text, letters or logo.
 ```
@@ -1325,6 +1442,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six small plants and crystals: (1) a cluster of fire flowers with glowing orange petals; (2) a dry thorny shrub covered in ash; (3) a few small red crystals; (4) a small cluster of yellow sulfur crystals; (5) a burnt bush with a few red leaves; (6) a tiny grey plant with orange buds.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little grey ash against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the petals are orange and red, the sulfur yellow). No text, letters or logo.
 ```
 
@@ -1335,6 +1454,8 @@ Draw SIX separate small objects for the same volcanic map, rendered exactly like
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective). Things that lie flat on the ground look squashed, like a flat stone seen from above at an angle.
 
 The six small objects: (1) scorched bones half in the ash; (2) a lumpy blob of cooled lava; (3) three flat basalt stepping stones lying flat in a short row; (4) a broken sword stuck in the ash; (5) a small steaming crack in the ground with an orange glow, lying flat; (6) a small pile of black obsidian shards.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little grey ash against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the glow is orange). No text, letters or logo.
 ```
@@ -1360,6 +1481,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six wall pieces: (1) a wide section of basalt cave wall with glowing lava seams, about four times a person's height, showing its top and two front faces; (2) a narrow section of the same wall; (3) a basalt pillar from floor to ceiling; (4) a LOW edge of black rocks only knee-high, wide, for the front edge of a room (it must never hide a person behind it); (5) black stone stairs going down into a glowing doorway; (6) a wide section of a fire temple wall of carved dark stone with fire-bird reliefs (no letters).
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the lava and fire glow orange). No text, letters or logo.
 ```
 
@@ -1371,18 +1494,21 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six dungeon objects: (1) THE BOSS ROOM CENTREPIECE: a fire altar with a great flame bowl on a stepped dais, two carved fire-bird pillars beside it; (2) a small lava pool lying flat; (3) a big cluster of glowing fire crystals; (4) a chained iron brazier with a calm flame; (5) a fallen statue of a fire guardian; (6) thick chains hanging from a stone ring post.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the lava and fire glow orange). No text, letters or logo.
 ```
 
 ## ไบโอม 09 ดินแดนที่ถูกลืม · Forgotten Realm (Lv 81–90)
 ช่องในผัง: 9A ที่ราบรกร้าง · 9B ป่าผลึก · 9C เมืองโบราณ · 9D หอคอยพังทลาย · 9E หุบเหวเวทมนตร์ · ดัน 9F สุสานราชวงศ์ · บอส 9X พระราชวังร้าง
+⚠️ ร่างแรก — จะปรับแบบฉบับ 2 (ผืนพื้น · ความสูง · ชิ้นเฉพาะไบโอม) ก่อนส่ง
 แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)
 
 **09-S ภาพลองลุค (ส่งกล่องนี้ก่อน)**
 ```
 Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no monsters, no animals, no UI, no text.
 
-LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
+LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
 
 CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a round thing on the ground is an ellipse 1.6 times wider than tall; no perspective (far things are not smaller), no fisheye. Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.
 
@@ -1473,6 +1599,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six crystal trees: (1) a tall tree with a pale trunk and leaves of glowing violet crystal; (2) a tree with leaves of glowing cyan crystal; (3) a clump of two crystal trees; (4) a dead white tree with crystal growths on its branches; (5) a small crystal sapling; (6) a giant cluster of violet crystals as tall as a tree.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the crystals are violet and cyan). No text, letters or logo.
 ```
 
@@ -1483,6 +1611,8 @@ Draw SIX separate ruins for the same forgotten map, rendered exactly like the ma
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
 
 The six ruins: (1) a broken white marble column with gold bands; (2) a white marble arch big enough to walk through; (3) a headless marble statue of a king in a long robe; (4) a fallen marble statue head with a crown, half sunk; (5) a broken marble wall section running from lower left to upper right; (6) the same wall section running from upper left to lower right.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little dust and gravel against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the marble is white with gold). No text, letters or logo.
 ```
@@ -1495,6 +1625,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six objects: (1) the stump of a collapsed magic tower of white stone with a faint violet rune ring around it (simple marks, no letters); (2) a raised round stone platform with a faint violet glow ring on its top (an old teleport circle); (3) a broken golden armillary sphere on a stone stand; (4) a dry white marble fountain; (5) a lamp post topped with a glowing cyan crystal; (6) a tattered royal banner on a gold pole, faded blue with a gold crown shape.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little dust and gravel against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the glow is violet and cyan, the metal gold). No text, letters or logo.
 ```
 
@@ -1505,6 +1637,8 @@ Draw SIX separate pieces of land for the same forgotten map, rendered exactly li
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
 
 The six pieces of land: (1) a wide section of pale grey-lilac cliff with violet crystal veins, about four times a person's height; (2) a narrow section of the same cliff; (3) a tall violet crystal spire; (4) the broken edge of a chasm — a long piece of pale rock edge with a violet glow rising from below, running from lower left to upper right; (5) the gate of a royal tomb — a carved stone doorway with a gold seal, half sunk into a mound (a dungeon entrance); (6) a mound of collapsed tower rubble with marble blocks.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little dust and gravel against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the crystals are violet). No text, letters or logo.
 ```
@@ -1517,6 +1651,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six small plants: (1) a tuft of pale silver grass; (2) a cluster of white flowers that glow softly; (3) a few small violet crystals; (4) a dry white shrub; (5) a cluster of luminous cyan flowers; (6) small cyan crystal sprouts.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little dust and gravel against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the plants are silver, white, cyan or violet). No text, letters or logo.
 ```
 
@@ -1527,6 +1663,8 @@ Draw SIX separate small objects for the same forgotten map, rendered exactly lik
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective). Things that lie flat on the ground look squashed, like a flat stone seen from above at an angle.
 
 The six small objects: (1) broken white marble fragments; (2) a fallen golden crown lying on the ground; (3) a cracked crystal orb lying on the ground; (4) three flat marble tiles lying flat in a short row; (5) old pieces of gold-trimmed armour lying on the ground; (6) the white bones of a giant beast half sunk.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little dust and gravel against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the gold is warm yellow). No text, letters or logo.
 ```
@@ -1552,6 +1690,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six wall pieces: (1) a wide section of royal tomb wall — dark marble with gold trim and carved reliefs of kings (no letters), about four times a person's height, showing its top and two front faces; (2) a narrow section of the same wall; (3) a dark marble pillar with gold bands, floor to ceiling; (4) a LOW edge of fallen marble blocks only knee-high, wide, for the front edge of a room (it must never hide a person behind it); (5) marble stairs going down into a dark doorway with a gold frame; (6) a wide section of a palace wall of white marble with tall arched windows and torn banners.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the marble is dark with gold, the glow violet). No text, letters or logo.
 ```
 
@@ -1563,18 +1703,21 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six dungeon objects: (1) a royal sarcophagus of dark stone with gold decoration; (2) THE BOSS ROOM CENTREPIECE: an abandoned golden throne on a high stepped dais, torn royal banners hanging behind it; (3) a fallen crystal chandelier lying broken on the floor; (4) a heap of gold coins with a crown and a jewelled sword; (5) a statue of a knight holding a sword point-down; (6) a tall candelabrum with calm candle flames.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the marble is dark with gold, the glow violet). No text, letters or logo.
 ```
 
 ## ไบโอม 10 เขตชายแดน · The Last Frontier (Lv 91–99)
 ช่องในผัง: 10A เส้นทางชายแดน · 10B ป้อมร้าง · 10C สนามรบเก่า · 10D กำแพงทวีป · 10E หุบเขาปลายโลก · ดัน 10F ป้อมปราการใต้ดิน · 10X ประตูแห่งดินแดนใหม่ (ปิด)
+⚠️ ร่างแรก — จะปรับแบบฉบับ 2 (ผืนพื้น · ความสูง · ชิ้นเฉพาะไบโอม) ก่อนส่ง
 แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)
 
 **10-S ภาพลองลุค (ส่งกล่องนี้ก่อน)**
 ```
 Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no monsters, no animals, no UI, no text.
 
-LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
+LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
 
 CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a round thing on the ground is an ellipse 1.6 times wider than tall; no perspective (far things are not smaller), no fisheye. Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.
 
@@ -1665,6 +1808,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six trees: (1) a wind-bent lone pine leaning one way; (2) a dead battlefield tree with a broken branch; (3) a tall slim dark cypress; (4) a clump of two wind-bent pines; (5) a small hardy tree with a few leaves; (6) a big old tree with a hanging lantern on one branch.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the needles and leaves are green). No text, letters or logo.
 ```
 
@@ -1675,6 +1820,8 @@ Draw SIX separate objects for the same frontier map, rendered exactly like the m
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
 
 The six objects: (1) a broken wooden siege catapult; (2) a cluster of spears and round shields stuck in the ground; (3) a tattered red war banner on a tall pole; (4) a broken spiked wooden barricade running from lower left to upper right; (5) the same barricade running from upper left to lower right; (6) a giant broken stone statue of an armoured knight.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little earth and grass against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the banner is faded red, the iron rusty brown). No text, letters or logo.
 ```
@@ -1687,6 +1834,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six objects: (1) an abandoned wooden fort gate tower with a closed gate on its left wall; (2) a wooden palisade of sharpened logs running from lower left to upper right; (3) the same palisade running from upper left to lower right; (4) a round stone watchtower with a wooden roof; (5) a big army tent with a faded red flag; (6) a supply wagon with crates and barrels.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little earth and grass against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the wood is weathered brown). No text, letters or logo.
 ```
 
@@ -1697,6 +1846,8 @@ Draw SIX separate pieces of land for the same frontier map, rendered exactly lik
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
 
 The six pieces of land: (1) a wide section of the great Continental Wall — huge grey stone blocks with battlements, about six times a person's height; (2) a tower of the same great wall, taller than the wall; (3) a wide section of grey rock cliff with grass on its top, about four times a person's height; (4) the end of the world — a long piece of cliff edge with a sea of white clouds below it, running from lower left to upper right; (5) the entrance of an underground fortress — a heavy iron door set into a rocky hill (a dungeon entrance); (6) a giant sealed stone gate with glowing totem carvings (simple shapes, no letters), firmly closed.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little earth and grass against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the grass on top is green, the clouds white). No text, letters or logo.
 ```
@@ -1709,6 +1860,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six small plants: (1) a tuft of dry grass bent by the wind; (2) a cluster of thistles with pale blue heads; (3) a small cluster of white flowers; (4) a golden-yellow gorse bush; (5) a clump of reeds; (6) a small pine sapling.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little earth and grass against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the flowers are yellow or white). No text, letters or logo.
 ```
 
@@ -1719,6 +1872,8 @@ Draw SIX separate small objects for the same frontier map, rendered exactly like
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective). Things that lie flat on the ground look squashed, like a flat stone seen from above at an angle.
 
 The six small objects: (1) a broken sword stuck in the ground; (2) a helmet and a round shield lying on the ground; (3) a cluster of arrows stuck in the ground; (4) three flat stepping stones lying flat in a short row; (5) a skull inside an old dented helmet; (6) a few grey rocks with lichen.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little earth and grass against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the iron is rusty brown). No text, letters or logo.
 ```
@@ -1744,6 +1899,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six wall pieces: (1) a wide section of fortress wall — dark grey stone with iron bands and a torch bracket, about four times a person's height, showing its top and two front faces; (2) a narrow section of the same wall; (3) a square stone pillar with an iron brazier on top; (4) a LOW edge of fallen stones only knee-high, wide, for the front edge of a room (it must never hide a person behind it); (5) a doorway in a stone wall with a raised iron portcullis; (6) stone stairs going down into a dark doorway.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the iron is dark grey, the fire orange). No text, letters or logo.
 ```
 
@@ -1754,6 +1911,8 @@ Draw SIX separate dungeon objects for the same frontier map, for the Underground
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
 
 The six dungeon objects: (1) a weapon rack with spears and swords; (2) a war council table with a rolled map and figures (no letters); (3) a siege ballista; (4) a pile of barrels and crates; (5) a standing war banner; (6) an iron prison cell door set in a small wall section.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the iron is dark grey, the fire orange). No text, letters or logo.
 ```
@@ -1769,6 +1928,8 @@ Draw SIX separate objects for the same snowy map, rendered exactly like the map 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): buildings show two walls and the roof.
 
 The six objects: (1) a ruined Viking longhouse seen from its front corner, its snowy roof half collapsed, a broken door on the left wall; (2) a broken wooden palisade of sharpened logs with snow on top, running from lower left to upper right; (3) the same palisade running from upper left to lower right; (4) an overturned sled and a broken drying rack half buried in snow; (5) a toppled wolf-head totem pole lying in the snow; (6) a frozen stone well with icicles and a snowy roof.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little soft snow piled against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the ice is sky blue, not turquoise). No text, letters or logo.
 ```
@@ -1794,6 +1955,8 @@ Seen from the same high isometric game camera (about 38 degrees down, the world 
 
 The six wall pieces: (1) a wide section of ice cave wall — dark rock covered in thick pale-blue ice with icicles, about four times a person's height, showing its top and two front faces; (2) a narrow section of the same ice wall; (3) a pillar of clear blue ice from floor to ceiling height; (4) a LOW edge of broken ice blocks only knee-high, wide, for the front edge of a room (it must never hide a person behind it); (5) steps of ice going down into a dark opening in an ice wall; (6) a block of clear ice with a frozen old warrior's shield and spear inside.
 
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the ice is sky blue, not turquoise). No text, letters or logo.
 ```
 
@@ -1804,6 +1967,8 @@ Draw SIX separate dungeon objects for the same snowy map, for the Ice Cave (dung
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
 
 The six dungeon objects: (1) a big cluster of pale-blue ice crystals; (2) THE BOSS ROOM CENTREPIECE: a great throne carved of ice on a stepped ice dais, frost spikes rising behind it; (3) a cluster of ice spikes growing from the floor; (4) a small frozen pool lying flat; (5) an iron brazier with a calm pale-blue flame; (6) an ice statue of a giant wolf, cracked.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure green (#00FF00), no gradient — never use green on the pieces (the ice is sky blue, not turquoise). No text, letters or logo.
 ```
