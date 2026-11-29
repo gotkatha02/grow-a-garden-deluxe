@@ -63,9 +63,24 @@ SHEETS = {   # code: (cols, rows, names in reading order) — the boxes of ISO_M
  'G11': (3, 2, ['glJetty', 'glRowboat', 'glRiverRocks', 'glWillow', 'glFishing', 'glCattails']),
  'GD3': (3, 2, ['glDCornerIn', 'glDCornerOut', 'glDBrazier', 'glDTorch', 'glDArch', 'glDRoots']),
  # the shared long-bridge kit (BR1 deck strip = `deck`, drawn by fieldmap.js cfg.deck)
+ # biome 03 Elderroot Wilds (owner 2026-11-29 22:29, ISO_WORLD_PROMPTS_TH.md 03 v3): every sheet on magenta; K6 came 2 columns × 3 rows
+ 'A3': (3, 2, ['anGiant', 'anTreeL', 'anMossTree', 'anGlowTree', 'anTreeClump', 'anBronzeTree']),
+ 'A4': (3, 2, ['anTemple', 'anPillar', 'anColonnade', 'anArch', 'anHead', 'anStatue']),
+ 'A4b': (3, 2, ['anRootArch', 'anHollowXL', 'anFallenGiant', 'anRootKnot', 'anBellGiant', 'anGlowShroom']),
+ 'A4c': (3, 2, ['anCottage', 'anCottageB', 'anStiltHut', 'anTower', 'anWell', 'anAltar']),
+ 'A5': (3, 2, ['anGlowPool', 'anPlaza', 'anRootCarpet', 'anBellBed', 'anOldField', 'anBrook']),
+ 'A6': (2, 3, ['anLedgeA', 'anLedgeB', 'anLedgeC', 'anLedgeIn', 'anLedgeRamp', 'anLedgeCave']),
+ 'A7': (3, 2, ['anFern', 'anBellGlow', 'anGoldBush', 'anMossShrub', 'anStarFlower', 'anSeedGrass']),
+ 'A8': (3, 2, ['anWallA', 'anWallB', 'anLantern', 'anCairn', 'anShards', 'anCart']),
+ 'A12': (3, 2, ['anDCornerIn', 'anDCornerOut', 'anDLantern', 'anDGate', 'anDHanging', 'anDStairs']),
+ 'AD1': (3, 2, ['anDWallW', 'anDWallN', 'anDPillar', 'anDLow', 'anDArch', 'anDWallGlow']),
+ 'AD2': (3, 2, ['anDPod', 'anDAltar', 'anDShrooms', 'anDTotem', 'anDPool', 'anDThorns']),
+ 'A6B': (3, 2, ['anLedgeA0', 'anLedgeA1', 'anLedgeB0', 'anLedgeB1', 'anLedgeFalls', 'anOutcrop']),
+ 'A11': (3, 2, ['anFallsBig', 'anBridgeRuin', 'anRiverRocks', 'anLilies', 'anReeds', 'anSteps']),
  'BR2': (3, 2, ['brPostA', 'brPostB', 'brPier1', 'brPier2', 'brSign', 'brCoil']),
 }
-TEXS = {'GT1': 'glGrass', 'GT2': 'glMeadow', 'GT3': 'glPath', 'GT4': 'glWater', 'GT5': 'glFarm', 'GD0': 'glDFloor', 'T1': 'isoSnow', 'T2': 'isoSnowWind', 'T3': 'isoPath', 'T4': 'isoIce', 'T5': 'isoRock', 'T6': 'isoThaw', 'T7': 'isoCobble', 'T8': 'isoFlag'}
+TEXS = {'GT1': 'glGrass', 'GT2': 'glMeadow', 'GT3': 'glPath', 'GT4': 'glWater', 'GT5': 'glFarm', 'GD0': 'glDFloor', 'T1': 'isoSnow', 'T2': 'isoSnowWind', 'T3': 'isoPath', 'T4': 'isoIce', 'T5': 'isoRock', 'T6': 'isoThaw', 'T7': 'isoCobble', 'T8': 'isoFlag',
+        'AT1': 'anMoss', 'AT2': 'anRoots', 'AT3': 'anRoad', 'AT4': 'anWater', 'AT5': 'anGold', 'AD0': 'anDFloor'}
 
 
 def p(t, h=None, w=None, fd=12, cr=None, cw=None, diag=None, cap='semi', sw=0, fill=0, dsp=0, foot=0, purple=0, turf=None, lg=None, lr=None, desp=0, fr=0): return dict(t=t, h=h, w=w, fd=fd, cr=cr, cw=cw, diag=diag, cap=cap, sw=sw, fill=fill, dsp=dsp, foot=foot, purple=purple, turf=turf, lg=lg, lr=lr, desp=desp, fr=fr)
@@ -173,6 +188,49 @@ P = {
  'glDCornerIn': p('big', h=230, fd=90, cw=.44, cap='common', fill=1), 'glDCornerOut': p('big', h=230, fd=90, cw=.44, cap='common', fill=1),
  'glDBrazier': p('prop', h=92, fd=36, cw=.3, cap='mid'), 'glDTorch': p('prop', h=112, fd=24, cr=.14, cap='mid', foot=1),
  'glDArch': p('big', h=205, fd=60, cap='mid'), 'glDRoots': p('big', h=215, fd=60, cw=.32, cap='mid', fill=1),
+ # ---- biome 03 Elderroot Wilds (an): giant trees, ruins of the old totem people, a village, root caves
+ 'anGiant': p('tree', h=340, fd=50, cr=.07, cap='mid', sw=.15, fill=1), 'anTreeL': p('tree', h=265, fd=30, cr=.07, cap='common', sw=.22, fill=1),
+ 'anMossTree': p('tree', h=240, fd=26, cr=.08, cap='common', sw=.3, fill=1), 'anGlowTree': p('tree', h=230, fd=26, cr=.08, cap='mid', sw=.25),
+ 'anTreeClump': p('tree', h=250, fd=44, cw=.3, cap='common', sw=.2, fill=1), 'anBronzeTree': p('tree', h=240, fd=26, cr=.08, cap='common', sw=.25, fill=1),
+ 'anTemple': p('big', h=260, fd=140, cw=.42, cap='unique'), 'anPillar': p('big', h=200, fd=50, cw=.3, cap='mid'),
+ 'anColonnade': p('big', h=200, fd=70, cw=.4, cap='mid'), 'anArch': p('big', h=230, fd=60, cap='unique'),
+ 'anHead': p('big', w=170, fd=90, cw=.4, cap='mid'), 'anStatue': p('big', h=185, fd=70, cw=.36, cap='unique'),
+ 'anRootArch': p('big', w=260, fd=60, cap='unique'), 'anHollowXL': p('big', h=230, fd=110, cw=.4, cap='unique'),
+ 'anFallenGiant': p('big', w=270, diag=.08, cap='mid'), 'anRootKnot': p('prop', w=200, fd=60, cw=.4, cap='common'),
+ 'anBellGiant': p('tree', h=190, fd=24, cr=.08, cap='mid', sw=.25), 'anGlowShroom': p('tree', h=200, fd=50, cr=.1, cap='mid', sw=.1),
+ 'anCottage': p('big', h=250, fd=120, cw=.4, cap='semi'), 'anCottageB': p('big', h=270, fd=120, cw=.4, cap='semi'),
+ 'anStiltHut': p('big', h=270, fd=100, cw=.36, cap='unique'), 'anTower': p('big', h=300, fd=100, cw=.36, cap='unique'),
+ 'anWell': p('prop', h=120, fd=60, cw=.36, cap='unique'), 'anAltar': p('prop', h=130, fd=70, cw=.4, cap='unique'),
+ # ground chunks (lie flat on the ground layer, moss edges thin out into the map's own ground)
+ 'anGlowPool': p('flat', w=260, cap='mid'), 'anPlaza': p('flat', w=290, cap='unique'), 'anRootCarpet': p('flat', w=260, cap='semi'),
+ 'anBellBed': p('flat', w=240, cap='semi'), 'anOldField': p('flat', w=260, cap='mid'), 'anBrook': p('flat', w=260, cap='mid'),
+ # ancient terrace-wall ledge faces (cfg.ledges, like glLedge*): fr = top moss toward the anMoss ground texture
+ 'anLedgeA': p('flat', w=230, lg='A', fr='anMoss'), 'anLedgeB': p('flat', w=230, lg='B', fr='anMoss'), 'anLedgeC': p('flat', w=230, lg='C', fr='anMoss'),
+ 'anLedgeIn': p('flat', w=230, lg='I', fr='anMoss'), 'anLedgeRamp': p('flat', w=230, lg='R', lr=(.34, .62), fr='anMoss'),
+ 'anLedgeCave': p('flat', w=230, lg='V', lr=(.42, .57), fr='anMoss'),
+ 'anLedgeA0': p('flat', w=230, lg='s', fr='anMoss'), 'anLedgeA1': p('flat', w=230, lg='e', fr='anMoss'),
+ 'anLedgeB0': p('flat', w=230, lg='s', fr='anMoss'), 'anLedgeB1': p('flat', w=230, lg='e', fr='anMoss'),
+ 'anLedgeFalls': p('flat', w=230, lg='F', lr=(.37, .6), fr='anMoss'), 'anOutcrop': p('big', w=200, fd=80, cw=.4, cap='mid'),
+ # waterside (A11): pieces stand in shallow water, cut at the water line
+ 'anFallsBig': p('big', h=230, fd=90, cw=.44, cap='unique'), 'anBridgeRuin': p('big', h=190, fd=70, cw=.36, cap='mid'),
+ 'anRiverRocks': p('prop', w=160, fd=60, cw=.42, cap='mid'), 'anLilies': p('flat', w=150, cap='common'),
+ 'anReeds': p('prop', h=100, fd=34, cap='common', sw=.8), 'anSteps': p('flat', w=150, cap='semi'),
+ 'anFern': p('prop', h=60, fd=20, cap='common', sw=.5), 'anBellGlow': p('prop', h=58, fd=16, cap='common', sw=.7),
+ 'anGoldBush': p('prop', h=56, fd=22, cap='common', sw=.4), 'anMossShrub': p('prop', h=54, fd=22, cap='common', sw=.4),
+ 'anStarFlower': p('prop', h=36, fd=12, cap='common', sw=.8), 'anSeedGrass': p('prop', h=60, fd=14, cap='common', sw=1),
+ 'anWallA': p('prop', w=150, diag=.08, cap='semi'), 'anWallB': p('prop', w=150, diag=.08, cap='semi'),
+ 'anLantern': p('prop', h=105, fd=30, cr=.14, cap='mid'), 'anCairn': p('prop', h=74, fd=40, cw=.38, cap='common'),
+ 'anShards': p('prop', w=120, fd=50, cw=.4, cap='mid'), 'anCart': p('prop', w=124, fd=52, cw=.4, cap='mid'),
+ # root-maze dungeon (3F / 3X)
+ 'anDCornerIn': p('big', h=230, fd=90, cw=.44, cap='common', fill=1), 'anDCornerOut': p('big', h=230, fd=90, cw=.44, cap='common', fill=1),
+ 'anDLantern': p('prop', h=110, fd=30, cr=.14, cap='mid'), 'anDGate': p('big', h=230, fd=70, cap='unique'),
+ 'anDHanging': p('big', h=215, fd=60, cw=.32, cap='mid', fill=1), 'anDStairs': p('big', h=210, fd=90, cw=.42, cap='unique'),
+ 'anDWallW': p('big', h=230, fd=90, cw=.46, cap='common', fill=1), 'anDWallN': p('big', h=230, fd=60, cw=.36, cap='common', fill=1),
+ 'anDPillar': p('big', h=235, fd=60, cw=.32, cap='mid', fill=1), 'anDLow': p('prop', w=190, fd=44, cw=.44, cap='common'),
+ 'anDArch': p('big', h=210, fd=80, cap='unique'), 'anDWallGlow': p('big', h=230, fd=90, cw=.46, cap='mid', fill=1),
+ 'anDPod': p('prop', h=110, fd=50, cw=.36, cap='mid'), 'anDAltar': p('big', h=200, fd=140, cw=.42, cap='unique'),
+ 'anDShrooms': p('prop', h=110, fd=44, cw=.3, cap='mid'), 'anDTotem': p('big', h=190, fd=60, cw=.32, cap='mid'),
+ 'anDPool': p('prop', w=200, fd=80, cw=.42, cap='mid'), 'anDThorns': p('prop', w=170, fd=60, cw=.4, cap='common'),
  # bridge kit: end posts (on the banks), piles (drawn by fieldmap.js under the deck's near edge), sign, rope coil
  'brPostA': p('prop', h=72, fd=22, cr=.16, cap='semi'), 'brPostB': p('prop', h=74, fd=22, cr=.16, cap='semi', foot=1),
  'brPier1': p('prop', h=60, fd=16, cr=.2, cap='semi'), 'brPier2': p('prop', h=62, fd=20, cw=.4, cap='semi'),
@@ -251,11 +309,11 @@ def turf(c, t):
     return o
 
 
-def fringe(c):
+def fringe(c, tex='glGrass'):
     """the grass fringe on top of a ledge face (and the moss at its foot) is drawn yellower than the map's ground grass: shift it to the
     ground texture's colour (a touch lighter: it is the sunlit edge), softly by how grassy each pixel is"""
     rgb = c[..., :3].astype(np.float32); A = c[..., 3]
-    g = np.asarray(Image.open(OUT + 'glGrass.webp').convert('RGB'), np.float32).reshape(-1, 3).mean(0) * 1.06
+    g = np.asarray(Image.open(OUT + tex + '.webp').convert('RGB'), np.float32).reshape(-1, 3).mean(0) * 1.06
     w = np.clip((rgb[..., 1] - np.maximum(rgb[..., 0] * .86, rgb[..., 2] + 40)) / 26, 0, 1) * (A > 0)
     if w.sum() < 50: return c
     mean = (rgb * w[..., None]).reshape(-1, 3).sum(0) / w.sum()
@@ -336,7 +394,7 @@ def cut_sheet(code, src):
             f = c[..., :3].astype(np.float32); mx = np.maximum(f[..., 0], f[..., 2]); g = f[..., 1] > mx
             f[..., 1] = np.where(g, mx, f[..., 1]); lum = f.mean(-1, keepdims=True); soft = (c[..., 3] < 235)[..., None] & g[..., None]
             f = np.where(soft, f * .45 + lum * .55, f); c[..., :3] = f.clip(0, 255).astype(np.uint8)
-        if code[0] in 'GB' and code not in ('B1', 'B2', 'B3') and not P[nm].get('purple'):   # magenta sheets (biome kits, bridge kit): the keyed rim keeps a pink halo → rim pixels take the colour of the nearest solid pixel deeper in
+        if code[0] in 'GBA' and code not in ('B1', 'B2', 'B3') and not P[nm].get('purple'):   # magenta sheets (biome kits, bridge kit): the keyed rim keeps a pink halo → rim pixels take the colour of the nearest solid pixel deeper in
             A = c[..., 3]; f = c[..., :3].astype(np.float32)
             dt = nd.distance_transform_edt(A >= 128)
             src = (A >= 250) & (dt > 9); rim = (A > 0) & (dt <= 9)
@@ -352,7 +410,7 @@ def cut_sheet(code, src):
             if pink.any() and src.any():
                 _, (iy, ix) = nd.distance_transform_edt(~src, return_indices=True)
                 f[pink] = f[iy[pink], ix[pink]]; c[..., :3] = f.clip(0, 255).astype(np.uint8)
-        if P[nm].get('fr'): c = fringe(c)
+        if P[nm].get('fr'): c = fringe(c, P[nm]['fr'] if isinstance(P[nm]['fr'], str) else 'glGrass')
         if P[nm].get('turf'): c = turf(c, P[nm]['turf'])
         o = Image.fromarray(c, 'RGBA'); gw, gh = size(nm, o); cap = round(RES * gw)
         if o.width > cap: o = o.convert('RGBa').resize((cap, max(1, round(o.height * cap / o.width))), Image.LANCZOS).convert('RGBA')

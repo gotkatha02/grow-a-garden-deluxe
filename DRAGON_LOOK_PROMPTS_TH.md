@@ -227,3 +227,94 @@ Picture 5 — BACK view: his back faces us, like the back view on the sheet. We 
 3. **สไปร์ทจากคลิป** — `cliphero.py` เขียนทับ `assets_dragon.js` (prefix DRG) เวลาเฟรมเท่า atlas เดิมทุกทิศ = ดาเมจ / จังหวะไม่เปลี่ยน (ตารางอยู่ท้าย `DRAGON_CLIP_PROMPTS_TH.md`) · วัด CHAR_SCALE.dragon ใหม่ (ตอนนี้ 1.64)
 4. **ภาพประกอบตัว** — หน้า HUD (ตัดหัวจากภาพหน้าตรง ตอนนี้ยังไม่มี) · ภาพหน้าเลือกตัวใหม่ (`assets/heroes/dragon/select.webp`) · คำโปรยในหน้าเลือกตัว "นักมวยมังกรสิงโต" → "นักมวยมังกร" ได้ถ้าเจ้าของต้องการ
 5. **ทีหลัง** — ไอคอนสกิล 56 อัน + พื้นหลังผังสกิล 4 ภาพตามลุคใหม่ · ท่านั่ง 8 ทิศ · ภาพเอฟเฟกต์วาด 26 ภาพไม่ต้องทำ (ใช้เฉพาะ `?vfx3=0`)
+
+## ดีไซน์ใหม่แบบ 2.5D (2026-11-29 รอบสอง)
+
+เจ้าของ 'ขอพร้อมทำมังกรใหม่' (แบบ Thunder Palm Sage ที่อยู่ในเกมตอนนี้ไม่ชอบ) → 5 แบบวาดเป็นลุค 2.5D เลย แนบ tools/ref/hero25_lineup2_ref.jpg ทุกกล่อง · ทุกแบบ: หัว เขา ตา หนวดเห็นตลอด ไม่มีหมวก · ชกด้วยหมัด สนับมือสองข้าง ไม่มีอาวุธ (ไอเท็มเป็น Knuckles) · ไม่มีผ้าคลุม/เกราะเพลท/ดาบ/เกล็ดแดง (กันไม่ให้เหมือนมังกรหลอม drake) · ไม่มีสีเขียว · ท่า A หมัดน้ำวน ท่า B ฝ่ามือปล่อยมังกรเมฆ
+
+ถ้าเลือกแล้ว: ภาพยืน 5 ทิศ 2.5D → `dragon25` ใน tools/clip_prompts.py → assets_dragon25.js ใช้เวลาเฟรมของ assets_dragon.js (DRG) ตามท้ายไฟล์ DRAGON_CLIP_PROMPTS_TH.md → select / HUD face ใหม่
+
+### 1. Azure Storm Monk (แนะนำ)
+
+```
+STYLE: copy the look of the attached reference picture (hero25_lineup2_ref.jpg) exactly — soft toon-shaded 3D volume, one clear light from the upper left, a gentle rim light, thin clean hand-drawn outlines, bright warm colours, seen from slightly above like a top-down game camera. Not flat 2D, not realistic, not painterly. Copy only the rendering and the finish from the reference, not its characters.
+
+HERO: a young Eastern DRAGON martial artist (male), about 3.5 heads tall like the grey cat ronin of the reference, an athletic upright fighter's body (never round, never a giant). A real dragon head: a medium snout, small fangs, two long thin whiskers, two short branching antler horns, a mane, scales on the cheeks, forearms and shins, a pale golden belly plate, a long tail ending in a tuft. Fierce bright eyes and a confident look. Head, horns, eyes and whiskers ALWAYS visible: no hat, no hood, no helmet, no mask.
+
+DESIGN: bright cobalt-blue scales, a thick white mane tied back in a short tail with a gold ring, gold antler horns, gold eyes. A sleeveless white gi top crossed over the chest, a wide cobalt sash with a gold cloud knot, short indigo hakama trousers to the knee, white shin wraps, straw sandals. Gold knuckle guards with a small white pearl on the back of each hand. Calm, strong, a classic dragon monk.
+
+RULES: he fights with his fists: a knuckle guard over the wrapped hands on BOTH hands, and NO weapon at all (no sword, staff, spear or shield). Arms always visible, outfit no longer than the knee, no cape, few dangling things, big clear colour blocks. Must not look like the red forge-dragon knight hero (no red scales, no plate armour, no cape, no sword), the white lion, the snow monkey or a wizard. No green anywhere (blues lean to cobalt and sky blue, never teal). No letters or kanji. Original design, not from any existing game or film.
+
+SHEET: one picture 1536×1024 on a plain light cream background. Left: a big lively full-body fighting pose. Middle: a turnaround of the same hero standing with fists ready — front, side facing RIGHT, back — all the same size. Right: two small action poses: (A) a straight punch wrapped in a spiral of sea water; (B) an open palm pushed forward releasing a small cloud-shaped ki dragon with a few gold lightning sparks. No text, no logo, no watermark.
+```
+
+### 2. Tide Fist Brawler (สาย A)
+
+```
+STYLE: copy the look of the attached reference picture (hero25_lineup2_ref.jpg) exactly — soft toon-shaded 3D volume, one clear light from the upper left, a gentle rim light, thin clean hand-drawn outlines, bright warm colours, seen from slightly above like a top-down game camera. Not flat 2D, not realistic, not painterly. Copy only the rendering and the finish from the reference, not its characters.
+
+HERO: a young Eastern DRAGON martial artist (male), about 3.5 heads tall like the grey cat ronin of the reference, an athletic upright fighter's body (never round, never a giant). A real dragon head: a medium snout, small fangs, two long thin whiskers, two short branching antler horns, a mane, scales on the cheeks, forearms and shins, a pale golden belly plate, a long tail ending in a tuft. Fierce bright eyes and a confident look. Head, horns, eyes and whiskers ALWAYS visible: no hat, no hood, no helmet, no mask.
+
+DESIGN: deep sea-blue scales with a pale gold belly, a wild white-and-sky-blue mane swept back like a breaking wave, short ivory horns. No shirt: a short open coral-red vest, a thick twisted rope belt, ragged knee-length navy shorts, bare clawed feet with gold anklets. Heavy dark-steel knuckle guards shaped like curling wave crests. Rough, grinning, a street fighter from the harbour.
+
+RULES: he fights with his fists: a knuckle guard over the wrapped hands on BOTH hands, and NO weapon at all (no sword, staff, spear or shield). Arms always visible, outfit no longer than the knee, no cape, few dangling things, big clear colour blocks. Must not look like the red forge-dragon knight hero (no red scales, no plate armour, no cape, no sword), the white lion, the snow monkey or a wizard. No green anywhere (blues lean to cobalt and sky blue, never teal). No letters or kanji. Original design, not from any existing game or film.
+
+SHEET: one picture 1536×1024 on a plain light cream background. Left: a big lively full-body fighting pose. Middle: a turnaround of the same hero standing with fists ready — front, side facing RIGHT, back — all the same size. Right: two small action poses: (A) a straight punch wrapped in a spiral of sea water; (B) an open palm pushed forward releasing a small cloud-shaped ki dragon with a few gold lightning sparks. No text, no logo, no watermark.
+```
+
+### 3. Thunder Cloud Sage (สาย B)
+
+```
+STYLE: copy the look of the attached reference picture (hero25_lineup2_ref.jpg) exactly — soft toon-shaded 3D volume, one clear light from the upper left, a gentle rim light, thin clean hand-drawn outlines, bright warm colours, seen from slightly above like a top-down game camera. Not flat 2D, not realistic, not painterly. Copy only the rendering and the finish from the reference, not its characters.
+
+HERO: a young Eastern DRAGON martial artist (male), about 3.5 heads tall like the grey cat ronin of the reference, an athletic upright fighter's body (never round, never a giant). A real dragon head: a medium snout, small fangs, two long thin whiskers, two short branching antler horns, a mane, scales on the cheeks, forearms and shins, a pale golden belly plate, a long tail ending in a tuft. Fierce bright eyes and a confident look. Head, horns, eyes and whiskers ALWAYS visible: no hat, no hood, no helmet, no mask.
+
+DESIGN: slate-blue scales fading to silver, a soft white mane shaped like rolling clouds, very long white whiskers, gold horns shaped like small lightning forks. A short navy kimono top with wide sleeves rolled up to the elbows and gold cloud trim, a white sash, light grey hakama to the knee, wooden geta. Gold knuckle guards with a round thunder-drum emblem. A small round gold pearl pendant on a cord at his chest. Wise and sharp, young but serious.
+
+RULES: he fights with his fists: a knuckle guard over the wrapped hands on BOTH hands, and NO weapon at all (no sword, staff, spear or shield). Arms always visible, outfit no longer than the knee, no cape, few dangling things, big clear colour blocks. Must not look like the red forge-dragon knight hero (no red scales, no plate armour, no cape, no sword), the white lion, the snow monkey or a wizard. No green anywhere (blues lean to cobalt and sky blue, never teal). No letters or kanji. Original design, not from any existing game or film.
+
+SHEET: one picture 1536×1024 on a plain light cream background. Left: a big lively full-body fighting pose. Middle: a turnaround of the same hero standing with fists ready — front, side facing RIGHT, back — all the same size. Right: two small action poses: (A) a straight punch wrapped in a spiral of sea water; (B) an open palm pushed forward releasing a small cloud-shaped ki dragon with a few gold lightning sparks. No text, no logo, no watermark.
+```
+
+### 4. Shrine Guardian Dragon (ธีมศาลเจ้า)
+
+```
+STYLE: copy the look of the attached reference picture (hero25_lineup2_ref.jpg) exactly — soft toon-shaded 3D volume, one clear light from the upper left, a gentle rim light, thin clean hand-drawn outlines, bright warm colours, seen from slightly above like a top-down game camera. Not flat 2D, not realistic, not painterly. Copy only the rendering and the finish from the reference, not its characters.
+
+HERO: a young Eastern DRAGON martial artist (male), about 3.5 heads tall like the grey cat ronin of the reference, an athletic upright fighter's body (never round, never a giant). A real dragon head: a medium snout, small fangs, two long thin whiskers, two short branching antler horns, a mane, scales on the cheeks, forearms and shins, a pale golden belly plate, a long tail ending in a tuft. Fierce bright eyes and a confident look. Head, horns, eyes and whiskers ALWAYS visible: no hat, no hood, no helmet, no mask.
+
+DESIGN: sky-blue scales, a big curly white mane like a shrine guardian lion-dog, small gold horns. A short white shrine-keeper top with vermilion trim, a twisted straw shrine rope as a belt with white paper zigzag strips, vermilion trousers to the knee tied with white cords, two small gold bells on the belt, black sandals. Vermilion knuckle guards with gold caps. Bold and loyal, a temple's protector.
+
+RULES: he fights with his fists: a knuckle guard over the wrapped hands on BOTH hands, and NO weapon at all (no sword, staff, spear or shield). Arms always visible, outfit no longer than the knee, no cape, few dangling things, big clear colour blocks. Must not look like the red forge-dragon knight hero (no red scales, no plate armour, no cape, no sword), the white lion, the snow monkey or a wizard. No green anywhere (blues lean to cobalt and sky blue, never teal). No letters or kanji. Original design, not from any existing game or film.
+
+SHEET: one picture 1536×1024 on a plain light cream background. Left: a big lively full-body fighting pose. Middle: a turnaround of the same hero standing with fists ready — front, side facing RIGHT, back — all the same size. Right: two small action poses: (A) a straight punch wrapped in a spiral of sea water; (B) an open palm pushed forward releasing a small cloud-shaped ki dragon with a few gold lightning sparks. No text, no logo, no watermark.
+```
+
+### 5. Dragon Princess Fighter (แบบหญิง)
+
+```
+STYLE: copy the look of the attached reference picture (hero25_lineup2_ref.jpg) exactly — soft toon-shaded 3D volume, one clear light from the upper left, a gentle rim light, thin clean hand-drawn outlines, bright warm colours, seen from slightly above like a top-down game camera. Not flat 2D, not realistic, not painterly. Copy only the rendering and the finish from the reference, not its characters.
+
+HERO: a young Eastern DRAGON martial artist GIRL, about 3.5 heads tall like the grey cat ronin of the reference, an athletic upright fighter's body (never round, never a giant). A real dragon head: a medium snout, small fangs, two long thin whiskers, two short branching antler horns, a mane, scales on the cheeks, forearms and shins, a pale golden belly plate, a long tail ending in a tuft. Fierce bright eyes and a confident look. Head, horns, eyes and whiskers ALWAYS visible: no hat, no hood, no helmet, no mask.
+
+DESIGN: a dragon GIRL with a pale sky-blue face and white cheek scales, a long white mane tied in a high ponytail with a gold ring, small gold horns, long whiskers. A short white-and-cobalt qipao-style top with gold edging, a coral-red sash, short dark navy shorts, white leg wraps, cloth shoes. Gold knuckle guards with a white pearl. Agile and fierce.
+
+RULES: she fights with her fists: a knuckle guard over the wrapped hands on BOTH hands, and NO weapon at all (no sword, staff, spear or shield). Arms always visible, outfit no longer than the knee, no cape, few dangling things, big clear colour blocks. Must not look like the red forge-dragon knight hero (no red scales, no plate armour, no cape, no sword), the white lion, the snow monkey or a wizard. No green anywhere (blues lean to cobalt and sky blue, never teal). No letters or kanji. Original design, not from any existing game or film.
+
+SHEET: one picture 1536×1024 on a plain light cream background. Left: a big lively full-body fighting pose. Middle: a turnaround of the same hero standing with fists ready — front, side facing RIGHT, back — all the same size. Right: two small action poses: (A) a straight punch wrapped in a spiral of sea water; (B) an open palm pushed forward releasing a small cloud-shaped ki dragon with a few gold lightning sparks. No text, no logo, no watermark.
+```
+
+### ผสม
+
+```
+Mix: copy the attached reference look (hero25_lineup2_ref.jpg). The same young Eastern dragon martial artist, about 3.5 heads tall, athletic, head / horns / eyes / whiskers always visible, no hat, knuckle guards on both hands and no weapon, no cape, no plate armour, no green, no letters. Take the head and colours of design [n] and the outfit of design [m]. One picture 1536×1024 on a plain light cream background. Left: a big lively full-body fighting pose. Middle: a turnaround of the same hero standing with fists ready — front, side facing RIGHT, back — all the same size. Right: two small action poses: (A) a straight punch wrapped in a spiral of sea water; (B) an open palm pushed forward releasing a small cloud-shaped ki dragon with a few gold lightning sparks. No text, no logo, no watermark.
+```
+
+### บรรทัดแก้
+
+- มีหมวก/ผ้าคลุมหัว: `Remove anything on the head: the dragon head, horns, eyes and whiskers must be fully visible.`
+- ถืออาวุธ: `Remove the weapon; he fights with his fists only, knuckle guards on both hands.`
+- ตัวใหญ่/อ้วนเกิน: `Make him about 3.5 heads tall and athletic like the grey cat ronin of the reference.`
+- เหมือนมังกรแดง: `No red scales, no plate armour, no cape; keep the scales blue.`
+- สีออกเขียว/เขียวอมฟ้า: `Change every green or teal part to cobalt blue or sky blue.`
+- หน้าเหมือนสิงโต/หมา: `Give him a real dragon snout with scales, small fangs and two long whiskers.`

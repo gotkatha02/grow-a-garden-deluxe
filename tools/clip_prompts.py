@@ -2855,6 +2855,116 @@ def build2(h, d, a):
     ex = {k: (v[d] if isinstance(v, dict) else v[1 if back else 0]) for k, v in V.get('fmt', {}).items()}
     return ' '.join([V['lock'][d], V['act'][a].format(spos=V['spos'][d], **ex), V['keep'][d], V['look'], V['fx'], V['end']])
 
+# Odin's Raven 2.5D = the owner's raven ARCHER (2026-11-27: 10:58 'อยากได้เป็นแนวนักธนู' + an archer reference picture,
+# 11:36 his own design sheet assets/heroes/raven/sheet_archer.webp, 11:39 'ดูเป็นการ์ตูนไปหน่อย' -> a 2.5D SE test box in
+# RAVEN_LOOK_PROMPTS_TH.md, 11:51 the 2.5D SE picture = assets/heroes/raven/view25_SE.webp -> the S / E / NE / N view boxes).
+# Written on the SE view (start frame raven25_2_SE.png = startv 1024 ht 490 feet .88): re-read the face / back / bow-side lines
+# against the other four views when they come, then send their boxes. The bow is in his LEFT hand in every view (the sheet's
+# back view has it on the other side); the actions never name a hand (the start frame decides). Attack = an EMPTY bowstring
+# drawn to the cheek, held, let go: the game draws the arrows of light (silver, Muninn violet, Huginn frost, Gungnir gold) -
+# video models bake flying arrows, streaks and flashes, and a nocked arrow would have to vanish. Buff = the bow lifted only as
+# far as the arm reaches (chibi arms get stretched by 'above his head') + wings half open; the game holds the peak for casts,
+# Wing Parry holds buff frame 2, Huginn plays buff 0 … peak. Lessons kept: 2.5D look, eyes open, no walking toward the camera,
+# no shoot / fire / attack words, plain green air in front of the bow, the blue runes on the bow never glow (they still
+# glow a little in the SE picture), no feathers / runes / birds in the air.
+HEROES['raven25'] = dict(
+  title='อีกาแห่งโอดิน 2.5D (นักธนูอีกา แบบโมเดล 3D มองจากด้านบน · Raven Archer 2.5D)',
+  who='the little raven archer in this picture', P='He', p='he', pos='his', weapon='bow',
+  look="Keep the exact look of the picture: a stylized 3D game model with soft toon shading and clean thin dark-brown "
+       "outlines, the same colours and the same feather, fur, cloth, leather and gold textures — not photorealistic and not "
+       "a flat drawing. The camera keeps looking down at him from above at the same angle as in the picture.",
+  face="Keep his face exactly as in the picture: the same round golden-yellow eyes under the same cream feather brow "
+       "stripes, the same thick dark grey hooked beak, closed, and the same stern, focused look; his eyes stay open the "
+       "whole time.",
+  back_face={'NE': "We see him mostly from behind: the back of his big spiky crest, the cream fur collar, his folded "
+                   "purple-black wings and the red scarf panel with its gold knot emblem; of his face only the edge of his "
+                   "cheek and the tip of his beak on the right, as in the picture; his face never turns toward us.",
+             'N': "We only see the back of his big spiky crest, the cream fur collar, his folded purple-black wings and the "
+                  "red scarf panel hanging down his back, as in the picture; his face never turns toward us."},
+  keep={d: ("His big spiky crest with the cream brow stripes, the red scarf, the cream fur collar, the round gold brooch, "
+            "the navy tunic with its crossed straps, the belt with its square silver buckle and the three cream feather "
+            "charms, the navy skirt with gold knots and its cream fur hem, the quilted bracers with gold bands, his folded "
+            "wings, the cream fur bands at his knees, the gold ankle bands, the quiver of arrows on his back and the tall "
+            "gold bow with its blue rune marks stay exactly the same.") for d in ('S', 'SE', 'E')}
+       | {d: ("His big spiky crest, the cream fur collar, the red scarf panel with its gold knot emblem, his folded "
+              "purple-black wings, the quiver of arrows on his back, the cream fur bands at his knees, the gold ankle bands "
+              "and the tall gold bow stay exactly the same.") for d in ('NE', 'N')},
+  spos={'S': 'upright at his side', 'SE': 'upright at his side', 'E': 'upright in front of him',
+        'NE': 'upright at his side', 'N': 'upright at his side'},
+  blink=", and he tilts his head a little",
+  vis=" The upper half of the bow stays visible above and beside his head while he aims, and so does the elbow of his "
+      "drawing arm.",
+  fmt={'pvis': (" The raised bow and his half-open wings stay inside the frame.",
+                " The raised bow and his half-open wings stay visible and inside the frame while he holds the pose.")},
+  inframe="his whole body, his whole crest, the whole bow, the quiver with its arrows and the end of his scarf stay inside "
+          "the frame.",
+  nofx="No shadow, no flash, no glow, no light around the bow (its blue rune marks stay plain painted lines), no arrow on "
+       "the string or in the air, no sparkles, no particles, no smoke, no flying feathers, no runes in the air, no birds, no "
+       "light trails, no streaks of colour, no motion lines, no magic effects, no symbols, no text.",
+  act={
+   'idle': "Idle loop of {who}. {facing} He stands in a calm, ready stance holding his tall gold bow {spos} in one hand, "
+           "his other hand relaxed at his side, and breathes slowly: his chest feathers rise and fall, his spiky crest, the "
+           "cream feather charms on his belt and the end of his red scarf stir a little{blink}. The last frame matches the "
+           "first frame so the clip loops.",
+   'walk': "Walk loop of {who}. {facing} He walks in place, like on a treadmill, toward the way he is facing: light, quick "
+           "bird steps (about two steps per second) on his taloned feet, the bow held {spos} in one hand and moving along "
+           "with him, his crest bouncing a little, the end of his red scarf, the feather charms and his folded wings "
+           "swaying. He does not move across the frame, he does not come closer to the camera or move away from it, and the "
+           "ground does not move. The last frame matches the first frame so the clip loops.",
+   'attack': "Bow draw of {who}. {facing} He raises the bow in front of him, the arm that holds it stretched out toward the "
+             "way he is facing and the bow upright, and with his other hand pulls the empty bowstring back to his cheek — "
+             "there is no arrow on the string. He holds that full draw perfectly still for a moment, then lets go: the "
+             "string snaps back to the bow and his drawing hand springs back a little past his cheek, fingers open. He "
+             "holds that pose for an instant, then lowers the bow to hold it {spos} again, returns to his starting pose and "
+             "stands still for the rest of the clip. The whole move takes about one and a half seconds. His feet stay in "
+             "place.{vis} Nothing leaves the bow: it keeps its size and shape, and the air in front of it stays empty and "
+             "plain green in every frame. Clean outlines in every frame, no motion blur.",
+   'buff': "Rune call of {who}. {facing} He lifts his bow up high with the hand that holds it, upright, only as far as his "
+           "arm reaches, and his folded wings open halfway out behind him; his other hand opens out low beside him, palm up, "
+           "and he looks up at the bow. He holds that pose still for about one second, then folds his wings back down, "
+           "lowers the bow to hold it {spos} again, returns to his starting pose and stands still for the rest of the clip. "
+           "His feet stay on the ground.{pvis} Clean outlines in every frame, no motion blur."},
+  dirname={'S': 'หน้าตรง', 'SE': 'เฉียงหน้า หันขวา', 'E': 'ข้าง หันขวา', 'NE': 'เฉียงหลัง หันขวา', 'N': 'หลัง'},
+  actname={'idle': 'ยืน (idle · วนลูป)', 'walk': 'เดิน (walk · วนลูป)',
+           'attack': 'ง้างธนูปล่อยสาย (attack · ยิงปกติ + สกิลที่ใช้ท่าตี — เฟรมปล่อยสาย = จังหวะโดน · ยิงรัวเกมเล่นช่วงง้างเต็ม → ปล่อย ซ้ำ)',
+           'buff': 'ชูธนูกางปีก (buff · บัฟ / ร่ายรูน / ฮูกินน์ / อัลติ — เกมค้างเฟรมชูสุดตอนร่าย · Wing Parry ค้างเฟรมปีกเริ่มกาง)'},
+  start='raven25_{n}_{d}.png',
+  header="""เจ้าของ 2026-11-27: 10:58 อยากได้อีกาแนวนักธนู → 11:36 ส่งชีตดีไซน์ของตัวเอง (`assets/heroes/raven/sheet_archer.webp`) → 11:39 'ดูเป็นการ์ตูนไปหน่อย' → กล่องภาพ 2.5D มุม SE → 11:51 ส่งภาพ 2.5D มุม SE (`assets/heroes/raven/view25_SE.webp`) → ขอภาพยืนอีก 4 มุมแล้ว (พรอมต์: `RAVEN_LOOK_PROMPTS_TH.md` หัวข้อ 'ภาพยืน 2.5D อีก 4 มุม') · ลุคหอกเดิม / สปรายต์หมาป่าตัวแทนไม่เกี่ยวกับไฟล์นี้
+
+## ลำดับงาน
+1. **ภาพยืน 2.5D 5 มุม** — SE มาแล้ว · S / E / NE / N รอภาพ → `assets/heroes/raven/view25_<ทิศ>.webp`
+2. **ภาพตั้งต้น** `raven25_<n>_<ทิศ>.png` — ตัดทีละมุม (คำสั่งข้างล่าง) · SE ส่งแล้ว (ไม่เก็บใน repo)
+3. **คลิป 20 ตัว** — พรอมต์ในไฟล์นี้ · ทิศ SE ส่งแล้ว · อีก 4 ทิศ: อ่านประโยคหน้า / มุมหลัง / ฝั่งที่ถือธนู เทียบภาพจริงก่อน แก้ที่สคริปต์ รันใหม่ แล้วค่อยส่ง
+
+## ภาพตั้งต้น
+- `raven25_<n>_<ทิศ>.png` 1024×1024 · ตัวสูง 490 px (ยอดหงอนถึงปลายกรงเล็บ — ธนูไม่สูงกว่าหงอน) · เท้าที่ 88 % · มุม SE: เหนือหัวว่าง .84 เท่าตัว ซ้าย .65 ขวา .68 (ภาพ 2.5D ของเจ้าของเอง .48 / .45 / .50 — แคบไปสำหรับชูธนูกางปีก) · ในคลิป 480p ตัวสูง ~230 px
+```
+V=assets/heroes/raven; python3 -I tools/dir8cut.py startv <โฟลเดอร์> SE=$V/view25_SE.webp size=1024 feet=.88 ht=490 clean=0
+```
+→ start_SE.png → ตั้งชื่อ raven25_2_SE.png · **รันทีละมุม** (S= / E= / NE= / N=) ให้ทุกมุมตัวสูง 490 เท่ากัน (ภาพจาก ChatGPT แต่ละมุมขนาดไม่เท่ากัน) · clean=0 (ไม่มีสีเขียวบนตัว: ช่องระหว่างสายกับคันธนู และระหว่างลูกธนูในกระบอก เป็นพื้นหลังจริง)
+
+## วิธีใช้
+แนบภาพตั้งต้นของทิศนั้น + วางพรอมต์ทีละตัว → 4 คลิปต่อทิศ (ยืน · เดิน · ง้างธนู · ชูธนู) · คลิปละ 3–5 วิ · ไม่ต้องทำทิศซ้าย (เกมกลับด้านเอง) · ส่งกลับเรียง S → SE → E → NE → N ทิศละ ยืน → เดิน → ง้าง → ชู (สลับได้)
+
+## กติกาที่อยู่ในทุกพรอมต์ (บทเรียนจากคลิปหมาป่า / จากัวร์ / แรด / แมว / บาสเต็ด / แกะ + พรอมต์นกฮูก)
+- ประโยคบอกทิศขึ้นต้นทุกพรอมต์ · มุมหลัง (NE, N) เห็นแค่หลังหงอน ผ้าพันคอแดงห้อยหลัง กระบอกธนู ปีก — หน้าไม่หันมา (NE เห็นขอบแก้ม + ปลายจะงอยปากด้านขวา)
+- ประโยคลุค 2.5D (คีย์ `look`) + กล้องมองลงจากด้านบนมุมเดิม · **ลืมตาตลอด** · เดิน: ไม่เข้าหา / ถอยห่างกล้อง
+- ตี = ยกธนูเหยียดแขนไปทางที่หัน ดึง**สายเปล่า**ถึงแก้ม (ไม่มีลูกธนูบนสาย — เกมวาดลูกธนูแสงเอง: เงิน / ม่วงมูนิน / ฟ้าฮูกินน์ / ทองกุงนีร์ แบบท่าในชีต) ค้างเล็งนิ่ง ปล่อยสาย มือดีดออก ค้างนิด ลดธนู · ไม่มีอะไรหลุดจากธนู อากาศหน้าธนูเขียวเรียบ (โมเดลชอบใส่ลูกธนูพุ่ง เส้นความเร็ว แฟลช) · ไม่ใช้คำ shoot / fire / attack · มุมหลัง: ครึ่งบนของธนูกับศอกมือที่ดึงสายต้องเห็นข้างหัว
+- ร่าย = ชูธนูขึ้นสูง**แค่สุดแขน** (เขียนว่าเหนือหัวโมเดลจะยืดแขนชิบิ) + ปีกกางครึ่ง มือว่างแบต่ำข้างตัว มองธนู ค้าง ~1 วิ
+- อักษรรูนสีฟ้าบนธนูเป็นเส้นสีเรียบ ไม่เรืองแสง (ภาพ 2.5D ยังเรืองนิดๆ) · ห้ามขนนกปลิว รูนลอย นก แฟลช เส้นความเร็ว สัญลักษณ์ · ไม่ระบุมือซ้าย / ขวาในตัวคำสั่งท่า (ภาพตั้งต้นบอกเอง: ธนูอยู่มือซ้ายทุกมุม)""",
+  footer="""## ตอนคลิปมาถึง (โน้ตสำหรับแชตที่ทำต่อ)
+- อีกาตอนนี้ใช้ร่างหมาป่าเก่า `assets.js` เป็นตัวแทน (CHAR_FILTER.raven สีมืด) → **ไฟล์ใหม่ `assets_raven.js`** prefix ใหม่ เช่น `RVN` (ยังไม่มีใครใช้ · char_raven.js ใช้ชื่อ RV / RVC / RB อยู่) โหลดเฉพาะ `?char=raven` แบบ BST_ART / RH_ART + สวิตช์ URL เทียบร่างเก่า · CHAR_FILTER.raven = '' · ตาราง MB หน้าโหลด · `atkRemap {}` (มีคลิป NE จริง แต่ให้แถว NE ใช้เวลาเฟรมของ E แบบหมาป่า 2.5D) · เช็ก `python3 tools/fxlab.py hits raven` ก่อน / หลัง (FXSEED + o.sure)
+- **เวลาเฟรมเท่า `assets.js`** (อีกาถูก bench บนร่างนี้):
+  - attack 12 เฟรม 900 ms · S [80,50,90,50,50,50,70,200,50,50,50,110] contact 6 (370 ms) · SE [50,50,190,70,90,50,50,50,50,50,90,110] contact 4 (360) · E และ NE [80,50,50,100,50,120,60,120,50,50,50,120] contact 6 (450) · N [110,120,50,50,70,50,120,70,50,50,50,110] contact 6 (450) · **เฟรม contact = ปล่อยสาย** (สายดีดกลับ มือเปิด) · contact−2 / −1 = ง้างเต็มนิ่ง — ยิงรัว `vThrusts` เล่น contact−2 … contact+1 ซ้ำ · นัดเดียวเริ่ม contact−3 · ร่างมูนิน (`munOv` pose 'atk') เล่น contact−2 … +1 · Shadow Swap ต่อจากแถวเดินที่ contact−2
+  - buff 12 เฟรม 1.4 วิ peak 7 · S [170,50,50,230,50,110,390,50,50,50,50,150] (1,050 ms) · E [70,50,50,50,50,70,170,580,50,50,50,160] (510) · NE [80,60,50,50,50,50,120,160,480,60,60,180] (460) · N [130,50,50,50,50,110,260,450,60,50,50,90] (700) · SE 6 เฟรม [220×6] peak 3 (660) · เฟรม peak = ชูธนูสุด ปีกกางครึ่ง · **เฟรม 2 = ปีกเริ่มกาง** (Wing Parry ค้างเฟรมนี้ทั้งท่า) · ร่างฮูกินน์เล่นเฟรม 0 … peak ใน 0.5 วิ
+  - walk 8 × 100 ms (Raven Dive เล่นแถวเดินเร็ว) · idle 12 เฟรม 2.4 วิ · hurt 7 × 70 ms
+- **socket:** ลูกธนูควรออกจากด้ามธนู → จุดด้ามแดง (crimson grip) ทุกเฟรมของ attack / buff (`orbFix` อ่านด้วยตา หรือหาก้อนแดงเข้มที่ไม่ใช่ผ้าพันคอ) · ตอนนี้ `vTip()` = จุดตายตัว 22 px หน้าตัว
+- **ขนาด:** `HERO_SIZE.raven` .63 คงไว้ · วัด CHAR_SCALE จากยอดหงอนถึงปลายกรงเล็บ (ธนูไม่สูงกว่าหงอน)
+- **หน้า HUD:** ตัดหัวจาก `view25_SE.webp` หรือเฟรมแรกคลิปยืน S → `assets/heroes/raven/face25.webp` + window.HUD_FACE · หน้าเลือกตัวตอนนี้เป็นเงา '?' → ภาพใหญ่ซ้ายของชีต (`tools/bigpose_cut.py` → `tools/select_cut.py`, SELA + SELV raven)
+- **ชุดสกิลยังเป็นหอก** (Rune Spear ระยะ 90 · Memory Thrust · Twin Crescent · Shadow Swap · Gungnir Throw / Combo · RvThrust = เส้นแทงหอก) → ตอนใส่สปรายต์: เปลี่ยนเป็นธนู (BASIC_RANGE ระยะยิง · RvThrust → ลูกธนูวิ่ง · ชื่อ / คำอธิบาย / ไอคอน SVG · `tools/skill_shapes.py` · `tools/qa/ranges.py`) แล้ว bench ใหม่ตามบทบาท (A damage / B mage)
+- **สีร่างแยก:** มูนิน = ภาพตัวเองโทนม่วงเข้ม (`MUN_FLT`) — ขนอีกาใหม่ม่วงอยู่แล้ว → ปรับให้มูนินเป็นเงาดำขอบม่วงเรือง ให้แยกจากตัวจริง · ฮูกินน์ฟ้าเย็น (`HUG_FLT`) ใช้ได้
+- ยังไม่มี: ท่าเสริมมุมเดียว (แบบจากัวร์ / หมาป่า), ท่านั่ง 8 มุม, ไอคอนสกิล (โค้ด SVG), พื้นหลังผังสกิล""")
+
 def build(h, d, a):
     H = HEROES[h]; back = d in BACK
     if 'v2' in H:

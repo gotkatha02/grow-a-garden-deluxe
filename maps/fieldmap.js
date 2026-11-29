@@ -1300,7 +1300,7 @@ const puffs=[];let lastT=0;
 function treePuffs(g,t,dt){if(!SNOWY||CAVE)return;const v=viewRect(g);if(breeze(t)*WINDK>.6&&Math.random()<dt*6){const b=[];for(let j=Math.floor(v.y0/CH);j<=Math.floor(v.y1/CH);j++)for(let i=Math.floor(v.x0/CH);i<=Math.floor(v.x1/CH);i++){const k=buckets.get(i+','+j);if(k)for(const o of k)if(o.tree&&o.sway&&o.x>v.x0&&o.x<v.x1&&o.y>v.y0&&o.y<v.y1+o.h)b.push(o);}
     if(b.length){const o=b[(Math.random()*b.length)|0];for(let n=0;n<6;n++)puffs.push({x:o.x+(Math.random()-.5)*o.w*.5,y:o.y-o.h*(.45+Math.random()*.4),vx:30+Math.random()*40,vy:8+Math.random()*16,l:0,L:1.4+Math.random(),r:2+Math.random()*2.5});}}
   for(let i=puffs.length-1;i>=0;i--){const p=puffs[i];p.l+=dt;if(p.l>p.L){puffs.splice(i,1);continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;const a=Math.sin(p.l/p.L*Math.PI)*.8;g.fillStyle=`rgba(255,255,255,${a})`;g.beginPath();g.arc(p.x,p.y,p.r*(1+p.l*.6),0,7);g.fill();}}
-const LIGHT=/razier|Fire|Lava|lava|Fall$|Sulfur|torch|Torch|lantern|lamp|bonfire|Forge|forge|crystal|Crystal|Ore|altar|Altar|warp|DShroom|DPool/;let lightObjs=null,dark=null;const RAYC={};
+const LIGHT=/razier|Fire|Lava|lava|Fall$|Sulfur|torch|Torch|lantern|lamp|bonfire|Forge|forge|crystal|Crystal|Ore|altar|Altar|warp|DShroom|DPool|^an[A-Za-z]*(Glow|Lantern|Pod)/;let lightObjs=null,dark=null;const RAYC={};
 let LLc=null;
 function atmosphere(g,t,night){const cw=g.canvas.width,chh=g.canvas.height,u=Math.max(cw,chh)/1280,dt=Math.min(.05,Math.max(0,(t-lastT)/1000));lastT=t;const m=g.getTransform();
   g.save();g.setTransform(1,0,0,1,0,0);

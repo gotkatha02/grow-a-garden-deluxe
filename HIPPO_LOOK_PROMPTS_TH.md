@@ -329,3 +329,100 @@ No effects of any kind: no motion lines, no dust, no splashes, no sparkles, no g
 
 POSE — Wet Shake: he shakes his whole body like a wet dog: feet apart, his body twisted in the middle of the shake, head and ears flung to one side, cheeks and belly wobbling, eyes squeezed shut, the crocodile-tail cape flung out to the other side, arms loose and flopping (the mace in his right hand, the shield on his left forearm).
 ```
+
+## ดีไซน์ใหม่แบบ 2.5D (2026-11-29 22:09)
+
+เจ้าของ 'ขอดีไซน์ใหม่ฮิปโปหน่อย' → 5 แบบ วาดเป็นลุค 2.5D เลย (เหมือนแมว จิ้งจอก บาสเตท แกะ) ตัวกลมอ้วนน่ารักตามที่เคยขอ ทุกกล่องแนบ tools/ref/hero25_lineup2_ref.jpg (แบบ 5 แนบ sheet_taweret.jpg = assets/heroes/hippo/sheet_taweret.webp ด้วย) · ทุกแบบคงสิ่งที่สกิลใช้: กระบองมือขวา (ท่าตี) · พุงโชว์ (Fullness พุงโต / Belly Flop) · ปาก (Gulp / Chomp) · หูเห็นตลอด · ห้ามสีเขียว
+
+ถ้าเลือกแล้ว: ภาพยืน 5 ทิศ 2.5D → คลิป 20 ตัว (`hippo25` ใน tools/clip_prompts.py) → assets_hippo25.js ใช้เวลาเฟรมเดียวกับ hippo_plan.json (ท่าตี contact 8 · บัฟ peak 7) → ตัดท่า jump / gulp ใหม่ · ไอคอน / พื้นหลังต้นไม้ยังเป็นลุคเก่า
+
+### 1. Faience Hippo — the blue statue come alive (แนะนำ)
+
+```
+STYLE: copy the look of the attached reference picture (hero25_lineup2_ref.jpg) exactly — soft toon-shaded 3D volume, one clear light from the upper left, a gentle rim light, thin clean hand-drawn outlines, bright warm colours, seen from slightly above like a top-down game camera. Not flat 2D, not realistic, not painterly. Copy only the rendering and the finish from the reference, not its characters.
+
+HERO: a cute, chubby young HIPPO warrior (male), the smallest and roundest hero of the game: about 3 heads tall, a big round head, a round soft belly that is ALWAYS visible (his skills slam with the belly and the belly grows bigger in game), short thick arms and legs, small round ears that always stay visible, small round eyes, wide muzzle with two small rounded tusks, rosy cheeks, a happy brave face. Cute like a plush toy, but in the 3D look of the reference — not a flat cartoon.
+
+DESIGN: he is the famous little blue faience hippo statuette of ancient Egypt come to life: smooth glossy sky-blue turquoise skin (lean to sky blue, never green) with simple dark navy line drawings painted right on his body like the statue — lotus flowers, buds and leaves on his back, sides and arms (the leaves are dark navy, not green). Small gold lotus circlet behind the ears, a short white linen kilt with a gold belt and a little lotus buckle, gold wrist bands. Mace: a short dark wooden handle with a round lapis-blue head wrapped in a gold lotus. Glossy ceramic sheen on the skin, like glazed pottery.
+
+RULES: he holds ONE chunky mace in his RIGHT hand in every view (a short handle and a big round head; it may never become a staff, sword or hammer). Head, ears, eyes and belly always visible: only a small headpiece, never a big headdress, hood or helmet over the ears. Outfit short (above the knee), few dangling things, big clear colour blocks. Egyptian style but NOT the same blue-and-gold striped headcloth look as the jackal hero. No green anywhere (blue-green turquoise must lean to sky blue). No letters, no hieroglyph writing (only simple shapes: lotus, papyrus, sun disc, ankh, waves, zigzags). Original design, not from any existing game or film.
+
+SHEET: one picture 1536×1024 on a plain light cream background. Left: a big lively full-body pose. Middle: a turnaround of the same hero standing — front, side facing RIGHT, back — all the same size, mace in his right hand in all three. Right: two small action poses: (A) a jumping belly slam with the mace raised, a round dust ring under him; (B) mace raised as he calls a curling wave of river water and mud. No text, no logo, no watermark.
+```
+
+### 2. Mud-Bath Bruiser (สาย A ตีกระแทก)
+
+```
+STYLE: copy the look of the attached reference picture (hero25_lineup2_ref.jpg) exactly — soft toon-shaded 3D volume, one clear light from the upper left, a gentle rim light, thin clean hand-drawn outlines, bright warm colours, seen from slightly above like a top-down game camera. Not flat 2D, not realistic, not painterly. Copy only the rendering and the finish from the reference, not its characters.
+
+HERO: a cute, chubby young HIPPO warrior (male), the smallest and roundest hero of the game: about 3 heads tall, a big round head, a round soft belly that is ALWAYS visible (his skills slam with the belly and the belly grows bigger in game), short thick arms and legs, small round ears that always stay visible, small round eyes, wide muzzle with two small rounded tusks, rosy cheeks, a happy brave face. Cute like a plush toy, but in the 3D look of the reference — not a flat cartoon.
+
+DESIGN: a tough little brawler fresh from a mud bath: warm pink-grey skin with a few dried mud splashes on the arms and legs, a bandage across the nose, a confident grin. A dark red headband tied with a short knot, wide brown leather wrist wraps, a short tan loincloth with a thick braided rope belt, a bronze round plate strapped on the left forearm like a tiny shield (the belly stays bare). Mace: a big wooden club with a round bronze head and short bronze studs.
+
+RULES: he holds ONE chunky mace in his RIGHT hand in every view (a short handle and a big round head; it may never become a staff, sword or hammer). Head, ears, eyes and belly always visible: only a small headpiece, never a big headdress, hood or helmet over the ears. Outfit short (above the knee), few dangling things, big clear colour blocks. Egyptian style but NOT the same blue-and-gold striped headcloth look as the jackal hero. No green anywhere (blue-green turquoise must lean to sky blue). No letters, no hieroglyph writing (only simple shapes: lotus, papyrus, sun disc, ankh, waves, zigzags). Original design, not from any existing game or film.
+
+SHEET: one picture 1536×1024 on a plain light cream background. Left: a big lively full-body pose. Middle: a turnaround of the same hero standing — front, side facing RIGHT, back — all the same size, mace in his right hand in all three. Right: two small action poses: (A) a jumping belly slam with the mace raised, a round dust ring under him; (B) mace raised as he calls a curling wave of river water and mud. No text, no logo, no watermark.
+```
+
+### 3. Nile Flood Priest (สาย B น้ำ โคลน ฮีล)
+
+```
+STYLE: copy the look of the attached reference picture (hero25_lineup2_ref.jpg) exactly — soft toon-shaded 3D volume, one clear light from the upper left, a gentle rim light, thin clean hand-drawn outlines, bright warm colours, seen from slightly above like a top-down game camera. Not flat 2D, not realistic, not painterly. Copy only the rendering and the finish from the reference, not its characters.
+
+HERO: a cute, chubby young HIPPO warrior (male), the smallest and roundest hero of the game: about 3 heads tall, a big round head, a round soft belly that is ALWAYS visible (his skills slam with the belly and the belly grows bigger in game), short thick arms and legs, small round ears that always stay visible, small round eyes, wide muzzle with two small rounded tusks, rosy cheeks, a happy brave face. Cute like a plush toy, but in the 3D look of the reference — not a flat cartoon.
+
+DESIGN: a gentle young river priest: lavender-grey skin, a white lotus flower behind one ear and a tiny gold band with a small lapis drop on the forehead. A short sky-blue linen robe tied over one shoulder, open at the front so the round belly shows, white wave patterns at the hem, a gold sash, a small round water jar hanging at the hip. Mace: a short gold handle with a round head shaped like a closed lotus bud in pale blue glass.
+
+RULES: he holds ONE chunky mace in his RIGHT hand in every view (a short handle and a big round head; it may never become a staff, sword or hammer). Head, ears, eyes and belly always visible: only a small headpiece, never a big headdress, hood or helmet over the ears. Outfit short (above the knee), few dangling things, big clear colour blocks. Egyptian style but NOT the same blue-and-gold striped headcloth look as the jackal hero. No green anywhere (blue-green turquoise must lean to sky blue). No letters, no hieroglyph writing (only simple shapes: lotus, papyrus, sun disc, ankh, waves, zigzags). Original design, not from any existing game or film.
+
+SHEET: one picture 1536×1024 on a plain light cream background. Left: a big lively full-body pose. Middle: a turnaround of the same hero standing — front, side facing RIGHT, back — all the same size, mace in his right hand in all three. Right: two small action poses: (A) a jumping belly slam with the mace raised, a round dust ring under him; (B) mace raised as he calls a curling wave of river water and mud. No text, no logo, no watermark.
+```
+
+### 4. Little Pharaoh of the Nile
+
+```
+STYLE: copy the look of the attached reference picture (hero25_lineup2_ref.jpg) exactly — soft toon-shaded 3D volume, one clear light from the upper left, a gentle rim light, thin clean hand-drawn outlines, bright warm colours, seen from slightly above like a top-down game camera. Not flat 2D, not realistic, not painterly. Copy only the rendering and the finish from the reference, not its characters.
+
+HERO: a cute, chubby young HIPPO warrior (male), the smallest and roundest hero of the game: about 3 heads tall, a big round head, a round soft belly that is ALWAYS visible (his skills slam with the belly and the belly grows bigger in game), short thick arms and legs, small round ears that always stay visible, small round eyes, wide muzzle with two small rounded tusks, rosy cheeks, a happy brave face. Cute like a plush toy, but in the 3D look of the reference — not a flat cartoon.
+
+DESIGN: a proud baby pharaoh: blue-grey skin, a SMALL gold-and-red striped crown-cap that sits on top of the head between the ears (ears stay free), a wide gold-and-red bead collar, a short white pleated kilt with a red-and-gold front flap, gold sandals, a tiny red cape at the back. Mace: a gold handle with a round red-and-gold ceremonial head topped by a small sun disc.
+
+RULES: he holds ONE chunky mace in his RIGHT hand in every view (a short handle and a big round head; it may never become a staff, sword or hammer). Head, ears, eyes and belly always visible: only a small headpiece, never a big headdress, hood or helmet over the ears. Outfit short (above the knee), few dangling things, big clear colour blocks. Egyptian style but NOT the same blue-and-gold striped headcloth look as the jackal hero. No green anywhere (blue-green turquoise must lean to sky blue). No letters, no hieroglyph writing (only simple shapes: lotus, papyrus, sun disc, ankh, waves, zigzags). Original design, not from any existing game or film.
+
+SHEET: one picture 1536×1024 on a plain light cream background. Left: a big lively full-body pose. Middle: a turnaround of the same hero standing — front, side facing RIGHT, back — all the same size, mace in his right hand in all three. Right: two small action poses: (A) a jumping belly slam with the mace raised, a round dust ring under him; (B) mace raised as he calls a curling wave of river water and mud. No text, no logo, no watermark.
+```
+
+### 5. Taweret's Guardian Reborn (ลุคปัจจุบันในแบบ 2.5D)
+
+```
+STYLE: copy the look of the attached reference picture (hero25_lineup2_ref.jpg) exactly — soft toon-shaded 3D volume, one clear light from the upper left, a gentle rim light, thin clean hand-drawn outlines, bright warm colours, seen from slightly above like a top-down game camera. Not flat 2D, not realistic, not painterly. Copy only the rendering and the finish from the reference, not its characters.
+
+HERO: a cute, chubby young HIPPO warrior (male), the smallest and roundest hero of the game: about 3 heads tall, a big round head, a round soft belly that is ALWAYS visible (his skills slam with the belly and the belly grows bigger in game), short thick arms and legs, small round ears that always stay visible, small round eyes, wide muzzle with two small rounded tusks, rosy cheeks, a happy brave face. Cute like a plush toy, but in the 3D look of the reference — not a flat cartoon.
+
+DESIGN: the hero of the attached sheet (sheet_taweret.jpg) redrawn in the 3D look: blue-grey skin, cream belly and muzzle, rosy cheeks, gold headband with a small gold sun disc and two small curved horns, short teal-blue shoulder cape with a gold hippo-face clasp that hangs down the back like a crocodile tail, gold armbands, white kilt with a gold belt and a sky-blue front flap, gold paw anklets, studded bronze mace in the right hand, round shield with a gold sun on the LEFT forearm. Keep the same design and colours, only the rendering changes. The attached sheet is only for the design.
+
+RULES: he holds ONE chunky mace in his RIGHT hand in every view (a short handle and a big round head; it may never become a staff, sword or hammer). Head, ears, eyes and belly always visible: only a small headpiece, never a big headdress, hood or helmet over the ears. Outfit short (above the knee), few dangling things, big clear colour blocks. Egyptian style but NOT the same blue-and-gold striped headcloth look as the jackal hero. No green anywhere (blue-green turquoise must lean to sky blue). No letters, no hieroglyph writing (only simple shapes: lotus, papyrus, sun disc, ankh, waves, zigzags). Original design, not from any existing game or film.
+
+SHEET: one picture 1536×1024 on a plain light cream background. Left: a big lively full-body pose. Middle: a turnaround of the same hero standing — front, side facing RIGHT, back — all the same size, mace in his right hand in all three. Right: two small action poses: (A) a jumping belly slam with the mace raised, a round dust ring under him; (B) mace raised as he calls a curling wave of river water and mud. No text, no logo, no watermark.
+```
+
+### ผสม
+
+```
+STYLE: copy the look of the attached reference picture (hero25_lineup2_ref.jpg) exactly — soft toon-shaded 3D volume, one clear light from the upper left, a gentle rim light, thin clean hand-drawn outlines, bright warm colours, seen from slightly above like a top-down game camera. Not flat 2D, not realistic, not painterly. Copy only the rendering and the finish from the reference, not its characters.
+
+HERO: a cute, chubby young HIPPO warrior (male), the smallest and roundest hero of the game: about 3 heads tall, a big round head, a round soft belly that is ALWAYS visible (his skills slam with the belly and the belly grows bigger in game), short thick arms and legs, small round ears that always stay visible, small round eyes, wide muzzle with two small rounded tusks, rosy cheeks, a happy brave face. Cute like a plush toy, but in the 3D look of the reference — not a flat cartoon.
+
+DESIGN: mix — take the body and colours of design [A] and the outfit and mace of design [B]. (Replace [A] and [B] with the designs you like.)
+
+RULES: he holds ONE chunky mace in his RIGHT hand in every view (a short handle and a big round head; it may never become a staff, sword or hammer). Head, ears, eyes and belly always visible: only a small headpiece, never a big headdress, hood or helmet over the ears. Outfit short (above the knee), few dangling things, big clear colour blocks. Egyptian style but NOT the same blue-and-gold striped headcloth look as the jackal hero. No green anywhere (blue-green turquoise must lean to sky blue). No letters, no hieroglyph writing (only simple shapes: lotus, papyrus, sun disc, ankh, waves, zigzags). Original design, not from any existing game or film.
+
+SHEET: one picture 1536×1024 on a plain light cream background. Left: a big lively full-body pose. Middle: a turnaround of the same hero standing — front, side facing RIGHT, back — all the same size, mace in his right hand in all three. Right: two small action poses: (A) a jumping belly slam with the mace raised, a round dust ring under him; (B) mace raised as he calls a curling wave of river water and mud. No text, no logo, no watermark.
+```
+
+### บรรทัดแก้
+
+- ตัวผอมสูงเกินไป → `Make him rounder and shorter, about 3 heads tall, a big round belly, short thick arms and legs.`
+- ดูแบนเป็น 2D → `Redraw it with the soft 3D toon-shaded volume of the reference picture.`
+- มีสีเขียว → `Change every green to sky blue.`
+- หูโดนบัง → `Make the headpiece smaller so both ears are fully visible.`

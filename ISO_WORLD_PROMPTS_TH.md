@@ -22,6 +22,7 @@
 - K4 ฉบับแรกมีเกาะหญ้ากลมๆ มีขอบดิน มีเส้นขอบใต้ทุกชิ้น (คำว่า 'patch' ในกล่องเดิมสั่งให้มีเอง) → **K4 ใหม่ = ไม่มีพื้นเลย** มีแต่ตัวอาคารยืนบนพื้นหลัง เกมวางบนหญ้าของแมพเองแล้วทำเงา
 - K6 ฉบับแรกเป็นเกาะหญ้ายกสูง (หญ้าด้านบน + กระโปรงหญ้า + เส้นขอบ) → **K6 + K6b ใหม่ = วาดเฉพาะหน้าผาดินของขอบเนิน** มีหญ้าห้อยบางๆ ที่ขอบบน ไม่มีผิวหญ้าด้านบน ไม่มีหญ้าด้านล่าง (แบบหน้าผาในแมพ RO) → หญ้าบนเนินกับหญ้าล่างเป็นลายพื้นเดียวกันของแมพ เนินจึงกลืนกับพื้น · ชิ้นตรงสูงเท่ากัน ปลายตัดตรงต่อกันเป็นแนวยาว + ชิ้นปลายลาด มุมนอก มุมใน ทางขึ้น ปากถ้ำ น้ำตก
 - ระหว่างรอ: ชิ้นเดิมในเกมแก้ด้วยโค้ดแล้ว (ฐานเกาะหญ้าค่อยๆ จางเข้าหญ้าแมพ, สันหินที่ยืนโดดๆ เปลี่ยนเป็นปากถ้ำในเนินป่า)
+- เขียนแบบฉบับ 3 แล้ว (ส่งได้เลย): **01 ทุ่งหญ้า · 02 ป่าใหญ่ · 03 ป่าโบราณ** (03 = 20 กล่อง: ซากวิหาร / ต้นไม้ยักษ์ / ซากหมู่บ้าน ไม่มีฐาน 3 แผ่น, ผืนพื้น, ขอบเนินเป็นกำแพงขั้นหินโบราณมีรากไม้, ของในน้ำ, ของเพิ่มในเขาวงกตราก) · 05–10 ยังเป็นร่างแรก
 
 ## ลำดับแนะนำ
 01 ทุ่งหญ้า (จุดเริ่ม ผู้เล่นเห็นก่อน) → 02 ป่าใหญ่ → 03 ป่าโบราณ → 05 ทะเลทราย → 06 บึง → 07 หุบเขาหิน → 08 ภูเขาไฟ → 09 ดินแดนที่ถูกลืม → 10 ชายแดน → 04 ส่วนเพิ่ม
@@ -571,27 +572,27 @@ SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell 
 
 ## ไบโอม 03 ป่าโบราณ · Elderroot Wilds (Lv 21–30)
 ช่องในผัง: 3A ป่าต้นไม้ยักษ์ · 3B ทางเดินรากไม้ · 3C ป่าเรืองแสง · 3D ซากหมู่บ้าน · 3E ซากวิหาร · ดัน 3F เขาวงกตรากไม้ · บอส 3X วิหารพฤกษา
-⚠️ ร่างแรก — จะปรับแบบฉบับ 2 (ผืนพื้น · ความสูง · ชิ้นเฉพาะไบโอม) ก่อนส่ง
-แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)
+แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_meadow_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)
 
 **03-S ภาพลองลุค (ส่งกล่องนี้ก่อน)**
 ```
 Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no monsters, no animals, no UI, no text.
 
-LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, pines or Viking buildings.
+LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my sunny meadow map (a river sunk in its bed and a long plank bridge), picture 3 shows single pieces from my snowy map at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, no blur, no depth of field. Like a real place: the land has gentle height — raised terraces and banks with sloped earth edges, water sunk into its bed below the grass — and every bridge, building and rock is built into the land, nothing floats or looks like a sticker. This is a DIFFERENT land from the meadow and the snowy map: copy its rendering, camera and sizes, never their open meadow, farm, windmill, snow, pines or Viking buildings.
 
 CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a round thing on the ground is an ellipse 1.6 times wider than tall; no perspective (far things are not smaller), no fisheye. Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.
 
-COLOURS: deep mossy greens and cool teal shadows, warm golden light patches, old grey-green stone, pale cyan glowing fungi and flowers, bronze and gold fallen leaves.
+COLOURS: deep mossy greens with sunlit yellow-green tops and cool teal shadows, soft grey-green old stone, dark brown bark and roots, bronze and gold fallen leaves on the road, small softly glowing pale-cyan flowers, fruit and fungi, still deep-teal water that glows faintly cyan.
 
-SCENE — Elderroot Wilds, an ancient misty forest of giant trees and mossy ruins, in the soft late afternoon:
-• Upper left: the mossy stone ruins of an ancient temple — broken pillars carved with animal faces, a stone archway wrapped in roots, a toppled stone head of a guardian.
-• Along the top edge: a wall of giant twisted roots and huge tree trunks as wide as houses, closing the map.
-• Middle: a soft clearing of thick moss and fallen bronze leaves — keep it clear and roomy, players fight here. An old road of broken mossy flagstones runs diagonally from the bottom-left corner to the top-right corner, passing under a giant root arch.
-• Right: a still pool of dark teal water that glows faintly cyan, with floating petals and glowing pale-cyan bell flowers on its banks.
-• Middle left, beside the road: the ruins of an old village — a stone cottage with a collapsed roof and a tree growing through it, a broken well, a small mossy altar with a carved totem stone.
-• Around the edges: giant ancient trees with hanging grey moss, trees with glowing pale-cyan fruit, giant ferns, mossy stone lanterns.
-• Lower right corner: the ground drops away at a mossy rock edge. Lower left: the road comes in between giant roots.
+SCENE — Elderroot Wilds, an ancient forest of colossal trees, mossy temple ruins and softly glowing flowers, in the cool green light of late afternoon with a few golden sunbeams falling between the giant trunks:
+• Upper right: a raised temple terrace — its front edge is an old retaining wall of big mossy fitted stone blocks, partly broken, with giant tree roots pouring over it and dark earth showing where blocks have fallen out; worn ancient stone stairs with roots lying across the steps lead up it. On the terrace stand the ruins of a small forest temple: stone steps up to a dark doorway between two pillars carved with stacked animal faces (bear, owl, stag; no letters), a broken stepped stone roof with a giant tree's roots spilling over it; beside it the huge toppled stone head of an owl statue lies on its side and a weathered stag statue stands on its plinth.
+• Along the top edge: the forest floor rises in one more step of old terrace wall; water pours out of a carved stone bear-head spout in that wall into a round pool sunk at its foot that glows faintly cyan, and from the pool a slow stream of deep-teal water winds down to the lower right, set LOWER than the forest floor in its own bed between sloped banks of dark earth, moss and roots, with glowing pale-cyan bell flowers and reeds along it.
+• Middle: a soft open glade of thick moss with drifts of fallen bronze leaves — keep it clear and roomy, players fight here. An old road of broken mossy flagstones runs diagonally from the bottom-left corner to the top-right corner: it passes under a giant arch made by the roots of an enormous tree (both ends of the arch grow down into the ground), crosses the stream and climbs the stairs to the temple.
+• Right: the road crosses the stream on a LONG, WIDE, HEAVY plank bridge like a real bridge for a crowd (never a flimsy little footbridge): about as wide as five people side by side, thick weathered grey-brown planks laid across it with their ends sticking out unevenly, a round log beam along each side and thick olive-tan rope lashed in a chunky criss-cross X over every plank, thick wooden piles standing in the water under both sides with ripples round them, two tall rope-wrapped posts at each end where the deck rests on the banks, and the bridge's shadow lying on the water below. Right beside it, two broken piers of a collapsed ancient stone bridge still stand in the water, mossy.
+• Middle left, beside the road: the ruins of an old village — a stone cottage with a collapsed roof and a young tree growing up through it, a wooden hut on stilts with a broken ladder, a broken round well overgrown with roots, a small mossy altar with a carved stag totem stone (no letters), low broken dry-stone walls.
+• Lower right, beyond the stream: a glowing grove — trees hung with small pale-cyan glowing fruit like lanterns, giant bell flowers taller than a person glowing softly, giant ferns.
+• Around the edges: colossal ancient trees with trunks as wide as houses and huge buttress roots, trees hung with long grey-green moss, a tree with bronze leaves, a fallen giant trunk lying in the ferns, a tangle of huge roots arching out of the ground, mossy stone lanterns along the road. The map is closed by giant trees and rising terrace walls, never by a bare rock wall.
+• Lower right corner: the stream leaves the map over flat mossy stepping stones between reeds. Lower left: the road comes in between two giant trees.
 
 FORMAT: 1536×1024 landscape; the scene fills the whole picture to every edge (no frame, no border, no vignette, no sky). Never any text, letters, numbers, logo or UI.
 ```
@@ -600,7 +601,7 @@ FORMAT: 1536×1024 landscape; the scene fills the whole picture to every edge (n
 ```
 Draw ONE seamless, tileable ground texture for my 2.5D fantasy MMORPG: ANCIENT MOSS — for the ancient forest map: painted like the ground in the map picture earlier in this chat (or the attached map picture): same painting style, same colours, same light.
 
-Seen straight from above: a thick soft carpet of moss in deep greens with small ferns sprouting and a few tiny pale-cyan spores, lit from the upper left. Nothing big or eye-catching (it repeats many times): no roots, no rocks, no path, no flowers.
+Seen straight from above: a thick soft carpet of moss in deep greens with small ferns sprouting and a few tiny pale-cyan spores, lit from the upper left. Nothing big or eye-catching (it repeats many times across a big map): no roots, no rocks, no path, no flowers.
 
 SEAMLESS: it must tile perfectly — what leaves the right edge comes back on the left edge and what leaves the bottom comes back at the top, with no visible seam or border, and the same brightness and colour all over (no vignette, no darker corner, no sunlight gradient across the picture).
 
@@ -613,7 +614,7 @@ FORMAT: 1024×1024 square, the texture fills it edge to edge. No text, no letter
 ```
 Draw ONE seamless, tileable ground texture for my 2.5D fantasy MMORPG: ROOT-COVERED GROUND — for the ancient forest map: painted like the ground in the map picture earlier in this chat (or the attached map picture): same painting style, same colours, same light.
 
-Seen straight from above: dark soil covered in many short twisting roots evenly everywhere, moss between them, a few fallen leaves. Even all over: no single big root, no straight line across it.
+Seen straight from above: dark soil covered in many short twisting roots evenly everywhere, moss between them, a few fallen leaves. Even all over (the game blends it softly into the moss): no single big root, no straight line across it.
 
 SEAMLESS: it must tile perfectly — what leaves the right edge comes back on the left edge and what leaves the bottom comes back at the top, with no visible seam or border, and the same brightness and colour all over (no vignette, no darker corner, no sunlight gradient across the picture).
 
@@ -626,7 +627,7 @@ FORMAT: 1024×1024 square, the texture fills it edge to edge. No text, no letter
 ```
 Draw ONE seamless, tileable ground texture for my 2.5D fantasy MMORPG: OLD STONE ROAD — for the ancient forest map: painted like the ground in the map picture earlier in this chat (or the attached map picture): same painting style, same colours, same light.
 
-Seen straight from above: broken old flagstones of an ancient road, moss filling the joints, small ferns in the cracks, a few bronze leaves, each slab lit from the upper left. Even all over, because the game cuts it into the shape of each road: no edge, no border stones.
+Seen straight from above: broken old flagstones of an ancient road, moss filling the joints, small ferns in the cracks, a few bronze leaves, each slab lit from the upper left. Even all over, because the game cuts it into the shape of each road and blends its edges softly: no edge, no border stones.
 
 SEAMLESS: it must tile perfectly — what leaves the right edge comes back on the left edge and what leaves the bottom comes back at the top, with no visible seam or border, and the same brightness and colour all over (no vignette, no darker corner, no sunlight gradient across the picture).
 
@@ -635,11 +636,11 @@ LOOK: a hand-painted stylized game texture exactly like that map picture — sof
 FORMAT: 1024×1024 square, the texture fills it edge to edge. No text, no letters, no logo, no frame.
 ```
 
-**03-T4 ลายพื้น น้ำสระเรืองแสง** → `anPool`
+**03-T4 ลายพื้น น้ำเรืองแสง (ลำธาร สระ)** → `anWater`
 ```
-Draw ONE seamless, tileable ground texture for my 2.5D fantasy MMORPG: GLOWING POOL WATER — for the ancient forest map: painted like the ground in the map picture earlier in this chat (or the attached map picture): same painting style, same colours, same light.
+Draw ONE seamless, tileable ground texture for my 2.5D fantasy MMORPG: GLOWING TEAL WATER — for the ancient forest map: painted like the ground in the map picture earlier in this chat (or the attached map picture): same painting style, same colours, same light.
 
-Seen straight from above: still dark teal water with a soft pale-cyan glow in patches, floating white petals and a few tiny sparkles. Even all over, because the game cuts it into the shape of each pool: no bank, no rocks, no reflections of anything.
+Seen straight from above: still deep-teal water with a soft pale-cyan glow in patches, gentle ripples, a few floating white petals and a few tiny sparkles. Even all over, because the game cuts it into the shape of each stream and pool and draws the banks itself: no bank, no rocks sticking out, no reflections of anything.
 
 SEAMLESS: it must tile perfectly — what leaves the right edge comes back on the left edge and what leaves the bottom comes back at the top, with no visible seam or border, and the same brightness and colour all over (no vignette, no darker corner, no sunlight gradient across the picture).
 
@@ -648,11 +649,11 @@ LOOK: a hand-painted stylized game texture exactly like that map picture — sof
 FORMAT: 1024×1024 square, the texture fills it edge to edge. No text, no letters, no logo, no frame.
 ```
 
-**03-T5 ลายพื้น ใบไม้ทอง** → `anGold`
+**03-T5 ลายพื้น ใบไม้สีบรอนซ์** → `anGold`
 ```
 Draw ONE seamless, tileable ground texture for my 2.5D fantasy MMORPG: BRONZE FALLEN LEAVES — for the ancient forest map: painted like the ground in the map picture earlier in this chat (or the attached map picture): same painting style, same colours, same light.
 
-Seen straight from above: a carpet of fallen leaves in bronze, gold and rust with acorns and a little moss between them. Even all over: no path, no big branch.
+Seen straight from above: a carpet of fallen leaves in bronze, gold and rust with acorns and a little moss between them, each leaf lit from the upper left. Even all over: no path, no big branch.
 
 SEAMLESS: it must tile perfectly — what leaves the right edge comes back on the left edge and what leaves the bottom comes back at the top, with no visible seam or border, and the same brightness and colour all over (no vignette, no darker corner, no sunlight gradient across the picture).
 
@@ -661,56 +662,85 @@ LOOK: a hand-painted stylized game texture exactly like that map picture — sof
 FORMAT: 1024×1024 square, the texture fills it edge to edge. No text, no letters, no logo, no frame.
 ```
 
-**03-K3 ต้นไม้ยักษ์ 6 ต้น (พื้นบานเย็น)** → `anGiant · anTreeL · anMossTree · anGlowTree · anTreeClump · anHollowStump`
+**03-K3 ต้นไม้โบราณ 6 ต้น (พื้นบานเย็น)** → `anGiant · anTreeL · anMossTree · anGlowTree · anTreeClump · anBronzeTree`
 ```
 Draw SIX separate trees for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we look a little down onto the crowns.
 
-The six trees: (1) a GIANT ancient tree with a trunk as wide as a house and huge buttress roots spreading on the ground, its wide crown flattened so the whole tree fits in the cell; (2) a tall ancient tree with a thick trunk and a high crown; (3) an old tree draped with long hanging grey-green moss; (4) a tree with small glowing pale-cyan fruit hanging like lanterns; (5) a clump of two ancient trees whose roots grow together; (6) a dead hollow giant tree stump with an opening big enough to walk into.
+The six trees: (1) a COLOSSAL ancient tree with a trunk as wide as a house and huge buttress roots spreading over the ground, its wide crown kept flat so the whole tree fits in the cell; (2) a tall ancient tree with a thick gnarled trunk and a high dark-green crown; (3) an old tree draped with long hanging grey-green moss; (4) a tree hung with small pale-cyan glowing fruit like little lanterns; (5) two ancient trees growing together, their roots and trunks twisted into each other; (6) an ancient tree with a crown of bronze and gold autumn leaves.
 
 Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
-SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the leaves are green, the glow pale cyan). No text, letters or logo.
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the leaves are green or bronze, the glow pale cyan). No text, letters or logo.
 ```
 
-**03-K4 ซากโบราณ 6 ชิ้น (พื้นบานเย็น)** → `anPillar · anWallA · anWallB · anHead · anArch · anLantern`
+**03-K4 ซากวิหารโบราณ 6 ชิ้น (ไม่มีฐาน) (พื้นบานเย็น)** → `anTemple · anPillar · anColonnade · anArch · anHead · anStatue`
 ```
-Draw SIX separate ruins for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
-
-Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
-
-The six ruins: (1) a broken stone pillar carved with animal faces (bear, owl, wolf), mossy; (2) a crumbled mossy stone wall section running from lower left to upper right; (3) the same wall section running from upper left to lower right; (4) the toppled stone head of a guardian statue (an owl) half sunk into the ground, mossy; (5) an old stone archway gate wrapped in roots, big enough to walk through; (6) a mossy stone lantern with a soft pale-cyan glow inside.
-
-Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
-
-SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green). No text, letters or logo.
-```
-
-**03-K5 ซากหมู่บ้าน 6 ชิ้น (พื้นบานเย็น)** → `anCottage · anStiltHut · anWell · anAltar · anCart · anFence`
-```
-Draw SIX separate objects for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+Draw SIX separate ancient ruins for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): buildings show two walls and the roof.
 
-The six objects: (1) a ruined stone cottage seen from its front corner, its roof collapsed and a young tree growing up through it, a doorway on the left wall; (2) a ruined wooden hut on stilts with a broken ladder and a sagging roof; (3) a broken round stone well overgrown with roots; (4) a small mossy altar with a carved totem stone and two stone offering bowls (no letters); (5) an old broken wooden cart overgrown with moss and vines; (6) a broken wooden fence section with vines, running from lower left to upper right.
+The six ancient ruins: (1) the ruined front of a small ancient forest temple seen from its front corner — stone steps up to a dark doorway in the left wall between two pillars carved with stacked animal faces (bear, owl, stag; no letters), a broken stepped stone roof, a giant tree's roots spilling over the roof and down the right wall; (2) a tall broken stone pillar carved with stacked animal faces like a totem pole — a bear at the bottom, an owl in the middle, a wolf at the top — its top broken off, moss and climbing roots on it; (3) a row of three broken stone pillars of different heights standing in a line from the lower left to the upper right, two of them still joined by a cracked stone beam on top; (4) an old stone gateway — two square pillars and a carved lintel, cracked, giant roots wrapped round it, wide enough for three people side by side, the space through it empty; (5) the huge toppled stone head of an owl guardian statue lying on its side, cracked, moss over its top, a small fern growing out of one eye; (6) a tall weathered stone statue of a stag guardian standing on a low square plinth, its branching antlers chipped, moss on its shoulders and back.
+
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; NO ground at all — each piece stands straight on the flat background: only its own foot (the stone base, the wooden posts, the bottom of the stones and walls) touches the bottom of the piece; no grass, no earth, no flowers, no paving, no round base, no platform, no mound, no rim or outline round a base, no cast shadow — my game sets it on its own grass and draws the shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the stone grey-green). No text, letters or logo.
+```
+
+**03-K4b ต้นไม้ยักษ์ รากโค้ง ดอกไม้เรืองแสง 6 ชิ้น (ไม่มีฐาน) (พื้นบานเย็น)** → `anRootArch · anHollowXL · anFallenGiant · anRootKnot · anBellGiant · anGlowShroom`
+```
+Draw SIX separate forest landmarks for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we look a little down onto them.
+
+The six forest landmarks: (1) an arch made by the roots of an enormous tree, big enough for three people to walk under side by side — both ends growing down into the ground, the space under it empty, moss and small ferns along its top; (2) the hollow stump of a dead giant tree, as wide as a house and about twice a person's height, broken off jaggedly at the top, a dark arched opening big enough to walk into in its lower-left side, huge roots spreading at its foot; (3) a fallen giant tree trunk as thick as a person is tall, lying from the lower left to the upper right, mossy, ferns and small glowing mushrooms growing along it, its torn-off root end on the left; (4) a tangle of huge twisting roots arching up out of the ground and back down like a frozen wave, about a person's height, wider than it is high, moss on top; (5) a cluster of three giant bell flowers on tall curving stems, taller than a person, their bells glowing softly pale cyan, big leaves at their foot; (6) a cluster of three giant mushrooms on tall pale stems, the undersides of their wide brown caps glowing softly pale cyan.
+
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; NO ground at all — each piece stands straight on the flat background: only its own foot (the stone base, the wooden posts, the bottom of the stones and walls) touches the bottom of the piece; no grass, no earth, no flowers, no paving, no round base, no platform, no mound, no rim or outline round a base, no cast shadow — my game sets it on its own grass and draws the shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the glow pale cyan, the bark dark brown). No text, letters or logo.
+```
+
+**03-K4c ซากหมู่บ้าน 6 ชิ้น (ไม่มีฐาน) (พื้นบานเย็น)** → `anCottage · anCottageB · anStiltHut · anTower · anWell · anAltar`
+```
+Draw SIX separate pieces of a ruined village for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): buildings show two walls and the roof.
+
+The six pieces of a ruined village: (1) a ruined stone cottage seen from its front corner — its roof fallen in with a few bare rafters left and a young tree growing up through it, a doorway on the LEFT wall, a small empty window on the right wall; (2) a second ruined cottage of stone and old timber seen from its front corner — its doorway on the RIGHT wall, a broken window on the left wall, half its thatched roof fallen in, ivy over one corner; (3) a ruined wooden hut standing on four tall stilts, a broken ladder leaning up to its door, a sagging thatched roof with holes; (4) a ruined round stone watchtower about three times a person's height, its top broken off with a small tree and ferns growing on it, a dark doorway at its foot; (5) a broken round stone well, its little wooden roof fallen to one side, roots growing over its rim; (6) a small mossy village altar — a carved totem stone with a stag face (no letters) on a low stepped stone base, two stone offering bowls in front of it.
+
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; NO ground at all — each piece stands straight on the flat background: only its own foot (the stone base, the wooden posts, the bottom of the stones and walls) touches the bottom of the piece; no grass, no earth, no flowers, no paving, no round base, no platform, no mound, no rim or outline round a base, no cast shadow — my game sets it on its own grass and draws the shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss and the trees are green, the stone grey, the old thatch straw brown). No text, letters or logo.
+```
+
+**03-K5 พื้นที่เป็นผืน (สระเรืองแสง ลานหิน ราก ดอกไม้ ไร่ร้าง ลำธาร) 6 ชิ้น (พื้นบานเย็น)** → `anGlowPool · anPlaza · anRootCarpet · anBellBed · anOldField · anBrook`
+```
+Draw SIX separate pieces of ground for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we look down onto each one like a patch cut out of the map — it lies FLAT on the ground and is part of the land itself; water always sits lower than the forest floor, in its own bed between sloped banks of dark earth, moss and roots.
+
+The six pieces of ground: (1) a small round pool of still deep-teal water that glows faintly pale cyan, sunk between soft sloped banks of dark earth and moss, white petals floating on it, a clump of glowing bell flowers on one side; (2) a piece of an ancient paved court: big old square flagstones with moss in every joint, a round stone disc carved with a spiral totem mark (no letters) set in its middle, its edges broken up and swallowed by moss; (3) a patch where thick tree roots run along the ground in a dense twisting net with moss between them; (4) a big patch of small glowing pale-cyan bell flowers and white star flowers growing thick in the moss; (5) an overgrown old village field: faint old furrows running diagonally from the lower left to the upper right under wild golden grass, a few forgotten orange pumpkins, one broken stake; (6) a short brook of deep-teal water glowing faintly, sunk in a shallow bed between mossy banks with roots and pebbles, running diagonally from the lower left to the upper right, both ends fading out softly.
 
 Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
-SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss and the tree are green). No text, letters or logo.
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; each piece is a patch of the land itself lying flat: its outer edge is thick soft ancient moss that thins out into a soft, irregular, natural edge (no straight cut, no frame, no rim, no raised border), the moss the same colour as the moss texture earlier in this chat; nothing stands outside the patch, no cast shadow outside it. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the water deep teal). No text, letters or logo.
 ```
 
-**03-K6 กำแพงราก ผา ปากอุโมงค์ 6 ชิ้น (พื้นบานเย็น)** → `anRootWallW · anRootWallN · anRootArch · anCliff · anFall · anTunnel`
+**03-K6 ขอบเนิน กำแพงขั้นหินโบราณ (เฉพาะหน้า) 6 ชิ้น (พื้นบานเย็น)** → `anLedgeA · anLedgeB · anLedgeC · anLedgeIn · anLedgeRamp · anLedgeCave`
 ```
-Draw SIX separate pieces of land for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+Draw SIX separate pieces of the edge of raised ground for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
 
-Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): the land has gentle height like a real place — we see only the FRONT FACE of each raised edge.
 
-The six pieces of land: (1) a wide wall of giant twisted roots and trunks, about four times a person's height, for the edge of the map; (2) a narrow section of the same root wall; (3) a giant root arch over a path, big enough to walk under; (4) a section of mossy grey-green rock cliff with ferns on its top; (5) a small waterfall pouring out of a tangle of roots into a little pool of glowing teal water; (6) a root tunnel entrance — a dark round opening into a mound of interwoven roots, wide enough for two people (the entrance of a root maze).
+The six pieces of the edge of raised ground: (1) a straight piece of the face running from the lower left to the upper right: an ancient terrace wall of big mossy fitted stone blocks, a few blocks fallen out showing dark earth behind, giant tree roots pouring over its top and down its face, ferns hanging over its top edge, about as high as a person's chest, three times as long as it is high; (2) the same straight face running from the upper left to the lower right; (3) the front corner: the face running down from the upper left turns and runs up to the upper right, the corner pointing toward us, a big corner stone carved with a worn owl face (no letters); (4) the inner corner: the face running up from the lower left turns back and runs down to the lower right, the corner at the back like a notch; (5) a straight face running from the lower left to the upper right with worn ancient stone stairs going up through its middle, roots lying across the steps; (6) a straight face running from the upper left to the lower right with the entrance of a root maze in its middle: a dark doorway framed by carved stone posts and a lintel, half swallowed by thick roots pouring down over it, wide enough for two people side by side.
 
-Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; draw ONLY the front face of the raised ground — earth and rock seen at the camera angle, with a thin fringe of moss hanging over its top edge: NOTHING above that fringe (no moss top surface — my game shows its own moss up there) and nothing below the foot of the face except a few small stones touching it; no ground patch, no outline round the whole piece, no cast shadow; every piece has the SAME face height where it is at full height, and every end at full height is cut straight down so pieces join end to end into one long unbroken ledge. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss and ferns are green, the stone grey-green, the earth dark brown). No text, letters or logo.
+```
 
-SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the water teal). No text, letters or logo.
+**03-K6b ขอบเนิน ปลายลาด น้ำพุหัวหมี ซากโผล่ 6 ชิ้น (พื้นบานเย็น)** → `anLedgeA0 · anLedgeA1 · anLedgeB0 · anLedgeB1 · anLedgeFalls · anOutcrop`
+```
+Draw SIX separate pieces of the edge of raised ground for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): the land has gentle height like a real place — we see only the FRONT FACE of each raised edge.
+
+The six pieces of the edge of raised ground: (1) the LEFT end of the face running to the upper right: it starts at nothing on the ground at its left end and rises to full height at its right end; (2) the RIGHT end of the face running to the upper right: full height at its left end, sinking to nothing at its right end; (3) the LEFT end of the face running to the lower right: it starts at nothing at its left end and rises to full height at its right end; (4) the RIGHT end of the face running to the lower right: full height at its left end, sinking to nothing at its right end; (5) a straight face running from the upper left to the lower right with water pouring out of a carved stone bear-head spout in its middle into a little splash pool at its foot (the water stops at the foot of the face); (6) not a face: the top of a buried ruin breaking up out of the ground — big mossy fitted stone blocks with roots over them, flat-topped, cracked, much wider than tall — drawn alone with no ground and no grass under them.
+
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; draw ONLY the front face of the raised ground — earth and rock seen at the camera angle, with a thin fringe of moss hanging over its top edge: NOTHING above that fringe (no moss top surface — my game shows its own moss up there) and nothing below the foot of the face except a few small stones touching it; no ground patch, no outline round the whole piece, no cast shadow; every piece has the SAME face height where it is at full height, and every end at full height is cut straight down so pieces join end to end into one long unbroken ledge. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss and ferns are green, the stone grey-green, the earth dark brown). No text, letters or logo.
 ```
 
 **03-K7 พืชเล็ก 6 ชิ้น (พื้นบานเย็น)** → `anFern · anBellGlow · anGoldBush · anMossShrub · anStarFlower · anSeedGrass`
@@ -719,29 +749,55 @@ Draw SIX separate small plants for the same ancient forest map, rendered exactly
 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we look a little down onto them.
 
-The six small plants: (1) a giant fern taller than a person's waist; (2) a cluster of glowing pale-cyan bell flowers; (3) a round bush with golden leaves; (4) a shrub draped in hanging moss; (5) a small cluster of white star-shaped flowers; (6) a tuft of tall grass whose seed heads glow softly gold.
+The six small plants: (1) a giant fern taller than a person's waist; (2) a cluster of small glowing pale-cyan bell flowers; (3) a round bush with bronze-gold leaves; (4) a shrub draped in hanging grey-green moss; (5) a small cluster of white star-shaped flowers; (6) a tuft of tall grass whose seed heads glow softly gold.
 
 Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the glow is pale cyan or gold). No text, letters or logo.
 ```
 
-**03-K8 ของเล็กบนพื้น 6 ชิ้น (พื้นบานเย็น)** → `anBranch · anStump · anShards · anSteps · anAcorns · anCairn`
+**03-K8 ของเล็กในซากโบราณ 6 ชิ้น (พื้นบานเย็น)** → `anWallA · anWallB · anLantern · anCairn · anShards · anCart`
 ```
 Draw SIX separate small objects for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective). Things that lie flat on the ground look squashed, like a flat stone seen from above at an angle.
 
-The six small objects: (1) a fallen mossy giant branch running from lower left to upper right; (2) a stump with glowing pale-cyan mushrooms; (3) a few broken carved stone fragments half sunk in moss; (4) three flat mossy stepping stones of an old road, lying flat; (5) a small heap of bronze leaves and acorns; (6) a small cairn of stacked flat stones with a carved totem mark on the top one.
+The six small objects: (1) a low broken dry-stone wall of old mossy blocks, knee-high, running from the lower left to the upper right, a gap where blocks have fallen; (2) the same low wall running from the upper left to the lower right; (3) a mossy old stone lantern on a short post with a soft pale-cyan glow inside; (4) a small cairn of stacked flat stones with a carved spiral totem mark on the top one (no letters); (5) a few broken carved stone pieces lying in the moss — part of a carved face, a broken stone ring; (6) an old broken wooden cart with one wheel off, overgrown with moss and vines.
 
 Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
 
-SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green). No text, letters or logo.
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little moss against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the stone grey). No text, letters or logo.
+```
+
+**03-K11 ของในน้ำ ริมน้ำ 6 ชิ้น (พื้นบานเย็น)** → `anFallsBig · anBridgeRuin · anRiverRocks · anLilies · anReeds · anSteps`
+```
+Draw SIX separate waterside pieces for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we look down onto them, the water around them is NOT drawn.
+
+The six waterside pieces: (1) a big waterfall: a high ancient terrace wall of mossy fitted stone blocks about twice a person's height, running from the upper left to the lower right, water pouring out of two carved stone animal-head spouts in it in two white ribbons, roots and ferns round them — the water stops at the foot of the wall, no pool drawn, no grass on top; (2) the broken pier of a collapsed ancient stone bridge standing in the water — a thick square pier of carved mossy blocks with the start of a broken arch on top — cut flat at the water line, a thin ring of white foam round its foot; (3) a cluster of three mossy boulders that stand in shallow water — cut flat at the water line, a thin ring of white foam round their foot; (4) a cluster of big round lily pads with pale glowing lotus flowers lying flat on the water — drawn alone, cut out round the pads; (5) a big clump of tall reeds and glowing pale-cyan bell flowers standing in shallow water — cut flat at the water line; (6) three big flat mossy stepping stones in a row from the lower left to the upper right, standing in shallow water — cut flat at the water line, a little foam round each.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the stone grey, the glow pale cyan). No text, letters or logo.
+```
+
+**03-K12 ของเพิ่มในเขาวงกตราก 6 ชิ้น (พื้นบานเย็น)** → `anDCornerIn · anDCornerOut · anDLantern · anDGate · anDHanging · anDStairs`
+```
+Draw SIX separate cave pieces for the same ancient forest map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
+
+The six cave pieces: (1) the inside corner of the root wall, where a wall running from the lower left to the upper right meets one running from the upper left to the lower right — thick interwoven living roots, about four times a person's height; (2) the outside corner of the same root wall, sticking out towards us; (3) a carved stone lantern post with a soft pale-cyan glowing light inside it; (4) an ancient carved stone doorway — two square posts and a lintel carved with a sleeping stag face (no letters), half swallowed by roots, wide enough for three people, the space through it empty; (5) a curtain of thick roots hanging down from above and twisting into the floor like a pillar, small glowing pods on it; (6) rough stairs of flat stones and roots going down into a dark opening in a root wall.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the glow pale cyan or amber). No text, letters or logo.
 ```
 
 **03-D0 พื้นดันเจี้ยน** → `anDFloor`
 ```
-Draw ONE seamless, tileable ground texture for my 2.5D fantasy MMORPG: ROOT MAZE FLOOR — for the Root Maze (dungeon 3F) and the Temple of the Heart Tree boss room (3X): painted in the same style, colours and light as the map picture earlier in this chat (or the attached map picture).
+Draw ONE seamless, tileable ground texture for my 2.5D fantasy MMORPG: ROOT MAZE FLOOR — for the Root Maze under the ancient forest (dungeon 3F) and the Grove Temple of the Heart Tree boss room (3X): painted in the same style, colours and light as the map picture earlier in this chat (or the attached map picture).
 
 Seen straight from above: packed dark soil threaded with thin roots and patches of faintly glowing pale-cyan moss, a few fallen leaves. Even all over: no wall, no edge, nothing big.
 
@@ -754,7 +810,7 @@ FORMAT: 1024×1024 square, the texture fills it edge to edge. No text, no letter
 
 **03-D1 ผนัง เสา ทางลง 6 ชิ้น (พื้นบานเย็น)** → `anDWallW · anDWallN · anDPillar · anDLow · anDArch · anDWallGlow`
 ```
-Draw SIX separate wall pieces for the same ancient forest map, for the Root Maze (dungeon 3F) and the Temple of the Heart Tree boss room (3X), rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+Draw SIX separate wall pieces for the same ancient forest map, for the Root Maze under the ancient forest (dungeon 3F) and the Grove Temple of the Heart Tree boss room (3X), rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
 
@@ -767,7 +823,7 @@ SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell 
 
 **03-D2 ของในดัน + ชิ้นกลางห้องบอส 6 ชิ้น (พื้นบานเย็น)** → `anDPod · anDAltar · anDShrooms · anDTotem · anDPool · anDThorns`
 ```
-Draw SIX separate dungeon objects for the same ancient forest map, for the Root Maze (dungeon 3F) and the Temple of the Heart Tree boss room (3X), rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+Draw SIX separate dungeon objects for the same ancient forest map, for the Root Maze under the ancient forest (dungeon 3F) and the Grove Temple of the Heart Tree boss room (3X), rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
 
 Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective).
 

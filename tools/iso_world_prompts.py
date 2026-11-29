@@ -358,83 +358,201 @@ B.append(dict(id='02', th='ป่าใหญ่', en='Greatwood Forest', lv='11
            ('foDRoots', 'a tangle of thick roots coming out of the floor'),
            ('foDStraw', 'a heap of straw and leaves with a few eggshells')])))
 
-B.append(dict(id='03', th='ป่าโบราณ', en='Elderroot Wilds', lv='21–30', px='an', land='ancient forest',
+B.append(dict(id='03', th='ป่าโบราณ', en='Elderroot Wilds', lv='21–30', px='an', land='ancient forest', edge='thick soft ancient moss', gtex='moss', v2=1,
+  ref=dict(files='`iso_meadow_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg`',
+           p13='picture 1 is a real screenshot of my sunny meadow map (a river sunk in its bed and a long plank bridge), picture 3 shows '
+               'single pieces from my snowy map at their real sizes',
+           other='the meadow and the snowy map', never='their open meadow, farm, windmill, snow, pines or Viking buildings'),
   maps='3A ป่าต้นไม้ยักษ์ · 3B ทางเดินรากไม้ · 3C ป่าเรืองแสง · 3D ซากหมู่บ้าน · 3E ซากวิหาร · ดัน 3F เขาวงกตรากไม้ · บอส 3X วิหารพฤกษา',
-  scene=['Elderroot Wilds, an ancient misty forest of giant trees and mossy ruins, in the soft late afternoon',
-    'COLOURS: deep mossy greens and cool teal shadows, warm golden light patches, old grey-green stone, pale cyan glowing fungi and flowers, '
-    'bronze and gold fallen leaves.',
-    'Upper left: the mossy stone ruins of an ancient temple — broken pillars carved with animal faces, a stone archway wrapped in roots, '
-    'a toppled stone head of a guardian.',
-    'Along the top edge: a wall of giant twisted roots and huge tree trunks as wide as houses, closing the map.',
-    'Middle: a soft clearing of thick moss and fallen bronze leaves — keep it clear and roomy, players fight here. An old road of broken '
-    'mossy flagstones runs diagonally from the bottom-left corner to the top-right corner, passing under a giant root arch.',
-    'Right: a still pool of dark teal water that glows faintly cyan, with floating petals and glowing pale-cyan bell flowers on its banks.',
-    'Middle left, beside the road: the ruins of an old village — a stone cottage with a collapsed roof and a tree growing through it, a '
-    'broken well, a small mossy altar with a carved totem stone.',
-    'Around the edges: giant ancient trees with hanging grey moss, trees with glowing pale-cyan fruit, giant ferns, mossy stone lanterns.',
-    'Lower right corner: the ground drops away at a mossy rock edge. Lower left: the road comes in between giant roots.'],
+  # 2026-11-29 20:35 (owner 'ขอพร้อมทำแมพไบโอมต่อไป ต่อจสกป่า'): the draft rewritten in version 3 like biomes 01 / 02 — temple
+  # ruins, giant-tree pieces and the ruined village 'bare', ground pieces 'chunk', height = face-only ledges that are the ancient
+  # forest's own terrace walls (mossy fitted stone + giant roots), the long heavy plank bridge in the scene (shared bridge kit) with
+  # the piers of a collapsed stone bridge beside it, waterside pieces and root-maze extras. Kept apart from biome 02: no oaks, no
+  # giant red mushrooms, no woodcutter; colossal trees, ruins of an old totem people, soft pale-cyan glow, bronze leaves.
+  scene=['Elderroot Wilds, an ancient forest of colossal trees, mossy temple ruins and softly glowing flowers, in the cool green light of '
+    'late afternoon with a few golden sunbeams falling between the giant trunks',
+    'COLOURS: deep mossy greens with sunlit yellow-green tops and cool teal shadows, soft grey-green old stone, dark brown bark and roots, '
+    'bronze and gold fallen leaves on the road, small softly glowing pale-cyan flowers, fruit and fungi, still deep-teal water that glows '
+    'faintly cyan.',
+    'Upper right: a raised temple terrace — its front edge is an old retaining wall of big mossy fitted stone blocks, partly broken, with '
+    'giant tree roots pouring over it and dark earth showing where blocks have fallen out; worn ancient stone stairs with roots lying across '
+    'the steps lead up it. On the terrace stand the ruins of a small forest temple: stone steps up to a dark doorway between two pillars '
+    'carved with stacked animal faces (bear, owl, stag; no letters), a broken stepped stone roof with a giant tree\'s roots spilling over '
+    'it; beside it the huge toppled stone head of an owl statue lies on its side and a weathered stag statue stands on its plinth.',
+    'Along the top edge: the forest floor rises in one more step of old terrace wall; water pours out of a carved stone bear-head spout in '
+    'that wall into a round pool sunk at its foot that glows faintly cyan, and from the pool a slow stream of deep-teal water winds down to '
+    'the lower right, set LOWER than the forest floor in its own bed between sloped banks of dark earth, moss and roots, with glowing '
+    'pale-cyan bell flowers and reeds along it.',
+    'Middle: a soft open glade of thick moss with drifts of fallen bronze leaves — keep it clear and roomy, players fight here. An old road '
+    'of broken mossy flagstones runs diagonally from the bottom-left corner to the top-right corner: it passes under a giant arch made by '
+    'the roots of an enormous tree (both ends of the arch grow down into the ground), crosses the stream and climbs the stairs to the temple.',
+    'Right: the road crosses the stream on a LONG, WIDE, HEAVY plank bridge like a real bridge for a crowd (never a flimsy little '
+    'footbridge): about as wide as five people side by side, thick weathered grey-brown planks laid across it with their ends sticking out '
+    'unevenly, a round log beam along each side and thick olive-tan rope lashed in a chunky criss-cross X over every plank, thick wooden '
+    'piles standing in the water under both sides with ripples round them, two tall rope-wrapped posts at each end where the deck rests on '
+    'the banks, and the bridge\'s shadow lying on the water below. Right beside it, two broken piers of a collapsed ancient stone bridge '
+    'still stand in the water, mossy.',
+    'Middle left, beside the road: the ruins of an old village — a stone cottage with a collapsed roof and a young tree growing up through '
+    'it, a wooden hut on stilts with a broken ladder, a broken round well overgrown with roots, a small mossy altar with a carved stag '
+    'totem stone (no letters), low broken dry-stone walls.',
+    'Lower right, beyond the stream: a glowing grove — trees hung with small pale-cyan glowing fruit like lanterns, giant bell flowers '
+    'taller than a person glowing softly, giant ferns.',
+    'Around the edges: colossal ancient trees with trunks as wide as houses and huge buttress roots, trees hung with long grey-green moss, '
+    'a tree with bronze leaves, a fallen giant trunk lying in the ferns, a tangle of huge roots arching out of the ground, mossy stone '
+    'lanterns along the road. The map is closed by giant trees and rising terrace walls, never by a bare rock wall.',
+    'Lower right corner: the stream leaves the map over flat mossy stepping stones between reeds. Lower left: the road comes in between two '
+    'giant trees.'],
   tex=[('T1', 'anMoss', 'มอสหนา (พื้นหลัก)', 'ANCIENT MOSS',
         'a thick soft carpet of moss in deep greens with small ferns sprouting and a few tiny pale-cyan spores, lit from the upper left. '
-        'Nothing big or eye-catching (it repeats many times): no roots, no rocks, no path, no flowers.'),
+        'Nothing big or eye-catching (it repeats many times across a big map): no roots, no rocks, no path, no flowers.'),
        ('T2', 'anRoots', 'พื้นรากไม้ (หย่อมสลับ)', 'ROOT-COVERED GROUND',
-        'dark soil covered in many short twisting roots evenly everywhere, moss between them, a few fallen leaves. Even all over: no single big '
-        'root, no straight line across it.'),
+        'dark soil covered in many short twisting roots evenly everywhere, moss between them, a few fallen leaves. Even all over (the game '
+        'blends it softly into the moss): no single big root, no straight line across it.'),
        ('T3', 'anRoad', 'ถนนหินโบราณ', 'OLD STONE ROAD',
         'broken old flagstones of an ancient road, moss filling the joints, small ferns in the cracks, a few bronze leaves, each slab lit from '
-        'the upper left. Even all over, because the game cuts it into the shape of each road: no edge, no border stones.'),
-       ('T4', 'anPool', 'น้ำสระเรืองแสง', 'GLOWING POOL WATER',
-        'still dark teal water with a soft pale-cyan glow in patches, floating white petals and a few tiny sparkles. Even all over, because the '
-        'game cuts it into the shape of each pool: no bank, no rocks, no reflections of anything.'),
-       ('T5', 'anGold', 'ใบไม้ทอง', 'BRONZE FALLEN LEAVES',
-        'a carpet of fallen leaves in bronze, gold and rust with acorns and a little moss between them. Even all over: no path, no big branch.')],
-  kit=[('K3', 'ต้นไม้ยักษ์ 6 ต้น', 'm', 'trees', ': we look a little down onto the crowns', 'tree', 'the leaves are green, the glow pale cyan', [
-        ('anGiant', 'a GIANT ancient tree with a trunk as wide as a house and huge buttress roots spreading on the ground, its wide crown '
-         'flattened so the whole tree fits in the cell'),
-        ('anTreeL', 'a tall ancient tree with a thick trunk and a high crown'),
+        'the upper left. Even all over, because the game cuts it into the shape of each road and blends its edges softly: no edge, no border '
+        'stones.'),
+       ('T4', 'anWater', 'น้ำเรืองแสง (ลำธาร สระ)', 'GLOWING TEAL WATER',
+        'still deep-teal water with a soft pale-cyan glow in patches, gentle ripples, a few floating white petals and a few tiny sparkles. Even '
+        'all over, because the game cuts it into the shape of each stream and pool and draws the banks itself: no bank, no rocks sticking out, '
+        'no reflections of anything.'),
+       ('T5', 'anGold', 'ใบไม้สีบรอนซ์', 'BRONZE FALLEN LEAVES',
+        'a carpet of fallen leaves in bronze, gold and rust with acorns and a little moss between them, each leaf lit from the upper left. '
+        'Even all over: no path, no big branch.')],
+  kit=[('K3', 'ต้นไม้โบราณ 6 ต้น', 'm', 'trees', ': we look a little down onto the crowns', 'tree',
+        'the leaves are green or bronze, the glow pale cyan', [
+        ('anGiant', 'a COLOSSAL ancient tree with a trunk as wide as a house and huge buttress roots spreading over the ground, its wide crown '
+         'kept flat so the whole tree fits in the cell'),
+        ('anTreeL', 'a tall ancient tree with a thick gnarled trunk and a high dark-green crown'),
         ('anMossTree', 'an old tree draped with long hanging grey-green moss'),
-        ('anGlowTree', 'a tree with small glowing pale-cyan fruit hanging like lanterns'),
-        ('anTreeClump', 'a clump of two ancient trees whose roots grow together'),
-        ('anHollowStump', 'a dead hollow giant tree stump with an opening big enough to walk into')]),
-       ('K4', 'ซากโบราณ 6 ชิ้น', 'm', 'ruins', '', 'moss', 'the moss is green', [
-        ('anPillar', 'a broken stone pillar carved with animal faces (bear, owl, wolf), mossy'),
-        ('anWallA', 'a crumbled mossy stone wall section running from lower left to upper right'),
-        ('anWallB', 'the same wall section running from upper left to lower right'),
-        ('anHead', 'the toppled stone head of a guardian statue (an owl) half sunk into the ground, mossy'),
-        ('anArch', 'an old stone archway gate wrapped in roots, big enough to walk through'),
-        ('anLantern', 'a mossy stone lantern with a soft pale-cyan glow inside')]),
-       ('K5', 'ซากหมู่บ้าน 6 ชิ้น', 'm', 'objects', ': buildings show two walls and the roof', 'moss', 'the moss and the tree are green', [
-        ('anCottage', 'a ruined stone cottage seen from its front corner, its roof collapsed and a young tree growing up through it, a doorway on '
-         'the left wall'),
-        ('anStiltHut', 'a ruined wooden hut on stilts with a broken ladder and a sagging roof'),
-        ('anWell', 'a broken round stone well overgrown with roots'),
-        ('anAltar', 'a small mossy altar with a carved totem stone and two stone offering bowls (no letters)'),
-        ('anCart', 'an old broken wooden cart overgrown with moss and vines'),
-        ('anFence', 'a broken wooden fence section with vines, running from lower left to upper right')]),
-       ('K6', 'กำแพงราก ผา ปากอุโมงค์ 6 ชิ้น', 'm', 'pieces of land', ': we see the top of each piece and its two front faces', 'moss',
-        'the moss is green, the water teal', [
-        ('anRootWallW', 'a wide wall of giant twisted roots and trunks, about four times a person\'s height, for the edge of the map'),
-        ('anRootWallN', 'a narrow section of the same root wall'),
-        ('anRootArch', 'a giant root arch over a path, big enough to walk under'),
-        ('anCliff', 'a section of mossy grey-green rock cliff with ferns on its top'),
-        ('anFall', 'a small waterfall pouring out of a tangle of roots into a little pool of glowing teal water'),
-        ('anTunnel', 'a root tunnel entrance — a dark round opening into a mound of interwoven roots, wide enough for two people (the entrance of '
-         'a root maze)')]),
+        ('anGlowTree', 'a tree hung with small pale-cyan glowing fruit like little lanterns'),
+        ('anTreeClump', 'two ancient trees growing together, their roots and trunks twisted into each other'),
+        ('anBronzeTree', 'an ancient tree with a crown of bronze and gold autumn leaves')]),
+       ('K4', 'ซากวิหารโบราณ 6 ชิ้น (ไม่มีฐาน)', 'm', 'ancient ruins', ': buildings show two walls and the roof', 'bare',
+        'the moss is green, the stone grey-green', [
+        ('anTemple', 'the ruined front of a small ancient forest temple seen from its front corner — stone steps up to a dark doorway in the '
+         'left wall between two pillars carved with stacked animal faces (bear, owl, stag; no letters), a broken stepped stone roof, a giant '
+         'tree\'s roots spilling over the roof and down the right wall'),
+        ('anPillar', 'a tall broken stone pillar carved with stacked animal faces like a totem pole — a bear at the bottom, an owl in the middle, '
+         'a wolf at the top — its top broken off, moss and climbing roots on it'),
+        ('anColonnade', 'a row of three broken stone pillars of different heights standing in a line from the lower left to the upper right, '
+         'two of them still joined by a cracked stone beam on top'),
+        ('anArch', 'an old stone gateway — two square pillars and a carved lintel, cracked, giant roots wrapped round it, wide enough for three '
+         'people side by side, the space through it empty'),
+        ('anHead', 'the huge toppled stone head of an owl guardian statue lying on its side, cracked, moss over its top, a small fern growing '
+         'out of one eye'),
+        ('anStatue', 'a tall weathered stone statue of a stag guardian standing on a low square plinth, its branching antlers chipped, moss on '
+         'its shoulders and back')]),
+       ('K4b', 'ต้นไม้ยักษ์ รากโค้ง ดอกไม้เรืองแสง 6 ชิ้น (ไม่มีฐาน)', 'm', 'forest landmarks', ': we look a little down onto them', 'bare',
+        'the moss is green, the glow pale cyan, the bark dark brown', [
+        ('anRootArch', 'an arch made by the roots of an enormous tree, big enough for three people to walk under side by side — both ends '
+         'growing down into the ground, the space under it empty, moss and small ferns along its top'),
+        ('anHollowXL', 'the hollow stump of a dead giant tree, as wide as a house and about twice a person\'s height, broken off jaggedly at '
+         'the top, a dark arched opening big enough to walk into in its lower-left side, huge roots spreading at its foot'),
+        ('anFallenGiant', 'a fallen giant tree trunk as thick as a person is tall, lying from the lower left to the upper right, mossy, ferns '
+         'and small glowing mushrooms growing along it, its torn-off root end on the left'),
+        ('anRootKnot', 'a tangle of huge twisting roots arching up out of the ground and back down like a frozen wave, about a person\'s '
+         'height, wider than it is high, moss on top'),
+        ('anBellGiant', 'a cluster of three giant bell flowers on tall curving stems, taller than a person, their bells glowing softly pale '
+         'cyan, big leaves at their foot'),
+        ('anGlowShroom', 'a cluster of three giant mushrooms on tall pale stems, the undersides of their wide brown caps glowing softly pale '
+         'cyan')]),
+       ('K4c', 'ซากหมู่บ้าน 6 ชิ้น (ไม่มีฐาน)', 'm', 'pieces of a ruined village', ': buildings show two walls and the roof', 'bare',
+        'the moss and the trees are green, the stone grey, the old thatch straw brown', [
+        ('anCottage', 'a ruined stone cottage seen from its front corner — its roof fallen in with a few bare rafters left and a young tree '
+         'growing up through it, a doorway on the LEFT wall, a small empty window on the right wall'),
+        ('anCottageB', 'a second ruined cottage of stone and old timber seen from its front corner — its doorway on the RIGHT wall, a broken '
+         'window on the left wall, half its thatched roof fallen in, ivy over one corner'),
+        ('anStiltHut', 'a ruined wooden hut standing on four tall stilts, a broken ladder leaning up to its door, a sagging thatched roof with '
+         'holes'),
+        ('anTower', 'a ruined round stone watchtower about three times a person\'s height, its top broken off with a small tree and ferns '
+         'growing on it, a dark doorway at its foot'),
+        ('anWell', 'a broken round stone well, its little wooden roof fallen to one side, roots growing over its rim'),
+        ('anAltar', 'a small mossy village altar — a carved totem stone with a stag face (no letters) on a low stepped stone base, two stone '
+         'offering bowls in front of it')]),
+       ('K5', 'พื้นที่เป็นผืน (สระเรืองแสง ลานหิน ราก ดอกไม้ ไร่ร้าง ลำธาร) 6 ชิ้น', 'm', 'pieces of ground', ': we look down onto each one '
+        'like a patch cut out of the map — it lies FLAT on the ground and is part of the land itself; water always sits lower than the forest '
+        'floor, in its own bed between sloped banks of dark earth, moss and roots', 'chunk', 'the moss is green, the water deep teal', [
+        ('anGlowPool', 'a small round pool of still deep-teal water that glows faintly pale cyan, sunk between soft sloped banks of dark earth '
+         'and moss, white petals floating on it, a clump of glowing bell flowers on one side'),
+        ('anPlaza', 'a piece of an ancient paved court: big old square flagstones with moss in every joint, a round stone disc carved with a '
+         'spiral totem mark (no letters) set in its middle, its edges broken up and swallowed by moss'),
+        ('anRootCarpet', 'a patch where thick tree roots run along the ground in a dense twisting net with moss between them'),
+        ('anBellBed', 'a big patch of small glowing pale-cyan bell flowers and white star flowers growing thick in the moss'),
+        ('anOldField', 'an overgrown old village field: faint old furrows running diagonally from the lower left to the upper right under wild '
+         'golden grass, a few forgotten orange pumpkins, one broken stake'),
+        ('anBrook', 'a short brook of deep-teal water glowing faintly, sunk in a shallow bed between mossy banks with roots and pebbles, '
+         'running diagonally from the lower left to the upper right, both ends fading out softly')]),
+       ('K6', 'ขอบเนิน กำแพงขั้นหินโบราณ (เฉพาะหน้า) 6 ชิ้น', 'm', 'pieces of the edge of raised ground', ': the land has gentle height like '
+        'a real place — we see only the FRONT FACE of each raised edge', 'face',
+        'the moss and ferns are green, the stone grey-green, the earth dark brown', [
+        ('anLedgeA', 'a straight piece of the face running from the lower left to the upper right: an ancient terrace wall of big mossy fitted '
+         'stone blocks, a few blocks fallen out showing dark earth behind, giant tree roots pouring over its top and down its face, ferns '
+         'hanging over its top edge, about as high as a person\'s chest, three times as long as it is high'),
+        ('anLedgeB', 'the same straight face running from the upper left to the lower right'),
+        ('anLedgeC', 'the front corner: the face running down from the upper left turns and runs up to the upper right, the corner pointing '
+         'toward us, a big corner stone carved with a worn owl face (no letters)'),
+        ('anLedgeIn', 'the inner corner: the face running up from the lower left turns back and runs down to the lower right, the corner at '
+         'the back like a notch'),
+        ('anLedgeRamp', 'a straight face running from the lower left to the upper right with worn ancient stone stairs going up through its '
+         'middle, roots lying across the steps'),
+        ('anLedgeCave', 'a straight face running from the upper left to the lower right with the entrance of a root maze in its middle: a dark '
+         'doorway framed by carved stone posts and a lintel, half swallowed by thick roots pouring down over it, wide enough for two people '
+         'side by side')]),
+       ('K6b', 'ขอบเนิน ปลายลาด น้ำพุหัวหมี ซากโผล่ 6 ชิ้น', 'm', 'pieces of the edge of raised ground', ': the land has gentle height like a '
+        'real place — we see only the FRONT FACE of each raised edge', 'face',
+        'the moss and ferns are green, the stone grey-green, the earth dark brown', [
+        ('anLedgeA0', 'the LEFT end of the face running to the upper right: it starts at nothing on the ground at its left end and rises to '
+         'full height at its right end'),
+        ('anLedgeA1', 'the RIGHT end of the face running to the upper right: full height at its left end, sinking to nothing at its right end'),
+        ('anLedgeB0', 'the LEFT end of the face running to the lower right: it starts at nothing at its left end and rises to full height at '
+         'its right end'),
+        ('anLedgeB1', 'the RIGHT end of the face running to the lower right: full height at its left end, sinking to nothing at its right end'),
+        ('anLedgeFalls', 'a straight face running from the upper left to the lower right with water pouring out of a carved stone bear-head '
+         'spout in its middle into a little splash pool at its foot (the water stops at the foot of the face)'),
+        ('anOutcrop', 'not a face: the top of a buried ruin breaking up out of the ground — big mossy fitted stone blocks with roots over '
+         'them, flat-topped, cracked, much wider than tall — drawn alone with no ground and no grass under them')]),
        ('K7', 'พืชเล็ก 6 ชิ้น', 'm', 'small plants', ': we look a little down onto them', 'moss', 'the glow is pale cyan or gold', [
         ('anFern', 'a giant fern taller than a person\'s waist'),
-        ('anBellGlow', 'a cluster of glowing pale-cyan bell flowers'),
-        ('anGoldBush', 'a round bush with golden leaves'),
-        ('anMossShrub', 'a shrub draped in hanging moss'),
+        ('anBellGlow', 'a cluster of small glowing pale-cyan bell flowers'),
+        ('anGoldBush', 'a round bush with bronze-gold leaves'),
+        ('anMossShrub', 'a shrub draped in hanging grey-green moss'),
         ('anStarFlower', 'a small cluster of white star-shaped flowers'),
         ('anSeedGrass', 'a tuft of tall grass whose seed heads glow softly gold')]),
-       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'm', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
-        'above at an angle', 'moss', 'the moss is green', [
-        ('anBranch', 'a fallen mossy giant branch running from lower left to upper right'),
-        ('anStump', 'a stump with glowing pale-cyan mushrooms'),
-        ('anShards', 'a few broken carved stone fragments half sunk in moss'),
-        ('anSteps', 'three flat mossy stepping stones of an old road, lying flat'),
-        ('anAcorns', 'a small heap of bronze leaves and acorns'),
-        ('anCairn', 'a small cairn of stacked flat stones with a carved totem mark on the top one')])],
-  dun=dict(name='the Root Maze (dungeon 3F) and the Temple of the Heart Tree boss room (3X)', bg='m',
+       ('K8', 'ของเล็กในซากโบราณ 6 ชิ้น', 'm', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen '
+        'from above at an angle', 'moss', 'the moss is green, the stone grey', [
+        ('anWallA', 'a low broken dry-stone wall of old mossy blocks, knee-high, running from the lower left to the upper right, a gap where '
+         'blocks have fallen'),
+        ('anWallB', 'the same low wall running from the upper left to the lower right'),
+        ('anLantern', 'a mossy old stone lantern on a short post with a soft pale-cyan glow inside'),
+        ('anCairn', 'a small cairn of stacked flat stones with a carved spiral totem mark on the top one (no letters)'),
+        ('anShards', 'a few broken carved stone pieces lying in the moss — part of a carved face, a broken stone ring'),
+        ('anCart', 'an old broken wooden cart with one wheel off, overgrown with moss and vines')]),
+       ('K11', 'ของในน้ำ ริมน้ำ 6 ชิ้น', 'm', 'waterside pieces', ': we look down onto them, the water around them is NOT drawn', 'none',
+        'the moss is green, the stone grey, the glow pale cyan', [
+        ('anFallsBig', 'a big waterfall: a high ancient terrace wall of mossy fitted stone blocks about twice a person\'s height, running from '
+         'the upper left to the lower right, water pouring out of two carved stone animal-head spouts in it in two white ribbons, roots and '
+         'ferns round them — the water stops at the foot of the wall, no pool drawn, no grass on top'),
+        ('anBridgeRuin', 'the broken pier of a collapsed ancient stone bridge standing in the water — a thick square pier of carved mossy '
+         'blocks with the start of a broken arch on top — cut flat at the water line, a thin ring of white foam round its foot'),
+        ('anRiverRocks', 'a cluster of three mossy boulders that stand in shallow water — cut flat at the water line, a thin ring of white foam '
+         'round their foot'),
+        ('anLilies', 'a cluster of big round lily pads with pale glowing lotus flowers lying flat on the water — drawn alone, cut out round '
+         'the pads'),
+        ('anReeds', 'a big clump of tall reeds and glowing pale-cyan bell flowers standing in shallow water — cut flat at the water line'),
+        ('anSteps', 'three big flat mossy stepping stones in a row from the lower left to the upper right, standing in shallow water — cut '
+         'flat at the water line, a little foam round each')]),
+       ('K12', 'ของเพิ่มในเขาวงกตราก 6 ชิ้น', 'm', 'cave pieces', ': we see the top of each piece and its two front faces', 'rubble',
+        'the moss is green, the glow pale cyan or amber', [
+        ('anDCornerIn', 'the inside corner of the root wall, where a wall running from the lower left to the upper right meets one running '
+         'from the upper left to the lower right — thick interwoven living roots, about four times a person\'s height'),
+        ('anDCornerOut', 'the outside corner of the same root wall, sticking out towards us'),
+        ('anDLantern', 'a carved stone lantern post with a soft pale-cyan glowing light inside it'),
+        ('anDGate', 'an ancient carved stone doorway — two square posts and a lintel carved with a sleeping stag face (no letters), half '
+         'swallowed by roots, wide enough for three people, the space through it empty'),
+        ('anDHanging', 'a curtain of thick roots hanging down from above and twisting into the floor like a pillar, small glowing pods on it'),
+        ('anDStairs', 'rough stairs of flat stones and roots going down into a dark opening in a root wall')])],
+  dun=dict(name='the Root Maze under the ancient forest (dungeon 3F) and the Grove Temple of the Heart Tree boss room (3X)', bg='m',
     ban='the moss is green, the glow pale cyan or amber',
     tex=('ROOT MAZE FLOOR', 'packed dark soil threaded with thin roots and patches of faintly glowing pale-cyan moss, a few fallen leaves. '
          'Even all over: no wall, no edge, nothing big.'),
@@ -1067,22 +1185,23 @@ def tex_box(b, t, title, desc):
 def sheet_box(b, kind, view, ft, bg, ban, items, intro=None):
     bgs, never = BG[bg]
     lst = '; '.join('(%d) %s' % (i + 1, d) for i, (_, d) in enumerate(items))
+    g = b.get('gtex', 'grass')   # the biome's own ground word in the chunk / face sheets (biome 03: moss)
     if ft == 'tree':
         base = ('each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow')
     elif ft == 'chunk':
         base = ('each piece is a patch of the land itself lying flat: its outer edge is %s that thins out into a soft, irregular, natural '
-                'edge (no straight cut, no frame, no rim, no raised border), the grass the same colour as the grass texture earlier in this '
-                'chat; nothing stands outside the patch, no cast shadow outside it' % b.get('edge', 'plain ground'))
+                'edge (no straight cut, no frame, no rim, no raised border), the %s the same colour as the %s texture earlier in this '
+                'chat; nothing stands outside the patch, no cast shadow outside it' % (b.get('edge', 'plain ground'), g, g))
     elif ft == 'bare':
         base = ('NO ground at all — each piece stands straight on the flat background: only its own foot (the stone base, the wooden posts, the '
                 'bottom of the stones and walls) touches the bottom of the piece; no grass, no earth, no flowers, no paving, no round base, no '
                 'platform, no mound, no rim or outline round a base, no cast shadow — my game sets it on its own grass and draws the shadow')
     elif ft == 'face':
-        base = ('draw ONLY the front face of the raised ground — earth and rock seen at the camera angle, with a thin fringe of grass hanging '
-                'over its top edge: NOTHING above that fringe (no grass top surface — my game shows its own grass up there) and nothing below '
+        base = ('draw ONLY the front face of the raised ground — earth and rock seen at the camera angle, with a thin fringe of %s hanging '
+                'over its top edge: NOTHING above that fringe (no %s top surface — my game shows its own %s up there) and nothing below '
                 'the foot of the face except a few small stones touching it; no ground patch, no outline round the whole piece, no cast '
                 'shadow; every piece has the SAME face height where it is at full height, and every end at full height is cut straight down '
-                'so pieces join end to end into one long unbroken ledge')
+                'so pieces join end to end into one long unbroken ledge' % (g, g, g))
     elif ft == 'patch':
         base = ('each piece stands on a small patch of its own ground — %s and a little earth round its foot — that thins out into a soft, '
                 'irregular, natural edge (no straight cut, no rim, no round base plate); no cast shadow outside it' % b.get('edge', 'grass'))
@@ -1180,6 +1299,7 @@ HEAD = """# ชุดภาพแมพ iso 2.5D ของโลกใหม่ 
 - K4 ฉบับแรกมีเกาะหญ้ากลมๆ มีขอบดิน มีเส้นขอบใต้ทุกชิ้น (คำว่า 'patch' ในกล่องเดิมสั่งให้มีเอง) → **K4 ใหม่ = ไม่มีพื้นเลย** มีแต่ตัวอาคารยืนบนพื้นหลัง เกมวางบนหญ้าของแมพเองแล้วทำเงา
 - K6 ฉบับแรกเป็นเกาะหญ้ายกสูง (หญ้าด้านบน + กระโปรงหญ้า + เส้นขอบ) → **K6 + K6b ใหม่ = วาดเฉพาะหน้าผาดินของขอบเนิน** มีหญ้าห้อยบางๆ ที่ขอบบน ไม่มีผิวหญ้าด้านบน ไม่มีหญ้าด้านล่าง (แบบหน้าผาในแมพ RO) → หญ้าบนเนินกับหญ้าล่างเป็นลายพื้นเดียวกันของแมพ เนินจึงกลืนกับพื้น · ชิ้นตรงสูงเท่ากัน ปลายตัดตรงต่อกันเป็นแนวยาว + ชิ้นปลายลาด มุมนอก มุมใน ทางขึ้น ปากถ้ำ น้ำตก
 - ระหว่างรอ: ชิ้นเดิมในเกมแก้ด้วยโค้ดแล้ว (ฐานเกาะหญ้าค่อยๆ จางเข้าหญ้าแมพ, สันหินที่ยืนโดดๆ เปลี่ยนเป็นปากถ้ำในเนินป่า)
+- เขียนแบบฉบับ 3 แล้ว (ส่งได้เลย): **01 ทุ่งหญ้า · 02 ป่าใหญ่ · 03 ป่าโบราณ** (03 = 20 กล่อง: ซากวิหาร / ต้นไม้ยักษ์ / ซากหมู่บ้าน ไม่มีฐาน 3 แผ่น, ผืนพื้น, ขอบเนินเป็นกำแพงขั้นหินโบราณมีรากไม้, ของในน้ำ, ของเพิ่มในเขาวงกตราก) · 05–10 ยังเป็นร่างแรก
 
 ## ลำดับแนะนำ
 01 ทุ่งหญ้า (จุดเริ่ม ผู้เล่นเห็นก่อน) → 02 ป่าใหญ่ → 03 ป่าโบราณ → 05 ทะเลทราย → 06 บึง → 07 หุบเขาหิน → 08 ภูเขาไฟ → 09 ดินแดนที่ถูกลืม → 10 ชายแดน → 04 ส่วนเพิ่ม
