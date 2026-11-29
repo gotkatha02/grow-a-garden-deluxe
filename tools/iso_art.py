@@ -225,8 +225,11 @@ P = {
  'anStiltHut': p('big', h=270, fd=100, cw=.36, cap='unique'), 'anTower': p('big', h=300, fd=100, cw=.36, cap='unique'),
  'anWell': p('prop', h=120, fd=60, cw=.36, cap='unique'), 'anAltar': p('prop', h=130, fd=70, cw=.4, cap='unique'),
  # ground chunks (lie flat on the ground layer, moss edges thin out into the map's own ground)
- 'anGlowPool': p('flat', w=260, cap='mid'), 'anPlaza': p('flat', w=290, cap='unique'), 'anRootCarpet': p('flat', w=260, cap='semi'),
- 'anBellBed': p('flat', w=240, cap='semi'), 'anOldField': p('flat', w=260, cap='mid'), 'anBrook': p('flat', w=260, cap='mid'),
+ # (2026-11-30 redo of biome 03: anchored at their middle, rims faded into the moss like the forest kit's F5 pieces; the glow pool's water blocks)
+ 'anGlowPool': p('flat', w=260, fd=80, cw=.3, cap='mid', mid=1, feather=(.07, 'anMoss')), 'anPlaza': p('flat', w=290, cap='unique', mid=1, feather=(.06, 'anMoss')),
+ 'anRootCarpet': p('flat', w=260, cap='semi', mid=1, feather=(.1, 'anMoss')),
+ 'anBellBed': p('flat', w=240, cap='semi', mid=1, feather=(.1, 'anMoss')), 'anOldField': p('flat', w=260, cap='mid', mid=1, feather=(.07, 'anMoss')),
+ 'anBrook': p('flat', w=260, cap='mid', mid=1, feather=(.08, 'anMoss')),
  # ancient terrace-wall ledge faces (cfg.ledges, like glLedge*): fr = top moss toward the anMoss ground texture
  'anLedgeA': p('flat', w=230, lg='A', fr='anMoss'), 'anLedgeB': p('flat', w=230, lg='B', fr='anMoss'), 'anLedgeC': p('flat', w=230, lg='C', fr='anMoss'),
  'anLedgeIn': p('flat', w=230, lg='I', fr='anMoss'), 'anLedgeRamp': p('flat', w=230, lg='R', lr=(.34, .62), fr='anMoss'),
@@ -387,11 +390,12 @@ def bleed_ends(c):
     return o
 
 
-def feather(c, frac):
-    """a flat ground patch: its outer rim fades out over frac × its width and the rim's grass leans toward the forest floor"""
+def feather(c, frac, ground='foFloor'):
+    """a flat ground patch: its outer rim fades out over frac × its width and the rim's grass leans toward the map's ground texture
+    (feather=(frac, 'anMoss') in P picks another ground than the forest floor)"""
     H, W = c.shape[:2]; A = c[..., 3] > 20
     d = nd.distance_transform_edt(A); F = frac * W; f = np.clip(d / F, 0, 1); f = f * f * (3 - 2 * f)
-    rgb = c[..., :3].astype(np.float32); tex = OUT + 'foFloor.webp'
+    rgb = c[..., :3].astype(np.float32); tex = OUT + ground + '.webp'
     if os.path.exists(tex):
         g = np.asarray(Image.open(tex).convert('RGB'), np.float32).reshape(-1, 3).mean(0)
         grass = (rgb[..., 1] > rgb[..., 2] + 10) & (rgb[..., 1] >= rgb[..., 0] * .8)
@@ -564,7 +568,7 @@ def cut_sheet(code, src):
                 f[pink] = f[iy[pink], ix[pink]]; c[..., :3] = f.clip(0, 255).astype(np.uint8)
         if P[nm].get('fr'): c = fringe(c, P[nm]['fr'] if isinstance(P[nm]['fr'], str) else 'glGrass')
         if P[nm].get('turf'): c = turf(c, P[nm]['turf'])
-        if P[nm].get('feather'): c = feather(c, P[nm]['feather'])
+        if P[nm].get('feather'): fv = P[nm]['feather']; c = feather(c, *fv) if isinstance(fv, tuple) else feather(c, fv)
         if P[nm].get('sl'): c = bleed_ends(c)
         o = Image.fromarray(c, 'RGBA'); gw, gh = size(nm, o); cap = round(RES * gw)
         if o.width > cap: o = o.convert('RGBa').resize((cap, max(1, round(o.height * cap / o.width))), Image.LANCZOS).convert('RGBA')

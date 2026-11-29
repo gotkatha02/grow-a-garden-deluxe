@@ -77,7 +77,8 @@ class MbShock{   /* the slam lands: a ring of dust rolling out + cracks */
 function say(e,txt,col){addFx(new DText({x:e.x,y:e.y,z:MSPR_H(e)+36,text:txt,color:col||'#ffd77a',size:17,life:1.4}));}
 
 /* ---------------- spawn ---------------- */
-function homeOf(h){const W=h.W||4800,H=h.H||W*.75,cx=W/2,cy=H/2,pm=W2M(player.x,player.y);
+/* cfg.bossAt:[x,y] (map px, 2026-11-30) = where the boss has its lair: the spawn points nearest it are used instead of the map centre */
+function homeOf(h){const W=h.W||4800,H=h.H||W*.75,BA=h.cfg&&h.cfg.bossAt,cx=BA?BA[0]:W/2,cy=BA?BA[1]:H/2,pm=W2M(player.x,player.y);
   let L=(h.spawns||[]).filter(p=>!h.blocked||!h.blocked(p.x,p.y));
   const far=L.filter(p=>Math.hypot(p.x-pm.x,p.y-pm.y)>420);if(far.length)L=far;
   L=L.slice().sort((a,b)=>Math.hypot(a.x-cx,a.y-cy)-Math.hypot(b.x-cx,b.y-cy)).slice(0,6);
