@@ -1,0 +1,64 @@
+{
+ "_note": "Nine-Tail Miko kitsune 2.5D extra pose (owner 2026-11-29, Drive folder 'Ninetail': her ChatGPT sheets from KITSUNE25_POSE_PROMPTS_TH.md, matched to the boxes by content; file_<hash>.png -> assets/heroes/kitsune/poses25/<pose>.webp). ⑧ knocked out (play-mode death, kitsune_pose.js), one picture per view (file_..ec588207: 1 front 3/4 = S and SE · 2 side E · 3 back 3/4 NE · 4 back N): lying on her front, eyes closed, the staff on the ground beside her; anchor = the middle of her body on the ground. Scale .52 = her head (ears + face) template-matched to the 2.5D idle SE / S frames (.52-.525) and the standing frames of the sheets (~440-460 sheet px ear tip to geta vs the idle 230 cell px), checked on the preview beside the idle pose. Anchors in sheet px (sheet_coords) = between the geta at the sole line (the staff's spear point is not a foot). Sockets = the pink orb, found by colour (sheet px). Rebuild AFTER any cliphero rebuild of assets_kitsune25.js (that drops the pose states): python -X utf8 -I tools/sheet_state.py tools/clips/kitsune25_ko.json [preview.png]",
+ "js": "assets_kitsune25.js",
+ "prefix": "KIT",
+ "state": "ko",
+ "sheet": "assets/heroes/kitsune/poses25/ko.webp",
+ "rows": 2,
+ "cols": 2,
+ "scale": 0.52,
+ "clean": true,
+ "tone": {
+  "L": 1.0,
+  "C": 0.91,
+  "blur": 0.25
+ },
+ "dirs": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N"
+ ],
+ "flip": false,
+ "dur": [
+  400
+ ],
+ "loop": false,
+ "sheet_coords": true,
+ "anchors": [
+  [
+   345,
+   380
+  ],
+  [
+   1108,
+   383
+  ],
+  [
+   390,
+   885
+  ],
+  [
+   1067,
+   915
+  ]
+ ],
+ "views": {
+  "S": [
+   0
+  ],
+  "SE": [
+   0
+  ],
+  "E": [
+   1
+  ],
+  "NE": [
+   2
+  ],
+  "N": [
+   3
+  ]
+ }
+}

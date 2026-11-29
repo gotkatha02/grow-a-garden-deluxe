@@ -1,0 +1,66 @@
+{
+ "_note": "Nine-Tail Miko kitsune 2.5D sitting views (owner 2026-11-29, Drive folder 'Ninetail' file_..87308207 = her ChatGPT sheet from the ⑨ sit box of KITSUNE25_POSE_PROMPTS_TH.md): 8 pictures 2x4 on green in the asked order (front, front 3/4 right, side right, back 3/4 right, back, back 3/4 left, side left, front 3/4 left), kneeling seiza, the staff lying beside her. Written as loose pictures (pics mode) assets/sit/kitsune25_<dir>.webp at sheet px; anchor x = her head centre (where the standing head is), y = the knees' ground line (the staff lies in front, below it); k .52 = her head vs the 2.5D idle frames (same scale as the pose sheets, template match .525), checked side by side with the idle frames of every direction; tone like the pose states. hero_sit.js uses them while window.KIT25. Rebuild: python -X utf8 -I tools/sheet_state.py tools/clips/kitsune25_sit.json",
+ "js": "assets_kitsune25.js",
+ "prefix": "KIT",
+ "state": "sit",
+ "sheet": "assets/heroes/kitsune/poses25/sit.webp",
+ "rows": 2,
+ "cols": 4,
+ "scale": 1,
+ "sheet_coords": true,
+ "anchors": [
+  [
+   197,
+   402
+  ],
+  [
+   587,
+   400
+  ],
+  [
+   957,
+   400
+  ],
+  [
+   1347,
+   413
+  ],
+  [
+   200,
+   920
+  ],
+  [
+   573,
+   913
+  ],
+  [
+   933,
+   880
+  ],
+  [
+   1313,
+   887
+  ]
+ ],
+ "clean": true,
+ "tone": {
+  "L": 1.0,
+  "C": 0.91,
+  "blur": 0.48
+ },
+ "pics": {
+  "prefix": "assets/sit/kitsune25_",
+  "names": [
+   "S",
+   "SE",
+   "E",
+   "NE",
+   "N",
+   "NW",
+   "W",
+   "SW"
+  ],
+  "k": 0.52,
+  "q": 92
+ }
+}

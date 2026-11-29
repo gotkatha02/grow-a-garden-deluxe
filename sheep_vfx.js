@@ -37,6 +37,35 @@ const PAL={gold:['#3a2206','#c07a1a','#ffc84a','#fff0b8','#ffffff'],sun:['#3a140
   dream:['#141e3c','#5a6ab8','#a8b8f0','#e4ecff','#ffffff'],brew:['#0e2a12','#2a9a3a','#7aff6a','#d8ffc8','#ffffff'],wool:['#3a2a14','#c8a060','#f3dfae','#fffaf0','#ffffff'],
   grey:['#1c1c22','#6a6a78','#c8c8d4','#f0f0f6','#ffffff']};
 const SV=window.SHV={on:1,PAL};
+/* PAINTED PIECES (owner 2026-11-29, Drive folder 'Sheep': his ChatGPT pictures from SHEEP_FX4_PROMPTS_TH.md P1–P10 — they came as
+   real transparent PNGs, trimmed by tools/fx_pic_cut.py → assets/fx/sheep/sx_<name>.webp): they replace these SVG pieces of
+   sheep_art.js wherever art() draws them (cat_vfx.js art() reads window.KPIC, like the jaguar's): same size, anchor, turn, mirror
+   and timing — only the picture changes (no dark 'under' print). box = where the SVG piece's own box lies in the painting
+   (fractions), the bodies matched (SVG body = its opaque box measured from window.KTA in the browser, painting body = alpha ≥ .9):
+   one scale = the geometric mean of width and height (column: the height, crown: the width), centres together (rod, column,
+   cauldron: bottoms together = their ground anchor). The doc's 'crownL' is the SVG piece 'wreath'. The SVG draws until a picture
+   has loaded; ?shpic=0 = the SVG pieces (and the SVG creatures below). */
+const PICON=!/[?&]shpic=0/.test(location.search);
+const SPIC={lyre:['sx_lyre',[-.0341,-.139,1.0341,1.1128]],aegis:['sx_aegis',[-.0128,-.0062,1.0116,1.0062]],column:['sx_column',[.1348,.0082,.8708,1]],
+  rod:['sx_rod',[-.0635,-.0256,.9923,1.0075]],wreath:['sx_crownL',[.0073,.0359,.9927,.8741]],fleece:['sx_fleece',[-.0645,-.0263,1.0635,.9538]],
+  cauldron:['sx_cauldron',[-.0356,-.0544,1.0342,.9894]],sunWheel:['sx_sunWheel',[.0074,-.0225,1.0168,1.007]],sun:['sx_sun',[-.0161,-.0233,1.0148,1.0219]],
+  cloud:['sx_cloud',[-.0675,.0007,1.0399,1.0736]]};
+if(PICON){const KP=window.KPIC=window.KPIC||{};for(const n in SPIC){const im=new Image();im.decoding='async';im.src='assets/fx/sheep/'+SPIC[n][0]+'.webp?v=1';KP[n]={img:im,box:SPIC[n][1],k:SPIC[n][2]||1};}}
+/* SPIRIT CREATURES (same pack, S1–S3: sheets on green cut by tools/fx_sheet_cut.py → assets/fx/sheep/sm_<kind>.webp, equal cells,
+   one baseline per row): the Golden Ram bolt gallops (row 0) and charges into a cloud of wool where its run ends (row 1); the sirens
+   float (row 0) and sing (row 1); the Colchian dragon breathes in its sleep (row 0), then half-opens an eye, yawns and curls up as
+   the sleep ends (row 1). box = where the SVG piece's box lies in ONE cell (like KPIC), so a frame takes the SVG's size, anchor and
+   mirror (ram / dragon: bottoms together, siren: centres). Hit times are untouched: only what is drawn changes. */
+const SMQ={ram:{src:'sm_ram',cw:307,ch:200,rows:[6,4],box:[.1049,.0966,.9869,1.0109]},siren:{src:'sm_siren',cw:212,ch:200,rows:[4,4],box:[.1183,-.0856,.8887,1.1269]},
+  dragon:{src:'sm_dragon',cw:294,ch:241,rows:[4,3],box:[-.1438,.1172,1.106,.9688]}};
+if(PICON)for(const k in SMQ){const im=new Image();im.decoding='async';im.src='assets/fx/sheep/'+SMQ[k].src+'.webp?v=1';SMQ[k].img=im;}
+const smOk=k=>{const q=SMQ[k];return !!(PICON&&q&&q.img&&q.img.complete&&q.img.naturalWidth);};
+/* frame i of row r of creature k, drawn the way art(k, x, y, w, o) draws the SVG piece (o: rot, sx, sy, ax, ay, a); SVG until loaded */
+function smArt(k,r,i,x,y,w,o={}){const q=SMQ[k];if(!smOk(k))return art(k,x,y,w,o);const sz=AR.size(k),h=w*sz[1]/sz[0],n=q.rows[r];i=((Math.floor(i)%n)+n)%n;
+  const [x0,y0,x1,y1]=q.box,bw=x1-x0,bh=y1-y0,W=w/bw,H=h/bh,ax=o.ax==null?.5:o.ax,ay=o.ay==null?.5:o.ay;
+  ctx.save();ctx.translate(x,y);if(o.rot)ctx.rotate(o.rot);if(o.sx!=null||o.sy!=null)ctx.scale(o.sx==null?1:o.sx,o.sy==null?1:o.sy);
+  ctx.globalAlpha*=cl(o.a==null?1:o.a,0,1);ctx.drawImage(q.img,i*q.cw,r*q.ch,q.cw,q.ch,-W*(x0+ax*bw),-H*(y0+ay*bh),W,H);ctx.restore();}
+SV.pic=PICON;SV.smOk=smOk;
 const NOFX=()=>({layer:'none',update:()=>false,draw(){},kill(){},add(){},active:false});
 const zOf=e=>(e&&e.boss?40:26);
 const qn2=n=>Math.max(1,Math.round(n*(typeof Q!=='undefined'?Math.max(.4,Q.p):1)));
@@ -77,7 +106,8 @@ const glowAt=(sx,sy,w,h,col,a)=>{ctx.save();ctx.globalCompositeOperation='lighte
 class Flo{constructor(o){Object.assign(this,{t:0,layer:'top',x:0,y:0,z:0,vx:0,vy:0,vz:30,dr:0,g:0,sw:5,fq:4,ph:R_(0,TAU),life:1,w:16,rot:0,spin:0,fi:.08,fo:.4,s0:.4,s1:1,pop:.2,a:1,delay:0,add:0},o);this.t=-this.delay;}
   update(dt){this.t+=dt;if(this.t<0)return true;const d=Math.exp(-this.dr*dt);this.vx*=d;this.vy*=d;this.vz=this.vz*d-this.g*dt;this.x+=this.vx*dt;this.y+=this.vy*dt;this.z+=this.vz*dt;if(this.tick)this.tick(this,dt);return this.t<this.life;}
   draw(){if(this.t<0)return;const t=this.t,a=this.a*cl(t/this.fi,0,1)*cl((this.life-t)/this.fo,0,1);if(a<.01)return;const s=this.s0+(this.s1-this.s0)*back(cl(t/this.pop,0,1)),sw=Math.sin(t*this.fq+this.ph),[x,y]=P(this.x,this.y,this.z);
-    ctx.save();if(this.add)ctx.globalCompositeOperation='lighter';if(this.glow)glowAt(x+sw*this.sw,y,this.w*2.4*s,this.w*2.4*s,this.glow,.5*a);art(this.n,x+sw*this.sw,y,this.w*s,{a,rot:this.rot+this.spin*t+sw*.18,under:this.under,ua:this.ua});ctx.restore();}}
+    ctx.save();if(this.add)ctx.globalCompositeOperation='lighter';if(this.glow)glowAt(x+sw*this.sw,y,this.w*2.4*s,this.w*2.4*s,this.glow,(this.ga||.5)*a);const ao={a,rot:this.rot+this.spin*t+sw*.18,under:this.under,ua:this.ua};
+    if(this.sm){const q=this.sm(this);smArt(this.n,q[0],q[1],x+sw*this.sw,y,this.w*s,ao);}else art(this.n,x+sw*this.sw,y,this.w*s,ao);ctx.restore();}}   /* sm(f) → [row, frame] of a painted creature (smArt) */
 const flo=o=>addFx(new Flo(o));
 /* a picture lying flat on the ground (sigils, rings, prints): turns, pulses, fades; until() ends it */
 class Flat{constructor(o){Object.assign(this,{t:0,layer:'ground',n:'meander',x:0,y:0,z:0,w:200,life:1,fi:.15,fo:.4,rot:0,spin:.4,s0:1,s1:1,a:1,pulse:0,add:0,delay:0},o);this.t=-this.delay;}
@@ -176,10 +206,15 @@ function sanctColumns(S){const n=6;for(let i=0;i<n;i++){const an=i*TAU/n+.26,x=S
 /* the sleeping Colchian dragon over Dragon's Sleep */
 class Dragon{constructor(z){this.z=z;this.t=0;this.layer='sorted';this.x=z.x;this.y=z.y;this.acc=0;}
   get sy(){return this.y-2;}
-  update(dt){this.t+=dt;const alive=(SHP.zones||[]).includes(this.z)&&this.z.until>gameTime;if(!alive&&this.end==null)this.end=this.t;if(this.end==null&&(this.acc+=dt)>.9){this.acc=0;const w=this.w();flo({n:'zzz',x:this.x-w*.32,y:this.y,z:w*.28,vz:26,vx:-10,w:11,life:1.4,sw:5,fq:3,glow:'#8a9aff'});}
+  update(dt){this.t+=dt;const alive=(SHP.zones||[]).includes(this.z)&&this.z.until>gameTime;if(!alive&&this.end==null)this.end=this.t;if(this.end==null&&(this.acc+=dt)>.9){this.acc=0;const w=this.w(),pd=smOk('dragon');flo({n:'zzz',x:this.x+(pd?w*.22:-w*.32),y:this.y,z:w*(pd?.22:.28),vz:26,vx:pd?10:-10,w:11,life:1.4,sw:5,fq:3,glow:'#8a9aff'});}   /* the painted dragon's head is on the right */
     return this.end==null||this.t-this.end<.5;}
   w(){return Math.min(190,this.z.R*1.2);}
-  draw(){const k=cl(this.t/.35,0,1),f=this.end==null?0:cl((this.t-this.end)/.5,0,1),a=.82*k*(1-f),[x,y]=P(this.x,this.y,0),w=this.w(),br=Math.sin(this.t*2.2);if(a<.01)return;
+  draw(){const k=cl(this.t/.35,0,1),f=this.end==null?0:cl((this.t-this.end)/.5,0,1),[x,y]=P(this.x,this.y,0),w=this.w(),br=Math.sin(this.t*2.2);
+    if(smOk('dragon')){   /* painted: breathing frames while the zone sleeps (~1.3 s a breath); when it ends she half-opens an eye, yawns and curls up (.17 s each), fading over the last .2 s */
+      const a=.92*k*(1-cl((f-.6)/.4,0,1));if(a<.01)return;glowAt(x,y-w*.2,w*1.4,w*.55,'#8a9aff',.22*a);const yy=y+2-(1-eO(k))*10,o={ay:.92,a,sy:1+.008*br};
+      if(this.end==null)smArt('dragon',0,this.t/.33,x,yy,w,o);else smArt('dragon',1,Math.min(2,(this.t-this.end)/.17),x,yy,w,o);
+      ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.12*a;ctx.drawImage(tx('glow','#c8d4ff'),x-w*.55,yy-w*.42,w*1.1,w*.5);ctx.restore();return;}   /* a faint dreamy light over her */
+    const a=.82*k*(1-f);if(a<.01)return;
     glowAt(x,y-w*.2,w*1.5,w*.6,'#8a9aff',.35*a);const yy=y+2-(1-eO(k))*10,o={ay:.92,a:a*.78,sx:1+.015*br,sy:1+.035*br,under:'#1a1e4a',ua:.25};art('dragon',x,yy,w,o);   /* dreamy: a soft additive pass over it */
     ctx.save();ctx.globalCompositeOperation='lighter';art('dragon',x,yy,w,{ay:.92,a:a*.28,sx:o.sx,sy:o.sy});ctx.restore();}}
 /* Medea's cauldron thrown in an arc; lands on its damage timer, then tips over and fades */
@@ -227,17 +262,24 @@ function boltTick(b,dt,alive){const p=bpos(b);b.hist.push(p);if(b.hist.length>14
   else if(b.v==='ram'){if(b.acc>.08){b.acc=0;dust(p[0]-Math.cos(b.phi)*20,p[1]-Math.sin(b.phi)*14,1,{size:20,spd:26,life:.42,a:.5,dir:b.phi+Math.PI,spread:.6});if(Math.random()<.6)woolBits(p[0],p[1],34,1,{gold:1,spd:30,up:40});}}
   else if(b.v==='colchis'||b.v==='orb'){if(b.acc>.035){b.acc=0;S1().add({im:tx('star',b.v==='orb'?'#ffe08a':'#ffd36a'),x:p[0],y:p[1],z:p[2],vz:R_(-20,10),s0:7,s1:2,life:.26,fo:.6,add:1});}}
   else if(b.v==='prism'){if(b.acc>.04){b.acc=0;const c=['#bff4ff','#ffc4f0','#fff2a0'][(Math.random()*3)|0];S1().add({im:tx('star',c),x:p[0],y:p[1],z:p[2],s0:7,s1:2,life:.24,fo:.6,add:1});}}
-  if(!alive){if(b.v==='thread')addFx(new ThreadFade({a:b.o3,b:p}));else if(b.v==='ram'){woolBits(p[0],p[1],30,8,{gold:1,spd:110,up:120});twinkles(p[0],p[1],30,8,30,'#ffd36a');flare(p[0],p[1],30,70,'#ffc84a',.3);}
+  if(!alive){if(b.v==='thread')addFx(new ThreadFade({a:b.o3,b:p}));else if(b.v==='ram'){if(smOk('ram'))addFx(new RamEnd({x:p[0],y:p[1],dir:Math.cos(b.phi)<0?-1:1}));woolBits(p[0],p[1],30,8,{gold:1,spd:110,up:120});twinkles(p[0],p[1],30,8,30,'#ffd36a');flare(p[0],p[1],30,70,'#ffc84a',.3);}
     else if(b.hits&&b.hits.size===0){flare(p[0],p[1],p[2],30,'#ffd36a',.2);}}}
 /* a golden thread with a wave running along it, from a to b (screen space) */
 function threadLine(A,B,t,amp,a=1,pal=PAL.gold){const [x0,y0]=P(A[0],A[1],A[2]),[x1,y1]=P(B[0],B[1],B[2]),dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);if(L<2)return;const nx=-dy/L,ny=dx/L,N=Math.max(8,Math.round(L/9));
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.lineJoin='round';const path=()=>{ctx.beginPath();for(let i=0;i<=N;i++){const u=i/N,o=Math.sin(u*11-t*38)*amp*Math.sin(Math.PI*u),x=x0+dx*u+nx*o,y=y0+dy*u+ny*o;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}};
   for(const [w,c,al] of [[5,pal[1],.35],[2.6,pal[2],.95],[1,'#ffffff',.95]]){ctx.globalAlpha=a*al;ctx.strokeStyle=c;ctx.lineWidth=w;path();ctx.stroke();}ctx.restore();}
+/* the painted Golden Ram where its charge ends: head-butt · the body coming apart into golden wool · loose wool · a few tufts (row 1) */
+class RamEnd{constructor(o){Object.assign(this,{t:0,layer:'sorted',life:.42},o);}get sy(){return this.y+2;}update(dt){this.t+=dt;return this.t<this.life;}
+  draw(){const t=this.t,[x,y]=P(this.x,this.y,0);smArt('ram',1,Math.min(3,t/.09),x,y,86,{ay:.92,sx:this.dir,a:cl((this.life-t)/.15,0,1)});}}
 class ThreadFade{constructor(o){Object.assign(this,{t:0,layer:'top',life:.32},o);}update(dt){this.t+=dt;return this.t<this.life;}
   draw(){const k=this.t/this.life,m=[(this.a[0]+this.b[0])/2,(this.a[1]+this.b[1])/2,Math.min(this.a[2],this.b[2])-18*k],A=this.a,B=this.b;
     threadLine(A,[lerp(A[0],m[0],.5),lerp(A[1],m[1],.5),lerp(A[2],m[2],.5)+4],this.t,2,1-k);threadLine([lerp(A[0],m[0],.5),lerp(A[1],m[1],.5),lerp(A[2],m[2],.5)+4],B,this.t,2,1-k);}}
 function boltDraw(b){const p=bpos(b),[sx,sy]=P(p[0],p[1],p[2]),t=b.t;
   if(b.v==='thread'){threadLine(b.o3,p,t,5);const h=b.hist,q=h[Math.max(0,h.length-3)]||b.o3,[qx,qy]=P(q[0],q[1],q[2]);art('needle',sx,sy,26,{rot:Math.atan2(sy-qy,sx-qx),ax:.8,under:'#3a2206',ua:.35});glowAt(sx,sy,26,26,'#ffd36a',.55);return;}
+  if(b.v==='ram'&&smOk('ram')){   /* painted ram: the gallop row (14 frames / s), a small bounce, two soft after-images (restrained light) */
+    const dir=Math.cos(b.phi)<0?-1:1,g=t*14,bob=Math.abs(Math.sin(t*15))*2.5,w=86,[x,y]=P(p[0],p[1],0);
+    for(let i=2;i>=1;i--){const h=b.hist[b.hist.length-1-i*4];if(!h)continue;const [hx,hy]=P(h[0],h[1],0);smArt('ram',0,g-i*2,hx,hy-bob,w,{ay:.92,sx:dir,a:.2/i});}
+    glowAt(x,y-26,110,56,'#ffc84a',.2);smArt('ram',0,g,x,y-bob,w,{ay:.92,sx:dir});return;}
   if(b.v==='ram'){const dir=Math.cos(b.phi)<0?-1:1,bob=Math.abs(Math.sin(t*15))*7,w=86,[x,y]=P(p[0],p[1],0);
     for(let i=2;i>=1;i--){const h=b.hist[b.hist.length-1-i*4];if(!h)continue;const [hx,hy]=P(h[0],h[1],0);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.3/i;art('ram',hx,hy-bob,w,{ay:.92,sx:dir});ctx.restore();}
     glowAt(x,y-26,120,64,'#ffc84a',.32);art('ram',x,y-bob,w,{ay:.92,sx:dir,rot:Math.sin(t*15)*.05*dir,under:'#5a3008',ua:.35});return;}
@@ -313,7 +355,8 @@ STop.prototype.draw=function(){const t=this.t,gt=gameTime,[px,py]=P(player.x,pla
   if(SHP.colchis){const [x,y]=P(player.x,player.y,(player.z||0)+108+6*Math.sin(t*3)),k=eO(cl((gt-(SHP.colchis.until-SB.sbColchis.dur))/.45,0,1));glowAt(x,y,150*k,110*k,'#ffc84a',.55);
     art('fleece',x,y,74*(.4+.6*back(k)),{rot:Math.sin(t*2)*.07,sx:1+.035*Math.sin(t*3.2),sy:1-.035*Math.sin(t*3.2),under:'#5a3008',ua:.3});}
   /* Chorus of Sirens: three siren shadows circling her */
-  if(SHP.sirens)for(let i=0;i<SB.scSirens.n;i++){const an=t*1.2+i*TAU/SB.scSirens.n,[sx,sy]=P(player.x+Math.cos(an)*70,player.y+Math.sin(an)*50,40+4*Math.sin(t*4+i));glowAt(sx,sy,54,64,'#b07aff',.4);art('siren',sx,sy,28,{a:.9,sx:Math.cos(an)>0?-1:1});}
+  if(SHP.sirens)for(let i=0;i<SB.scSirens.n;i++){const an=t*1.2+i*TAU/SB.scSirens.n,[sx,sy]=P(player.x+Math.cos(an)*70,player.y+Math.sin(an)*50,40+4*Math.sin(t*4+i)),pp=smOk('siren');glowAt(sx,sy,54,64,'#b07aff',pp?.26:.4);
+    if(pp)smArt('siren',0,t*7+i*1.3,sx,sy,28,{a:.95,sx:Math.cos(an)>0?-1:1});else art('siren',sx,sy,28,{a:.9,sx:Math.cos(an)>0?-1:1});}   /* painted: the float row, wings beating, each siren on its own phase */
   /* Woolly Cloud: she is a cloud of wool */
   if(SHP.cloud){const [cx,cy]=P(player.x,player.y,(player.z||0)+30);glowAt(cx,cy+16,120,40,'#ffd36a',.35);art('cloud',cx,cy,96,{a:.94,sx:1+.04*Math.sin(t*3),sy:1-.04*Math.sin(t*3),under:'#7a6a4a',ua:.2});}
   /* Blessed Rain: a little golden cloud over her */
@@ -464,7 +507,9 @@ const HK={
     at(a,before(a,.12),()=>smoke(x,y,6,6,'#e4ecff|#7a8ae0',60,{sp:40,life:1.2,rise:10,layer:'ground'}));at(a,T,()=>{flare(x,y,20,110,'#c8d4ff',.3);twinkles(x,y,20,10,SB.sbSleep.R*.6,'#e4ecff',{life:.9});});},
   sbFate(a){const L=(SHP.sleepList||[]).filter(e=>!e.dead),T=a.windup;at(a,T,()=>{const c=tip();for(const e of L){addFx(new ThreadFade({a:c,b:[e.x,e.y,30],life:.35}));addFx(new Loops({e,life:.45,n:1,r0:30}));glint(e,'#ffd36a',18,.3);}});},
   sbSiren(a,c){const [x,y]=sPt(c,SB.sbSiren.range),T=a.windup,R=SB.sbSiren.R;let pre=[];a.events.unshift({t:T,f:()=>{pre=sNear(x,y,R).map(e=>[e,e.x,e.y]);}});
-    flo({n:'siren',x,y,z:30,vz:0,w:40,life:rt(T)+1.1,fi:.15,fo:.45,sw:3,fq:2,s0:.6,s1:1,pop:.3,glow:'#b07aff',under:'#1c0a36',ua:.25});
+    const tR=rt(T);   /* painted siren: floats (row 0) until the call, then sings (row 1: breath · singing, two frames in turn · back to the float pose as she fades) */
+    flo({n:'siren',x,y,z:30,vz:0,w:40,life:tR+1.1,fi:.15,fo:.45,sw:3,fq:2,s0:.6,s1:1,pop:.3,glow:'#b07aff',ga:smOk('siren')?.32:.5,under:'#1c0a36',ua:.25,
+      sm:f=>{const u=f.t-tR;return u<0?[0,f.t*7]:u<.12?[1,0]:u>f.life-tR-.35?[1,3]:[1,1+Math.floor((u-.12)/.22)%2];}});
     at(a,T,()=>{for(const [e,x0,y0] of pre)if(!e.dead&&Math.hypot(e.x-x0,e.y-y0)>8)addFx(new KStreak({a:[x0,y0],b:[e.x,e.y],z:24,w:7,life:.26,pal:PAL.violet,ink:.3}));
       ring({x,y,r0:R,r1:12,life:.4,w:6,pal:PAL.violet,segs:5,gap:.2});ring({x,y,r0:R*.7,r1:10,life:.35,w:4,pal:PAL.pink,segs:4,gap:.3,delay:.06});flare(x,y,30,100,'#b07aff',.3);
       for(let i=0;i<6;i++){const u=i/6*TAU;flo({n:i%2?'noteBV':'noteAV',x:x+Math.cos(u)*20,y:y+Math.sin(u)*14,z:46,vx:Math.cos(u)*50,vy:Math.sin(u)*36,vz:30,dr:2,w:12,life:.9,glow:'#b07aff'});}});},

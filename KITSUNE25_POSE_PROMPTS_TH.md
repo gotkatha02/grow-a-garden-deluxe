@@ -271,3 +271,37 @@ No effects at all: no foxfire, no flames, no glow, no light around the orb, no s
 3. ไฟล์ใหม่ `kitsune_pose.js` แบบ `bastet_pose.js` (เปลี่ยนแค่เฟรม ความยาว / windup / event เท่าเดิม · ใช้ตอนหัน S SE E SW W · `?kipose=0`): hop = knStep · throw = kaOrb kbBeam kbCrescent kbStar kcWheel kcDisc kcTsukuyomi · plant = kaPillar kaRain kbMirror kbCircle knTorii kcTamamo · tails = kaBurst kaVeil kaLantern kcAwaken · sky = kaInferno kbNight · charm = knWard knBless kbMoonlight kcGrace · hurt / ko แบบ cat_pose.js
 4. ท่านั่ง: pics mode → `assets/sit/kitsune25_<8 ทิศ>.webp` + รายการใน `hero_sit.js` + โหลด hero_sit.js ให้จิ้งจอก
 5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?kipose=0` · fxlab hits · herosweep / lostev / combo
+
+## สร้างแล้ว (2026-11-29)
+- **ได้มา:** โฟลเดอร์ Drive 'Ninetail' = คลิป 20 ตัว (544² 24 fps พื้นเขียว 5 วิ ชื่อไฟล์เป็นแฮช) + แผ่นท่าครบ 9 แผ่นตามกล่อง ①–⑨ (ชื่อ `file_<แฮช>.png` 1536×1024 → จับคู่กับกล่องจากเนื้อภาพ):
+
+| กล่อง | ไฟล์ | state |
+|---|---|---|
+| ① กระโดดถอย 6 เฟรม | `file_00000000f94c8207…` | `hop` |
+| ② ส่งเวทไปข้างหน้า | `file_00000000f56c8207…` | `throw` |
+| ③ กระแทกไม้เท้าลงพื้น | `file_000000004e188211…` | `plant` |
+| ④ กางเก้าหาง | `file_000000005b1c8211…` | `tails` |
+| ⑤ ชูไม้เท้าเรียกฟ้า | `file_0000000036748211…` | `sky` |
+| ⑥ คีบยันต์สวดมนต์ | `file_00000000cc548211…` | `charm` |
+| ⑦ โดนตี 4 มุม | `file_00000000b2a48211…` | `hurt` (S + SE = ภาพหน้า, E / NE / N ภาพของมุมนั้น) |
+| ⑧ ล้ม KO 4 มุม | `file_00000000ec588207…` | `ko` |
+| ⑨ นั่งพัก 8 มุม | `file_0000000087308207…` | ภาพนั่ง `assets/sit/kitsune25_*` (ลำดับตรงที่สั่ง) |
+
+- **สไปรต์ 2.5D:** `assets_kitsune25.js` (prefix KIT) = ตัวหลักของจิ้งจอกแล้ว (`window.KIT25` / `KIT_ART` · `?kit25=0` = ร่างหมาป่าเดิม `assets.js`) · `python -X utf8 -I tools/cliphero.py tools/clips/kitsune25_plan.json assets_kitsune25.js KIT` (ตาราง คลิป → ทิศ / ท่า + เฟรมที่เลี่ยงแสงที่โมเดลแอบใส่ อยู่ใน `_note` ของแผน) · เวลาเฟรมท่าตี / ท่าร่าย / จุด contact / peak = ร่างเดิมทุกทิศ (NE ใช้คลิป NE ของเธอเองบนเวลาของ E) → ทุกสกิลโดน / ปล่อยเวลาเดิม · CHAR_SCALE 1.56 × HERO_K = สูงเท่าร่างเดิม (359 / 230) · socket = ลูกแก้วชมพูทุกเฟรม (ท่าแทง N = ปลายไม้เท้าด้านที่ยื่นออกไป) + liveSocket ขยายตามสเกลใน `installKitsune` · ตีปกติใช้ท่าแทงไม้เท้าของคลิปจริง (เลิกสลับไปเล่นคลิปชูไม้เท้า) · หน้า HUD `assets/heroes/kitsune/face25.webp`
+- **ท่าเสริม:** ภาพดิบ `assets/heroes/kitsune/poses25/<ท่า>.webp` · spec `tools/clips/kitsune25_<hop|throw|plant|tails|sky|charm|hurt|ko>.json` (scale .52 = หัวเทียบ idle SE / S · จุดยึด = กลางเกี๊ยะที่เส้นพื้น · เฟรมลอยของ ① วาดลอยจากพื้นนิดหน่อย เพราะ Fox Step เป็นวาร์ป · socket = ลูกแก้วชมพู) → `python -X utf8 -I tools/sheet_state.py tools/clips/kitsune25_<ท่า>.json` **หลัง cliphero ทุกครั้ง** (cliphero เขียนไฟล์ใหม่ทั้งไฟล์) · ใหม่ใน sheet_state.py: `"sockets"` + `"views"` = socket ของแต่ละทิศตามภาพของทิศนั้น (+ nudge)
+- **ผูกท่า `kitsune_pose.js`** (เปลี่ยนแค่เฟรม ความยาว / windup / event เท่าเดิม · ท่ามุมเดียวใช้ตอนหัน S SE E SW W · ทิศหลังใช้เฟรมคลิปชูไม้เท้า · `?kitpose=0` = เฟรมคลิปล้วน):
+
+| ท่า | สกิล |
+|---|---|
+| hop | Fox Step (ย่อ · ถีบตัว · ลอย ก่อนวาร์ป → ลงพื้น · ลุก) |
+| throw | Foxfire Orb · Moon Mirror Beam · Crescent Blade · Starfall · Fox Fire Wheel · Full Moon Disc · Tsukuyomi Descends (เฟรม 2 = จังหวะปล่อย) |
+| plant | Spirit Flame Pillar · Will-o'-Wisp Rain · Yata Mirror · Lunar Circle · Torii Gate · Tamamo's Sun (เฟรม 2 = ปักไม้เท้าตอนปล่อย) |
+| tails | Tail Burst · Foxfire Veil · Fox Lantern Trail · Nine-Tail Awakening (เฟรม 2 = กางหางตอนปล่อย) |
+| sky | Nine-Tailed Inferno · Tsukuyomi's Night (ชูไม้เท้าค้างจนปล่อย → ฟาดลงชี้หน้า แล้วยืน) |
+| charm | Ofuda Ward · Inari's Blessing · Moonlight Form · Inari's Grace (สวดจนบัฟติด → ปล่อยยันต์) |
+| hurt | ท่าโดนตีทุกครั้ง (7 เฟรม รวม 550 ms เท่าร่างเดิม) |
+| ko | ตอนตายในโหมดเล่น (#deathov ขึ้นและไม่มี action) |
+
+- **ท่านั่ง ⑨:** `tools/clips/kitsune25_sit.json` (โหมด `pics`, k .52, cx = กลางหัว, fy = เส้นพื้นใต้เข่า) → `assets/sit/kitsune25_<8 ทิศ>.webp` + รายการ kitsune ใน `hero_sit.js` (นั่ง Insert / 🧘 ฟื้น ×2 + สถานะ 'นั่งพัก') · index.html โหลด hero_sit.js ให้จิ้งจอกเมื่อ KIT_ART
+- **เช็กแล้ว:** เปิดเกมจริง (python http.server + เบราว์เซอร์ในแอป, โหมดทดสอบ เมืองญี่ปุ่น): โหลดครบ ไม่มี error / 404 ใน console · make() ทั้ง 24 สกิล × 8 ทิศ + ตีปกติ × 8 ทิศ: ความยาว / windup / dur / เวลา event เท่ากันทุกค่าทั้ง 3 แบบ (ท่าเสริม · `?kitpose=0` · ร่างเดิม `?kit25=0`) · ภาพในเกม: ยืน SE, Foxfire Orb ตอนปล่อย (ท่า throw, socket อยู่บนลูกแก้วที่วาด), นั่ง SE, โดนตี E, KO SE · ภาพนั่งเทียบท่ายืนครบ 8 ทิศ (ภาพซ้อนนอกเกม) · แผน + spec สร้างแอตลาสซ้ำได้
+- **ยังไม่ได้:** `tools/fxlab.py hits` / herosweep / lostev / combo (ต้องใช้ playwright / Node ซึ่งเครื่องนี้ไม่มี) · หน้าจอมือถือ · ท่าเสริมมุมหลัง (N NE NW ใช้เฟรมคลิป) · ไอคอน / พื้นหลังต้นสกิล / ภาพหน้าโหลด / ภาพพัดหาง 'tails' ใน kitsune_art.js ยังเป็นลุคเก่า · คลิป SE เดินเอียงไปทางมุมข้างนิดหน่อยระหว่างก้าว (ใช้ตามคลิป)

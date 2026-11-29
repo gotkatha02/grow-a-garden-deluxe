@@ -1,0 +1,270 @@
+{
+ "_note": "Golden Sheep 2.5D extra pose (owner 2026-11-29, Drive folder 'Sheep': his ChatGPT sheets from SHEEP25_POSE_PROMPTS_TH.md, matched to the boxes by content; file_0000000084148211b15f7d5de560abb7.png -> assets/heroes/sheep/poses25/hurt.webp). ⑧ hit flinch, one picture per view (1 front 3/4 = S and SE · 2 side E · 3 back 3/4 NE · 4 back N), 7 frames of 70 ms like the clip-made hurt row it replaces, nudged back like cliphero hurt_from / bastet25_hurt.json; each row takes its own picture's orb socket. Scale 0.535 = flinching frames ~400-420 sheet px, standing ~430 vs the 2.5D idle SE frame (229 cell px, perDir), checked on the preview beside the idle pose. Anchors (sheet px) = the feet: the lowest 6 % of the figure without the gold staff point. Sockets = the staff's deep-blue orb (found by colour, sheet px; sheep_vfx.js orbCell reads them). Rebuild AFTER any cliphero rebuild of assets_sheep25.js (that drops the pose states): python -X utf8 -I tools/sheet_state.py tools/clips/sheep25_hurt.json [preview.png]",
+ "js": "assets_sheep25.js",
+ "prefix": "SHE",
+ "state": "hurt",
+ "sheet": "assets/heroes/sheep/poses25/hurt.webp",
+ "rows": 2,
+ "cols": 2,
+ "scale": 0.535,
+ "clean": true,
+ "tone": {
+  "L": 1.0,
+  "C": 0.91,
+  "blur": 0.25
+ },
+ "dirs": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N"
+ ],
+ "flip": false,
+ "dur": [
+  70,
+  70,
+  70,
+  70,
+  70,
+  70,
+  70
+ ],
+ "loop": false,
+ "sheet_coords": true,
+ "anchors": [
+  [
+   484,
+   469
+  ],
+  [
+   1199,
+   469
+  ],
+  [
+   379,
+   963
+  ],
+  [
+   1081,
+   963
+  ]
+ ],
+ "sockets": [
+  [
+   282,
+   140
+  ],
+  [
+   1007,
+   147
+  ],
+  [
+   525,
+   635
+  ],
+  [
+   1248,
+   635
+  ]
+ ],
+ "views": {
+  "S": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "SE": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "E": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "NE": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "N": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ]
+ },
+ "nudge": {
+  "S": [
+   [
+    0,
+    -2
+   ],
+   [
+    0,
+    -3
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "SE": [
+   [
+    -4,
+    -1
+   ],
+   [
+    -6,
+    -1
+   ],
+   [
+    -5,
+    -1
+   ],
+   [
+    -3,
+    -1
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "E": [
+   [
+    -5,
+    0
+   ],
+   [
+    -8,
+    0
+   ],
+   [
+    -6,
+    0
+   ],
+   [
+    -4,
+    0
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "NE": [
+   [
+    -4,
+    1
+   ],
+   [
+    -6,
+    1
+   ],
+   [
+    -5,
+    1
+   ],
+   [
+    -3,
+    1
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "N": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ]
+ }
+}

@@ -366,3 +366,40 @@ No effects at all: no glow, no light on the blade, no shadows rising from the gr
 3. ไฟล์ใหม่ `hyena_pose.js` แบบ `bastet_pose.js` (เปลี่ยนแค่เฟรม ความยาว / windup / event เท่าเดิม · ใช้ตอนหัน S SE E SW W · `?hypose=0`): flip = yaFlip yxFlip ynSwitch · dash = yaMock yaExec yaUlt (ช่วงพุ่ง) + ตีครั้งแรกตอนโผล่จาก yaMelt · bite = yaBite · fan = yaJuggle · throw = ybScorn ybSleep ybFeint · brush = ybWeep yxFaces · laugh = ynCackle ynVoice yxJoke · steal = ybMimic (เฟรม 1 ค้างตอนจ้อง 0.6 วิ) ybMirror yxPack · shadow = ynTroupe yaMelt yxCarnival · bow = ท้าย yaUlt + ybUlt · hurt / ko แบบ cat_pose.js · ไม่เปลี่ยน: ตีปกติ (แทงมีด) · ปุ่มท่าขโมย (เล่นท่าอวดของ / แทง ตามชนิด)
 4. ท่านั่ง: pics mode → `assets/sit/hyena25_<8 ทิศ>.webp` + รายการใน `hero_sit.js` + โหลด hero_sit.js ให้ไฮยีน่า
 5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?hypose=0` · fxlab hits · herosweep / lostev / combo
+
+## สร้างแล้ว (2026-11-29) — ตัดภาพเตรียมไว้ ตัวละครยังไม่อยู่ในเกม
+- **ได้มา:** โฟลเดอร์ Google Drive 'Hyeena' = คลิป 20 ตัว (544×544 24 fps 124 เฟรม พื้นเขียว ชื่อไฟล์เป็นรหัส) + แผ่นท่า 13 แผ่นบนพื้นเขียว (ครบ ①–⑬) + ภาพเอฟเฟกต์ 6 ภาพที่ดูเหมือนพื้นดำ (จริงๆ เป็น PNG โปร่งใสอยู่แล้ว) · **ยังไม่ได้ทำ:** `char_hyena.js` · ต้นสกิล · ต่อเข้า `index.html` · `hyena_pose.js` · รายการใน `hero_sit.js` (รอถามเจ้าของก่อน)
+- **แอตลาส:** `assets_hyena25.js` (prefix `HYN`, 5.1 MB, cell 720×540 pivot 360,470, สูง 230 perDir) = `python -X utf8 -I tools/cliphero.py tools/clips/hyena25_plan.json assets_hyena25.js HYN` แล้วรันแผ่นท่าทุกแผ่นซ้ำ (cliphero เขียนทั้งไฟล์ใหม่) · จำนวนเฟรม / เวลา **ลอกจากจากัวร์ 2.5D** (`jaguar25_plan.json`: ฮีโร่มีดมือเดียวสายเร็ว = เวลาของ `assets.js` ที่ท้าย `HYENA25_CLIP_PROMPTS_TH.md` สั่งไว้): ตี 12 เฟรม 900 ms contact 6 (SE 4) · buff 12 เฟรม 1.4 วิ peak 7 (SE 6×220 peak 3) · เดิน 8×100 · ยืน 12×200 · โดนตี 7 เฟรม 550 ms · socket = ปลายใบมีดคริสตัลจริง (`blade` + `fix` ด้วยตา 6 เฟรม)
+- **คลิป → ทิศ / ท่า** (จัดกลุ่มด้วยเฟรมแรกที่เหมือนกัน · ทุกคลิปหันขวา):
+
+| ทิศ | ยืน | เดิน | ตี (แทง) | buff (อวดของ) |
+|---|---|---|---|---|
+| S | 04cd951d | c88299ab | e1f4bd4e | 7f356195 |
+| SE | 61a3f9ba | de9dbc43 | 9f3089a1 | 61427d8d |
+| E | a3059b97 | 0055e032 | f5f36e9d | 9ccd0cf7 |
+| NE | fdd0a699 | c7efdefe | 8b9298e3 | 410707f3 |
+| N | fc6e0395 | d72c8943 | 2e05f8fd | ecbea820 |
+
+- **เลี่ยงแสงที่โมเดลแอบใส่:** ตี NE ดาวชมพูที่ปลายมีด 16–21 · buff SE ดาวแฉกเหลืองใหญ่ 11–29 · buff NE เส้นวงสีขาว / รัศมี 5–23 (ช่วงยกมีดใช้ช่วงลดมีดเล่นย้อนแทน) · รอยเบลอตอนเหวี่ยงทุกทิศ → แถวตีกระโดดจากเฟรมง้างสุดท้ายที่สะอาดไปเฟรมแทงที่ชัด · ตี S หันเฉียงตอนแทง · ตี N แทงไปทางซ้ายของภาพ (โมเดลวิดีโอเลือกเอง เก็บไว้)
+- **แผ่น → กล่อง → state** (ภาพดิบ `assets/heroes/hyena/poses25/<state>.webp` · spec `tools/clips/hyena25_<state>.json` · scale .49 = ตัวยืนบนแผ่น 2×2 สูง 460–478 px เทียบ idle 230 · ① .596 เพราะแผ่น 2×3 วาดตัวเล็กกว่า):
+
+| ไฟล์ (file_0000…) | กล่อง | state | เฟรม |
+|---|---|---|---|
+| fce0 | ① ตีลังกาข้ามหัว | `flip` | 6 (2–4 ลอย: จุดยึด = สะโพก / จุดต่ำสุด) |
+| a9c8 | ② พุ่งแทง | `dash` | 4 |
+| 4510 | ③ งับกระดูก | `bite` | 4 |
+| 41e8 | ④ โยนมีดเป็นพัด | `fan` | 4 |
+| 5834 | ⑤ ขว้างหม้อสี | `throw` | 4 |
+| 598c | ⑥ ปาดพู่กัน | `brush` | 4 |
+| 192c | ⑦ หัวเราะคิกคัก | `laugh` | 4 |
+| d8f0 | ⑧ จ้องลอกท่า | `steal` | 4 |
+| 36c4 | ⑨ เรียกเงา / จมเงา | `shadow` | 4 |
+| 8db8 | ⑩ โค้งคำนับ | `bow` | 4 |
+| a910 | ⑪ โดนตี 4 มุม | `hurt` (แทนแถวจากคลิป · views S+SE / E / NE / N) | 7 |
+| a0c4 | ⑫ ล้ม KO 4 มุม (มุมข้างวาดหัวไว้ซ้าย) | `ko` (views) | 1 |
+| 43ec | ⑬ นั่งพัก 8 ภาพ | `assets/sit/hyena25_<8 ทิศ>.webp` (โหมด pics) | — |
+
+- **ท่านั่ง:** ChatGPT วาด S, SE, E, NE, N แล้ว **NE ซ้ำ** (หันหลังมากขึ้นนิด) ตรงที่ควรเป็น NW, แล้ว W, SW → ภาพที่ 6 กลับด้านเป็น NW (`"mirror"` แบบ cat25_sit) · ค่า k .44 (ความกว้างหัวเทียบ idle) ยังต้องเช็กในเกม · รายการที่พิมพ์ออกมา: `{dir:'assets/sit/hyena25_',k:0.44,cx:{S:0.498,SE:0.482,E:0.556,NE:0.544,N:0.498,NW:0.544,W:0.47,SW:0.522},fy:{S:1.0,SE:1.0,E:0.997,NE:0.997,N:0.997,NW:0.997,W:0.997,SW:1.0}}` — ยังไม่ได้ใส่ `hero_sit.js`
+- **หน้า HUD:** `assets/heroes/hyena/face25.webp` (172×172, หัวจากเฟรมแรกของคลิปยืน S)
+- **ภาพเอฟเฟกต์** (`assets/fx/hyena/hx_<ชื่อ>.webp` · เป็น PNG โปร่งใสจริงอยู่แล้ว ใช้ alpha เดิม ไม่ต้องแยกพื้นดำ): 3b98 พื้นเวทีวงรีดาวเข็มทิศ = `hx_stage` (แทน `ring('stage')`) · 6854 กระจกตัวตลก = `hx_mirror` (`hyMirror`) · cd78 หัวหัวเราะ = `hx_laugh` (`hyHead`) · b694 หัวคำราม = `hx_jaw_open` · e8bc หัวแยกเขี้ยว = `hx_jaw_closed` (`hyJawU` / `hyJawL`; ทั้งคู่ตัดกรอบเดียวกัน) · d760 เจ้าโรงละครในวังวนม่วง = `hx_spirit` · **ยังไม่ได้วาดแทนชิ้นโค้ดใน `hyena_vfx.js`** (แกลเลอรี `hyena_fx.html` แค่โชว์ภาพในหัวข้อพับได้ + ใช้เฟรมยืน E ของแอตลาสใหม่ `standin25_E.webp` เป็นตัวแทนบนเวที · ยังไม่ได้ส่งขึ้น artifact)
+- **เช็กแล้ว:** ดูภาพทุกแถวของแอตลาสวางบนจุดเท้า + socket · พรีวิวแผ่นท่าทุกแผ่นข้าง idle (ขนาดหัวเท่ากัน ไม่มีเฟรมชนขอบ cell) · ภาพนั่ง 8 ทิศ · ภาพเอฟเฟกต์บนพื้นขาว / เขียว / ดำ · แกลเลอรีเปิดผ่าน http.server: 45 เอฟเฟกต์รันครบไม่มี error · **ยังไม่ได้:** เล่นในเกมจริง (ยังไม่มีตัวละคร) · fxlab / herosweep · ขนาด `CHAR_SCALE.hyena` / `HERO_SIZE.hyena`

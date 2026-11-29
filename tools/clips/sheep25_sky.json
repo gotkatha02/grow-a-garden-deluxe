@@ -1,0 +1,68 @@
+{
+ "_note": "Golden Sheep 2.5D extra pose (owner 2026-11-29, Drive folder 'Sheep': his ChatGPT sheets from SHEEP25_POSE_PROMPTS_TH.md, matched to the boxes by content; file_000000003a4482118851bb65d109114f.png -> assets/heroes/sheep/poses25/sky.webp). ⑦ sky call (the ults), 4 frames 2x2: 1 looking up, staff rising · 2 staff lifted straight up, on her toes · 3 the same a moment later · 4 lowering it to point forward. Scale 0.58 = no plain standing frame: the sheet draws her ~9 % smaller than the bless sheet (hair area), ~397 sheet px vs the 2.5D idle SE frame (229 cell px, perDir), checked on the preview beside the idle pose. Anchors (sheet px) = the feet: the lowest 6 % of the figure without the gold staff point. Sockets = the staff's deep-blue orb (found by colour, sheet px; sheep_vfx.js orbCell reads them). Rebuild AFTER any cliphero rebuild of assets_sheep25.js (that drops the pose states): python -X utf8 -I tools/sheet_state.py tools/clips/sheep25_sky.json [preview.png]",
+ "js": "assets_sheep25.js",
+ "prefix": "SHE",
+ "state": "sky",
+ "sheet": "assets/heroes/sheep/poses25/sky.webp",
+ "rows": 2,
+ "cols": 2,
+ "scale": 0.58,
+ "clean": true,
+ "tone": {
+  "L": 1.0,
+  "C": 0.91,
+  "blur": 0.25
+ },
+ "dirs": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N"
+ ],
+ "flip": false,
+ "dur": [
+  110,
+  110,
+  140,
+  140
+ ],
+ "loop": false,
+ "sheet_coords": true,
+ "anchors": [
+  [
+   397,
+   477
+  ],
+  [
+   1080,
+   482
+  ],
+  [
+   384,
+   982
+  ],
+  [
+   1089,
+   965
+  ]
+ ],
+ "sockets": [
+  [
+   495,
+   159
+  ],
+  [
+   1165,
+   55
+  ],
+  [
+   458,
+   558
+  ],
+  [
+   1244,
+   770
+  ]
+ ]
+}

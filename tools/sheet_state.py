@@ -37,6 +37,8 @@ SPEC (JSON):
   "views": {"S":[0,0,0], "E":[1,1,1], ...}    optional (the 2.5D cat's hurt / KO sheets 2026-11-27: one picture per VIEW): each
                                               direction's row = these sheet frames (0-based, in sheet order) instead of all of them;
   "nudge": {"S":[[dx,dy], ...], ...}          optional with "views": every row frame's box moved by dx / dy cell px (a recoil)
+                                              ("sockets" with "views", 2026-11-29 kitsune hurt: each direction's socket row follows
+                                              its view frames and their nudge, instead of one row in sheet order)
   "flip": false,                              true when the sheet faces left (it is mirrored so the frames face right)
   "dur": [ms, ...], "loop": false             default frame times (skills usually build their own timed sequence)
   "store": 1.5478                             optional (the 2.5D wolf 2026-11-26): the atlas stores its frames smaller than
@@ -266,6 +268,10 @@ if SOCK:
         vx, vy = chest[0] - p[0], chest[1] - p[1]; L = math.hypot(vx, vy) or 1; g = min(28 * float(spec.get('store', 1)), L * .45)
         so.append({'head': [round(p[0]), round(p[1])], 'grip': [round(p[0] + vx / L * g), round(p[1] + vy / L * g)]})
     meta.setdefault('sockets', {})[st] = {d: so for d in spec.get('dirs', ['S', 'SE', 'E', 'NE', 'N'])}
+    if spec.get('views'):   # one picture per view: a direction's sockets follow its row's sheet frames (+ the nudge of each row frame)
+        VW, NG = spec['views'], spec.get('nudge') or {}
+        mv = lambda q, n: None if not q else {k_: [q[k_][0] + round(n[0]), q[k_][1] + round(n[1])] for k_ in q}
+        meta['sockets'][st] = {d: [mv(so[i], (NG.get(d) or [[0, 0]] * len(ix))[j]) for j, i in enumerate(ix)] for d, ix in VW.items()}
     print('sockets', [q['head'] if q else None for q in so])
 if spec.get('head'):
     assert len(spec['head']) == nf, f"head: {len(spec['head'])} points for {nf} frames"

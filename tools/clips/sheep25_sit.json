@@ -1,0 +1,66 @@
+{
+ "_note": "Golden Sheep 2.5D sitting views (owner 2026-11-29, Drive folder 'Sheep' file_00000000090c8211b2723753cf2c3859.png = his ChatGPT sheet from the ⑩ sit box of SHEEP25_POSE_PROMPTS_TH.md): 8 pictures 2x4 on green in the asked order (front, front 3/4 right, side right, back 3/4 right, back, back 3/4 left, side left, front 3/4 left), sitting with her legs folded to one side, the staff lying on the ground in front. Written as loose pictures (pics mode) assets/sit/sheep25_<dir>.webp at sheet px; anchor x = her head centre (median of the top 30 % of the body component, where the standing head is), y = the body's ground line (lowest cape / skin / dress pixel; the staff lies below it, nearer the camera); k .555 = her head vs the 2.5D idle S frame (right half of the horns from the tiara gem: 56 cell px vs 101 sheet px); tone like the pose states. hero_sit.js uses them while window.SHE25. Rebuild: python -X utf8 -I tools/sheet_state.py tools/clips/sheep25_sit.json",
+ "js": "assets_sheep25.js",
+ "prefix": "SHE",
+ "state": "sit",
+ "sheet": "assets/heroes/sheep/poses25/sit.webp",
+ "rows": 2,
+ "cols": 4,
+ "scale": 1,
+ "sheet_coords": true,
+ "anchors": [
+  [
+   201,
+   392
+  ],
+  [
+   566,
+   398
+  ],
+  [
+   938,
+   418
+  ],
+  [
+   1314,
+   414
+  ],
+  [
+   196,
+   908
+  ],
+  [
+   566,
+   905
+  ],
+  [
+   964,
+   883
+  ],
+  [
+   1347,
+   885
+  ]
+ ],
+ "clean": true,
+ "tone": {
+  "L": 1.0,
+  "C": 0.91,
+  "blur": 0.48
+ },
+ "pics": {
+  "prefix": "assets/sit/sheep25_",
+  "names": [
+   "S",
+   "SE",
+   "E",
+   "NE",
+   "N",
+   "NW",
+   "W",
+   "SW"
+  ],
+  "k": 0.555,
+  "q": 92
+ }
+}

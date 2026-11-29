@@ -186,7 +186,8 @@ KIV.ground=function(g){ensure();const t=gameTime,T=KI.torii,C=KI.circle;
   if(kAwake()&&!(AWK&&AWK.end==null&&AWK.t<1e9&&fx.includes(AWK))){const [x,y]=P(player.x,player.y-6,6+(player.z||0));art('tails',x,y,128*HZK,{ay:.96,a:.62+.08*Math.sin(t*5),rot:.03*Math.sin(t*2.2),under:FP[0],ua:.2});}
   if(hasBuff('kbMoonlight')){const [x,y]=P(player.x,player.y-4,74*HZK+(player.z||0));art('moonC',x,y,58*HZK,{a:.7,rot:-.5,under:MN[0],ua:.25});}
   sharedRings(t,false);return true;};
-KIV.top=function(tp){const t=gameTime,pz=(player.z||0)+92*(typeof CHAR_SCALE==='number'?CHAR_SCALE:1),[x,y]=P(player.x,player.y,pz);
+/* the lit tails over her head: 92 × the hero size; with her 2.5D atlas CHAR_SCALE also holds the atlas factor KIT_K (her drawn height is unchanged), so it is divided out */
+KIV.top=function(tp){const t=gameTime,pz=(player.z||0)+92*(typeof CHAR_SCALE==='number'?CHAR_SCALE:1)/(window.KIT_K||1),[x,y]=P(player.x,player.y,pz);
   /* the tails she has lit, as small fox fires over her head */
   if(kL('kaOrb')){const cap=KI_BAL.tails.cap,full=KI.tails>=cap;for(let i=0;i<cap;i++){const an=-Math.PI*.9+i*(Math.PI*.8/8)+Math.PI*.05,px=x+Math.cos(an)*24,py=y+8+Math.sin(an)*13;
       if(i<KI.tails)art((full?'wispB':'wispP')+((((t*8)|0)+i)%2),px,py-(KI.tailPop||0)*2,7.5,{ay:.75,under:(full?FB:FP)[0],ua:.5,ux:.5,uy:.8});else{ctx.fillStyle='rgba(60,30,50,.3)';ctx.beginPath();ctx.ellipse(px,py,1.5,2.2,0,0,TAU);ctx.fill();}}}

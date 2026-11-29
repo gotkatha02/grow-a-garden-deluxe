@@ -20,7 +20,14 @@
    wolf (2.5D wolf, 2026-11-26): 8 views cross-legged, the axe upright beside his right shoulder; only with the 2.5D atlas (window.WLF25).
    bastet (2.5D Daughter of Ra, window.BST25, 2026-11-27): kneeling seiza, the book floating beside her, 8 real views in the asked
    order → assets/sit/bastet25_* by `tools/sheet_state.py tools/clips/bastet25_sit.json` (pics mode); k .47 = her head vs the 2.5D
-   idle frames (the sit sheet draws her ~8 % bigger than the pose sheets), cx = her head centre, fy = the knees' ground line. */
+   idle frames (the sit sheet draws her ~8 % bigger than the pose sheets), cx = her head centre, fy = the knees' ground line.
+   kitsune (2.5D Nine-Tail Miko, window.KIT_ART, 2026-11-29): kneeling seiza, the staff lying beside her, 8 real views in the asked
+   order → assets/sit/kitsune25_* by `tools/sheet_state.py tools/clips/kitsune25_sit.json` (pics mode); k .52 = her head vs the 2.5D
+   idle frames (the same scale as her pose sheets), cx = her head centre, fy = the knees' ground line (the staff lies below it).
+   sheep (2.5D Golden Sheep, window.SHE25, 2026-11-29): legs folded to one side, the staff lying on the ground in front, 8 real
+   views in the asked order → assets/sit/sheep25_* by `tools/sheet_state.py tools/clips/sheep25_sit.json` (pics mode); k .555 =
+   her head vs the 2.5D idle S frame (horn half-width from the tiara gem), cx = her head centre, fy = the body's ground line
+   (the staff lies below it, nearer the camera). */
 (function(){const SIT={cat:window.CAT25?{dir:'assets/sit/cat25_',k:.41,cx:{S:.5,SE:.396,E:.515,NE:.593,N:.487,NW:.407,W:.482,SW:.595},
     fy:{S:.984,SE:.986,E:.969,NE:.942,N:.923,NW:.917,W:.957,SW:.986}}:{dir:'assets/sit/cat_',k:228/475,cx:{S:.513,SE:.497,E:.506,NE:.516,N:.516,NW:.509,W:.496,SW:.488}},
   wukong:{dir:'assets/sit/wukong_',k:230/373,cx:{S:.581,SE:.457,E:.457,NE:.429,N:.429,NW:.429,W:.539,SW:.54}},
@@ -29,7 +36,11 @@
     fy:{S:.852,SE:.863,E:.867,NE:.868,N:.856,NW:.869,W:.864,SW:.863},rest:1},
   wolf:window.WLF25?{dir:'assets/sit/wolf25_',k:.75,cx:{S:.589,SE:.57,E:.569,NE:.46,N:.49,NW:.451,W:.449,SW:.49},fy:{S:.985,SE:.99,E:.99,NE:.995,N:.998,NW:.998,W:.995,SW:.981},rest:1}:null,
   bastet:window.BST25?{dir:'assets/sit/bastet25_',k:.47,cx:{S:.54,SE:.45,E:.433,NE:.349,N:.498,NW:.633,W:.623,SW:.575},
-    fy:{S:.987,SE:.989,E:.989,NE:.992,N:.99,NW:.99,W:.989,SW:.992},rest:1}:null}[CHAR];   /* wolf: the 2.5D wolf only (owner's sit sheet 2026-11-26, tools/clips/wolf25_sit.json); his atlas boxes carry HERO_K (META_K), so the picture is scaled by it too */   /* rest:1 = this file shows the 'นั่งพัก ×2' status (the cat / monkey do it in their own code) */
+    fy:{S:.987,SE:.989,E:.989,NE:.992,N:.99,NW:.99,W:.989,SW:.992},rest:1}:null,
+  sheep:window.SHE25?{dir:'assets/sit/sheep25_',k:.555,cx:{S:.461,SE:.413,E:.376,NE:.355,N:.416,NW:.394,W:.516,SW:.514},
+    fy:{S:.859,SE:.885,E:.943,NE:.929,N:.929,NW:.921,W:.884,SW:.892},rest:1}:null,
+  kitsune:window.KIT_ART?{dir:'assets/sit/kitsune25_',k:.52,cx:{S:.462,SE:.5,E:.452,NE:.489,N:.486,NW:.476,W:.489,SW:.454},
+    fy:{S:.914,SE:.908,E:.9,NE:.93,N:.956,NW:.938,W:.845,SW:.863},rest:1}:null}[CHAR];   /* wolf: the 2.5D wolf only (owner's sit sheet 2026-11-26, tools/clips/wolf25_sit.json); his atlas boxes carry HERO_K (META_K), so the picture is scaled by it too */   /* rest:1 = this file shows the 'นั่งพัก ×2' status (the cat / monkey do it in their own code) */
 if(!SIT)return;
 const IM={};if(SIT.dir)for(const d of ['S','SE','E','NE','N','NW','W','SW']){const im=new Image();im.src=SIT.dir+d+'.webp?v=1';IM[d]=im;}   /* dir null = sitting works (×2 regen) but no sitting pictures yet: the hero stays drawn standing (the 2.5D cat used it for a morning, 2026-11-27, until its sit sheet came) */
 player.sitting=false;let fade=0;

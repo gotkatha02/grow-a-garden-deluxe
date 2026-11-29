@@ -202,7 +202,7 @@ class KiGround{constructor(){this.t=0;this.layer='ground';}update(dt){this.t+=dt
     for(const l of KI.lanterns){const [x,y]=P(l.x,l.y,14);kGlow(x,y,14,KIC.fire,.7);ctx.fillStyle='#ffe0f0';ctx.fillRect(x-4,y-6,8,10);}}}
 /* top layer: tails fan, shield, mirror, wisps, awakening */
 class KiTop{constructor(){this.t=0;this.layer='top';}update(dt){this.t+=dt;KI.tailPop=Math.max(0,(KI.tailPop||0)-dt*4);return CHAR==='kitsune';}
-  draw(){if(kiV('top',this))return;const pz=(player.z||0)+92*CHAR_SCALE,[x,y]=P(player.x,player.y,pz);
+  draw(){if(kiV('top',this))return;const pz=(player.z||0)+92*CHAR_SCALE/(window.KIT_K||1),[x,y]=P(player.x,player.y,pz);
     if(kL('kaOrb')){for(let i=0;i<KI_BAL.tails.cap;i++){const an=-Math.PI*.9+i*(Math.PI*.8/8)+Math.PI*.05,px=x+Math.cos(an)*22,py=y+8+Math.sin(an)*12,on=i<KI.tails;ctx.fillStyle=on?(KI.tails>=9?KIC.fire2:KIC.fire):'rgba(40,20,30,.45)';ctx.beginPath();ctx.arc(px,py-(on?KI.tailPop*2:0),on?3.2:2.2,0,TAU);ctx.fill();if(on)kGlow(px,py,7,KIC.fire,.35);}}
     if(KI.shield>0&&KI.shieldUntil>gameTime){const [sx,sy]=P(player.x,player.y,36);ctx.save();ctx.strokeStyle=hexA(KIC.gold,.7);ctx.lineWidth=2;ctx.beginPath();ctx.arc(sx,sy-6,38,0,TAU);ctx.stroke();ctx.restore();}
     if(kL('kaWisp'))for(let i=0;i<2;i++){const an=this.t*2.6+i*Math.PI,[wx,wy]=P(player.x+Math.cos(an)*34,player.y+Math.sin(an)*20,44);kGlow(wx,wy,10,KIC.fire2,.7);}
@@ -252,8 +252,9 @@ function kCast(o){kEnsure();return buffAct({key:o.key,name:o.name,phi:o.phi,spee
 function kStaff(o){faceTo(o.phi);const d=atkDir(player.dir),ct=CT(d);let s=seq('attack',d,Math.max(0,ct-3),null,(o.speed||1.3)*aspd());
   const iC=seqIndex(s,'attack',ct,0),tC=seqTimeAt(s,iC),dur=seqTimeAt(s,iC+2);
   /* owner 2026-11-20: she is a ranged caster — with the new effects the normal attack is a quick CAST (the 'buff' clip), not a melee swing.
-     Same release time and same total length as the swing it replaces, so her attack rate is unchanged. */
-  if(window.KIV&&KIV.on){const tot=seqTotal(s),d2=player.dir,b=seq('buff',d2,0,null,1),pk=bPeak(d2),t1=Math.max(.001,seqTimeAt(b,pk)),t2=Math.max(.001,seqTotal(b)-t1);s=b.map((q,i)=>({st:q.st,d:q.d,f:q.f,ms:q.ms*(i<pk?tC/t1:(tot-tC)/t2)}));}
+     Same release time and same total length as the swing it replaces, so her attack rate is unchanged.
+     2026-11-29: her own 2.5D atlas (assets_kitsune25.js, window.KIT_ART) has a real staff thrust in its attack row → it is kept there. */
+  if(window.KIV&&KIV.on&&!window.KIT_ART){const tot=seqTotal(s),d2=player.dir,b=seq('buff',d2,0,null,1),pk=bPeak(d2),t1=Math.max(.001,seqTimeAt(b,pk)),t2=Math.max(.001,seqTotal(b)-t1);s=b.map((q,i)=>({st:q.st,d:q.d,f:q.f,ms:q.ms*(i<pk?tC/t1:(tot-tC)/t2)}));}
   return act({key:o.key,name:o.name,seq:s,windup:tC,dur,hitList:[],update:()=>{player.glow={color:o.glow||KIC.fire,k:.6};},
     events:[{t:0,f:a=>kiV('staffStart',o,tC)},{t:Math.max(0,tC-.03),f:a=>kiV('staff',o,a)},{t:tC,f:a=>o.f(a)}]});}
 
@@ -395,6 +396,13 @@ function installKitsune(){
   window.jgPostHit=()=>{};
   window.jgMove=()=>1;window.jgDetect=()=>1;window.jgAspd=()=>1;window.jgRecover=()=>1;window.jgPlayerAlpha=()=>hasBuff('kbMoonlight')?.45:1;window.jgBleedMul=()=>1;window.jgOnSkillHit=()=>{};window.jgAfterHurt=()=>{};
   window.kitsuneAutoTick=kitsuneAutoTick;
+  /* 2026-11-29 her own 2.5D atlas (window.KIT_ART, assets_kitsune25.js): the sprite is drawn CHAR_SCALE× about her feet but the
+     engine's live socket only carries the hero-size part (SOCK_K) → scaled by the atlas part KIT_K here, so the staff-orb socket
+     (KIV tip(), the cast glow, the embers, the weapon trail) sits on the drawn orb (as bastet_vfx.js does for Bastet) */
+  if(window.KIT_ART&&typeof liveSocket==='function'&&!liveSocket._kit){const LS0=liveSocket,k=window.KIT_K||1;
+    liveSocket=function(){const s=LS0.apply(this,arguments);if(!s||Math.abs(k-1)<1e-6)return s;
+      const [x,y]=P(player.x,player.y,player.z||0),f=q=>[x+(q[0]-x)*k,y+(q[1]-y)*k],head=f(s.head),grip=f(s.grip);return {head,grip,w:r2w(head),inner:[(head[0]+grip[0])/2,(head[1]+grip[1])/2]};};
+    liveSocket._kit=1;}
   mkBasic=mkKiBasic;kEnsure();
   try{document.title='Aetherfall — Nine-Tailed Kitsune';const nm=document.querySelector('.nm b'),cl=document.querySelector('.nm .cls');if(nm)nm.textContent='Nine-Tailed Kitsune';if(cl)cl.textContent='Shrine Apprentice';}catch(e){}
   window.KI=KI;window.KI_DEFS=KI_DEFS;window.KI_BAL=KI_BAL;}

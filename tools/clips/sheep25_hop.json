@@ -1,0 +1,86 @@
+{
+ "_note": "Golden Sheep 2.5D extra pose (owner 2026-11-29, Drive folder 'Sheep': his ChatGPT sheets from SHEEP25_POSE_PROMPTS_TH.md, matched to the boxes by content; file_000000002a3c82119a731945fd121f0b.png -> assets/heroes/sheep/poses25/hop.webp). ① Woolly Hop, 6 frames 2x3: 1 crouch · 2 take-off · 3 rising, knees tucked · 4 top of the hop, staff out to the side · 5 landing crouch · 6 rising. Frames 2-4 are in the air: anchor x = the hips (median of the 55-72 % rows), y = the lowest foot (the game lifts her itself: dashUpd zArc 40). Scale 0.595 = standing frame 6 ~385 sheet px (this sheet draws her smaller than the others) vs the 2.5D idle SE frame (229 cell px, perDir), checked on the preview beside the idle pose. Anchors (sheet px) = the feet: the lowest 6 % of the figure without the gold staff point. Sockets = the staff's deep-blue orb (found by colour, sheet px; sheep_vfx.js orbCell reads them). Rebuild AFTER any cliphero rebuild of assets_sheep25.js (that drops the pose states): python -X utf8 -I tools/sheet_state.py tools/clips/sheep25_hop.json [preview.png]",
+ "js": "assets_sheep25.js",
+ "prefix": "SHE",
+ "state": "hop",
+ "sheet": "assets/heroes/sheep/poses25/hop.webp",
+ "rows": 2,
+ "cols": 3,
+ "scale": 0.595,
+ "clean": true,
+ "tone": {
+  "L": 1.0,
+  "C": 0.91,
+  "blur": 0.25
+ },
+ "dirs": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N"
+ ],
+ "flip": false,
+ "dur": [
+  60,
+  60,
+  80,
+  80,
+  60,
+  80
+ ],
+ "loop": false,
+ "sheet_coords": true,
+ "anchors": [
+  [
+   255,
+   476
+  ],
+  [
+   733,
+   469
+  ],
+  [
+   1240,
+   411
+  ],
+  [
+   228,
+   897
+  ],
+  [
+   753,
+   989
+  ],
+  [
+   1270,
+   982
+  ]
+ ],
+ "sockets": [
+  [
+   226,
+   195
+  ],
+  [
+   732,
+   171
+  ],
+  [
+   1223,
+   108
+  ],
+  [
+   173,
+   600
+  ],
+  [
+   692,
+   702
+  ],
+  [
+   1183,
+   672
+  ]
+ ]
+}

@@ -67,6 +67,12 @@ canvas#stage{display:block;width:100%;height:min(58vw,40vh);touch-action:manipul
 .foot{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
 .foot .sum{font-size:13.5px;color:var(--dim)}.foot .sum b{color:var(--ink);font-weight:600}
 #status{font-size:12.5px;color:var(--dim)}
+.pics{min-width:0}
+.pics summary{cursor:pointer;font-size:13.5px;color:var(--dim);padding:4px 0}
+.pics .row{gap:8px;padding:6px 0 2px}
+.pics figure{flex:none;margin:0;display:grid;gap:3px;justify-items:center}
+.pics img{height:92px;width:auto;max-width:170px;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:repeating-conic-gradient(#2a3160 0 25%,#1d2347 0 50%) 0 0/14px 14px}
+.pics figcaption{font-size:11px;color:var(--dim);font-family:ui-monospace,Menlo,Consolas,monospace}
 textarea#copybox{width:100%;min-height:90px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
 @media (min-width:900px){
   .cols{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
@@ -80,7 +86,7 @@ textarea#copybox{width:100%;min-height:90px;background:var(--panel);color:var(--
 <div class="wrap">
   <header>
     <h1>เอฟเฟกต์สกิล ไฮยีน่าตัวตลก</h1>
-    <p>แตะชื่อสกิลเพื่อดู <b id="cnt"></b> ตัวละครบนเวทีเป็นภาพตัวแทนจากชีต (ยังไม่มีสไปรต์) กดหัวใจตัวที่ชอบ กดประแจตัวที่อยากให้แก้</p>
+    <p>แตะชื่อสกิลเพื่อดู <b id="cnt"></b> ตัวละครบนเวทีเป็นเฟรมยืนของสไปรต์ 2.5D โจรสลัดรอยแยก (ตัวละครยังไม่มีในเกม) กดหัวใจตัวที่ชอบ กดประแจตัวที่อยากให้แก้</p>
   </header>
   <div class="cols">
     <section class="left" aria-label="เวทีทดลอง">
@@ -105,6 +111,10 @@ textarea#copybox{width:100%;min-height:90px;background:var(--panel);color:var(--
         <span id="status"></span>
         <textarea id="copybox" hidden aria-label="รายการที่เลือกไว้"></textarea>
       </div>
+      <details class="pics">
+        <summary>ภาพเอฟเฟกต์ที่วาดมาแล้ว 6 ภาพ (ยังไม่ได้ใส่แทนชิ้นโค้ด)</summary>
+        <div class="row scroll" id="pics"></div>
+      </details>
     </section>
   </div>
 </div>
@@ -122,7 +132,10 @@ const Q={p:1};let shakeA=0;function shake(a){shakeA=Math.max(shakeA,a);}
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),F=window.FXLIB,TAU=Math.PI*2,HV=window.HYV;
-const IMG={E:new Image()};IMG.E.src='assets/heroes/hyena/standin_E.webp';const HERO_H=58;
+const IMG={E:new Image()};IMG.E.src='assets/heroes/hyena/standin25_E.webp';const HERO_H=58;   /* E idle frame 0 of assets_hyena25.js (was standin_E.webp, the jester sheet) */
+/* the painted effect pictures (assets/fx/hyena/hx_*.webp, cut 2026-11-29) — shown only, the effects still draw their code pieces */
+for(const [f,n] of [['hx_laugh','หัวหัวเราะ hy_laugh'],['hx_jaw_open','หัวงับ อ้า'],['hx_jaw_closed','หัวงับ หุบ'],['hx_mirror','หน้ากากกระจก'],['hx_stage','พื้นเวที'],['hx_spirit','วิญญาณเจ้าโรงละคร']]){
+  const fg=document.createElement('figure'),im=new Image(),cap=document.createElement('figcaption');im.src='assets/fx/hyena/'+f+'.webp';im.alt=n;im.loading='lazy';cap.textContent=f;fg.append(im,cap);$('pics').append(fg);}
 /* ---------- grounds ---------- */
 const GROUNDS={grass:['หญ้า','#557d3d',['#4b7137','#63904a','#5a8642']],snow:['หิมะ','#e4edf5',['#d6e3ef','#f3f8fc','#dde8f2']],sand:['ทราย','#d3b272',['#c8a564','#dfc189','#cfad6c']],night:['กลางคืน','#161b33',['#121629','#1d2444','#191f3a']]};
 const tiles={};

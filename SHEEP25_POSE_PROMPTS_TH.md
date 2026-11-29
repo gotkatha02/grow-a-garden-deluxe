@@ -294,3 +294,35 @@ No effects at all: no glow, no light around the orb, no sparkles, no wool tufts,
 3. ไฟล์ใหม่ `sheep_pose.js` แบบ `bastet_pose.js` (เปลี่ยนแค่เฟรม ความยาว / windup / event เท่าเดิม · ใช้ตอนหัน S SE E SW W · `?shpose=0`): hop = snHop · point = snLight (เฟรม 1 ค้างตอนชาร์จ แทน hold buff peak) saSun saEcho sbThread sbHex sbRam sbShatter · plant = saSanct saPurify saRain sbSleep sbFate · sing = saHymn sbLullaby sbSong sbSiren scCharm scSirens · throw = sbCauldron · bless = snChannel saShield saAegis saHand saHermes scShearing · sky = saOlympus sbColchis · hurt / ko แบบ cat_pose.js · ไม่เปลี่ยน: ตีปกติ (sSwing) · Sun Chariot (เล่นจังหวะฟาด 3 รอบ) · Woolly Cloud (ตัวหายในเมฆ)
 4. ท่านั่ง: pics mode → `assets/sit/sheep25_<8 ทิศ>.webp` + รายการใน `hero_sit.js` + โหลด hero_sit.js ให้แกะ
 5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?shpose=0` · fxlab hits · herosweep / lostev / combo
+
+## สร้างแล้ว (2026-11-29)
+- **ได้มา (โฟลเดอร์ Drive 'Sheep'):** คลิป 20 ตัว (544×544 24 fps พื้นเขียว 124 เฟรม ชื่อไฟล์เป็นรหัส) + ภาพ 23 ภาพ = แผ่นท่า 10 แผ่นครบทุกกล่อง ①–⑩ + แผ่นสัตว์ 3 แผ่น + ภาพเอฟเฟกต์ 10 ภาพ (ของ `SHEEP_FX4_PROMPTS_TH.md`)
+- **แอตลาส 2.5D:** `assets_sheep25.js` (prefix SHE, 5.17 MB) เป็นค่าเริ่มต้นของแกะ (`window.SHE25` · `?sheep25=0` หรือ `?she25=0` = สไปรต์แบนเดิม) = `python -X utf8 -I tools/cliphero.py tools/clips/sheep25_plan.json assets_sheep25.js SHE` **แล้วค่อย** รัน spec ท่าทั้ง 9 + ท่านั่ง (cliphero เขียนทับทั้งไฟล์ ท่าเสริมหาย) · แถวตี / บัฟ / เดิน / โดนตี ใช้จำนวนเฟรมและเวลาเท่าแอตลาสแบนทุกค่า (ตี 12 เฟรม contact 8 = 480 ms · บัฟ 12×80 peak 7 · เดิน 8 เฟรม — Woolly Hop เล่นแถวเดิน ×3 · โดนตี 7×70) → เวลาโดน / ปล่อยของทุกสกิลเท่าเดิม · ยืน 12 เฟรมจากลูปธรรมชาติ · เลือกเฟรมหลบแสงที่ติดมากับคลิป (ลูกแก้วกลายเป็นสีขาว + รัศมี/ประกายในคลิปบัฟและคลิปยืนทุกทิศ · แสงระเบิดขาว / เศษแสง / รอยเบลอในคลิปตี) → ไม่มีแสงติดในแอตลาส · CHAR_SCALE.sheep คงเดิม 1.57 (ปลายเขา idle 228 px = ความสูงมงกุฎของตัวแบน) · หน้า HUD `assets/heroes/sheep/face25.webp`
+
+| ทิศ | ยืน (idle) | เดิน (walk) | ตี (attack) | บัฟ (buff) |
+|---|---|---|---|---|
+| S | 04f093cb | 09b7d567 | 1e1ecfd2 | b9462929 |
+| SE | 002ed67f | e3494627 | 176d9b62 | 29192130 |
+| E | eb18c448 | 9ec46139 | 62882457 | dcae8eaf |
+| NE | 3368cbbb | 0df798e9 | b5a4bac7 | ac3b2827 |
+| N | 3c7eb9fd | fcbf5e47 | 718fd62c | 47c4554c |
+
+- **แผ่นท่า → กล่อง** (ภาพดิบ `assets/heroes/sheep/poses25/<ท่า>.webp` · spec `tools/clips/sheep25_<ท่า>.json` · scale .52–.595 ตามความสูงยืนของแต่ละแผ่นเทียบ idle SE · จุดยึด = เท้า (ไม่รวมปลายไม้เท้าทอง) · เฟรมลอยของ ① = สะโพกเหนือเท้าต่ำสุด · socket = ลูกแก้วฟ้าทุกเฟรม):
+
+| ไฟล์ | กล่อง | state | ใช้กับ (sheep_pose.js) |
+|---|---|---|---|
+| file_…2a3c82119a73 | ① กระโดดตัวฟู 6 | hop | Woolly Hop |
+| file_…9e508211be72 | ② ชี้ไม้เท้า 4 | point | Light Ball (เฟรม 1 ค้างตอนชาร์จ) · Sunbeam of Apollo · Radiant Echo · Golden Thread · Hex of Weakness · Golden Ram · Dream Shatter |
+| file_…9cd08207a58b | ③ ปักไม้เท้า 4 | plant | Sanctuary · Purifying Light · Blessed Rain · Dragon's Sleep · Thread of Fate |
+| file_…262082118a17 | ④ ร้องเพลง 4 | sing | Healing Hymn · Lullaby · War Song · Siren's Call · Charm · Chorus of Sirens |
+| file_…57fc8211b8e6 | ⑤ ขว้างหม้อยา 4 | throw | Medea's Cauldron |
+| file_…59d48211bbf3 | ⑥ กอดไม้เท้าให้พร 4 | bless | Divine Channel · Fleece Shield · Aegis of Athena · Hand of Asclepius · Hermes' Sandals · Golden Shearing |
+| file_…3a4482118851 | ⑦ ชูไม้เท้าเรียกฟ้า 4 | sky | Blessing of Olympus · Fleece of Colchis |
+| file_…84148211b15f | ⑧ โดนตี 4 มุม | hurt | ทุกครั้งที่โดนตี (S/SE ภาพหน้า · E · NE · N) |
+| file_…35b08211a496 | ⑨ ล้ม KO 4 มุม | ko | ตอนตายในโหมดเล่น |
+| file_…090c8211b272 | ⑩ ท่านั่ง 8 มุม | (ภาพแยก) | นั่งพัก `assets/sit/sheep25_<8 ทิศ>.webp` + `hero_sit.js` (k .555) |
+
+- **`sheep_pose.js`** (ใหม่ โหลดหลัง sheep_vfx.js เฉพาะ SHE25 · `?shpose=0` = เฟรมคลิปล้วน): เปลี่ยนแค่เฟรม — ความยาว seq / windup / dur / event เท่าเดิมทุกค่า · ท่ามุมเดียวใช้ตอนหัน S SE E SW W · หันหลัง (N NE NW) ใช้เฟรมคลิป · ไม่เปลี่ยน: ตีปกติ · Sun Chariot · Woolly Cloud · หม้อยายังบินออกจากลูกแก้ว (ไม่ใช่มือซ้าย)
+- **ใหม่ใน sheet_state.py:** ใช้ `"views"` คู่กับ `"sockets"` แล้วแต่ละทิศได้ socket ของภาพตัวเอง (+ nudge) · spec เก่าไม่มีคู่นี้ ผลเหมือนเดิม
+- **เช็กแล้ว:** make() 27 สกิล × 8 ทิศ (25 สกิลที่ใช้ท่าเสริม + Sun Chariot / Woolly Cloud · Dream Shatter / Thread of Fate / Charm ต้องมีเป้า ยังไม่ได้ลอง): ความยาว seq / windup / dur เท่ากับ `?sheep25=0` ทุกค่า · socket อยู่บนลูกแก้วทุกเฟรมคลิป (ยกเว้น 4 เฟรมที่ลูกแก้วถูกบัง = ค่ากลาง) · ในเกม (โหมดทดสอบ เมืองไอโอเนีย): ยืน 8 ทิศ · ท่าเสริมระหว่างร่าย · โดนตี 8 ทิศ · KO 8 ทิศ · นั่ง 8 ทิศ · ไม่มี error ใน console นอกจากไอคอนแกะ 64 ไฟล์ที่ยังไม่มี (เดิม)
+- **ยังไม่ได้:** fxlab hits / herosweep / lostev / combo (ต้องใช้ playwright / Node ที่เครื่องนี้ไม่มี — เวลาเท่าเดิมโดยโครงสร้าง) · เช็กบนมือถือ · ภาพหน้าเลือกตัว / portrait ยังเป็นลุคเก่า · ท่าเสริมมุมหลัง · รอเจ้าของดู

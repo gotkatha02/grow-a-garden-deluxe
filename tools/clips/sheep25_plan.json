@@ -1,0 +1,73 @@
+{
+ "_note": "Golden Sheep Reborn in the 2.5D look (owner 2026-11-29: Drive folder 'Sheep', 20 clips 544x544 24 fps green, 124 frames, hashed names, made from his 2.5D standing views with the SHEEP25_CLIP_PROMPTS_TH.md boxes). Directions grouped by the clips' identical first frames (sorted-name order: S 1/2/5/15, SE 0/4/6/17, E 10/12/16/18, NE 3/7/13/14, N 8/9/11/19), state by motion: idle = least motion, walk = periodic legs (~24 frames a cycle), attack = the widest swing, buff = the tallest raise. All face right, one zoom per direction (perDir like the other 2.5D heroes). Attack / buff rows keep assets_sheep.js's frame counts, contact (8) / peak (7) and TIMES (attack [60x8,70,80,90,100] = hit at 480 ms, buff 12 x 80 ms), walk keeps its 8 frames and times (stateDur: Woolly Hop plays the walk row x3), hurt 7 x 70 (cut from the idle pose, replaced by the hurt pose sheet); idle = 12 frames of a natural loop. Baked light effects skipped by frame choice (owner: no light effects): buff orb turning white + rays / sparkles (S 27-63, SE 26-57, E 30-53, NE 18-94, N 6-45), attack white burst (S 81-91), white shards round the swing end (SE 24-31), swing smears (S 18-19, SE 22, E 15, NE 11/13, N 8-11 / 18-20), the idle clips' orb flashes (S 83-109, SE 70-90, E 43-91, NE 23-94, N 7-27 / 54-74) -> idle loops picked outside them. Buff rows: N raises with its lowering frames reversed (59 56 54 52) because its whole raise glows; NE lowers with its raise reversed (the orb stays white from 18 to the end); SE turns toward the front while she raises the staff (as the clip does). Attack: S / SE / E / NE / N contact = the staff at its lowest (video 20 / 23 / 17 / 14 / 21). Sockets = the staff's deep-blue orb in every state (orbAll, the flat atlas's orbMask; no orbPale: no white-orb frame is used), hidden orbs sit between their neighbours (orbLerp). The pose states (hop point plant sing throw bless sky hurt ko, tools/clips/sheep25_<pose>.json) are written into the same file by sheet_state.py, and a cliphero rebuild drops them (its hurt row comes back) -> re-run every pose spec after it. Rebuild (Windows: -X utf8, or the JS header is written in cp1252): python -X utf8 -I tools/cliphero.py tools/clips/sheep25_plan.json assets_sheep25.js SHE (clip paths = the owner's Drive download on the Windows machine).",
+ "height": 230,
+ "flip": false,
+ "perDir": true,
+ "orb": true,
+ "orbAll": true,
+ "orbLerp": true,
+ "orbMask": {"b": 140, "br": 70, "bg": 40, "g": 0, "min": 90},
+ "clips": {
+  "idle": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/04f093cb953e21acbe1015dbcb9cb5ef.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/002ed67f40729494f9c586c12fa7e17e.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/eb18c4487d2bfe448850e35fed339703.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/3368cbbb8e84177760b8ea4edffe0628.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/3c7eb9fd338ee7da6e970c419ee275db.mp4"
+  },
+  "walk": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/09b7d5671621eac79957888c59d85865.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/e349462714e55aff3b87dede30a3d9f2.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/9ec4613999e1398a3299441706f4b861.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/0df798e966a5b5e77d812a838ba37f0e.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/fcbf5e47d58f7eeeceac0c83f6cb5db6.mp4"
+  },
+  "attack": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/1e1ecfd28bab6eddb07f15f7e3936af8.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/176d9b629100c1d27e670cb1741bcaf5.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/62882457f39f32145917060c8e0d249d.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/b5a4bac7bdb018e393ff5126dfa31d91.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/718fd62ccf5370036d058fd9432548c2.mp4"
+  },
+  "buff": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/b9462929c30e0241c1f4c35bd9168226.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/29192130de71e2fce6d6985c8982c7b5.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/dcae8eafe0355529a77a47e9dc9f3792.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/ac3b2827006f16791e58a075c8cd1191.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Sheep/47c4554c8b22f9a9d9becec76a342cb5.mp4"
+  }
+ },
+ "loop": {
+  "idle/S": [39, 36],
+  "idle/SE": [9, 43],
+  "idle/E": [99, 24],
+  "idle/NE": [100, 23],
+  "idle/N": [90, 30],
+  "walk/S": [46, 24],
+  "walk/SE": [58, 24],
+  "walk/E": [20, 29],
+  "walk/NE": [27, 23],
+  "walk/N": [58, 24]
+ },
+ "stateDur": {
+  "walk/S": [146, 146, 146, 146, 146, 146, 146, 146],
+  "walk/SE": [125, 125, 125, 125, 125, 125, 125, 125],
+  "walk/E": [125, 125, 125, 125, 125, 125, 125, 125],
+  "walk/NE": [125, 125, 125, 125, 125, 125, 125, 125],
+  "walk/N": [151, 151, 151, 151, 151, 151, 151, 151]
+ },
+ "attack": {
+  "S": {"frames": [6, 10, 11, 12, 13, 15, 16, 17, 20, 22, 78, 96], "contact": 8, "dur": [60, 60, 60, 60, 60, 60, 60, 60, 70, 80, 90, 100]},
+  "SE": {"frames": [6, 10, 12, 14, 16, 17, 19, 21, 23, 70, 78, 84], "contact": 8, "dur": [60, 60, 60, 60, 60, 60, 60, 60, 70, 80, 90, 100]},
+  "E": {"frames": [2, 4, 5, 7, 9, 12, 14, 16, 17, 20, 46, 52], "contact": 8, "dur": [60, 60, 60, 60, 60, 60, 60, 60, 70, 80, 90, 100]},
+  "NE": {"frames": [2, 4, 5, 6, 7, 8, 10, 12, 14, 18, 56, 62], "contact": 8, "dur": [60, 60, 60, 60, 60, 60, 60, 60, 70, 80, 90, 100]},
+  "N": {"frames": [2, 4, 6, 7, 12, 15, 16, 17, 21, 24, 74, 82], "contact": 8, "dur": [60, 60, 60, 60, 60, 60, 60, 60, 70, 80, 90, 100]}
+ },
+ "buff": {
+  "S": {"frames": [12, 18, 20, 21, 22, 23, 24, 25, 26, 70, 76, 80], "peak": 7, "dur": [80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80]},
+  "SE": {"frames": [4, 8, 10, 13, 15, 16, 17, 21, 22, 25, 59, 70], "peak": 7, "dur": [80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80]},
+  "E": {"frames": [4, 12, 16, 19, 21, 23, 25, 27, 29, 54, 58, 62], "peak": 7, "dur": [80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80]},
+  "NE": {"frames": [4, 7, 9, 11, 12, 13, 15, 17, 19, 15, 11, 6], "peak": 7, "dur": [80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80]},
+  "N": {"frames": [0, 3, 59, 56, 54, 52, 50, 47, 48, 52, 56, 60], "peak": 7, "dur": [80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80]}
+ }
+}

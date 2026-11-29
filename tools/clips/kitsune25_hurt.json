@@ -1,0 +1,270 @@
+{
+ "_note": "Nine-Tail Miko kitsune 2.5D extra pose (owner 2026-11-29, Drive folder 'Ninetail': her ChatGPT sheets from KITSUNE25_POSE_PROMPTS_TH.md, matched to the boxes by content; file_<hash>.png -> assets/heroes/kitsune/poses25/<pose>.webp). ⑦ hit flinch, one picture per view (file_..b2a48211: 1 front 3/4 = S and SE · 2 side E · 3 back 3/4 NE · 4 back N), 7 frames totalling 550 ms like the placeholder's hurt rows (the hurt action lasts as long as before), nudged back like cliphero hurt_from / cat25_hurt.json; sockets follow each direction's view (sheet_state 'views' + sockets). Scale .52 = her head (ears + face) template-matched to the 2.5D idle SE / S frames (.52-.525) and the standing frames of the sheets (~440-460 sheet px ear tip to geta vs the idle 230 cell px), checked on the preview beside the idle pose. Anchors in sheet px (sheet_coords) = between the geta at the sole line (the staff's spear point is not a foot). Sockets = the pink orb, found by colour (sheet px). Rebuild AFTER any cliphero rebuild of assets_kitsune25.js (that drops the pose states): python -X utf8 -I tools/sheet_state.py tools/clips/kitsune25_hurt.json [preview.png]",
+ "js": "assets_kitsune25.js",
+ "prefix": "KIT",
+ "state": "hurt",
+ "sheet": "assets/heroes/kitsune/poses25/hurt.webp",
+ "rows": 2,
+ "cols": 2,
+ "scale": 0.52,
+ "clean": true,
+ "tone": {
+  "L": 1.0,
+  "C": 0.91,
+  "blur": 0.25
+ },
+ "dirs": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N"
+ ],
+ "flip": false,
+ "dur": [
+  80,
+  80,
+  80,
+  80,
+  80,
+  80,
+  70
+ ],
+ "loop": false,
+ "sheet_coords": true,
+ "anchors": [
+  [
+   440,
+   485
+  ],
+  [
+   1170,
+   484
+  ],
+  [
+   385,
+   977
+  ],
+  [
+   1118,
+   981
+  ]
+ ],
+ "sockets": [
+  [
+   215,
+   121
+  ],
+  [
+   993,
+   124
+  ],
+  [
+   529,
+   610
+  ],
+  [
+   1262,
+   604
+  ]
+ ],
+ "views": {
+  "S": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "SE": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "E": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "NE": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "N": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ]
+ },
+ "nudge": {
+  "S": [
+   [
+    0,
+    -2
+   ],
+   [
+    0,
+    -3
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "SE": [
+   [
+    -4,
+    -1
+   ],
+   [
+    -6,
+    -1
+   ],
+   [
+    -5,
+    -1
+   ],
+   [
+    -3,
+    -1
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "E": [
+   [
+    -5,
+    0
+   ],
+   [
+    -8,
+    0
+   ],
+   [
+    -6,
+    0
+   ],
+   [
+    -4,
+    0
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "NE": [
+   [
+    -4,
+    1
+   ],
+   [
+    -6,
+    1
+   ],
+   [
+    -5,
+    1
+   ],
+   [
+    -3,
+    1
+   ],
+   [
+    -2,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "N": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ]
+ }
+}

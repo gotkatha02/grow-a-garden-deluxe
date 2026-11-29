@@ -1,0 +1,502 @@
+{
+ "_note": "Nine-Tail Miko kitsune in the 2.5D look (owner 2026-11-29, Drive folder 'Ninetail': 20 clips 544x544 24 fps green, 5.17 s, hashed names, the v2 prompts of KITSUNE25_CLIP_PROMPTS_TH.md) = her FIRST own sprite (until now she wore the wolf placeholder assets.js). Directions grouped by identical first frames (S 2a3b6451 663969f7 6a4ed7e8 8b46c52f, SE 09528c8b 354036ac b4814f86 dce1bba3, E 6444ef62 83be1d40 92c9149c bf4a6e35, NE 50baab20 7357a38e bc57ede1 caeeb3c0, N 1f712ee1 af960f56 f5009771 f99a82d3), states by motion: idle S 663969f7 / SE 354036ac / E 6444ef62 / NE 50baab20 / N f99a82d3 · walk S 6a4ed7e8 / SE dce1bba3 / E 83be1d40 / NE bc57ede1 / N af960f56 · attack (staff thrust) S 8b46c52f / SE 09528c8b / E bf4a6e35 / NE 7357a38e / N 1f712ee1 · buff (staff raised) S 2a3b6451 / SE b4814f86 / E 92c9149c / NE caeeb3c0 / N f5009771. All face right, one zoom per direction (perDir). Attack / buff rows keep the placeholder atlas's frame counts, contact / peak and frame TIMES per direction (assets.js: attack 12 frames 900 ms, contact 6, SE 4; buff 12 frames 1.4 s peak 7, SE 6 frames peak 3; the NE attack = E's times because the placeholder remapped NE attacks to E — her atlas sets atkRemap {} and plays its own NE clip), so every hit / cast release keeps its time; hurt rows keep the placeholder's 550 ms per direction (stateDur, the pose spec kitsune25_hurt.json replaces the frames). Frames (0-based video frames) skip the clips' baked light: attack NE 18-29 (white flash + streaks: contact = the clean thrust 32), attack N 18-66 (white burst, ring, then a pink glow round the thrust end: contact = the clean frame 17, held for idx 6-7, then the return from 67); buff S 18-27 (gold star at the orb), SE 18-58 (flash, then the orb lit white: peak = 16 just before), E 26-36 (flash at the orb: peak 44), N 30-46 (white glow at the orb: peak 26); idle N 8-44 flash (loop from 52), walk N 8-20 flash (loop from 36). Idle loops = best self-match (eyes open in every picked frame): S 14+72, SE 58+40, E 26+62, NE 56+60, N 52+48; walk loops: S 40+24, SE 42+34, E 22+30, NE 30+40, N 36+24 (SE / NE sped to 150 ms a frame with stateDur — their natural 177 / 208 ms shuffled; the SE walk turns a little toward a side view while stepping, used as it is). The normal attack (kStaff) plays the attack row from contact-3: the wind-up frames show the staff drawn back / swung up, the contact frame the staff thrust out. Sockets = the pink orb (orbMask: red > 200, blue > 105, blue - green > 14, green > 55 — the crimson tail tips and red blossoms have blue < 100) in every state (orbAll, orbLerp); orbFix (placed-cell px of this build, read on gridded cells) where the orb is hidden behind her head (attack SE idx 2, E 3, NE 3-5) and for the N thrust (idx 5-7 = the FAR end of the staff: the N clip thrusts the staff's butt end forward with the orb by her head). The pose states (hop throw plant tails sky charm hurt ko, tools/clips/kitsune25_<pose>.json) are written into the same file by sheet_state.py, and a cliphero rebuild drops them (its hurt row comes back) -> re-run every pose spec after it. Rebuild (Windows: -X utf8, or the JS header is written in cp1252): python -X utf8 -I tools/cliphero.py tools/clips/kitsune25_plan.json assets_kitsune25.js KIT (clip paths = the owner's Drive download on the Windows machine), then the 8 pose specs.",
+ "height": 230,
+ "flip": false,
+ "perDir": true,
+ "orb": true,
+ "orbAll": true,
+ "orbLerp": true,
+ "orbMask": {
+  "b": 105,
+  "g": 55,
+  "r": 200,
+  "br": -150,
+  "bg": 14,
+  "min": 40
+ },
+ "clips": {
+  "idle": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/663969f7e68c00d41283b1b76cbff3ba.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/354036acdfd50404ab39a52e95307379.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/6444ef626cd4e7116fe3ff40836881e5.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/50baab20f40d3cb53ae436ba85b1cda6.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/f99a82d3458d20ae93df8c8b1d2d42c7.mp4"
+  },
+  "walk": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/6a4ed7e8579538c95d8d6b3480942f14.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/dce1bba31e49e6c3d2a9f092a8f4da29.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/83be1d407f0ec9bbd66f819aad39c0fb.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/bc57ede11735a0fe6b83f7389e4bb232.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/af960f567425d2abdb2396e909004293.mp4"
+  },
+  "attack": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/8b46c52f27f7c8346775c95d21a9bdc9.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/09528c8bf85a725621da977badcbd03b.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/bf4a6e35d95d0c944cdd886eb6a81e80.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/7357a38ec57874d6ffa92e5dc37ebaa1.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/1f712ee129b60d5be2f3269123ee66ee.mp4"
+  },
+  "buff": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/2a3b64513b5176758fb5e8bd7c65e098.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/b4814f86c7869108773926332e943473.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/92c9149c57d88b4f5a99279c34904226.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/caeeb3c02be89fa687aa366869bdd07a.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Ninetail/f5009771d89d6670af102a77ab2e1c4d.mp4"
+  }
+ },
+ "loop": {
+  "idle/S": [
+   14,
+   72
+  ],
+  "idle/SE": [
+   58,
+   40
+  ],
+  "idle/E": [
+   26,
+   62
+  ],
+  "idle/NE": [
+   56,
+   60
+  ],
+  "idle/N": [
+   52,
+   48
+  ],
+  "walk/S": [
+   40,
+   24
+  ],
+  "walk/SE": [
+   42,
+   34
+  ],
+  "walk/E": [
+   22,
+   30
+  ],
+  "walk/NE": [
+   30,
+   40
+  ],
+  "walk/N": [
+   36,
+   24
+  ]
+ },
+ "attack": {
+  "S": {
+   "frames": [
+    6,
+    10,
+    12,
+    14,
+    16,
+    17,
+    19,
+    24,
+    56,
+    62,
+    66,
+    70
+   ],
+   "contact": 6,
+   "dur": [
+    80,
+    50,
+    90,
+    50,
+    50,
+    50,
+    70,
+    200,
+    50,
+    50,
+    50,
+    110
+   ]
+  },
+  "SE": {
+   "frames": [
+    4,
+    10,
+    14,
+    18,
+    22,
+    24,
+    30,
+    40,
+    56,
+    66,
+    72,
+    80
+   ],
+   "contact": 4,
+   "dur": [
+    50,
+    50,
+    190,
+    70,
+    90,
+    50,
+    50,
+    50,
+    50,
+    50,
+    90,
+    110
+   ]
+  },
+  "E": {
+   "frames": [
+    1,
+    4,
+    6,
+    10,
+    11,
+    12,
+    14,
+    18,
+    30,
+    72,
+    76,
+    82
+   ],
+   "contact": 6,
+   "dur": [
+    80,
+    50,
+    50,
+    100,
+    50,
+    120,
+    60,
+    120,
+    50,
+    50,
+    50,
+    120
+   ]
+  },
+  "NE": {
+   "frames": [
+    2,
+    8,
+    10,
+    12,
+    14,
+    16,
+    32,
+    36,
+    50,
+    62,
+    66,
+    70
+   ],
+   "contact": 6,
+   "dur": [
+    80,
+    50,
+    50,
+    100,
+    50,
+    120,
+    60,
+    120,
+    50,
+    50,
+    50,
+    120
+   ]
+  },
+  "N": {
+   "frames": [
+    2,
+    10,
+    12,
+    14,
+    15,
+    16,
+    17,
+    17,
+    67,
+    68,
+    70,
+    74
+   ],
+   "contact": 6,
+   "dur": [
+    110,
+    120,
+    50,
+    50,
+    70,
+    50,
+    120,
+    70,
+    50,
+    50,
+    50,
+    110
+   ]
+  }
+ },
+ "buff": {
+  "S": {
+   "frames": [
+    0,
+    4,
+    8,
+    10,
+    12,
+    14,
+    16,
+    34,
+    58,
+    62,
+    66,
+    72
+   ],
+   "peak": 7,
+   "dur": [
+    170,
+    50,
+    50,
+    230,
+    50,
+    110,
+    390,
+    50,
+    50,
+    50,
+    50,
+    150
+   ]
+  },
+  "SE": {
+   "frames": [
+    2,
+    8,
+    14,
+    16,
+    64,
+    72
+   ],
+   "peak": 3,
+   "dur": [
+    220,
+    220,
+    220,
+    220,
+    220,
+    220
+   ]
+  },
+  "E": {
+   "frames": [
+    2,
+    6,
+    10,
+    14,
+    18,
+    20,
+    22,
+    44,
+    62,
+    66,
+    70,
+    76
+   ],
+   "peak": 7,
+   "dur": [
+    70,
+    50,
+    50,
+    50,
+    50,
+    70,
+    170,
+    580,
+    50,
+    50,
+    50,
+    160
+   ]
+  },
+  "NE": {
+   "frames": [
+    2,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    20,
+    40,
+    64,
+    68,
+    72
+   ],
+   "peak": 7,
+   "dur": [
+    80,
+    60,
+    50,
+    50,
+    50,
+    50,
+    120,
+    160,
+    480,
+    60,
+    60,
+    180
+   ]
+  },
+  "N": {
+   "frames": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    16,
+    26,
+    58,
+    62,
+    66,
+    70
+   ],
+   "peak": 7,
+   "dur": [
+    130,
+    50,
+    50,
+    50,
+    50,
+    110,
+    260,
+    450,
+    60,
+    50,
+    50,
+    90
+   ]
+  }
+ },
+ "orbFix": {
+  "attack/SE": {
+   "2": [
+    297,
+    296
+   ]
+  },
+  "attack/E": {
+   "1": null,
+   "2": null,
+   "3": [
+    350,
+    262
+   ]
+  },
+  "attack/NE": {
+   "3": [
+    340,
+    275
+   ],
+   "4": [
+    312,
+    292
+   ],
+   "5": [
+    325,
+    262
+   ]
+  },
+  "attack/N": {
+   "5": [
+    438,
+    287
+   ],
+   "6": [
+    438,
+    286
+   ],
+   "7": [
+    438,
+    286
+   ]
+  }
+ },
+ "stateDur": {
+  "hurt/S": [
+   60,
+   70,
+   130,
+   50,
+   80,
+   50,
+   110
+  ],
+  "hurt/SE": [
+   60,
+   50,
+   60,
+   120,
+   130,
+   50,
+   80
+  ],
+  "hurt/E": [
+   50,
+   50,
+   180,
+   80,
+   80,
+   50,
+   60
+  ],
+  "hurt/NE": [
+   50,
+   50,
+   50,
+   150,
+   150,
+   50,
+   50
+  ],
+  "hurt/N": [
+   50,
+   50,
+   60,
+   130,
+   150,
+   50,
+   60
+  ],
+  "walk/SE": [
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "walk/NE": [
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150
+  ]
+ }
+}

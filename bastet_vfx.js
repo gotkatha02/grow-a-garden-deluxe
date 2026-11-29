@@ -37,6 +37,28 @@ const {TAU,cl,eO,eI,eIO,back,lerp,R_,rt,scr,rgba,art,sprite,star,KGlint,KLine,KB
 const V=window.VK,{sys,tx,G}=V,AR=window.KTA;
 const BV=window.BAV={on:1};
 if(window.TV&&TV.toonHeroes)TV.toonHeroes.delete('bastet');
+/* PAINTED PIECES + SERVANT SHEETS (owner 2026-11-29, Drive folder 'Basted effect', prompts BASTET_FX4_PROMPTS_TH.md): his ChatGPT
+   paintings replace these SVG pieces wherever they are drawn (art() / sprite() of cat_vfx.js read window.KPIC, as the jaguar's):
+   same size, anchor, turn, mirror and timing — only the picture changes. Cut by tools/paper_cut.py (white / black paper or real
+   transparency → assets/fx/bastet/bx_<piece>.webp). box = where the SVG piece's own box lies in the painting, measured so the
+   painted BODY (smoke / glow / flames excluded) covers the SVG piece's body: one scale = the geometric mean of width and height,
+   centres together, bottoms together for the pieces that stand on the ground (obelisk, Apep, gate, Ammit); by height for the
+   shadow cat and the obelisk, by width for the Pharaoh's eye (wide in the sky). ammitC = the brush-edited closed jaws (same
+   picture, same cut box): Ammit's jaws shut on the SVG's snap. The servants are sprite sheets (section 6). The SVG draws until a
+   picture has loaded; ?bapic=0 = the SVG pieces and SVG servants. */
+const BAPIC_ON=!/[?&]bapic=0/.test(location.search);
+const BPIC={catL:['bx_catL',[.0932,-.0449,.9601,1.0998]],catS:['bx_catS',[.0376,-.0451,.9613,1.0134]],obelisk:['bx_obelisk',[.1719,-.0143,.8263,1.0128]],
+  eye:['bx_eye',[.0513,.2926,.9669,.8507]],apepBig:['bx_apepBig',[.1115,-.0372,1.0454,.9941]],sunR:['bx_sunR',[-.0535,.1506,1.0449,1.0473]],
+  bastet:['bx_bastet',[-.0917,.0624,1.0876,.9314]],gate:['bx_gate',[-.0285,-.1712,1.0285,1.0133]],osiris:['bx_osiris',[-.0334,.0407,1.0071,.9422]],
+  ammit:['bx_ammit',[-.0125,-.0809,.989,1.0107]]};
+const picLoad=(f,box)=>{const im=new Image();im.decoding='async';im.src='assets/fx/bastet/'+f+'.webp?v=1';return {img:im,box,k:1};};
+if(BAPIC_ON){const KP=window.KPIC=window.KPIC||{};for(const n in BPIC)KP[n]=picLoad(BPIC[n][0],BPIC[n][1]);BV.ammitC=picLoad('bx_ammitC',BPIC.ammit[1]);}
+BV.pic=n=>{const p=n==='ammitC'?BV.ammitC:window.KPIC&&KPIC[n];return !!(BAPIC_ON&&p&&p.img.complete&&p.img.naturalWidth);};
+/* the painting's rect for an SVG piece drawn centred w×h (CatLeap draws its tinted silhouettes by hand) */
+BV.rect=(n,w,h)=>{const p=KPIC[n],[x0,y0,x1,y1]=p.box,bw=x1-x0,bh=y1-y0,W=w/bw*(p.k||1),H=h/bh*(p.k||1);return [-W*(x0+.5*bw),-H*(y0+.5*bh),W,H];};
+/* a painting as one flat colour (its own alpha): Cat's Grace's leap of light */
+const PTC={};function ptint(n,col){if(!BV.pic(n))return null;const k=n+col;if(PTC[k])return PTC[k];const im=KPIC[n].img,c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
+  const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);return PTC[k]=c;}
 /* palettes: [ink, deep, mid, lite, core] */
 const SOUL=['#06303a','#1a9ab0','#6ae0ff','#c8f6ff','#ffffff'],HEX=['#1c0a36','#6a2aa8','#b06aff','#e4ccff','#ffffff'],
   GOLD=['#3a2206','#b8741a','#ffc23a','#ffe89a','#ffffff'],SAND=['#3a2a14','#a8874a','#e8d3a0','#fff6dc','#ffffff'],
@@ -310,9 +332,11 @@ class Scorch{constructor(o){Object.assign(this,{t:0,layer:'ground',life:1.8,R:12
   draw(){const a=cl(this.t/.05,0,1)*cl((this.life-this.t)/.8,0,1),[x,y]=P(this.x,this.y,0);ctx.save();ctx.translate(x,y);ctx.scale(1,K);const g=ctx.createRadialGradient(0,0,0,0,0,this.R);
     g.addColorStop(0,rgba('#ffb04a',.5*a));g.addColorStop(.3,rgba('#5a1a0a',.55*a));g.addColorStop(.85,rgba('#2a0a04',.3*a));g.addColorStop(1,rgba('#2a0a04',0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,this.R,0,TAU);ctx.fill();ctx.restore();}}
 /* Ammit's Feast: the devourer bursts out of the sand at the army's centre and snaps */
-function ammitRise(x,y){const R=BB.bbAmmit.R;sprite({n:'ammit',layer:'sorted',x,y,z:0,w:100,ay:.97,life:.9,fi:.02,fo:.3,under:'#0e2a14',ua:.3,
-    tick:f=>{f.sy2=f.t<.1?eO(f.t/.1)*1.1:f.t<.22?1.1-.1*eO((f.t-.1)/.12):f.t<.62?1:1-eI(cl((f.t-.62)/.28,0,1));f.sx=f.t>.12&&f.t<.24?.82:1;}});
-  flare(x,y,40,160,'#9aff8a',.34);flare(x,y,20,120,'#ffd36a',.3);ring({x,y,r0:14,r1:R+20,life:.5,w:9,pal:GRN,segs:5,gap:.15});ring({x,y,r0:10,r1:R*.6,life:.4,w:5,pal:GOLD,segs:4,gap:.25,delay:.06});
+function ammitRise(x,y){const R=BB.bbAmmit.R,pp=BV.pic('ammit');sprite({n:'ammit',layer:'sorted',x,y,z:0,w:100,ay:.97,life:.9,fi:.02,fo:.3,under:'#0e2a14',ua:.3,
+    tick:f=>{f.sy2=f.t<.1?eO(f.t/.1)*1.1:f.t<.22?1.1-.1*eO((f.t-.1)/.12):f.t<.62?1:1-eI(cl((f.t-.62)/.28,0,1));f.sx=f.t>.12&&f.t<.24?(pp?.96:.82):1;},
+    /* painted: the open-jaw picture rises, the closed-jaw one (brush edit) takes over on the snap */
+    paint:pp?(f,sx,sy,s)=>{const K=window.KPIC,o=K.ammit,c=f.t>=.13&&BV.pic('ammitC');if(c)K.ammit=BV.ammitC;try{art('ammit',sx,sy,f.w*s,{ay:f.ay,sx:f.sx,sy:f.sy2});}finally{K.ammit=o;}}:null});
+  flare(x,y,40,pp?90:160,'#9aff8a',.34);flare(x,y,20,pp?70:120,'#ffd36a',.3);ring({x,y,r0:14,r1:R+20,life:.5,w:9,pal:GRN,segs:5,gap:.15});ring({x,y,r0:10,r1:R*.6,life:.4,w:5,pal:GOLD,segs:4,gap:.25,delay:.06});
   sandDust(x,y,8,{ring:20,size:60,spd:110,life:.9});stones(x,y,7,{spd:220});later(.25,()=>{for(let i=0;i<3;i++)addFx(new Mote({x,y,z:50,pal:SOUL,pic:'soul',s:9,life:R_(.45,.6)}));});}
 
 /* ---------------------------------------------------------------------
@@ -372,12 +396,48 @@ let CURM=null;
 const BM0=BaMinion;
 BaMinion=class extends BM0{constructor(o){super(o);if(this.kind!=='scarab')this.layer='sorted';this.ph=R_(0,TAU);this.mv=0;this.face=Math.cos(player.phi)<0?-1:1;this.lunge=0;this.vx_=0;this.vy_=0;this.acc=0;}
   get sy(){return this.y;}
-  update(dt){const ox=this.x,oy=this.y,r=super.update(dt);if(r&&!this.dead){const dx=this.x-ox,dy=this.y-oy,d=Math.hypot(dx,dy);if(d>40)this._jmp=this.t;else{this.vx_=dx/Math.max(1e-4,dt);this.vy_=dy/Math.max(1e-4,dt);}
-      this.mv=lerp(this.mv,cl(d/Math.max(1e-4,dt)/120,0,1),Math.min(1,dt*10));if(Math.abs(dx)>.05&&d<40)this.face=dx<0?-1:1;this.lunge=Math.max(0,this.lunge-dt*4.5);try{minionTick(this,dt);}catch(e){}}return r;}
-  atk(e){CURM=this;this.lunge=1;if(e)this.face=e.x<this.x?-1:1;try{return super.atk(e);}finally{CURM=null;}}
+  update(dt){const ox=this.x,oy=this.y,r=super.update(dt);if(r&&!this.dead){const dx=this.x-ox,dy=this.y-oy,d=Math.hypot(dx,dy);if(d>40)this._jmp=this.t;else{this.vx_=dx/Math.max(1e-4,dt);this.vy_=dy/Math.max(1e-4,dt);this._wp=(this._wp||0)+d;}
+      this.mv=lerp(this.mv,cl(d/Math.max(1e-4,dt)/120,0,1),Math.min(1,dt*10));if(Math.abs(dx)>.05&&d<40)this.face=dx<0?-1:1;this.lunge=Math.max(0,this.lunge-dt*4.5);
+      if(BAPIC_ON&&this.kind!=='anubis'){const e=this.cd<.16?this.tgt():null;this._wind=!!(e&&Math.hypot(e.x-this.x,e.y-this.y)<=(e.r||0)+this.reach+2);}
+      try{minionTick(this,dt);}catch(e){}}return r;}
+  atk(e){CURM=this;this.lunge=1;this._atkT=gameTime;this._wind=false;if(e)this.face=e.x<this.x?-1:1;try{return super.atk(e);}finally{CURM=null;}}
   kill(){if(!this.dead&&!this._gone){this._gone=1;try{minionGone(this);}catch(e){}}return super.kill();}
   draw(){try{minionDraw(this);}catch(e){}}};
 const MPIC={mummy:['mummy',34],army:['mummyW',42],lord:['mummyL',58]};
+/* PAINTED SERVANTS (owner 2026-11-29 sheets, cut by tools/summonsheet.py → assets/fx/bastet/sm_<kind>.webp): 5 rows × 5 cells
+   idle 4 · walk 4 · attack 5 · hurt 2 · vanish 5 (crumbles into sand / smoke / shell pieces), every cell cw×ch, feet at px,py,
+   facing down-right (left = mirrored). ref = the first idle frame's height in sheet px → drawn h world px tall (the SVG
+   servants' body heights; the scarab a little bigger than the top-down SVG beetle so the painting reads).
+   Frames follow what the servant is really doing — gameplay untouched, the hit stays the instant atk() runs:
+   rise = the vanish row backwards (.4 s) · wind-up frame while a target is in reach and its cooldown < .16 s · strike /
+   follow-through / recover for .3 s from atk() (the damage frame = the strike frame) · hurt for .3 s when a taunting servant
+   soaks a hit · walk by the distance walked (one 4-frame cycle per .9 heights; the scarab always beats its wings) · idle.
+   On kill the vanish row plays forward and the last frame (a little heap / the collar / shell pieces) fades. */
+const SM={mummy:{f:'sm_mummy',cw:222,ch:204,px:108,py:196,ref:172,h:48},army:{f:'sm_warrior',cw:245,ch:222,px:128,py:198,ref:178,h:54},
+  lord:{f:'sm_lord',cw:273,ch:229,px:134,py:211,ref:190,h:78},anubis:{f:'sm_jackal',cw:269,ch:207,px:140,py:203,ref:178,h:32},
+  scarab:{f:'sm_scarab',cw:239,ch:189,px:123,py:175,ref:135,h:15}};
+if(BAPIC_ON)for(const k in SM){const im=new Image();im.decoding='async';im.src='assets/fx/bastet/'+SM[k].f+'.webp?v=1';SM[k].img=im;}
+const smOk=k=>{const S=BAPIC_ON&&SM[k];return S&&S.img.complete&&S.img.naturalWidth?S:null;};
+const SMR=.4,SMZ=26;
+function smBlit(S,row,fr,x,y,face,a){if(a<=.004)return;const k=S.h/S.ref;ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale((face<0?-1:1)*k,k);
+  ctx.drawImage(S.img,fr*S.cw,row*S.ch,S.cw,S.ch,-S.px,-S.py,S.cw,S.ch);ctx.restore();}
+function smPick(m,S){const t=m.t,gt=gameTime;
+  if(t<SMR)return [4,cl(4-Math.floor(t/SMR*5),0,4)];
+  const ta=gt-(m._atkT??-9);if(ta>=0&&ta<.3)return [2,2+Math.min(2,Math.floor(ta/.1))];
+  const th=gt-(m._hitT??-9);if(th>=0&&th<.3)return [3,th<.15?0:1];
+  if(m._wind)return [2,1];
+  if(m.kind==='scarab')return [1,Math.floor(t*14+m.ph*3)%4];
+  if(m.mv>.25)return [1,Math.floor((m._wp||0)/(S.h*.9)*4)%4];
+  return [0,Math.floor(t*4+m.ph)%4];}
+function smMinion(m,S){const t=m.t,[row,fr]=smPick(m,S),fly=m.kind==='scarab',rise=cl(t/SMR,0,1),z=fly?(SMZ+Math.sin(t*9+m.ph)*2.5)*eO(rise):0,
+    [x,y]=P(m.x,m.y,z),[gx,gy]=P(m.x,m.y,0),sw=S.h*(fly?.6:m.kind==='anubis'?.7:.42),hit=cl(1-(gameTime-(m._hitT??-9))/.2,0,1),shx=hit?Math.sin(t*90)*1.5*hit:0;
+  ctx.save();ctx.globalAlpha=(fly?.2:.3)*(.4+.6*rise);ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(gx,gy,sw,sw*.3,0,0,TAU);ctx.fill();ctx.restore();
+  if(m.kind==='anubis')glowAt(gx,gy-S.h*.45,S.h*2.2,S.h*1.3,'#7a3ae0',.16);else if(fly)glowAt(x,y-S.h*.4,S.h*2.2,S.h*2.2,'#ffc23a',.16*rise);
+  smBlit(S,row,fr,x+shx,y,m.face,1);
+  if(m.taunt&&rise>=1){ctx.save();ctx.translate(gx,gy);ctx.scale(1,K);ctx.globalAlpha=.3+.1*Math.sin(t*4);ctx.strokeStyle='#1a9ab0';ctx.lineWidth=2;ctx.setLineDash([6,8]);ctx.lineDashOffset=-t*20;ctx.beginPath();ctx.arc(0,0,Math.min(m.taunt,90)*.5,0,TAU);ctx.stroke();ctx.restore();}}
+class SmVanish{constructor(m,S){this.t=0;this.S=S;this.x=m.x;this.y=m.y;this.face=m.face;this.fly=m.kind==='scarab';this.layer=this.fly?'top':'sorted';this.__gt='-';}
+  get sy(){return this.y;}update(dt){this.t+=dt;return this.t<1.2;}
+  draw(){const t=this.t,S=this.S,z=this.fly?SMZ*(1-eO(cl(t/.3,0,1))):0,[x,y]=P(this.x,this.y,z),a=1-cl((t-.85)/.35,0,1);smBlit(S,4,Math.min(4,Math.floor(t/.13)),x,y,this.face,a);}}
 function minionTick(m,dt){m.acc+=dt;
   if(!m._sp){m._sp=1;minionSpawn(m);}
   if(m.kind==='anubis'){if(m.acc>.12){m.acc=0;smoke(m.x+R_(-12,12),m.y,R_(6,26),1,SHADET,22,{sp:8,life:.7,rise:26});}}
@@ -391,7 +451,10 @@ function minionSpawn(m){const x=m.x,y=m.y;
 class Vortex{constructor(o){Object.assign(this,{t:0,layer:'ground',life:.45,R:26},o);}update(dt){this.t+=dt;return this.t<this.life;}
   draw(){const k=this.t/this.life,a=Math.sin(Math.PI*k),[x,y]=P(this.x,this.y,0);ctx.save();ctx.translate(x,y);ctx.scale(1,K);ctx.lineCap='round';for(let i=0;i<4;i++){const s=this.t*9+i*TAU/4,r=this.R*(1-k*.4)*(.6+.1*i);ctx.globalAlpha=.7*a;ctx.strokeStyle=i%2?'#e8d3a0':'#a8874a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,r,s,s+1.6);ctx.stroke();}
     ctx.globalAlpha=.35*a;ctx.fillStyle='#5a4220';ctx.beginPath();ctx.arc(0,0,this.R*.5,0,TAU);ctx.fill();ctx.restore();}}
-function minionGone(m){const x=m.x,y=m.y;
+function minionGone(m){const x=m.x,y=m.y,S=smOk(m.kind);
+  if(S){if(m.kind==='scarab'&&bL('bbGolden'))return;addFx(new SmVanish(m,S));
+    if(m.kind==='scarab')motes(x,y,28,3,'#ffd36a',{R:6,up:40,s:5,life:.5});else if(m.kind==='anubis')smoke(x,y,14,6,SHADET,46,{sp:40,life:.9,rise:30});   /* the same dust / smoke / linen as the SVG servants */
+    else{sandDust(x,y,m.kind==='lord'?8:4,{ring:8,size:m.kind==='lord'?56:40,spd:50,life:.9});linen(x,y,30,m.kind==='lord'?5:3,{spd:60,up:80});}return;}
   if(m.kind==='scarab'){if(bL('bbGolden'))return;sprite({n:'scarabO',x,y,z:28,w:16,life:.5,fi:.01,fo:.4,vz:120,rot:-Math.PI/2+R_(-.3,.3)});motes(x,y,28,3,'#ffd36a',{R:6,up:40,s:5,life:.5});return;}
   if(m.kind==='anubis'){smoke(x,y,14,6,SHADET,46,{sp:40,life:.9,rise:30});return;}
   addFx(new Crumble(m));}
@@ -402,7 +465,7 @@ class Crumble{constructor(m){this.t=0;this.layer='sorted';this.x=m.x;this.y=m.y;
   draw(){const k=cl(this.t/.4,0,1),f=cl((this.t-.5)/.4,0,1),[x,y]=P(this.x,this.y,0),[aw,ah]=AR.size(this.n),h=this.w*ah/aw;
     ctx.save();ctx.beginPath();ctx.rect(x-this.w,y-h*1.4,this.w*2,h*1.4+1);ctx.clip();art(this.n,x,y+h*eI(k),this.w,{ay:.98,sx:this.face,a:1-k*.5});ctx.restore();
     ctx.save();ctx.globalAlpha=(1-f)*.9*cl(this.t/.15,0,1);ctx.fillStyle='#c8a868';ctx.beginPath();ctx.ellipse(x,y,this.w*.48*(.6+.4*k),this.w*.16*(.6+.4*k),0,Math.PI,0);ctx.fill();ctx.fillStyle='#e8d3a0';ctx.beginPath();ctx.ellipse(x,y-2,this.w*.3*k,this.w*.08*k,0,Math.PI,0);ctx.fill();ctx.restore();}}
-function minionDraw(m){const t=m.t,a=cl(Math.min(1,(m.life-t)/.25),0,1);if(a<=0)return;
+function minionDraw(m){const S=smOk(m.kind);if(S)return smMinion(m,S);const t=m.t,a=cl(Math.min(1,(m.life-t)/.25),0,1);if(a<=0)return;
   if(m.kind==='scarab')return scarabDraw(m,a);if(m.kind==='anubis')return jackalDraw(m,a);
   const [n,w]=MPIC[m.kind]||MPIC.mummy,[aw,ah]=AR.size(n),h=w*ah/aw,[x,y]=P(m.x,m.y,0),rise=eO(cl(t/.35,0,1)),hit=cl(1-(gameTime-(m._hitT||-9))/.2,0,1);
   const bob=Math.sin(t*(4+m.mv*6)+m.ph)*(1+m.mv*1.6),lean=m.lunge*.2*m.face+Math.sin(t*1.6+m.ph)*.035-hit*.15*m.face,shx=(hit?Math.sin(t*90)*2*hit:0)+m.lunge*7*m.face;
@@ -492,7 +555,7 @@ const tickE=(k,s,dt)=>{PV.acc[k]=(PV.acc[k]||0)+dt;if(PV.acc[k]>=s){PV.acc[k]=0;
 class Spirit{constructor(){this.t=0;this.layer='ground';this.end=null;this.__gt='-';}
   update(dt){this.t+=dt;if(this.end==null&&!bAvatar())this.end=this.t;return this.end==null||this.t-this.end<.6;}
   draw(){const k=eO(cl(this.t/.5,0,1)),f=this.end==null?0:cl((this.t-this.end)/.6,0,1),[x,y]=P(player.x,player.y-4,(player.z||0)+60+6*Math.sin(this.t*1.6)),w=112*(.75+.25*k),fl=cl(1-this.t/.5,0,1);
-    glowAt(x,y,w*1.8,w*1.6,'#ffc23a',(.28+.4*fl)*k*(1-f));ctx.save();ctx.globalAlpha=(.38+.3*fl)*k*(1-f);art('bastet',x,y-18*(1-k),w,{});ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(.2+.35*fl)*k*(1-f)*(.85+.15*Math.sin(this.t*3));art('bastet',x,y-18*(1-k),w,{});ctx.restore();}}
+    glowAt(x,y,w*1.8,w*1.6,'#ffc23a',(.28+.4*fl)*k*(1-f));ctx.save();ctx.globalAlpha=(.38+.3*fl)*k*(1-f);art('bastet',x,y-18*(1-k),w,{});ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(.2+.35*fl)*k*(1-f)*(.85+.15*Math.sin(this.t*3))*(BV.pic('bastet')?.3:1);art('bastet',x,y-18*(1-k),w,{});ctx.restore();}}
 function watch(dt){const gtm=gameTime;
   const O=BA.obelisk;if(O&&O!==PV.ob){O._t0=gtm;addFx(new ObeliskFx(O));const x=O.x,y=O.y;sandDust(x,y,6,{ring:8,size:46,spd:70,life:.8});stones(x,y,4,{spd:140});ring({x,y,r0:8,r1:BB.bnObelisk.R,life:.45,w:7,pal:GOLD,segs:4,gap:.2});flare(x,y,60,90,'#ffd36a',.3);}PV.ob=O;
   if(O&&Math.hypot(player.x-O.x,player.y-O.y)<BB.bnObelisk.R&&tickE('ob',.45,dt))addFx(new Mote({x:O.x,y:O.y,z:84,pal:SOUL,s:7,life:.45}));
@@ -560,8 +623,8 @@ function hook(k,f){const sk=SKILLS[k];if(!sk||!sk.make||sk._bav)return;const mk=
 const HK={
   /* ---- Basic */
   bnGrace(a){const T=a.windup;let s0=null;first(a,T,()=>{s0=[player.x,player.y];});
-    at(a,T,()=>{if(!s0)return;const s1=[player.x,player.y],ph=Math.atan2(s1[1]-s0[1],s1[0]-s0[0]),lf=Math.cos(ph)<0,im=tint('catL','#e8a83a'),im2=tint('catL','#fff6dc');
-      addFx(new CatLeap({A:s0,B:s1,lf,im,im2}));sandDust(s0[0],s0[1],4,{size:36,spd:60,life:.6});twinkles(s1[0],s1[1],20,6,20,'#fff6dc',.6);});},
+    at(a,T,()=>{if(!s0)return;const s1=[player.x,player.y],ph=Math.atan2(s1[1]-s0[1],s1[0]-s0[0]),lf=Math.cos(ph)<0,pp=BV.pic('catL'),im=pp?ptint('catL','#e8a83a'):tint('catL','#e8a83a'),im2=pp?ptint('catL','#fff6dc'):tint('catL','#fff6dc');
+      addFx(new CatLeap({A:s0,B:s1,lf,im,im2,r:pp?BV.rect('catL',44,24):null}));sandDust(s0[0],s0[1],4,{size:36,spd:60,life:.6});twinkles(s1[0],s1[1],20,6,20,'#fff6dc',.6);});},
   bnVeil(a){const T=a.windup;at(a,T,()=>{const x=player.x,y=player.y;for(let r=0;r<2;r++)addFx(new SandSpiral({ph:r*Math.PI,life:.55}));sandDust(x,y,5,{ring:14,size:40,spd:70,life:.7});ring({x,y,r0:44,r1:18,life:.35,w:5,pal:SAND,segs:4,gap:.2});});},
   bnAnkh(a){const T=a.windup;at(a,T,()=>{const x=player.x,y=player.y;sprite({n:'ankhL',x,y,z:headZ()+14,follow:player,w:26,life:1,fi:.03,fo:.4,s0:.3,s1:1,pop:.2,tick:f=>{f.z=headZ()+14+eO(cl(f.t/.8,0,1))*22;},under:'#06301c',ua:.3});
       addFx(new Pillar({x,y,R:30,H:170,life:.6,drop:.06,pal:LIFE}));ring({x,y,r0:10,r1:56,life:.45,w:6,pal:LIFE,segs:4,gap:.25});twinkles(x,y,30,10,26,'#c8ff9a',.8);flare(x,y,headZ()+14,90,'#e0ffc8',.3);});},
@@ -599,8 +662,8 @@ for(const k in HK)hook(k,HK[k]);
 /* Cat's Grace: a cat of light leaps along her jump */
 class CatLeap{constructor(o){Object.assign(this,{t:0,layer:'top',life:.3},o);}update(dt){this.t+=dt;return this.t<this.life;}
   draw(){const k=eO(cl(this.t/.2,0,1)),a=1-cl((this.t-.12)/.18,0,1),A=this.A,B=this.B;for(let i=0;i<3;i++){const u=cl(k-i*.14,0,1),x=lerp(A[0],B[0],u),y=lerp(A[1],B[1],u),z=10+Math.sin(Math.PI*u)*44,[sx,sy]=P(x,y,z);
-      glowAt(sx,sy,64,36,'#ffd36a',.35*a/(i+1));if(!this.im)continue;ctx.save();ctx.translate(sx,sy);ctx.scale(this.lf?-1:1,1);ctx.rotate((u-.5)*.6);ctx.globalAlpha=a*(i?.3/i:.85);ctx.drawImage(this.im,-22,-12,44,24);
-        if(!i&&this.im2){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*.5;ctx.drawImage(this.im2,-22,-12,44,24);}ctx.restore();}}}
+      glowAt(sx,sy,64,36,'#ffd36a',.35*a/(i+1));if(!this.im)continue;ctx.save();ctx.translate(sx,sy);ctx.scale(this.lf?-1:1,1);ctx.rotate((u-.5)*.6);const r=this.r||[-22,-12,44,24];ctx.globalAlpha=a*(i?.3/i:.85);ctx.drawImage(this.im,r[0],r[1],r[2],r[3]);
+        if(!i&&this.im2){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*.5;ctx.drawImage(this.im2,r[0],r[1],r[2],r[3]);}ctx.restore();}}}
 /* Sand Veil: sand ribbons spiral up round her as the veil forms */
 class SandSpiral{constructor(o){Object.assign(this,{t:0,layer:'top',life:.55,ph:0},o);}update(dt){this.t+=dt;return this.t<this.life;}
   draw(){const k=this.t/this.life,head=eO(cl(k/.6,0,1)),tail=cl((k-.3)/.7,0,1);if(head-tail<.02)return;const N=24,q=[],w=[];for(let i=0;i<=N;i++){const u=tail+(head-tail)*i/N,an=u*TAU*1.6+this.ph+this.t*4,r=40*(1-u*.4),[x,y]=P(player.x+Math.cos(an)*r,player.y+Math.sin(an)*r*.45,(player.z||0)+u*70);q.push([x,y]);w.push(4*Math.sin(Math.PI*(i/N)));}
@@ -613,17 +676,17 @@ class LinkCast{constructor(o){Object.assign(this,{t:0,layer:'top',life:.36},o);}
 class EyeFx{constructor(o){Object.assign(this,{t:0,layer:'top',life:1.25,w:150},o);}update(dt){this.t+=dt;return this.t<this.life;}
   draw(){const t=this.t,open=eO(cl((t-.04)/.24,0,1)),close=eI(cl((t-.92)/.25,0,1)),k=open*(1-close),a=cl(t/.1,0,1)*(1-cl((t-1.05)/.2,0,1)),[x,y]=P(this.x,this.y,this.z),gl=cl(1-Math.abs(t-.37)/.2,0,1);
     glowAt(x,y,this.w*2.3,this.w*1.2,'#5a1ab0',.55*a);glowAt(x,y,this.w*1.3,this.w*.6,'#e4ccff',(.15+.5*gl)*a*k);art('eye',x,y,this.w,{sy:Math.max(.04,k),a});
-    if(gl>0){const [ix,iy]=[x,y-this.w*.016];ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=gl*a;ctx.drawImage(tx('star','#e4ccff'),ix-40,iy-40,80,80);ctx.restore();}}}
+    if(gl>0){const [ix,iy]=[x,y-this.w*(BV.pic('eye')?.112*Math.max(.04,k):.016)];ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=gl*a;ctx.drawImage(tx('star','#e4ccff'),ix-40,iy-40,80,80);ctx.restore();}}}
 /* Army of the Duat: the tomb gate rises behind the army, its doorway shines, then it sinks */
 class GateFx{constructor(o){Object.assign(this,{t:0,layer:'sorted',life:1.7,w:110},o);this.__gt='-';}get sy(){return this.y;}update(dt){this.t+=dt;return this.t<this.life;}
   draw(){const k=eO(cl(this.t/.32,0,1)),f=eI(cl((this.t-(this.life-.4))/.4,0,1)),[x,y]=P(this.x,this.y,0),[aw,ah]=AR.size('gate'),h=this.w*ah/aw,lift=(1-k)*h+f*h;
     glowAt(x,y-h*.4,this.w*1.6,h*1.2,'#2ad0e8',.35*k*(1-f));ctx.save();ctx.beginPath();ctx.rect(x-this.w,y-h*1.3,this.w*2,h*1.3+1);ctx.clip();art('gate',x,y+lift,this.w,{ay:.985,under:'#3a2a14',ua:.3});ctx.restore();
-    if(k>=1&&f<1){const [dx,dy]=P(this.x,this.y,h*.35);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(.5+.3*Math.sin(this.t*9))*(1-f);ctx.drawImage(tx('glow','#8af4ff'),dx-34,dy-50,68,100);ctx.restore();}}}
+    if(k>=1&&f<1){const [dx,dy]=P(this.x,this.y,h*.35);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(.5+.3*Math.sin(this.t*9))*(1-f)*(BV.pic('gate')?.35:1);ctx.drawImage(tx('glow','#8af4ff'),dx-34,dy-50,68,100);ctx.restore();}}}
 /* Sekhmet's sun: falls from the sky and lands on the skill's own .35 s timer */
 class SunFall{constructor(o){Object.assign(this,{t:0,layer:'top',fly:.35,z0:300},o);}update(dt){this.t+=dt;if(this.t>=this.fly-.01)return false;if(Math.random()<.6)embers(this.x,this.y,lerp(this.z0,20,eI(this.t/this.fly))+20,1,{spd:40,up:60,c:['#fff3d8','#ffb04a','#b8200c']});return true;}
   draw(){const u=cl(this.t/this.fly,0,1),z=lerp(this.z0,20,eI(u)),[sx,sy]=P(this.x,this.y,z),s=lerp(.6,1,u);
     const [tx0,ty0]=P(this.x,this.y,z+70);ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(sx,ty0,sx,sy);g.addColorStop(0,'rgba(255,90,58,0)');g.addColorStop(1,'rgba(255,140,60,.55)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(sx-18*s,sy);ctx.lineTo(sx-6*s,ty0);ctx.lineTo(sx+6*s,ty0);ctx.lineTo(sx+18*s,sy);ctx.fill();ctx.restore();
-    glowAt(sx,sy,150*s,150*s,'#ff5a3a',.55);art('sunR',sx,sy,80*s,{rot:this.t*2});}}
+    glowAt(sx,sy,150*s,150*s,'#ff5a3a',.55);art('sunR',sx,sy,80*s,{rot:BV.pic('sunR')?0:this.t*2});}}
 class SunMark{constructor(o){Object.assign(this,{t:0,layer:'ground',life:.4},o);}update(dt){this.t+=dt;return this.t<this.life;}
   draw(){const k=cl(this.t/.35,0,1),[x,y]=P(this.x,this.y,0),R=BB.bcSekhmet.R*(.3+.7*k);ctx.save();ctx.translate(x,y);ctx.scale(1,K);ctx.globalAlpha=.35*k;ctx.fillStyle='#2a0804';ctx.beginPath();ctx.arc(0,0,R*.7,0,TAU);ctx.fill();
     ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.6*k;ctx.strokeStyle='#ff5a3a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.stroke();ctx.restore();}}
@@ -652,7 +715,7 @@ function patchDecoy(f){f.__gt='-';
   f.update=function(dt){this.t+=dt;if(Math.random()<dt*7*(typeof Q!=='undefined'?Q.p:1))smoke(this.snap.x+R_(-8,8),this.snap.y,R_(4,22),1,SHADET,26,{sp:10,life:.8,rise:16});if(this.t>=this.life&&!this.dead)this.fade=true;return !this.dead&&this.t<this.life;};
   f.draw=function(){const k=eO(cl(this.t/.18,0,1)),a=cl((this.life-this.t)/.15,0,1),[x,y]=P(this.snap.x,this.snap.y,0),sx=player.x>this.snap.x?1:-1;
     ctx.save();ctx.globalAlpha=.3*a;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(x,y,15,5,0,0,TAU);ctx.fill();ctx.restore();glowAt(x,y-24,64,76,'#8a5ad0',.32*a);
-    art('catS',x,y,30*(.6+.4*k),{ay:.98,a,sx,under:'#06030c',ua:.3});const [ex,ey]=P(this.snap.x+sx*4,this.snap.y,40*(.6+.4*k));glowAt(ex,ey,14,10,'#ffe08a',(.6+.3*Math.sin(this.t*9))*a);};
+    art('catS',x,y,30*(.6+.4*k),{ay:.98,a,sx,under:'#06030c',ua:.3});if(BV.pic('catS'))return;const [ex,ey]=P(this.snap.x+sx*4,this.snap.y,40*(.6+.4*k));glowAt(ex,ey,14,10,'#ffe08a',(.6+.3*Math.sin(this.t*9))*a);};
   f.shatter=function(){this.dead=true;self(()=>{smoke(this.snap.x,this.snap.y,16,6,SHADET,46,{sp:60,life:.8});flare(this.snap.x,this.snap.y,24,70,'#b07aff',.24);});};}
 const A0=window.addFx;window.addFx=addFx=function(f){if(f){const n=f.constructor&&f.constructor.name;
     if(n==='HitCrescents'||n==='PuffDust')return NOFX();

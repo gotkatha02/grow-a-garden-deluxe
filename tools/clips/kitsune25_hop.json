@@ -1,0 +1,86 @@
+{
+ "_note": "Nine-Tail Miko kitsune 2.5D extra pose (owner 2026-11-29, Drive folder 'Ninetail': her ChatGPT sheets from KITSUNE25_POSE_PROMPTS_TH.md, matched to the boxes by content; file_<hash>.png -> assets/heroes/kitsune/poses25/<pose>.webp). ① fox hop backward (file_..f94c8207, 6 frames 2x3): 1 crouch · 2 take-off · 3 rising, knees tucked · 4 top of the hop · 5 landing crouch, hand on the ground · 6 rising to stand. The in-air frames 2-4 are anchored 20 / 50 / 30 px BELOW the lowest foot so she is drawn a little off the ground (Fox Step is a warp: the game does not lift her with player.z). Scale .52 = her head (ears + face) template-matched to the 2.5D idle SE / S frames (.52-.525) and the standing frames of the sheets (~440-460 sheet px ear tip to geta vs the idle 230 cell px), checked on the preview beside the idle pose. Anchors in sheet px (sheet_coords) = between the geta at the sole line (the staff's spear point is not a foot). Sockets = the pink orb, found by colour (sheet px). Rebuild AFTER any cliphero rebuild of assets_kitsune25.js (that drops the pose states): python -X utf8 -I tools/sheet_state.py tools/clips/kitsune25_hop.json [preview.png]",
+ "js": "assets_kitsune25.js",
+ "prefix": "KIT",
+ "state": "hop",
+ "sheet": "assets/heroes/kitsune/poses25/hop.webp",
+ "rows": 2,
+ "cols": 3,
+ "scale": 0.52,
+ "clean": true,
+ "tone": {
+  "L": 1.0,
+  "C": 0.91,
+  "blur": 0.25
+ },
+ "dirs": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N"
+ ],
+ "flip": false,
+ "dur": [
+  90,
+  70,
+  90,
+  80,
+  120,
+  110
+ ],
+ "loop": false,
+ "sheet_coords": true,
+ "anchors": [
+  [
+   285,
+   469
+  ],
+  [
+   770,
+   475
+  ],
+  [
+   1275,
+   448
+  ],
+  [
+   270,
+   910
+  ],
+  [
+   760,
+   975
+  ],
+  [
+   1300,
+   980
+  ]
+ ],
+ "sockets": [
+  [
+   206,
+   328
+  ],
+  [
+   651,
+   127
+  ],
+  [
+   1171,
+   106
+  ],
+  [
+   161,
+   596
+  ],
+  [
+   690,
+   681
+  ],
+  [
+   1200,
+   670
+  ]
+ ]
+}

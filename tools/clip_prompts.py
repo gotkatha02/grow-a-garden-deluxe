@@ -2545,7 +2545,41 @@ SHEETS['kitsune25'] = dict(
 2. ตัดเป็น state: `python3 -I tools/sheet_state.py tools/clips/kitsune25_<ท่า>.json` (แบบ `bastet25_<ท่า>.json`) · scale = หัว (หน้า + หู) เทียบ idle SE · anchor กลางเท้า · เฟรมลอยของ ① ใช้สะโพกเหนือเท้าต่ำสุด · `sockets` = ลูกแก้วชมพูทุกเฟรม (KIV.from / staffStart อ่าน) · state: `hop` 6 · `throw` 4 · `plant` 4 · `tails` 4 · `sky` 4 · `charm` 4 · `hurt` / `ko` (views แบบ cat25 / bastet25)
 3. ไฟล์ใหม่ `kitsune_pose.js` แบบ `bastet_pose.js` (เปลี่ยนแค่เฟรม ความยาว / windup / event เท่าเดิม · ใช้ตอนหัน S SE E SW W · `?kipose=0`): hop = knStep · throw = kaOrb kbBeam kbCrescent kbStar kcWheel kcDisc kcTsukuyomi · plant = kaPillar kaRain kbMirror kbCircle knTorii kcTamamo · tails = kaBurst kaVeil kaLantern kcAwaken · sky = kaInferno kbNight · charm = knWard knBless kbMoonlight kcGrace · hurt / ko แบบ cat_pose.js
 4. ท่านั่ง: pics mode → `assets/sit/kitsune25_<8 ทิศ>.webp` + รายการใน `hero_sit.js` + โหลด hero_sit.js ให้จิ้งจอก
-5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?kipose=0` · fxlab hits · herosweep / lostev / combo""")
+5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?kipose=0` · fxlab hits · herosweep / lostev / combo
+
+## สร้างแล้ว (2026-11-29)
+- **ได้มา:** โฟลเดอร์ Drive 'Ninetail' = คลิป 20 ตัว (544² 24 fps พื้นเขียว 5 วิ ชื่อไฟล์เป็นแฮช) + แผ่นท่าครบ 9 แผ่นตามกล่อง ①–⑨ (ชื่อ `file_<แฮช>.png` 1536×1024 → จับคู่กับกล่องจากเนื้อภาพ):
+
+| กล่อง | ไฟล์ | state |
+|---|---|---|
+| ① กระโดดถอย 6 เฟรม | `file_00000000f94c8207…` | `hop` |
+| ② ส่งเวทไปข้างหน้า | `file_00000000f56c8207…` | `throw` |
+| ③ กระแทกไม้เท้าลงพื้น | `file_000000004e188211…` | `plant` |
+| ④ กางเก้าหาง | `file_000000005b1c8211…` | `tails` |
+| ⑤ ชูไม้เท้าเรียกฟ้า | `file_0000000036748211…` | `sky` |
+| ⑥ คีบยันต์สวดมนต์ | `file_00000000cc548211…` | `charm` |
+| ⑦ โดนตี 4 มุม | `file_00000000b2a48211…` | `hurt` (S + SE = ภาพหน้า, E / NE / N ภาพของมุมนั้น) |
+| ⑧ ล้ม KO 4 มุม | `file_00000000ec588207…` | `ko` |
+| ⑨ นั่งพัก 8 มุม | `file_0000000087308207…` | ภาพนั่ง `assets/sit/kitsune25_*` (ลำดับตรงที่สั่ง) |
+
+- **สไปรต์ 2.5D:** `assets_kitsune25.js` (prefix KIT) = ตัวหลักของจิ้งจอกแล้ว (`window.KIT25` / `KIT_ART` · `?kit25=0` = ร่างหมาป่าเดิม `assets.js`) · `python -X utf8 -I tools/cliphero.py tools/clips/kitsune25_plan.json assets_kitsune25.js KIT` (ตาราง คลิป → ทิศ / ท่า + เฟรมที่เลี่ยงแสงที่โมเดลแอบใส่ อยู่ใน `_note` ของแผน) · เวลาเฟรมท่าตี / ท่าร่าย / จุด contact / peak = ร่างเดิมทุกทิศ (NE ใช้คลิป NE ของเธอเองบนเวลาของ E) → ทุกสกิลโดน / ปล่อยเวลาเดิม · CHAR_SCALE 1.56 × HERO_K = สูงเท่าร่างเดิม (359 / 230) · socket = ลูกแก้วชมพูทุกเฟรม (ท่าแทง N = ปลายไม้เท้าด้านที่ยื่นออกไป) + liveSocket ขยายตามสเกลใน `installKitsune` · ตีปกติใช้ท่าแทงไม้เท้าของคลิปจริง (เลิกสลับไปเล่นคลิปชูไม้เท้า) · หน้า HUD `assets/heroes/kitsune/face25.webp`
+- **ท่าเสริม:** ภาพดิบ `assets/heroes/kitsune/poses25/<ท่า>.webp` · spec `tools/clips/kitsune25_<hop|throw|plant|tails|sky|charm|hurt|ko>.json` (scale .52 = หัวเทียบ idle SE / S · จุดยึด = กลางเกี๊ยะที่เส้นพื้น · เฟรมลอยของ ① วาดลอยจากพื้นนิดหน่อย เพราะ Fox Step เป็นวาร์ป · socket = ลูกแก้วชมพู) → `python -X utf8 -I tools/sheet_state.py tools/clips/kitsune25_<ท่า>.json` **หลัง cliphero ทุกครั้ง** (cliphero เขียนไฟล์ใหม่ทั้งไฟล์) · ใหม่ใน sheet_state.py: `"sockets"` + `"views"` = socket ของแต่ละทิศตามภาพของทิศนั้น (+ nudge)
+- **ผูกท่า `kitsune_pose.js`** (เปลี่ยนแค่เฟรม ความยาว / windup / event เท่าเดิม · ท่ามุมเดียวใช้ตอนหัน S SE E SW W · ทิศหลังใช้เฟรมคลิปชูไม้เท้า · `?kitpose=0` = เฟรมคลิปล้วน):
+
+| ท่า | สกิล |
+|---|---|
+| hop | Fox Step (ย่อ · ถีบตัว · ลอย ก่อนวาร์ป → ลงพื้น · ลุก) |
+| throw | Foxfire Orb · Moon Mirror Beam · Crescent Blade · Starfall · Fox Fire Wheel · Full Moon Disc · Tsukuyomi Descends (เฟรม 2 = จังหวะปล่อย) |
+| plant | Spirit Flame Pillar · Will-o'-Wisp Rain · Yata Mirror · Lunar Circle · Torii Gate · Tamamo's Sun (เฟรม 2 = ปักไม้เท้าตอนปล่อย) |
+| tails | Tail Burst · Foxfire Veil · Fox Lantern Trail · Nine-Tail Awakening (เฟรม 2 = กางหางตอนปล่อย) |
+| sky | Nine-Tailed Inferno · Tsukuyomi's Night (ชูไม้เท้าค้างจนปล่อย → ฟาดลงชี้หน้า แล้วยืน) |
+| charm | Ofuda Ward · Inari's Blessing · Moonlight Form · Inari's Grace (สวดจนบัฟติด → ปล่อยยันต์) |
+| hurt | ท่าโดนตีทุกครั้ง (7 เฟรม รวม 550 ms เท่าร่างเดิม) |
+| ko | ตอนตายในโหมดเล่น (#deathov ขึ้นและไม่มี action) |
+
+- **ท่านั่ง ⑨:** `tools/clips/kitsune25_sit.json` (โหมด `pics`, k .52, cx = กลางหัว, fy = เส้นพื้นใต้เข่า) → `assets/sit/kitsune25_<8 ทิศ>.webp` + รายการ kitsune ใน `hero_sit.js` (นั่ง Insert / 🧘 ฟื้น ×2 + สถานะ 'นั่งพัก') · index.html โหลด hero_sit.js ให้จิ้งจอกเมื่อ KIT_ART
+- **เช็กแล้ว:** เปิดเกมจริง (python http.server + เบราว์เซอร์ในแอป, โหมดทดสอบ เมืองญี่ปุ่น): โหลดครบ ไม่มี error / 404 ใน console · make() ทั้ง 24 สกิล × 8 ทิศ + ตีปกติ × 8 ทิศ: ความยาว / windup / dur / เวลา event เท่ากันทุกค่าทั้ง 3 แบบ (ท่าเสริม · `?kitpose=0` · ร่างเดิม `?kit25=0`) · ภาพในเกม: ยืน SE, Foxfire Orb ตอนปล่อย (ท่า throw, socket อยู่บนลูกแก้วที่วาด), นั่ง SE, โดนตี E, KO SE · ภาพนั่งเทียบท่ายืนครบ 8 ทิศ (ภาพซ้อนนอกเกม) · แผน + spec สร้างแอตลาสซ้ำได้
+- **ยังไม่ได้:** `tools/fxlab.py hits` / herosweep / lostev / combo (ต้องใช้ playwright / Node ซึ่งเครื่องนี้ไม่มี) · หน้าจอมือถือ · ท่าเสริมมุมหลัง (N NE NW ใช้เฟรมคลิป) · ไอคอน / พื้นหลังต้นสกิล / ภาพหน้าโหลด / ภาพพัดหาง 'tails' ใน kitsune_art.js ยังเป็นลุคเก่า · คลิป SE เดินเอียงไปทางมุมข้างนิดหน่อยระหว่างก้าว (ใช้ตามคลิป)""")
 
 # Golden Sheep 2.5D = Golden Sheep Reborn (owner 2026-11-26 22:13 picked design 5 of SHEEP_LOOK_PROMPTS_TH.md and asked for the
 # standing views per direction; 22:30 his 5 views in the 2.5D look + 'ขอพร้อมทำอนิเมชั่น รูปยังไม่ต้องทำไร' = prompts only, his
@@ -3114,7 +3148,39 @@ SHEETS['sheep25'] = dict(
 2. ตัดเป็น state: `python3 -I tools/sheet_state.py tools/clips/sheep25_<ท่า>.json` (แบบ `bastet25_<ท่า>.json`) · scale = หัว (หน้า + เขา) เทียบ idle SE · anchor กลางเท้า · เฟรมลอยของ ① ใช้สะโพกเหนือเท้าต่ำสุด · `sockets` = ลูกแก้วฟ้าทุกเฟรม (`sheep_vfx.js` crook() / tip() อ่าน) · state: `hop` 6 · `point` 4 · `plant` 4 · `sing` 4 · `throw` 4 · `bless` 4 · `sky` 4 · `hurt` / `ko` (views แบบ cat25 / bastet25)
 3. ไฟล์ใหม่ `sheep_pose.js` แบบ `bastet_pose.js` (เปลี่ยนแค่เฟรม ความยาว / windup / event เท่าเดิม · ใช้ตอนหัน S SE E SW W · `?shpose=0`): hop = snHop · point = snLight (เฟรม 1 ค้างตอนชาร์จ แทน hold buff peak) saSun saEcho sbThread sbHex sbRam sbShatter · plant = saSanct saPurify saRain sbSleep sbFate · sing = saHymn sbLullaby sbSong sbSiren scCharm scSirens · throw = sbCauldron · bless = snChannel saShield saAegis saHand saHermes scShearing · sky = saOlympus sbColchis · hurt / ko แบบ cat_pose.js · ไม่เปลี่ยน: ตีปกติ (sSwing) · Sun Chariot (เล่นจังหวะฟาด 3 รอบ) · Woolly Cloud (ตัวหายในเมฆ)
 4. ท่านั่ง: pics mode → `assets/sit/sheep25_<8 ทิศ>.webp` + รายการใน `hero_sit.js` + โหลด hero_sit.js ให้แกะ
-5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?shpose=0` · fxlab hits · herosweep / lostev / combo""")
+5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?shpose=0` · fxlab hits · herosweep / lostev / combo
+
+## สร้างแล้ว (2026-11-29)
+- **ได้มา (โฟลเดอร์ Drive 'Sheep'):** คลิป 20 ตัว (544×544 24 fps พื้นเขียว 124 เฟรม ชื่อไฟล์เป็นรหัส) + ภาพ 23 ภาพ = แผ่นท่า 10 แผ่นครบทุกกล่อง ①–⑩ + แผ่นสัตว์ 3 แผ่น + ภาพเอฟเฟกต์ 10 ภาพ (ของ `SHEEP_FX4_PROMPTS_TH.md`)
+- **แอตลาส 2.5D:** `assets_sheep25.js` (prefix SHE, 5.17 MB) เป็นค่าเริ่มต้นของแกะ (`window.SHE25` · `?sheep25=0` หรือ `?she25=0` = สไปรต์แบนเดิม) = `python -X utf8 -I tools/cliphero.py tools/clips/sheep25_plan.json assets_sheep25.js SHE` **แล้วค่อย** รัน spec ท่าทั้ง 9 + ท่านั่ง (cliphero เขียนทับทั้งไฟล์ ท่าเสริมหาย) · แถวตี / บัฟ / เดิน / โดนตี ใช้จำนวนเฟรมและเวลาเท่าแอตลาสแบนทุกค่า (ตี 12 เฟรม contact 8 = 480 ms · บัฟ 12×80 peak 7 · เดิน 8 เฟรม — Woolly Hop เล่นแถวเดิน ×3 · โดนตี 7×70) → เวลาโดน / ปล่อยของทุกสกิลเท่าเดิม · ยืน 12 เฟรมจากลูปธรรมชาติ · เลือกเฟรมหลบแสงที่ติดมากับคลิป (ลูกแก้วกลายเป็นสีขาว + รัศมี/ประกายในคลิปบัฟและคลิปยืนทุกทิศ · แสงระเบิดขาว / เศษแสง / รอยเบลอในคลิปตี) → ไม่มีแสงติดในแอตลาส · CHAR_SCALE.sheep คงเดิม 1.57 (ปลายเขา idle 228 px = ความสูงมงกุฎของตัวแบน) · หน้า HUD `assets/heroes/sheep/face25.webp`
+
+| ทิศ | ยืน (idle) | เดิน (walk) | ตี (attack) | บัฟ (buff) |
+|---|---|---|---|---|
+| S | 04f093cb | 09b7d567 | 1e1ecfd2 | b9462929 |
+| SE | 002ed67f | e3494627 | 176d9b62 | 29192130 |
+| E | eb18c448 | 9ec46139 | 62882457 | dcae8eaf |
+| NE | 3368cbbb | 0df798e9 | b5a4bac7 | ac3b2827 |
+| N | 3c7eb9fd | fcbf5e47 | 718fd62c | 47c4554c |
+
+- **แผ่นท่า → กล่อง** (ภาพดิบ `assets/heroes/sheep/poses25/<ท่า>.webp` · spec `tools/clips/sheep25_<ท่า>.json` · scale .52–.595 ตามความสูงยืนของแต่ละแผ่นเทียบ idle SE · จุดยึด = เท้า (ไม่รวมปลายไม้เท้าทอง) · เฟรมลอยของ ① = สะโพกเหนือเท้าต่ำสุด · socket = ลูกแก้วฟ้าทุกเฟรม):
+
+| ไฟล์ | กล่อง | state | ใช้กับ (sheep_pose.js) |
+|---|---|---|---|
+| file_…2a3c82119a73 | ① กระโดดตัวฟู 6 | hop | Woolly Hop |
+| file_…9e508211be72 | ② ชี้ไม้เท้า 4 | point | Light Ball (เฟรม 1 ค้างตอนชาร์จ) · Sunbeam of Apollo · Radiant Echo · Golden Thread · Hex of Weakness · Golden Ram · Dream Shatter |
+| file_…9cd08207a58b | ③ ปักไม้เท้า 4 | plant | Sanctuary · Purifying Light · Blessed Rain · Dragon's Sleep · Thread of Fate |
+| file_…262082118a17 | ④ ร้องเพลง 4 | sing | Healing Hymn · Lullaby · War Song · Siren's Call · Charm · Chorus of Sirens |
+| file_…57fc8211b8e6 | ⑤ ขว้างหม้อยา 4 | throw | Medea's Cauldron |
+| file_…59d48211bbf3 | ⑥ กอดไม้เท้าให้พร 4 | bless | Divine Channel · Fleece Shield · Aegis of Athena · Hand of Asclepius · Hermes' Sandals · Golden Shearing |
+| file_…3a4482118851 | ⑦ ชูไม้เท้าเรียกฟ้า 4 | sky | Blessing of Olympus · Fleece of Colchis |
+| file_…84148211b15f | ⑧ โดนตี 4 มุม | hurt | ทุกครั้งที่โดนตี (S/SE ภาพหน้า · E · NE · N) |
+| file_…35b08211a496 | ⑨ ล้ม KO 4 มุม | ko | ตอนตายในโหมดเล่น |
+| file_…090c8211b272 | ⑩ ท่านั่ง 8 มุม | (ภาพแยก) | นั่งพัก `assets/sit/sheep25_<8 ทิศ>.webp` + `hero_sit.js` (k .555) |
+
+- **`sheep_pose.js`** (ใหม่ โหลดหลัง sheep_vfx.js เฉพาะ SHE25 · `?shpose=0` = เฟรมคลิปล้วน): เปลี่ยนแค่เฟรม — ความยาว seq / windup / dur / event เท่าเดิมทุกค่า · ท่ามุมเดียวใช้ตอนหัน S SE E SW W · หันหลัง (N NE NW) ใช้เฟรมคลิป · ไม่เปลี่ยน: ตีปกติ · Sun Chariot · Woolly Cloud · หม้อยายังบินออกจากลูกแก้ว (ไม่ใช่มือซ้าย)
+- **ใหม่ใน sheet_state.py:** ใช้ `"views"` คู่กับ `"sockets"` แล้วแต่ละทิศได้ socket ของภาพตัวเอง (+ nudge) · spec เก่าไม่มีคู่นี้ ผลเหมือนเดิม
+- **เช็กแล้ว:** make() 27 สกิล × 8 ทิศ (25 สกิลที่ใช้ท่าเสริม + Sun Chariot / Woolly Cloud · Dream Shatter / Thread of Fate / Charm ต้องมีเป้า ยังไม่ได้ลอง): ความยาว seq / windup / dur เท่ากับ `?sheep25=0` ทุกค่า · socket อยู่บนลูกแก้วทุกเฟรมคลิป (ยกเว้น 4 เฟรมที่ลูกแก้วถูกบัง = ค่ากลาง) · ในเกม (โหมดทดสอบ เมืองไอโอเนีย): ยืน 8 ทิศ · ท่าเสริมระหว่างร่าย · โดนตี 8 ทิศ · KO 8 ทิศ · นั่ง 8 ทิศ · ไม่มี error ใน console นอกจากไอคอนแกะ 64 ไฟล์ที่ยังไม่มี (เดิม)
+- **ยังไม่ได้:** fxlab hits / herosweep / lostev / combo (ต้องใช้ playwright / Node ที่เครื่องนี้ไม่มี — เวลาเท่าเดิมโดยโครงสร้าง) · เช็กบนมือถือ · ภาพหน้าเลือกตัว / portrait ยังเป็นลุคเก่า · ท่าเสริมมุมหลัง · รอเจ้าของดู""")
 
 # ---- Hyena pirate (Rift Corsair) 2.5D extra pose sheets (owner 2026-11-29 08:48 'ขอพร้อมท่าพิเศษไฮยีน่าหน่อย'): ChatGPT picture
 # sheets like the sheep's / kitsune's. The hero is not built yet (HYENA_SKILLS_TH.md): his 20 clips give only idle / walk / a
@@ -3372,7 +3438,44 @@ SHEETS['hyena25'] = dict(
 2. ตัดเป็น state: `python3 -I tools/sheet_state.py tools/clips/hyena25_<ท่า>.json` (แบบ `bastet25_<ท่า>.json`) · scale = หัว (หน้า + หู) เทียบ idle SE · anchor กลางเท้า · เฟรมลอยของ ① ใช้สะโพกเหนือเท้าต่ำสุด · `sockets` = ปลายใบมีดม่วง (head) + กั่น (grip) ทุกเฟรมที่เห็นมีด · state: `flip` 6 · `dash` 4 · `bite` 4 · `fan` 4 · `throw` 4 · `brush` 4 · `laugh` 4 · `steal` 4 · `shadow` 4 · `bow` 4 · `hurt` / `ko` (views แบบ cat25 / bastet25)
 3. ไฟล์ใหม่ `hyena_pose.js` แบบ `bastet_pose.js` (เปลี่ยนแค่เฟรม ความยาว / windup / event เท่าเดิม · ใช้ตอนหัน S SE E SW W · `?hypose=0`): flip = yaFlip yxFlip ynSwitch · dash = yaMock yaExec yaUlt (ช่วงพุ่ง) + ตีครั้งแรกตอนโผล่จาก yaMelt · bite = yaBite · fan = yaJuggle · throw = ybScorn ybSleep ybFeint · brush = ybWeep yxFaces · laugh = ynCackle ynVoice yxJoke · steal = ybMimic (เฟรม 1 ค้างตอนจ้อง 0.6 วิ) ybMirror yxPack · shadow = ynTroupe yaMelt yxCarnival · bow = ท้าย yaUlt + ybUlt · hurt / ko แบบ cat_pose.js · ไม่เปลี่ยน: ตีปกติ (แทงมีด) · ปุ่มท่าขโมย (เล่นท่าอวดของ / แทง ตามชนิด)
 4. ท่านั่ง: pics mode → `assets/sit/hyena25_<8 ทิศ>.webp` + รายการใน `hero_sit.js` + โหลด hero_sit.js ให้ไฮยีน่า
-5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?hypose=0` · fxlab hits · herosweep / lostev / combo""")
+5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?hypose=0` · fxlab hits · herosweep / lostev / combo
+
+## สร้างแล้ว (2026-11-29) — ตัดภาพเตรียมไว้ ตัวละครยังไม่อยู่ในเกม
+- **ได้มา:** โฟลเดอร์ Google Drive 'Hyeena' = คลิป 20 ตัว (544×544 24 fps 124 เฟรม พื้นเขียว ชื่อไฟล์เป็นรหัส) + แผ่นท่า 13 แผ่นบนพื้นเขียว (ครบ ①–⑬) + ภาพเอฟเฟกต์ 6 ภาพที่ดูเหมือนพื้นดำ (จริงๆ เป็น PNG โปร่งใสอยู่แล้ว) · **ยังไม่ได้ทำ:** `char_hyena.js` · ต้นสกิล · ต่อเข้า `index.html` · `hyena_pose.js` · รายการใน `hero_sit.js` (รอถามเจ้าของก่อน)
+- **แอตลาส:** `assets_hyena25.js` (prefix `HYN`, 5.1 MB, cell 720×540 pivot 360,470, สูง 230 perDir) = `python -X utf8 -I tools/cliphero.py tools/clips/hyena25_plan.json assets_hyena25.js HYN` แล้วรันแผ่นท่าทุกแผ่นซ้ำ (cliphero เขียนทั้งไฟล์ใหม่) · จำนวนเฟรม / เวลา **ลอกจากจากัวร์ 2.5D** (`jaguar25_plan.json`: ฮีโร่มีดมือเดียวสายเร็ว = เวลาของ `assets.js` ที่ท้าย `HYENA25_CLIP_PROMPTS_TH.md` สั่งไว้): ตี 12 เฟรม 900 ms contact 6 (SE 4) · buff 12 เฟรม 1.4 วิ peak 7 (SE 6×220 peak 3) · เดิน 8×100 · ยืน 12×200 · โดนตี 7 เฟรม 550 ms · socket = ปลายใบมีดคริสตัลจริง (`blade` + `fix` ด้วยตา 6 เฟรม)
+- **คลิป → ทิศ / ท่า** (จัดกลุ่มด้วยเฟรมแรกที่เหมือนกัน · ทุกคลิปหันขวา):
+
+| ทิศ | ยืน | เดิน | ตี (แทง) | buff (อวดของ) |
+|---|---|---|---|---|
+| S | 04cd951d | c88299ab | e1f4bd4e | 7f356195 |
+| SE | 61a3f9ba | de9dbc43 | 9f3089a1 | 61427d8d |
+| E | a3059b97 | 0055e032 | f5f36e9d | 9ccd0cf7 |
+| NE | fdd0a699 | c7efdefe | 8b9298e3 | 410707f3 |
+| N | fc6e0395 | d72c8943 | 2e05f8fd | ecbea820 |
+
+- **เลี่ยงแสงที่โมเดลแอบใส่:** ตี NE ดาวชมพูที่ปลายมีด 16–21 · buff SE ดาวแฉกเหลืองใหญ่ 11–29 · buff NE เส้นวงสีขาว / รัศมี 5–23 (ช่วงยกมีดใช้ช่วงลดมีดเล่นย้อนแทน) · รอยเบลอตอนเหวี่ยงทุกทิศ → แถวตีกระโดดจากเฟรมง้างสุดท้ายที่สะอาดไปเฟรมแทงที่ชัด · ตี S หันเฉียงตอนแทง · ตี N แทงไปทางซ้ายของภาพ (โมเดลวิดีโอเลือกเอง เก็บไว้)
+- **แผ่น → กล่อง → state** (ภาพดิบ `assets/heroes/hyena/poses25/<state>.webp` · spec `tools/clips/hyena25_<state>.json` · scale .49 = ตัวยืนบนแผ่น 2×2 สูง 460–478 px เทียบ idle 230 · ① .596 เพราะแผ่น 2×3 วาดตัวเล็กกว่า):
+
+| ไฟล์ (file_0000…) | กล่อง | state | เฟรม |
+|---|---|---|---|
+| fce0 | ① ตีลังกาข้ามหัว | `flip` | 6 (2–4 ลอย: จุดยึด = สะโพก / จุดต่ำสุด) |
+| a9c8 | ② พุ่งแทง | `dash` | 4 |
+| 4510 | ③ งับกระดูก | `bite` | 4 |
+| 41e8 | ④ โยนมีดเป็นพัด | `fan` | 4 |
+| 5834 | ⑤ ขว้างหม้อสี | `throw` | 4 |
+| 598c | ⑥ ปาดพู่กัน | `brush` | 4 |
+| 192c | ⑦ หัวเราะคิกคัก | `laugh` | 4 |
+| d8f0 | ⑧ จ้องลอกท่า | `steal` | 4 |
+| 36c4 | ⑨ เรียกเงา / จมเงา | `shadow` | 4 |
+| 8db8 | ⑩ โค้งคำนับ | `bow` | 4 |
+| a910 | ⑪ โดนตี 4 มุม | `hurt` (แทนแถวจากคลิป · views S+SE / E / NE / N) | 7 |
+| a0c4 | ⑫ ล้ม KO 4 มุม (มุมข้างวาดหัวไว้ซ้าย) | `ko` (views) | 1 |
+| 43ec | ⑬ นั่งพัก 8 ภาพ | `assets/sit/hyena25_<8 ทิศ>.webp` (โหมด pics) | — |
+
+- **ท่านั่ง:** ChatGPT วาด S, SE, E, NE, N แล้ว **NE ซ้ำ** (หันหลังมากขึ้นนิด) ตรงที่ควรเป็น NW, แล้ว W, SW → ภาพที่ 6 กลับด้านเป็น NW (`"mirror"` แบบ cat25_sit) · ค่า k .44 (ความกว้างหัวเทียบ idle) ยังต้องเช็กในเกม · รายการที่พิมพ์ออกมา: `{dir:'assets/sit/hyena25_',k:0.44,cx:{S:0.498,SE:0.482,E:0.556,NE:0.544,N:0.498,NW:0.544,W:0.47,SW:0.522},fy:{S:1.0,SE:1.0,E:0.997,NE:0.997,N:0.997,NW:0.997,W:0.997,SW:1.0}}` — ยังไม่ได้ใส่ `hero_sit.js`
+- **หน้า HUD:** `assets/heroes/hyena/face25.webp` (172×172, หัวจากเฟรมแรกของคลิปยืน S)
+- **ภาพเอฟเฟกต์** (`assets/fx/hyena/hx_<ชื่อ>.webp` · เป็น PNG โปร่งใสจริงอยู่แล้ว ใช้ alpha เดิม ไม่ต้องแยกพื้นดำ): 3b98 พื้นเวทีวงรีดาวเข็มทิศ = `hx_stage` (แทน `ring('stage')`) · 6854 กระจกตัวตลก = `hx_mirror` (`hyMirror`) · cd78 หัวหัวเราะ = `hx_laugh` (`hyHead`) · b694 หัวคำราม = `hx_jaw_open` · e8bc หัวแยกเขี้ยว = `hx_jaw_closed` (`hyJawU` / `hyJawL`; ทั้งคู่ตัดกรอบเดียวกัน) · d760 เจ้าโรงละครในวังวนม่วง = `hx_spirit` · **ยังไม่ได้วาดแทนชิ้นโค้ดใน `hyena_vfx.js`** (แกลเลอรี `hyena_fx.html` แค่โชว์ภาพในหัวข้อพับได้ + ใช้เฟรมยืน E ของแอตลาสใหม่ `standin25_E.webp` เป็นตัวแทนบนเวที · ยังไม่ได้ส่งขึ้น artifact)
+- **เช็กแล้ว:** ดูภาพทุกแถวของแอตลาสวางบนจุดเท้า + socket · พรีวิวแผ่นท่าทุกแผ่นข้าง idle (ขนาดหัวเท่ากัน ไม่มีเฟรมชนขอบ cell) · ภาพนั่ง 8 ทิศ · ภาพเอฟเฟกต์บนพื้นขาว / เขียว / ดำ · แกลเลอรีเปิดผ่าน http.server: 45 เอฟเฟกต์รันครบไม่มี error · **ยังไม่ได้:** เล่นในเกมจริง (ยังไม่มีตัวละคร) · fxlab / herosweep · ขนาด `CHAR_SCALE.hyena` / `HERO_SIZE.hyena`""")
 
 if __name__ == '__main__':
     h = sys.argv[1]

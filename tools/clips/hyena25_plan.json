@@ -1,0 +1,616 @@
+{
+ "_note": "Rift Corsair hyena in the 2.5D look (owner 2026-11-29, Google Drive folder 'Hyeena': 20 clips 544x544 24 fps green, 124 frames, hashed names = the 20 boxes of HYENA25_CLIP_PROMPTS_TH.md made from his 2.5D standing views; the hero itself is NOT built yet - no char_hyena.js, index.html does not load this file). Directions grouped by identical first frames (mean RGB diff 1.9-3.8 inside a group): S 04cd951d / c88299ab / e1f4bd4e / 7f356195, SE 61a3f9ba / de9dbc43 / 9f3089a1 / 61427d8d, E a3059b97 / 0055e032 / f5f36e9d / 9ccd0cf7, NE fdd0a699 / c7efdefe / 8b9298e3 / 410707f3, N fc6e0395 / d72c8943 / 2e05f8fd / ecbea820 (idle / walk / attack / buff in that order); all face right (flip false). No flat hyena atlas exists, so every row COPIES the frame counts and times of the 2.5D jaguar (tools/clips/jaguar25_plan.json / assets_jaguar25.js, the one-handed-dagger fast melee hero; = the assets.js times the clip doc's footer asks for): attack 12 frames 900 ms, contact 6 (S 370 ms, E / NE / N 450) / SE 4 (360); buff 12 frames 1.4 s peak 7 / SE 6 x 220 peak 3; walk 8 x 100 (E 110/90); idle 12 x 200; hurt 7 frames 550 ms (replaced by the hurt sheet, tools/clips/hyena25_hurt.json). Height 230 perDir (like the jaguar / cat / Bastet 2.5D atlases; CHAR_SCALE.hyena still to be chosen when the hero is built). Frames (0-based video frames) skip the clips' baked effects: attack NE 16-17 pink star glint on the blade tip + 18-21 sparkle lines, motion smears S 8-9 / 14-15, E 16-18 and 74-76, NE 14-15 and 59-60, N 9 and 15-16; buff SE 11-29 big yellow starburst (+ 6-9 blurred blade), NE 5-8 white swing arcs + 9-23 white rays / ring / sparkles (NE rise = its lowering 58..53 played backwards, like the jaguar's S buff), E 11-12 smears. Each attack row jumps from the last clean wind-up frame to the first clean thrust frame at contact. The video model turned him for the thrusts: S thrusts toward the camera turned 3/4 right, N thrusts to picture-LEFT seen from behind (both kept, like the cat's sideways S attack). The NE buff's raised crystal blade is lighter pink-violet than in the other views (kept: it is his violet crystal, not a glow). Idle loops = best seam among windows with the eyes open / no big move (S blinks at 84-90 and squints ~22, SE turns his head 42-60, N squats + the camera bumps 32-46): S 26+53, SE 66+54, E 68+54, NE 58+60, N 53+61; walk loops = best self-match: S 38+24, SE 21+25, E 11+27, NE 76+24, N 60+24. Sockets = the real dagger (cliphero 'blade': head = crystal tip, grip = blade base at the gold shell guard; minA 120 = the violet stripe on his muzzle, 30-90 core px, is never taken for the blade - the blade is 125-680); picks: attack S / SE / E / NE 'fwd', N '-x' (thrust to the left); buff 'up' at the peak; 'fix' = read by eye in placed-cell px of this build (N attack 7-8 the short thrust blade, NE attack 3 / 5 the blade raised by the face, NE buff peak + hold: the raised blade is so pale it misses the colour test). The pose states (flip dash bite fan throw brush laugh steal shadow bow hurt ko, tools/clips/hyena25_<pose>.json) are written into the same file by sheet_state.py, and a cliphero rebuild drops them -> re-run every pose spec after it. Rebuild (Windows: -X utf8, or the JS header is written in cp1252): python -X utf8 -I tools/cliphero.py tools/clips/hyena25_plan.json assets_hyena25.js HYN (clip paths = the owner's Drive download on the Windows machine).",
+ "height": 230,
+ "flip": false,
+ "perDir": true,
+ "clips": {
+  "idle": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/04cd951dc94460c733cb5504d92cecc5.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/61a3f9ba4713c8946b7664f3a1236b14.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/a3059b97b3924e66df7aaa5b4b0ac46e.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/fdd0a69948d47a3ddb929f134326fe89.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/fc6e039518d017d08e85265fd56c2af0.mp4"
+  },
+  "walk": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/c88299abfe1c3de180e6ae930f9598a9.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/de9dbc430a59217f3b523b2db0526f8e.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/0055e03294f3a7540fd6eb2c414dd371.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/c7efdefea354eb7715c045d6bf4e266d.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/d72c8943d35ababd14a26c1b565d922d.mp4"
+  },
+  "attack": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/e1f4bd4ee78468d3d5b9d802554eb36d.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/9f3089a1b13a0d1edb723226ae6cb7b2.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/f5f36e9da3787912c9361ed32abf5dae.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/8b9298e3a3bb706d0bb5f8cb6d588931.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/2e05f8fdb0171b83ee8b2ca46ddb2b06.mp4"
+  },
+  "buff": {
+   "S": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/7f3561953bd2a753f6511b7859d80dfe.mp4",
+   "SE": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/61427d8d9192921602a02bdadf1ba851.mp4",
+   "E": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/9ccd0cf711d7883c977708ecc2a174b6.mp4",
+   "NE": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/410707f391201c400c88c16be95e7ee2.mp4",
+   "N": "C:/Users/Admin/Desktop/tl_drive_1129/Hyeena/ecbea820c164ad41deae17db3689ae0e.mp4"
+  }
+ },
+ "loop": {
+  "idle/S": [
+   26,
+   53
+  ],
+  "idle/SE": [
+   66,
+   54
+  ],
+  "idle/E": [
+   68,
+   54
+  ],
+  "idle/NE": [
+   58,
+   60
+  ],
+  "idle/N": [
+   53,
+   61
+  ],
+  "walk/S": [
+   38,
+   24
+  ],
+  "walk/SE": [
+   21,
+   25
+  ],
+  "walk/E": [
+   11,
+   27
+  ],
+  "walk/NE": [
+   76,
+   24
+  ],
+  "walk/N": [
+   60,
+   24
+  ]
+ },
+ "stateDur": {
+  "walk/S": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "walk/SE": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "walk/E": [
+   110,
+   90,
+   90,
+   110,
+   110,
+   90,
+   90,
+   110
+  ],
+  "walk/NE": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "walk/N": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "hurt/N": [
+   50,
+   50,
+   60,
+   130,
+   150,
+   50,
+   60
+  ],
+  "hurt/NE": [
+   50,
+   50,
+   50,
+   150,
+   150,
+   50,
+   50
+  ],
+  "hurt/E": [
+   50,
+   50,
+   180,
+   80,
+   80,
+   50,
+   60
+  ],
+  "hurt/SE": [
+   60,
+   50,
+   60,
+   120,
+   130,
+   50,
+   80
+  ],
+  "hurt/S": [
+   60,
+   70,
+   130,
+   50,
+   80,
+   50,
+   110
+  ],
+  "idle/S": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "idle/SE": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "idle/E": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "idle/NE": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "idle/N": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ "attack": {
+  "S": {
+   "frames": [
+    0,
+    5,
+    7,
+    10,
+    12,
+    13,
+    16,
+    30,
+    79,
+    81,
+    83,
+    86
+   ],
+   "contact": 6,
+   "dur": [
+    80,
+    50,
+    90,
+    50,
+    50,
+    50,
+    70,
+    200,
+    50,
+    50,
+    50,
+    110
+   ]
+  },
+  "SE": {
+   "frames": [
+    7,
+    9,
+    12,
+    14,
+    17,
+    19,
+    30,
+    50,
+    79,
+    81,
+    83,
+    86
+   ],
+   "contact": 4,
+   "dur": [
+    50,
+    50,
+    190,
+    70,
+    90,
+    50,
+    50,
+    50,
+    50,
+    50,
+    90,
+    110
+   ]
+  },
+  "E": {
+   "frames": [
+    4,
+    9,
+    11,
+    13,
+    14,
+    15,
+    19,
+    30,
+    72,
+    73,
+    77,
+    80
+   ],
+   "contact": 6,
+   "dur": [
+    80,
+    50,
+    50,
+    100,
+    50,
+    120,
+    60,
+    120,
+    50,
+    50,
+    50,
+    120
+   ]
+  },
+  "NE": {
+   "frames": [
+    3,
+    5,
+    6,
+    9,
+    11,
+    13,
+    22,
+    32,
+    56,
+    58,
+    61,
+    64
+   ],
+   "contact": 6,
+   "dur": [
+    80,
+    50,
+    50,
+    100,
+    50,
+    120,
+    60,
+    120,
+    50,
+    50,
+    50,
+    120
+   ]
+  },
+  "N": {
+   "frames": [
+    2,
+    8,
+    10,
+    12,
+    13,
+    14,
+    18,
+    30,
+    66,
+    68,
+    72,
+    76
+   ],
+   "contact": 6,
+   "dur": [
+    110,
+    120,
+    50,
+    50,
+    70,
+    50,
+    120,
+    70,
+    50,
+    50,
+    50,
+    110
+   ]
+  }
+ },
+ "buff": {
+  "S": {
+   "frames": [
+    0,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    20,
+    55,
+    57,
+    59,
+    62
+   ],
+   "peak": 7,
+   "dur": [
+    170,
+    50,
+    50,
+    230,
+    50,
+    110,
+    390,
+    50,
+    50,
+    50,
+    50,
+    150
+   ]
+  },
+  "SE": {
+   "frames": [
+    4,
+    7,
+    10,
+    40,
+    68,
+    73
+   ],
+   "peak": 3,
+   "dur": [
+    220,
+    220,
+    220,
+    220,
+    220,
+    220
+   ]
+  },
+  "E": {
+   "frames": [
+    4,
+    9,
+    10,
+    13,
+    14,
+    15,
+    16,
+    30,
+    67,
+    69,
+    72,
+    77
+   ],
+   "peak": 7,
+   "dur": [
+    70,
+    50,
+    50,
+    50,
+    50,
+    70,
+    170,
+    580,
+    50,
+    50,
+    50,
+    160
+   ]
+  },
+  "NE": {
+   "frames": [
+    2,
+    58,
+    57,
+    56,
+    55,
+    54,
+    53,
+    30,
+    45,
+    54,
+    56,
+    59
+   ],
+   "peak": 7,
+   "dur": [
+    80,
+    60,
+    50,
+    50,
+    50,
+    50,
+    120,
+    160,
+    480,
+    60,
+    60,
+    180
+   ]
+  },
+  "N": {
+   "frames": [
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    30,
+    64,
+    66,
+    69,
+    72
+   ],
+   "peak": 7,
+   "dur": [
+    130,
+    50,
+    50,
+    50,
+    50,
+    110,
+    260,
+    450,
+    60,
+    50,
+    50,
+    90
+   ]
+  }
+ },
+ "blade": {
+  "minA": 120,
+  "pick": {
+   "attack/S": [
+    "fwd",
+    6
+   ],
+   "attack/SE": [
+    "fwd",
+    4
+   ],
+   "attack/E": [
+    "fwd",
+    6
+   ],
+   "attack/NE": [
+    "fwd",
+    6
+   ],
+   "attack/N": [
+    "-x",
+    6
+   ]
+  },
+  "fix": {
+   "attack/N": {
+    "7": [
+     270,
+     349,
+     310,
+     343
+    ],
+    "8": [
+     288,
+     346,
+     310,
+     343
+    ]
+   },
+   "attack/NE": {
+    "3": [
+     358,
+     290,
+     355,
+     321
+    ],
+    "5": [
+     356,
+     290,
+     356,
+     323
+    ]
+   },
+   "buff/NE": {
+    "7": [
+     408,
+     206,
+     409,
+     267
+    ],
+    "8": [
+     407,
+     206,
+     409,
+     267
+    ]
+   }
+  }
+ }
+}

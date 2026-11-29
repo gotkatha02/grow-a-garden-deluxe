@@ -1,0 +1,68 @@
+{
+ "_note": "Golden Sheep 2.5D extra pose (owner 2026-11-29, Drive folder 'Sheep': his ChatGPT sheets from SHEEP25_POSE_PROMPTS_TH.md, matched to the boxes by content; file_0000000059d48211bbf32a0f9a618068.png -> assets/heroes/sheep/poses25/bless.webp). ⑥ hug-then-open blessing, 4 frames 2x2: 1 hugging the staff, eyes closed · 2 arms opened wide (the buff lands) · 3 the same a moment later · 4 settling. Scale 0.525 = standing frames ~436 sheet px vs the 2.5D idle SE frame (229 cell px, perDir), checked on the preview beside the idle pose. Anchors (sheet px) = the feet: the lowest 6 % of the figure without the gold staff point. Sockets = the staff's deep-blue orb (found by colour, sheet px; sheep_vfx.js orbCell reads them). Rebuild AFTER any cliphero rebuild of assets_sheep25.js (that drops the pose states): python -X utf8 -I tools/sheet_state.py tools/clips/sheep25_bless.json [preview.png]",
+ "js": "assets_sheep25.js",
+ "prefix": "SHE",
+ "state": "bless",
+ "sheet": "assets/heroes/sheep/poses25/bless.webp",
+ "rows": 2,
+ "cols": 2,
+ "scale": 0.525,
+ "clean": true,
+ "tone": {
+  "L": 1.0,
+  "C": 0.91,
+  "blur": 0.25
+ },
+ "dirs": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N"
+ ],
+ "flip": false,
+ "dur": [
+  110,
+  110,
+  140,
+  140
+ ],
+ "loop": false,
+ "sheet_coords": true,
+ "anchors": [
+  [
+   402,
+   461
+  ],
+  [
+   1113,
+   469
+  ],
+  [
+   423,
+   959
+  ],
+  [
+   1111,
+   972
+  ]
+ ],
+ "sockets": [
+  [
+   498,
+   123
+  ],
+  [
+   989,
+   110
+  ],
+  [
+   300,
+   594
+  ],
+  [
+   1013,
+   627
+  ]
+ ]
+}
