@@ -137,7 +137,8 @@ const BOSSES={
   gashadokuro:['jpn','H2','กาชาโดคุโระ','Cursed Bone','กระดูกต้องสาป',1],shogun:['jpn','D2c','โชกุนผี','Ghostfire Lantern','โคมไฟผี'],
   shuten:['jpn','E1','ชูเท็นโดจิ','Oni Horn','เขาอสูรหัก'],orochi:['jpn','E2','ยามาตะโนะโอโรจิ','Orochi Scale','เกล็ดโอโรจิ'],
   camazotz:['azt','D1b','คามาซอตซ์','Golden Bat Idol','รูปเคารพค้างคาวทอง',1],ahuizotl:['azt','H1','อาฮุยซอตล์','Lake-Spirit Pearl','ไข่มุกวิญญาณทะเลสาบ',1],
-  eagle:['azt','H2','จอมทัพอินทรี','Eagle Talon','กรงเล็บอินทรี',1],tzitzimitl:['azt','D2c','ทซิทซิมิทล์','Eclipse Shard','เศษสุริยคราส'],
+  eagle:['azt','H2','จอมทัพอินทรี','Eagle Talon','กรงเล็บอินทรี',1],
+  boulderpaw:['cap','D1b','อุ้งผา','Cracked Shrine Crystal','ผลึกศาลเจ้าร้าว',1],   /* World V1 1X Stone Shrine (map_bosses_meadow.js) — 'map' tier loot */tzitzimitl:['azt','D2c','ทซิทซิมิทล์','Eclipse Shard','เศษสุริยคราส'],
   mictlan:['azt','E1','มิกตลันเตกูตลี','Marigold of the Dead','ช่อดาวเรืองคนตาย'],quetzal:['azt','E2','เควตซัลโคอาทล์','Sun Serpent Scale','เกล็ดงูสุริยะ']};
 const SLOT_TIER={D1b:'map',H1:'map',H2:'map',D2c:'mvp',E1:'mvp',E2:'main'};
 const KIND_TH={w:'หินตีบวกอาวุธ',a:'หินตีบวกชุดเกราะ',o:'หินออฟ'};

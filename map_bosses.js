@@ -30,11 +30,14 @@ const MB={vikD1b:['draugr','Runesmith Revenant','Draugr Forgemaster'],vikH1:['hu
   grkD1b:['polyphemus','Cyclops','Polyphemus'],grkH1:['hecate','Hecate Witch','Hecate'],grkH2:['trojan','Bronze Hoplite','Trojan Colossus','Bronze Automaton'],
   egyD1b:['mummy','Cursed Scribe','Mummy Vizier'],egyH1:['sphinx','Sphinx Cat','Sphinx Guardian','Griffin'],egyH2:['scorpion','Giant Scorpion','Salt Scorpion King'],
   jpnD1b:['tanuki','Shadow Ninja','Jonin Shadow'],jpnH1:['jorogumo','Rokurokubi','Jorogumo','Cave Spider'],jpnH2:['gashadokuro','Ashigaru Ghost','Gashadokuro','Skeleton Soldier'],
-  aztD1b:['camazotz','Vampire Bat Pack','Camazotz','Giant Bat'],aztH1:['ahuizotl','Jaguar Warrior','Ahuizotl','Black Jaguar'],aztH2:['eagle','Eagle Warrior','Eagle Warlord']};
-const RESP_MIN={D1b:15,H1:30,H2:30};
+  aztD1b:['camazotz','Vampire Bat Pack','Camazotz','Giant Bat'],aztH1:['ahuizotl','Jaguar Warrior','Ahuizotl','Black Jaguar'],aztH2:['eagle','Eagle Warrior','Eagle Warlord'],
+  /* World V1 boss rooms (owner 2026-11-29): 1X Stone Shrine — Boulderpaw (map_bosses_meadow.js, BOULDERPAW_TH.md) */
+  cata2:['boulderpaw','Wraith Knight','Boulderpaw','Runestone Golem']};
+const RESP_MIN={D1b:15,H1:30,H2:30},RESP_MAP={cata2:10};   /* RESP_MAP = minutes for World V1 boss rooms that are not D1b / H1 / H2 */
 const HPMUL=1.3,SIZE=1.9,LEASH=1000,SLAM_R=105,SLAM_T=1.0,SLAM_MUL=1.7,SLAM_CD=7,SLAM_CD2=4.5,SEE=300;
 const slotOf=id=>(/D1b$/.test(id)?'D1b':/H1$/.test(id)?'H1':'H2');
-const respMs=id=>PLAY?RESP_MIN[slotOf(id)]*60e3:60e3;
+const respMin=id=>RESP_MAP[id]||RESP_MIN[slotOf(id)];
+const respMs=id=>PLAY?respMin(id)*60e3:60e3;
 const thOf=key=>{const b=window.DROPTAB&&DROPTAB.BOSSES[key];return b?b[2]:key;};
 const lvOf=id=>{const z=(window.MAP_ZONE||{})[id];return Math.min(60,(z&&z[1])||30);};
 let cur=null,bar=null;   /* cur = {map, e} — the live boss on this map */
@@ -168,7 +171,7 @@ body.mob #mbBar{top:98px;width:min(250px,38vw)}body.mob #mbBar .fn{font-size:11p
 window.MBOSS={list:MB,play:PLAY,
   get boss(){return cur&&cur.e;},
   spawn(){const id=curMap;if(!MB[id])return null;if(cur&&!cur.e.dead)return cur.e;BOSS_T.clear(MB[id][0]);return null;},   /* clears the timer: the boss comes on the next frame */
-  info(id){if(MB[id]){const d=MB[id];return {key:d[0],th:thOf(d[0]),en:d[2],lv:lvOf(id),tier:'บอสประจำแมพ',min:PLAY?RESP_MIN[slotOf(id)]:1,left:Math.max(0,BOSS_T.get(d[0])-Date.now())};}
+  info(id){if(MB[id]){const d=MB[id];return {key:d[0],th:thOf(d[0]),en:d[2],lv:lvOf(id),tier:'บอสประจำแมพ',min:PLAY?respMin(id):1,left:Math.max(0,BOSS_T.get(d[0])-Date.now())};}
     if(id==='vikD2c'&&window.AFFenrir)return {key:'fenrir',th:'เฟนเรียร์',en:'Fenrir',lv:AFFenrir.lv||49,tier:'MVP',min:AFFenrir.respMin||60,left:Math.max(0,BOSS_T.get('fenrir')-Date.now())};
     return null;}};
 requestAnimationFrame(tick);   /* started last: drawBar needs the constants above */
