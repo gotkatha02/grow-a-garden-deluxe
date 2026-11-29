@@ -283,3 +283,9 @@ Every tile is the same size and frame, and no tile touches another.
 - แผ่น 5: `python3 -I tools/goldsheet.py <แผ่น5> assets/icons/sheep sbHarmony,sbCauldron,sbColchis,ex_sbHex,ex_sbSong,ex_sbRam,ex_sbSiren,ex_sbCauldron,buff/sbSong,buff/sbColchis,buff/scCloud,spare/lyre`
 - แผ่น 6: `python3 -I tools/goldsheet.py <แผ่น6> assets/icons/sheep scPrism,scChorus,scNeedle,scLasting,scChariot,scCharm,scShearing,scGorgon,scCloud,scWell,scSirens,spare/fleece`
 - ไอคอนสกิล + ex_ ขึ้นเองจาก char_sheep.js / skill_enh.js · ไอคอนสถานะ: เพิ่ม BUFF_ART ท้าย char_sheep.js + bump sw.js V
+
+## ใส่เกมแล้ว (2026-11-29)
+- 6 แผ่นตัดด้วย goldsheet.py ตามลำดับคีย์ข้างบน → assets/icons/sheep (63 สกิล/ex_ + buff 6 + spare 4)
+- ex_sbColchis (ไม่อยู่ในแผน) = สำเนา spare/fleece
+- scSlumber (Deep Slumber, C) ยังไม่มีภาพ → ใช้ไอคอนโค้ดไปก่อน
+- BUFF_ART ท้าย char_sheep.js (v=9), sw.js tl-v8

@@ -478,3 +478,6 @@ function sIconSpec(d){const col=d.br==='A'?'#c8ffb0':d.br==='B'?'#ffb0f0':d.br==
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="7" fill="${bg}"/>${g}${ult}</svg>`;
   if(typeof SKILL_ICON_ART!=='undefined'){const fb='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),src='assets/icons/sheep/'+d.key+'.webp';SKILL_ICON_ART[d.name]=fb;const im=new Image();im.onload=()=>{SKILL_ICON_ART[d.name]=src;};im.src=src;}
   return ['star',col,bg];}
+
+/* painted buff icons (owner's sheets 3 + 5, 2026-11-29) */
+window.BUFF_ART=window.BUFF_ART||{};for(const k of ['saAegis','saHermes','saOlympus','sbSong','sbColchis','scCloud'])BUFF_ART[k]='assets/icons/sheep/buff/'+k+'.webp';
