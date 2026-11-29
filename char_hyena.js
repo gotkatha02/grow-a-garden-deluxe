@@ -776,7 +776,7 @@ function installHyena(){
     {n:'Ringmaster',keys:['yxPack','yxJoke','yxFaces','yxCarnival','ynVoice','ynCackle','ynTroupe','yaMelt','ybMirror','ynSwitch']});
   Object.assign(BUFFDEF,{ynTroupe:{n:'คณะเงา (Shadow Troupe)',c:YC.rift,i:'TRP'},yaMelt:{n:'Shadow Melt',c:'#5a1fa8',i:'MELT'},ybMirror:{n:'Mirror Mask',c:'#e0d0ff',i:'MIR'},
     yxCarnival:{n:'Rift Carnival',c:YC.mag,i:'CARN'},yxFaces:{n:'Thousand Faces',c:YC.scorn,i:'FACE'},hyLaugh:{n:'ฮา (Auto Shadow Spell)',c:YC.mag,i:'HA'}});
-  window.BUFF_ART=Object.assign(window.BUFF_ART||{},{ynTroupe:HY_ICON.ynTroupe,yaMelt:HY_ICON.yaMelt,ybMirror:HY_ICON.ybMirror,yxCarnival:HY_ICON.yxCarnival,yxFaces:HY_ICON.yxFaces,hyLaugh:yJokerIcon()});
+  {const P=HY_ICONS_PAINTED?k=>'assets/icons/hyena/'+k+'.webp':k=>HY_ICON[k];window.BUFF_ART=Object.assign(window.BUFF_ART||{},{ynTroupe:P('ynTroupe'),yaMelt:P('yaMelt'),ybMirror:P('ybMirror'),yxCarnival:P('yxCarnival'),yxFaces:P('yxFaces'),hyLaugh:HY_ICONS_PAINTED?'assets/icons/hyena/buff/hyLaugh.webp':yJokerIcon()});}
   JOB.name='Fool of the Rift';JOB.hpA=1.5;JOB.hpB=5;JOB.spB=3.2;
   ITEMS.riftStiletto={n:'Rift Stiletto',slot:'rhand',two:1,kind:'Stiletto',atk:130,matk:130,wlv:3,aspd:174,ref:6,cards:2,w:60,b:{luk:2},size:{small:1,medium:1,large:1},d:'มีดสติเลตโตคริสตัลม่วง การ์ดเปลือกหอยทอง (ATK + MATK) LUK +2'};
   ITEMS.corsairFang={n:"Corsair's Rift Fang",slot:'rhand',two:1,kind:'Stiletto',atk:145,matk:150,wlv:4,aspd:172,ref:4,cards:1,w:70,b:{dex:3},size:{small:1,medium:1,large:1},d:'เขี้ยวรอยแยกของโจรสลัด DEX +3'};
@@ -827,7 +827,7 @@ function installHyena(){
 /* =====================================================================
    11. ICONS (code SVG until painted ones exist in assets/icons/hyena)
    ===================================================================== */
-const HY_ICONS_PAINTED=false,HY_ICON={};
+const HY_ICONS_PAINTED=true,HY_ICON={};
 if(!HY_ICONS_PAINTED)window.EX_ICON_SKIP=Object.assign(window.EX_ICON_SKIP||{},{hyena:1});
 const ySvg=(g,bg,col,frame)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><defs><radialGradient id="g" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="${col}" stop-opacity=".24"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs><rect width="44" height="44" rx="7" fill="${bg}"/><rect width="44" height="44" rx="7" fill="url(#g)"/>${g}${frame||''}</svg>`;
 const yUrl=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
