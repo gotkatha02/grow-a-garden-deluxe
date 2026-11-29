@@ -5,7 +5,7 @@ import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 HERE=os.path.dirname(os.path.abspath(__file__));OUT=os.environ.get('OUT','/tmp/roles');os.makedirs(OUT,exist_ok=True)
 SIM=int(os.environ.get('SIM','3'));ULT=int(os.environ.get('ULT','0'));SUF=os.environ.get('SUF','')
-HEROES=['wolf','rhino','owl','jaguar','croc','axolotl','cat','hippo','sheep','dragon','lion','kitsune','bastet','anubis','raven','wukong','drake']
+HEROES=['wolf','rhino','owl','jaguar','croc','axolotl','cat','hippo','sheep','dragon','lion','kitsune','bastet','anubis','raven','wukong','drake','hyena']
 async def probe(ch):
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--use-gl=swiftshader"]);pg=await b.new_page(viewport={'width':900,'height':600})

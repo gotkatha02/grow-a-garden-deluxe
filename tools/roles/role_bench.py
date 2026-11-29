@@ -16,7 +16,7 @@ async def run(hero,br,pre):
             other='B' if br=='A' else 'A'
             await pg.evaluate("o=>{window.__BENCH_SKIP=k=>{const s=SKILLS[k];if(!s)return false;const c=s.br==='C'?(s.col||''):s.br;return c===o;}}",other)
             await pg.evaluate("b=>{window.__ROLE_BR=b}",br)   # roles.js
-            if hero in('wolf','jaguar','owl','hippo','dragon','lion','raven','drake'):
+            if hero in('wolf','jaguar','owl','hippo','dragon','lion','raven','drake','hyena'):
                 await pg.evaluate("a=>{window.__BENCH_AVOID=a}",'m' if br=='A' else 'p')
         r=await pg.evaluate(f"balanceBench({RUNS})");await b.close();return r
 for spec in sys.argv[1:]:

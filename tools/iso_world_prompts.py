@@ -1,0 +1,1063 @@
+"""ChatGPT prompts for the isometric 2.5D map kits of the new world (WORLD_MAP_V1_TH.md: 10 biomes), in the look of the iso snow
+kit (ISO_MAP_TH.md §8–11, the isoField map). Owner 2026-11-29 'ทำแมพใหม่ได้ไหม อาร์ทสไตล์แบบแมพหิมะที่ทำใหม่ ทำให้เนียนๆสวยๆ ขอพร้อมเจนรูป'.
+
+  python3 tools/iso_world_prompts.py                  write ISO_WORLD_PROMPTS_TH.md (every biome)
+  python3 tools/iso_world_prompts.py single 01 [S,T1,K3,…]   print the boxes of one biome as Markdown (write nothing)
+
+One ChatGPT chat per biome: box S (look-test scene) first, then the textures T1–T5, the piece sheets K3–K8 and the dungeon
+D0–D2 in the SAME chat (they say 'like the map picture earlier in this chat'). Every box is self-contained (CLAUDE.md).
+Attach to box S: tools/ref/iso_style_ref.jpg (in-game shots of isoField) + tools/ref/iso_camera_guide.jpg + tools/ref/iso_kit_ref.jpg
+(single snow-kit pieces at their in-game sizes, our own art; made by /home/claude/work/isow/refs.py).
+Piece names (prefix per biome) are the names tools/iso_art.py will cut them into (maps/iso/<name>.webp)."""
+import sys, os
+
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+
+STYLE = ('a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light '
+         'from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm '
+         'slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.')
+SEAM = ('SEAMLESS: it must tile perfectly — what leaves the right edge comes back on the left edge and what leaves the bottom comes '
+        'back at the top, with no visible seam or border, and the same brightness and colour all over (no vignette, no darker corner, '
+        'no sunlight gradient across the picture).')
+TLOOK = ('LOOK: a hand-painted stylized game texture exactly like that map picture — soft painted shading in 2–3 tones, clean and '
+         'readable, matte; not photorealistic, not blurry, not pixel art, no outlines.')
+TFMT = 'FORMAT: 1024×1024 square, the texture fills it edge to edge. No text, no letters, no logo, no frame.'
+BG = {'g': ('green (#00FF00)', 'green'), 'm': ('magenta (#FF00FF)', 'magenta, pink or purple')}
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# data: one dict per biome. scene = [name, setting, colours, bullets…]; tex = (code, name, th, title, desc);
+# kit = (code, th, bg, kind, view, foot, ban, [(name, desc)×6]); dun = dict(name, th, boss, tex(desc), walls[…], props[…], bg)
+# ---------------------------------------------------------------------------------------------------------------------------
+B = []
+
+B.append(dict(id='01', th='ทุ่งหญ้า', en='Sunny Meadows', lv='1–10', px='gl', land='sunny meadow',
+  maps='1A ทุ่งหญ้าเริ่มต้น · 1B ทุ่งดอกไม้ · 1C ริมแม่น้ำ · 1D ฟาร์มร้าง · 1E เนินเขาเขียว · ดัน 1F ถ้ำใต้ดิน · บอส 1X วิหารศิลา',
+  scene=['Sunny Meadows, the green land where every adventure starts, on a bright spring afternoon',
+    'COLOURS: lush fresh greens with sunlit yellow-green tops and cool teal-green shadows, warm light-brown earth paths, clear sky-blue water, '
+    'small wildflowers in white, buttercup yellow, sky blue and a little orange, warm grey-brown stone, honey-coloured wood.',
+    'Upper left: a gentle grassy hill with a few mossy rocks and an abandoned farm on it — an old wooden windmill with torn cloth sails, a '
+    'small stone-and-timber farmhouse with a sagging thatched roof, a broken rail fence, a stone well.',
+    'Along the top edge: a low cliff of layered warm grey-brown rock with grass and flowers on its top, and leafy trees, closing the map.',
+    'Middle: a wide open meadow of soft grass with patches of short clover and wildflowers — keep it clear and roomy, players fight here. '
+    'A worn dirt path runs diagonally from the bottom-left corner to the top-right corner, with a branch toward the farm.',
+    'Right: a gentle clear river coming in from the top edge and leaving at the right edge, smooth stones and reeds on its banks, a small '
+    'wooden footbridge where the path crosses it, a few lily pads.',
+    'Middle left, beside the path: an overgrown old field with low furrows, a scarecrow, a stack of round hay bales, an old cart.',
+    'Around the edges: big leafy oaks alone and in clumps, a white-blossom fruit tree, round bushes, mossy boulders, a carved standing stone '
+    'with a spiral totem mark (no letters), a wooden signpost with blank boards.',
+    'Lower right corner: the meadow ends at a grassy cliff edge dropping to a lower meadow. Lower left: the path comes in between trees.'],
+  tex=[('T1', 'glGrass', 'หญ้าเขียว (พื้นหลัก)', 'LUSH GRASS',
+        'short soft lush grass spread evenly over the whole square — sunlit yellow-green blade tips over deeper cool green, a few tiny clover '
+        'leaves and a very few tiny white and yellow flowers. The tufts are the same size everywhere and nothing is big or eye-catching (it '
+        'repeats many times across a big map): no rocks, no path, no hole, no big flowers.'),
+       ('T2', 'glMeadow', 'ทุ่งดอกไม้ (หย่อมสลับ)', 'FLOWER MEADOW',
+        'the same short grass full of small wildflowers — white daisies, buttercup yellow, sky-blue and a little orange — evenly mixed, each '
+        'flower only a few pixels big, lit from the upper left. No pink, no purple, no big flower, no path. Even all over (the game blends it '
+        'softly into the grass).'),
+       ('T3', 'glPath', 'ทางดิน', 'DIRT PATH',
+        'packed warm light-brown earth with small pebbles, a few footprints and a few short grass blades poking through, each pebble lit from '
+        'the upper left with a cool shadow on its lower right. Even all over, because the game cuts it into the shape of each path and blends '
+        'its edges softly into the grass: no grass edge, no stones in a line, no straight line across it.'),
+       ('T4', 'glWater', 'น้ำแม่น้ำตื้น', 'SHALLOW RIVER WATER',
+        'clear shallow water in light sky blue with a little turquoise, smooth round pebbles of the riverbed showing through, gentle ripples, '
+        'a few white sun glints and short soft foam streaks. Even all over, because the game cuts it into the shape of each river and pond and '
+        'draws the banks itself: no bank, no grass, no rocks sticking out, no reflections of anything.'),
+       ('T5', 'glFarm', 'ดินไร่ร้าง', 'OVERGROWN FARM SOIL',
+        'dark brown tilled soil in low soft furrows running diagonally from the lower left to the upper right at 45 degrees, with weeds, small '
+        'green sprouts and a few dry straw stalks in the furrows. Even all over: no fence, no edge, nothing big.')],
+  kit=[('K3', 'ต้นไม้ 6 ต้น', 'm', 'trees', ': we look a little down onto the leafy crowns', 'tree', 'the leaves are green, the blossom white', [
+        ('glOakL', 'a big leafy oak with a broad round crown of bright green leaves in soft clumps, a thick trunk with a few roots'),
+        ('glTreeM', 'a medium leafy tree with a smaller round crown'),
+        ('glTreeS', 'a slim young leafy tree about twice a person\'s height'),
+        ('glTreeClump', 'a clump of three leafy trees growing together, one tall and two smaller'),
+        ('glBlossom', 'a fruit tree covered in a cloud of white blossom with a few green leaves'),
+        ('glPoplar', 'a tall slim poplar tree with an upright narrow crown')]),
+       ('K4', 'หิน ป้าย ของไร่ 6 ชิ้น', 'm', 'objects', '', 'grass', 'the moss is green', [
+        ('glBoulder', 'a big grey-brown boulder with soft green moss on its top, about as tall as a person'),
+        ('glRocks', 'a cluster of three smaller mossy rocks'),
+        ('glStone', 'a tall standing stone of warm grey rock with a carved spiral totem mark (no letters) and a little moss'),
+        ('glSign', 'a wooden signpost with two blank arrow-shaped boards (nothing written on them)'),
+        ('glHay', 'a stack of three round golden hay bales'),
+        ('glCart', 'an old wooden farm cart with one broken wheel, tilted, a little hay in it')]),
+       ('K5', 'ฟาร์มร้าง 6 ชิ้น', 'm', 'objects', ': buildings show two walls and the roof', 'grass', 'the wood is honey brown, the thatch straw gold', [
+        ('glWindmill', 'an old wooden windmill seen from its front corner — a stone base, a wooden tower, four torn cloth sails, a small door on '
+         'its left wall'),
+        ('glFarmhouse', 'a small abandoned farmhouse seen from its front corner — stone and timber walls, a wooden door on the left wall, a '
+         'shuttered window on the right wall, a sagging straw-thatch roof with a hole'),
+        ('glFenceA', 'a wooden rail fence of four posts and two rails, running from lower left to upper right, a few weeds at its posts'),
+        ('glFenceB', 'the same fence running from upper left to lower right'),
+        ('glWell', 'an old round stone well with a small wooden roof and a bucket on a rope'),
+        ('glScarecrow', 'a scarecrow on a post in a ragged straw hat and a patched shirt')]),
+       ('K6', 'ผา เนิน น้ำตก ปากถ้ำ สะพาน 6 ชิ้น', 'm', 'pieces of land', ': we see the grassy top of each piece and its two front faces', 'grass',
+        'the grass on top is green, the water sky blue', [
+        ('glCliffW', 'a wide section of low cliff wall — five columns of layered warm grey-brown rock standing side by side, about three times '
+         'a person\'s height, a thick carpet of grass with a few flowers along their flat tops, small plants in the cracks'),
+        ('glCliffN', 'a narrow section of the same cliff wall, two columns'),
+        ('glHill', 'a gentle grassy hillock with two mossy rocks on it, much wider than tall'),
+        ('glFall', 'a small waterfall pouring down a mossy rock step into a little round pool of clear sky-blue water at its foot'),
+        ('glCave', 'a cave entrance — a mound of mossy rock with a dark arched opening in its lower-left face, wide enough for two people side '
+         'by side, grass and a few hanging vines over the opening'),
+        ('glBridge', 'a wooden footbridge with rails running from lower left to upper right, made to lie over a narrow river (its two ends rest '
+         'on the ground)')]),
+       ('K7', 'พุ่มไม้ ดอกไม้ 6 ชิ้น', 'm', 'small plants', ': we look a little down onto them', 'grass', 'the flowers are white, yellow, sky blue or orange', [
+        ('glBush', 'a round low leafy green bush'),
+        ('glBushFlower', 'a round bush with small yellow flowers'),
+        ('glTallGrass', 'a tuft of tall grass with a few seed heads'),
+        ('glDaisy', 'a small cluster of white daisies with green leaves'),
+        ('glWildflower', 'a small cluster of buttercup-yellow and sky-blue wildflowers'),
+        ('glReeds', 'a clump of cattail reeds for a river bank')]),
+       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'm', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
+        'above at an angle', 'grass', 'the moss and lily pads are green', [
+        ('glLog', 'a fallen mossy log lying on the ground, running from lower left to upper right, with a small shelf fungus'),
+        ('glStump', 'an old tree stump with a few small brown mushrooms and roots'),
+        ('glShroom', 'a cluster of red-capped mushrooms with white spots'),
+        ('glSteps', 'three flat grey stepping stones lying flat in a short row, grass at their edges'),
+        ('glLily', 'a few round lily pads with one white water lily, lying flat (for the river or a pond)'),
+        ('glPebbles', 'a small pile of smooth river pebbles with a broken clay pot'),])],
+  dun=dict(name='the Underground Cave under the meadow (dungeon 1F) and the Stone Temple boss room (1X)', bg='m',
+    ban='the moss is green, the crystals sky blue',
+    tex=('CAVE FLOOR', 'damp grey-brown rock floor of flat cracked slabs with gravel between them, a few small shallow puddles and a few tiny '
+         'pale mushrooms, each stone lit from the upper left with a cool shadow on its lower right. Even all over: no wall, no edge, no big rock.'),
+    walls=[('glDWallW', 'a wide section of cave wall — rough grey-brown rock columns with a little moss, about four times a person\'s height, '
+            'showing its top and two front faces, with roots hanging over its top'),
+           ('glDWallN', 'a narrow section of the same cave wall'),
+           ('glDPillar', 'a free-standing rock pillar from floor to ceiling height, as tall as the walls'),
+           ('glDRubble', 'a LOW edge of broken rocks and rubble only knee-high, wide, for the front edge of a cave room (it must never hide a '
+            'person standing behind it)'),
+           ('glDStairs', 'rough stone stairs going down into a dark arched opening in a rock wall'),
+           ('glDTempleWall', 'a wide section of an ancient temple wall of big carved grey stone blocks with a carved totem frieze (no letters), '
+            'moss in the joints, about four times a person\'s height')],
+    props=[('glDStalag', 'a cluster of stalagmites rising from the floor'),
+           ('glDCrystal', 'a cluster of glowing sky-blue crystals growing from the floor'),
+           ('glDPool', 'a small underground pool lying flat — dark blue water ringed by flat stones'),
+           ('glDShrooms', 'a cluster of big glowing pale-blue mushrooms'),
+           ('glDAltar', 'THE BOSS ROOM CENTREPIECE: an ancient stone altar on a round stepped stone dais, with a tall carved totem pillar '
+            'behind it and two stone braziers with calm flames'),
+           ('glDStatue', 'a broken stone statue of a guardian bear, one arm fallen beside it')])))
+
+B.append(dict(id='02', th='ป่าใหญ่', en='Greatwood Forest', lv='11–20', px='fo', land='great forest',
+  maps='2A ชายป่า · 2B ป่าโอ๊ก · 2C ป่าเห็ด · 2D น้ำตกกลางป่า · 2E ป่าลึก · ดัน 2F ถ้ำสัตว์อสูร · บอส 2X รังราชาแห่งป่า',
+  scene=['Greatwood Forest, a deep old forest of huge oaks and giant mushrooms, on a golden afternoon',
+    'COLOURS: rich forest greens with sunlit yellow-green tops and cool deep teal shadows, mossy green, warm brown bark and roots, autumn-orange '
+    'fallen leaves on the paths, giant mushrooms in red, orange, cream and brown, clear blue-teal stream water.',
+    'Upper left: the dense wall of the forest — big old oaks packed together with thick roots and ferns.',
+    'Along the top edge: a mossy rock ledge with a waterfall pouring into a stream that runs down toward the right.',
+    'Middle: a sunny open glade of short grass and moss with fallen leaves — keep it clear and roomy, players fight here. A forest trail of '
+    'dark packed earth runs diagonally from the bottom-left corner to the top-right corner, with a branch toward the woodcutter\'s camp.',
+    'Right: a patch of giant mushrooms — a red-capped one with white spots taller than a person, a cluster of brown ones, a wide flat cream '
+    'one — and a fairy ring of small orange mushrooms on the grass; the stream crosses here with a rope-and-plank bridge.',
+    'Middle left, beside the trail: a woodcutter\'s camp — a small log hut with a mossy roof and a chimney, a pile of cut logs, a chopping '
+    'stump with an axe in it, a carved wooden totem post with a bear and an owl face (no letters).',
+    'Around the edges: huge oaks alone and in clumps, a hollow old tree, ferns, round bushes, mossy boulders, a fallen giant trunk.',
+    'Lower right corner: the stream leaves the map between mossy rocks. Lower left: the trail comes in between oaks.'],
+  tex=[('T1', 'foFloor', 'พื้นป่ามอส (พื้นหลัก)', 'FOREST FLOOR',
+        'soft short grass mixed evenly with moss, a few small fallen leaves and tiny twigs, sunlit yellow-green tops over deep cool green. '
+        'Nothing big or eye-catching (it repeats many times across a big map): no rocks, no path, no roots, no flowers.'),
+       ('T2', 'foLeaves', 'ใบไม้ร่วง (หย่อมสลับ)', 'FALLEN LEAVES',
+        'a carpet of fallen leaves in autumn orange, rust, gold and brown with a few small twigs and acorns, a little moss showing between '
+        'them, each leaf lit from the upper left. Even all over (the game blends it softly into the forest floor): no path, no big branch.'),
+       ('T3', 'foTrail', 'ทางเดินในป่า', 'FOREST TRAIL',
+        'packed dark-brown earth with a few thin roots crossing it, small pebbles, footprints and a few fallen leaves. Even all over, because '
+        'the game cuts it into the shape of each trail and blends its edges softly: no grass edge, no straight line across it.'),
+       ('T4', 'foStream', 'น้ำลำธาร', 'FOREST STREAM WATER',
+        'clear stream water in deep blue-teal with mossy pebbles showing through on the bottom, gentle ripples, a few sun glints, a few floating '
+        'leaves. Even all over, because the game cuts it into the shape of each stream and draws the banks itself: no bank, no rocks sticking out.'),
+       ('T5', 'foMossStone', 'หินปูมอส', 'MOSSY STONE GROUND',
+        'flat old stone slabs half covered in thick soft moss, small ferns in the cracks, a few roots. Even all over: no edge, no big boulder.')],
+  kit=[('K3', 'ต้นไม้ 6 ต้น', 'm', 'trees', ': we look a little down onto the leafy crowns', 'tree', 'the leaves are green', [
+        ('foOakXL', 'a huge old oak with a wide heavy crown of deep green leaves, a thick gnarled trunk and big roots'),
+        ('foOakL', 'a tall forest oak'),
+        ('foTreeM', 'a medium leafy tree'),
+        ('foTreeClump', 'a clump of three forest trees growing together'),
+        ('foHollow', 'an old hollow tree with a dark hole in its trunk near the ground, a few leaves left'),
+        ('foFir', 'a tall dark-green fir tree')]),
+       ('K4', 'เห็ดยักษ์ 6 ชิ้น', 'm', 'giant mushrooms', ': we look a little down onto the caps', 'moss',
+        'the caps are red, orange, cream, brown or glowing sky blue', [
+        ('foShroomRed', 'a giant red-capped mushroom with white spots, taller than a person'),
+        ('foShroomBrown', 'a cluster of three giant brown mushrooms of different heights'),
+        ('foShroomFlat', 'a giant pale cream mushroom with a wide flat cap a person could stand under'),
+        ('foFairyRing', 'a ring of small orange mushrooms on the ground, lying low'),
+        ('foShelfLog', 'a short mossy log with big orange shelf fungus growing on it'),
+        ('foShroomGlow', 'a cluster of small glowing sky-blue mushrooms')]),
+       ('K5', 'ค่ายคนตัดไม้ 6 ชิ้น', 'm', 'objects', ': buildings show two walls and the roof', 'moss', 'the moss on roofs is green', [
+        ('foHut', 'a small woodcutter\'s log hut seen from its front corner — a wooden door on the left wall, a small shuttered window on the '
+         'right wall, a mossy wooden-shingle roof, a stone chimney'),
+        ('foLogPile', 'a neat pile of cut logs'),
+        ('foChop', 'a chopping stump with an axe stuck in it and wood chips around it'),
+        ('foBridge', 'a rope-and-plank bridge running from lower left to upper right, made to lie over a stream (its two ends rest on the ground)'),
+        ('foTotem', 'a carved wooden totem post with a bear face and an owl face (no letters)'),
+        ('foGiantLog', 'a fallen giant tree trunk lying on the ground from lower left to upper right, mossy, big enough to walk around')]),
+       ('K6', 'ผา น้ำตก ซุ้มราก ปากถ้ำ 6 ชิ้น', 'm', 'pieces of land', ': we see the top of each piece and its two front faces', 'moss',
+        'the moss and ferns are green, the water blue', [
+        ('foLedgeW', 'a wide section of a mossy rock ledge wall, about four times a person\'s height, ferns and roots hanging over its top'),
+        ('foLedgeN', 'a narrow section of the same ledge wall'),
+        ('foFall', 'a waterfall pouring from a mossy rock ledge into a small round pool of blue water at its foot'),
+        ('foRootArch', 'an arch made by the roots of a giant tree, big enough to walk under'),
+        ('foCave', 'a beast cave entrance — a mound of mossy rock with a dark arched opening in its lower-left face, wide enough for two people, '
+         'deep claw marks on the rock and a few bones at the entrance'),
+        ('foHill', 'a grassy forest hillock with ferns and a mossy rock, much wider than tall')]),
+       ('K7', 'พุ่มไม้ เฟิร์น ดอกไม้ 6 ชิ้น', 'm', 'small plants', ': we look a little down onto them', 'moss',
+        'the flowers are blue, white or yellow', [
+        ('foFern', 'a big clump of green ferns'),
+        ('foBush', 'a round low leafy bush'),
+        ('foBerryBush', 'a bush with clusters of bright red berries'),
+        ('foGrass', 'a tuft of tall forest grass with tiny white flowers'),
+        ('foBluebell', 'a small cluster of blue bellflowers'),
+        ('foYellowFlower', 'a small cluster of little yellow forest flowers')]),
+       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'm', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
+        'above at an angle', 'moss', 'the moss is green', [
+        ('foLog', 'a fallen mossy log running from lower left to upper right'),
+        ('foStump', 'a mossy tree stump with small mushrooms'),
+        ('foSteps', 'three flat mossy stepping stones lying flat in a short row'),
+        ('foMossRocks', 'a few low mossy rocks lying close together'),
+        ('foBones', 'a small scatter of animal bones and a broken antler'),
+        ('foShrine', 'a little wooden spirit house on a short post, with a tiny offering bowl')])],
+  dun=dict(name='the Beast Cave under the forest (dungeon 2F) and the Forest King\'s Nest boss room (2X)', bg='m',
+    ban='the moss is green',
+    tex=('BEAST CAVE FLOOR', 'packed brown earth with thin roots, scattered straw and dry leaves, deep claw scratches and a few small pebbles. '
+         'Even all over: no wall, no edge, nothing big.'),
+    walls=[('foDWallW', 'a wide section of cave wall — rough earth-and-rock wall with thick tree roots hanging down its face, about four times '
+            'a person\'s height, showing its top and two front faces'),
+           ('foDWallN', 'a narrow section of the same cave wall'),
+           ('foDRootPillar', 'a thick pillar of twisted tree roots from floor to ceiling height'),
+           ('foDRubble', 'a LOW edge of earth, roots and rocks only knee-high, wide, for the front edge of a cave room (it must never hide a '
+            'person standing behind it)'),
+           ('foDTunnel', 'a dark tunnel opening framed by roots in a rock wall'),
+           ('foDClawRock', 'a big boulder with deep glowing-free claw scratches across it')],
+    props=[('foDBones', 'a pile of bones and skulls of forest animals'),
+           ('foDNest', 'THE BOSS ROOM CENTREPIECE: a giant beast nest of woven branches, straw and leaves, as wide as a house, with a few huge '
+            'feathers and bones in it'),
+           ('foDShrooms', 'a cluster of big glowing sky-blue mushrooms'),
+           ('foDSkull', 'the huge skull of a horned beast lying on the floor'),
+           ('foDRoots', 'a tangle of thick roots coming out of the floor'),
+           ('foDStraw', 'a heap of straw and leaves with a few eggshells')])))
+
+B.append(dict(id='03', th='ป่าโบราณ', en='Elderroot Wilds', lv='21–30', px='an', land='ancient forest',
+  maps='3A ป่าต้นไม้ยักษ์ · 3B ทางเดินรากไม้ · 3C ป่าเรืองแสง · 3D ซากหมู่บ้าน · 3E ซากวิหาร · ดัน 3F เขาวงกตรากไม้ · บอส 3X วิหารพฤกษา',
+  scene=['Elderroot Wilds, an ancient misty forest of giant trees and mossy ruins, in the soft late afternoon',
+    'COLOURS: deep mossy greens and cool teal shadows, warm golden light patches, old grey-green stone, pale cyan glowing fungi and flowers, '
+    'bronze and gold fallen leaves.',
+    'Upper left: the mossy stone ruins of an ancient temple — broken pillars carved with animal faces, a stone archway wrapped in roots, '
+    'a toppled stone head of a guardian.',
+    'Along the top edge: a wall of giant twisted roots and huge tree trunks as wide as houses, closing the map.',
+    'Middle: a soft clearing of thick moss and fallen bronze leaves — keep it clear and roomy, players fight here. An old road of broken '
+    'mossy flagstones runs diagonally from the bottom-left corner to the top-right corner, passing under a giant root arch.',
+    'Right: a still pool of dark teal water that glows faintly cyan, with floating petals and glowing pale-cyan bell flowers on its banks.',
+    'Middle left, beside the road: the ruins of an old village — a stone cottage with a collapsed roof and a tree growing through it, a '
+    'broken well, a small mossy altar with a carved totem stone.',
+    'Around the edges: giant ancient trees with hanging grey moss, trees with glowing pale-cyan fruit, giant ferns, mossy stone lanterns.',
+    'Lower right corner: the ground drops away at a mossy rock edge. Lower left: the road comes in between giant roots.'],
+  tex=[('T1', 'anMoss', 'มอสหนา (พื้นหลัก)', 'ANCIENT MOSS',
+        'a thick soft carpet of moss in deep greens with small ferns sprouting and a few tiny pale-cyan spores, lit from the upper left. '
+        'Nothing big or eye-catching (it repeats many times): no roots, no rocks, no path, no flowers.'),
+       ('T2', 'anRoots', 'พื้นรากไม้ (หย่อมสลับ)', 'ROOT-COVERED GROUND',
+        'dark soil covered in many short twisting roots evenly everywhere, moss between them, a few fallen leaves. Even all over: no single big '
+        'root, no straight line across it.'),
+       ('T3', 'anRoad', 'ถนนหินโบราณ', 'OLD STONE ROAD',
+        'broken old flagstones of an ancient road, moss filling the joints, small ferns in the cracks, a few bronze leaves, each slab lit from '
+        'the upper left. Even all over, because the game cuts it into the shape of each road: no edge, no border stones.'),
+       ('T4', 'anPool', 'น้ำสระเรืองแสง', 'GLOWING POOL WATER',
+        'still dark teal water with a soft pale-cyan glow in patches, floating white petals and a few tiny sparkles. Even all over, because the '
+        'game cuts it into the shape of each pool: no bank, no rocks, no reflections of anything.'),
+       ('T5', 'anGold', 'ใบไม้ทอง', 'BRONZE FALLEN LEAVES',
+        'a carpet of fallen leaves in bronze, gold and rust with acorns and a little moss between them. Even all over: no path, no big branch.')],
+  kit=[('K3', 'ต้นไม้ยักษ์ 6 ต้น', 'm', 'trees', ': we look a little down onto the crowns', 'tree', 'the leaves are green, the glow pale cyan', [
+        ('anGiant', 'a GIANT ancient tree with a trunk as wide as a house and huge buttress roots spreading on the ground, its wide crown '
+         'flattened so the whole tree fits in the cell'),
+        ('anTreeL', 'a tall ancient tree with a thick trunk and a high crown'),
+        ('anMossTree', 'an old tree draped with long hanging grey-green moss'),
+        ('anGlowTree', 'a tree with small glowing pale-cyan fruit hanging like lanterns'),
+        ('anTreeClump', 'a clump of two ancient trees whose roots grow together'),
+        ('anHollowStump', 'a dead hollow giant tree stump with an opening big enough to walk into')]),
+       ('K4', 'ซากโบราณ 6 ชิ้น', 'm', 'ruins', '', 'moss', 'the moss is green', [
+        ('anPillar', 'a broken stone pillar carved with animal faces (bear, owl, wolf), mossy'),
+        ('anWallA', 'a crumbled mossy stone wall section running from lower left to upper right'),
+        ('anWallB', 'the same wall section running from upper left to lower right'),
+        ('anHead', 'the toppled stone head of a guardian statue (an owl) half sunk into the ground, mossy'),
+        ('anArch', 'an old stone archway gate wrapped in roots, big enough to walk through'),
+        ('anLantern', 'a mossy stone lantern with a soft pale-cyan glow inside')]),
+       ('K5', 'ซากหมู่บ้าน 6 ชิ้น', 'm', 'objects', ': buildings show two walls and the roof', 'moss', 'the moss and the tree are green', [
+        ('anCottage', 'a ruined stone cottage seen from its front corner, its roof collapsed and a young tree growing up through it, a doorway on '
+         'the left wall'),
+        ('anStiltHut', 'a ruined wooden hut on stilts with a broken ladder and a sagging roof'),
+        ('anWell', 'a broken round stone well overgrown with roots'),
+        ('anAltar', 'a small mossy altar with a carved totem stone and two stone offering bowls (no letters)'),
+        ('anCart', 'an old broken wooden cart overgrown with moss and vines'),
+        ('anFence', 'a broken wooden fence section with vines, running from lower left to upper right')]),
+       ('K6', 'กำแพงราก ผา ปากอุโมงค์ 6 ชิ้น', 'm', 'pieces of land', ': we see the top of each piece and its two front faces', 'moss',
+        'the moss is green, the water teal', [
+        ('anRootWallW', 'a wide wall of giant twisted roots and trunks, about four times a person\'s height, for the edge of the map'),
+        ('anRootWallN', 'a narrow section of the same root wall'),
+        ('anRootArch', 'a giant root arch over a path, big enough to walk under'),
+        ('anCliff', 'a section of mossy grey-green rock cliff with ferns on its top'),
+        ('anFall', 'a small waterfall pouring out of a tangle of roots into a little pool of glowing teal water'),
+        ('anTunnel', 'a root tunnel entrance — a dark round opening into a mound of interwoven roots, wide enough for two people (the entrance of '
+         'a root maze)')]),
+       ('K7', 'พืชเล็ก 6 ชิ้น', 'm', 'small plants', ': we look a little down onto them', 'moss', 'the glow is pale cyan or gold', [
+        ('anFern', 'a giant fern taller than a person\'s waist'),
+        ('anBellGlow', 'a cluster of glowing pale-cyan bell flowers'),
+        ('anGoldBush', 'a round bush with golden leaves'),
+        ('anMossShrub', 'a shrub draped in hanging moss'),
+        ('anStarFlower', 'a small cluster of white star-shaped flowers'),
+        ('anSeedGrass', 'a tuft of tall grass whose seed heads glow softly gold')]),
+       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'm', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
+        'above at an angle', 'moss', 'the moss is green', [
+        ('anBranch', 'a fallen mossy giant branch running from lower left to upper right'),
+        ('anStump', 'a stump with glowing pale-cyan mushrooms'),
+        ('anShards', 'a few broken carved stone fragments half sunk in moss'),
+        ('anSteps', 'three flat mossy stepping stones of an old road, lying flat'),
+        ('anAcorns', 'a small heap of bronze leaves and acorns'),
+        ('anCairn', 'a small cairn of stacked flat stones with a carved totem mark on the top one')])],
+  dun=dict(name='the Root Maze (dungeon 3F) and the Temple of the Heart Tree boss room (3X)', bg='m',
+    ban='the moss is green, the glow pale cyan or amber',
+    tex=('ROOT MAZE FLOOR', 'packed dark soil threaded with thin roots and patches of faintly glowing pale-cyan moss, a few fallen leaves. '
+         'Even all over: no wall, no edge, nothing big.'),
+    walls=[('anDWallW', 'a wide wall of thick interwoven living roots, about four times a person\'s height, showing its top and two front faces'),
+           ('anDWallN', 'a narrow section of the same root wall'),
+           ('anDPillar', 'a pillar of twisted roots from floor to ceiling height'),
+           ('anDLow', 'a LOW tangle of roots only knee-high, wide, for the front edge of a room (it must never hide a person behind it)'),
+           ('anDArch', 'a doorway arch of roots in a root wall, dark inside'),
+           ('anDWallGlow', 'a wide root wall section with glowing pale-cyan fungus growing on it')],
+    props=[('anDPod', 'a giant glowing seed pod as tall as a person'),
+           ('anDAltar', 'THE BOSS ROOM CENTREPIECE: a stone altar under a wall of living roots, with a glowing amber heart-shaped seed held in '
+            'the roots above it'),
+           ('anDShrooms', 'a cluster of glowing pale-cyan mushrooms'),
+           ('anDTotem', 'a carved wooden totem pillar half swallowed by roots (no letters)'),
+           ('anDPool', 'a small pool of glowing teal water lying flat'),
+           ('anDThorns', 'a cluster of thorny vines')])))
+
+B.append(dict(id='04', th='ดินแดนหิมะ', en='Frostreach', lv='31–40', px='iso', land='snowy', snow=1,
+  maps='4A ชายป่าหิมะ · 4B ป่าสนเหมันต์ · 4C ทะเลสาบน้ำแข็ง · 4D หมู่บ้านร้าง · 4E หุบเขาหิมะ · ดัน 4F ถ้ำน้ำแข็ง · บอส 4X บัลลังก์เหมันต์',
+  scene=None, tex=[],
+  kit=[('K10', 'หมู่บ้านร้าง 6 ชิ้น', 'g', 'objects', ': buildings show two walls and the roof', 'snow', 'the ice is sky blue, not turquoise', [
+        ('isoRuinHouse', 'a ruined Viking longhouse seen from its front corner, its snowy roof half collapsed, a broken door on the left wall'),
+        ('isoPalisadeA', 'a broken wooden palisade of sharpened logs with snow on top, running from lower left to upper right'),
+        ('isoPalisadeB', 'the same palisade running from upper left to lower right'),
+        ('isoRuinRack', 'an overturned sled and a broken drying rack half buried in snow'),
+        ('isoTotemFall', 'a toppled wolf-head totem pole lying in the snow'),
+        ('isoWellFrozen', 'a frozen stone well with icicles and a snowy roof')])],
+  dun=dict(name='the Ice Cave (dungeon 4F) and the Winter Throne boss room (4X)', bg='g',
+    ban='the ice is sky blue, not turquoise',
+    tex=('ICE CAVE FLOOR', 'dark blue-grey rock with smooth frosted ice in patches, thin white cracks, a dusting of snow and a few tiny ice '
+         'crystals. Even all over: no wall, no edge, nothing big.'),
+    walls=[('isoDWallW', 'a wide section of ice cave wall — dark rock covered in thick pale-blue ice with icicles, about four times a person\'s '
+            'height, showing its top and two front faces'),
+           ('isoDWallN', 'a narrow section of the same ice wall'),
+           ('isoDPillar', 'a pillar of clear blue ice from floor to ceiling height'),
+           ('isoDLow', 'a LOW edge of broken ice blocks only knee-high, wide, for the front edge of a room (it must never hide a person behind it)'),
+           ('isoDStairs', 'steps of ice going down into a dark opening in an ice wall'),
+           ('isoDFrozen', 'a block of clear ice with a frozen old warrior\'s shield and spear inside')],
+    props=[('isoDCrystal', 'a big cluster of pale-blue ice crystals'),
+           ('isoDThrone', 'THE BOSS ROOM CENTREPIECE: a great throne carved of ice on a stepped ice dais, frost spikes rising behind it'),
+           ('isoDSpikes', 'a cluster of ice spikes growing from the floor'),
+           ('isoDPoolIce', 'a small frozen pool lying flat'),
+           ('isoDBrazier', 'an iron brazier with a calm pale-blue flame'),
+           ('isoDStatue', 'an ice statue of a giant wolf, cracked')])))
+
+B.append(dict(id='05', th='ทะเลทราย', en='Sunscar Desert', lv='41–50', px='ds', land='desert',
+  maps='5A ชายทะเลทราย · 5B เนินทราย · 5C โอเอซิส · 5D เมืองที่ถูกฝัง · 5E หุบเขาสุสาน · ดัน 5F สุสานใต้ดิน · บอส 5X มหาวิหารทราย',
+  scene=['Sunscar Desert, a golden desert of dunes and buried ruins, under a hot clear afternoon sun',
+    'COLOURS: warm golden sand with soft peach-orange sunlit sides and cool lavender-blue shadows, orange-red sandstone, bleached bone white, '
+    'clear turquoise oasis water, deep green palms.',
+    'Upper left: the half-buried ruins of a sandstone city — a row of broken columns, the top of a buried temple doorway, a toppled guardian '
+    'statue.',
+    'Along the top edge: tall layered orange-red sandstone cliffs and mesas, closing the map.',
+    'Middle: open rippled golden sand — keep it clear and roomy, players fight here. An old caravan trail of worn sandstone flagstones half '
+    'covered by sand runs diagonally from the bottom-left corner to the top-right corner.',
+    'Right: an oasis — a pool of clear turquoise water ringed by date palms, reeds and a little green grass.',
+    'Middle left, beside the trail: a caravan camp — a striped canvas trader tent, crates and rolled carpets, big clay water jars, a stone '
+    'well.',
+    'Around the edges: palms, dry thorn trees, tall cacti, sandstone boulders, a half-buried giant stone head, bleached animal bones, a '
+    'sandstone obelisk carved with sun and animal symbols (no writing).',
+    'Lower right corner: dunes rise into a soft ridge. Lower left: the trail comes in between rocks.'],
+  tex=[('T1', 'dsSand', 'ทรายทอง (พื้นหลัก)', 'GOLDEN SAND',
+        'soft golden sand with small gentle wind ripples running diagonally from the lower left to the upper right at 45 degrees, each ripple '
+        'lit from the upper left with a soft cool shadow, a few tiny pebbles. The ripples are the same size everywhere and nothing is big or '
+        'eye-catching (it repeats many times across a big map): no rocks, no path, no plants, no bones.'),
+       ('T2', 'dsHard', 'ดินแตกระแหง (หย่อมสลับ)', 'CRACKED DRY EARTH',
+        'hard sun-baked pale orange earth split by a network of cracks into flat plates, a little sand blown into the cracks. Even all over: '
+        'no edge, nothing big.'),
+       ('T3', 'dsTrail', 'ทางหินคาราวาน', 'OLD CARAVAN TRAIL',
+        'worn flat sandstone flagstones half covered by drifted sand, a few hoof prints, each slab lit from the upper left. Even all over, '
+        'because the game cuts it into the shape of each trail: no edge, no border stones.'),
+       ('T4', 'dsOasis', 'น้ำโอเอซิส', 'OASIS WATER',
+        'clear still water in turquoise and light sky blue with a pale sandy bottom showing through, gentle ripples and a few sun glints. Even '
+        'all over, because the game cuts it into the shape of the pool: no bank, no plants, no reflections of anything.'),
+       ('T5', 'dsRock', 'พื้นหินทราย', 'SANDSTONE FLOOR',
+        'flat layered orange-red sandstone with cracks and a little sand in them, small broken stones. Even all over: no cliff edge, no boulder.')],
+  kit=[('K3', 'ปาล์ม ต้นไม้ทะเลทราย 6 ต้น', 'm', 'trees and desert plants', ': we look a little down onto them', 'tree',
+        'the palm leaves are green', [
+        ('dsPalmL', 'a tall date palm with a crown of green fronds and orange dates'),
+        ('dsPalmM', 'a medium palm leaning a little'),
+        ('dsPalmClump', 'a clump of three palms growing together'),
+        ('dsThornTree', 'a dry thorn tree with a wide flat crown of small leaves'),
+        ('dsCactus', 'a tall column cactus with two arms'),
+        ('dsDeadTree', 'a dead bleached tree with twisted bare branches')]),
+       ('K4', 'ซากเมืองทราย 6 ชิ้น', 'g', 'ruins', '', 'sand', 'the stone is sandstone orange and bone white', [
+        ('dsColumn', 'a broken sandstone column'),
+        ('dsGate', 'two standing sandstone columns with a stone beam across their tops, a gateway to walk through'),
+        ('dsHead', 'the half-buried giant stone head of an ancient king with a cracked crown'),
+        ('dsObelisk', 'a sandstone obelisk carved with a sun disc and animal symbols (no writing)'),
+        ('dsLion', 'a toppled sandstone statue of a guardian lion lying on its side'),
+        ('dsWall', 'a half-buried sandstone wall section running from lower left to upper right')]),
+       ('K5', 'ค่ายคาราวาน 6 ชิ้น', 'g', 'objects', ': tents show two sides and the roof', 'sand', 'the canvas is cream with red and blue stripes', [
+        ('dsTent', 'a striped canvas trader tent with its front flap tied open'),
+        ('dsGoods', 'stacked wooden crates and rolled carpets'),
+        ('dsJars', 'three big clay water jars'),
+        ('dsWell', 'a desert stone well with a wooden frame, a rope and a bucket'),
+        ('dsSaddle', 'a camel saddle with bags and a rolled blanket lying on the sand'),
+        ('dsShrine', 'a small sandstone shrine with a gold sun disc on top')]),
+       ('K6', 'ผาหินทราย เนินทราย ทางลงสุสาน 6 ชิ้น', 'g', 'pieces of land', ': we see the top of each piece and its two front faces', 'sand',
+        'the rock is orange-red sandstone', [
+        ('dsCliffW', 'a wide section of layered orange-red sandstone cliff, about four times a person\'s height, with sand drifted against its foot'),
+        ('dsCliffN', 'a narrow section of the same cliff'),
+        ('dsSpire', 'a tall sandstone rock pillar, wider at the top'),
+        ('dsDune', 'a big soft sand dune with a smooth curved crest, much wider than tall'),
+        ('dsTombDoor', 'the entrance of an underground tomb — a carved sandstone doorway with steps going down into darkness, half buried in sand'),
+        ('dsOutcrop', 'a low rocky sandstone outcrop with a small dark hollow in it')]),
+       ('K7', 'พืชทะเลทราย 6 ชิ้น', 'm', 'small plants', ': we look a little down onto them', 'sand', 'the flowers are yellow or orange', [
+        ('dsShrub', 'a dry desert shrub with small grey-green leaves'),
+        ('dsGrass', 'a tuft of dry desert grass'),
+        ('dsBarrel', 'a small round barrel cactus with a yellow flower'),
+        ('dsAloe', 'a spiky aloe plant'),
+        ('dsReeds', 'a clump of reeds for the oasis bank'),
+        ('dsFlowerBush', 'a small desert bush with orange flowers')]),
+       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'g', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
+        'above at an angle', 'sand', 'the bones are white, the clay terracotta', [
+        ('dsSkull', 'a bleached animal skull and a few ribs half in the sand'),
+        ('dsPot', 'a half-buried broken clay pot'),
+        ('dsSteps', 'three flat sandstone stepping stones lying flat in a short row, sand at their edges'),
+        ('dsStones', 'a small pile of sand-worn rocks'),
+        ('dsWheel', 'a broken wooden wagon wheel lying flat'),
+        ('dsDrift', 'a small soft drift of sand with a curved crest')])],
+  dun=dict(name='the Underground Tomb (dungeon 5F) and the Sand Cathedral boss room (5X)', bg='g',
+    ban='the stone is sandstone, the gold warm yellow',
+    tex=('TOMB FLOOR', 'big square sandstone floor tiles with worn edges and thin cracks, a little sand drifted into the joints, the tiles laid '
+         'diagonally at 45 degrees. Even all over: no wall, no edge, nothing big.'),
+    walls=[('dsDWallW', 'a wide section of tomb wall — big carved sandstone blocks with painted bands of animals and sun discs (no writing), '
+            'about four times a person\'s height, showing its top and two front faces'),
+           ('dsDWallN', 'a narrow section of the same tomb wall'),
+           ('dsDPillar', 'a thick sandstone pillar carved with lotus tops, floor to ceiling'),
+           ('dsDLow', 'a LOW edge of fallen sandstone blocks only knee-high, wide, for the front edge of a room (it must never hide a person behind it)'),
+           ('dsDStairs', 'sandstone stairs going down into a dark doorway'),
+           ('dsDSandfall', 'a broken pillar with sand pouring down from a crack above it into a small heap')],
+    props=[('dsDSarco', 'a stone sarcophagus with its carved lid'),
+           ('dsDBrazier', 'a standing bronze brazier with a calm flame'),
+           ('dsDGuard', 'a tall statue of an animal-headed guardian holding a staff'),
+           ('dsDJars', 'a group of urns and jars with animal-head lids'),
+           ('dsDAltar', 'THE BOSS ROOM CENTREPIECE: a great golden sun altar on a stepped sandstone dais, a big gold sun disc standing behind it'),
+           ('dsDTreasure', 'a small heap of gold coins, a goblet and a jewelled box')])))
+
+B.append(dict(id='06', th='บึงต้องสาป', en='Gloomfen Marsh', lv='51–60', px='sw', land='cursed swamp',
+  maps='6A ชายบึง · 6B บึงพิษ · 6C ป่าหมอก · 6D สุสานจมน้ำ · 6E บึงวิญญาณ · ดัน 6F ถ้ำใต้บึง · บอส 6X วิหารต้องสาป',
+  scene=['Gloomfen Marsh, a cursed misty swamp of twisted trees and drowned graves, at a soft overcast dusk — still lit from the upper left so '
+    'everything reads clearly',
+    'COLOURS: murky olive and mossy greens, brown mud, dark teal water, sickly yellow-green toxic pools, grey lichen on stone, soft violet tint '
+    'in the shadows, a few pale ghostly lights.',
+    'Upper left: a drowned graveyard — leaning old tombstones and a small stone mausoleum half in the water, a rusty iron fence.',
+    'Along the top edge: a wall of twisted dead trees and mist, closing the map.',
+    'Middle: patches of firm grass and mud between dark pools — keep a wide part clear and roomy, players fight here. A wooden boardwalk of wet '
+    'planks runs diagonally from the bottom-left corner to the top-right corner.',
+    'Right: a pool of murky water with a sickly yellow-green glowing toxic patch, bubbles, lily pads and rotting stumps.',
+    'Middle left, beside the boardwalk: an old swamp shack on wooden stilts, a bubbling cauldron, a cursed totem stake with faint violet '
+    'markings.',
+    'Around the edges: twisted swamp trees with hanging moss, mangrove roots, reeds, a half-sunk rowboat, hanging lanterns with pale flames.',
+    'Lower right corner: the marsh fades into dark water. Lower left: the boardwalk comes in between reeds.'],
+  tex=[('T1', 'swGrass', 'หญ้าบึง (พื้นหลัก)', 'SWAMP GRASS AND MUD',
+        'short olive-green marsh grass with small patches of wet brown mud between the tufts, a few tiny puddles, lit from the upper left. '
+        'Nothing big or eye-catching (it repeats many times): no water pool, no path, no rocks.'),
+       ('T2', 'swMud', 'โคลนลึก (หย่อมสลับ)', 'DEEP MUD',
+        'wet glossy brown mud with soft footprints, small puddles reflecting a little light and a few bubbles. Even all over: no edge, no plants.'),
+       ('T3', 'swPlanks', 'ทางไม้กระดาน', 'WET WOODEN PLANKS',
+        'old wet wooden planks laid side by side, every plank running diagonally from the lower left to the upper right at 45 degrees, small gaps '
+        'with dark water between them, moss on their edges. Even all over: no posts, no rails, no edge.'),
+       ('T4', 'swWater', 'น้ำบึงขุ่น', 'MURKY SWAMP WATER',
+        'dark teal-brown murky water with small floating duckweed specks, a few bubbles and soft ripples. Even all over, because the game cuts '
+        'it into the shape of each pool: no bank, no plants, no reflections of anything.'),
+       ('T5', 'swToxic', 'บ่อพิษ', 'TOXIC POOL',
+        'thick sickly yellow-green liquid that glows softly, with bubbles and a few darker swirls. Even all over, because the game cuts it into '
+        'the shape of each pool: no bank, no reflections.')],
+  kit=[('K3', 'ต้นไม้บึง 6 ต้น', 'm', 'trees', ': we look a little down onto them', 'tree', 'the leaves and moss are green and grey', [
+        ('swTreeL', 'a big twisted swamp tree on arching roots, with long grey-green moss hanging from its branches'),
+        ('swDeadTree', 'a dead black tree with crooked bare branches'),
+        ('swMangrove', 'a medium tree standing on tall stilt roots'),
+        ('swTreeClump', 'a clump of two twisted swamp trees'),
+        ('swWillow', 'a drooping willow whose long branches nearly reach the ground'),
+        ('swRotTrunk', 'a broken rotten trunk with shelf fungus')]),
+       ('K4', 'สุสานจมน้ำ 6 ชิ้น', 'g', 'objects', '', 'mud', 'the lichen on the stone is grey, not green', [
+        ('swGrave', 'a leaning old tombstone with a rounded top, cracked'),
+        ('swGraves', 'a small group of three old grave markers carved like little totem posts (no letters)'),
+        ('swCrypt', 'a small stone mausoleum with a rusty iron door, half sunk into the mud'),
+        ('swIronFenceA', 'a rusty iron graveyard fence section running from lower left to upper right'),
+        ('swIronFenceB', 'the same fence running from upper left to lower right'),
+        ('swWeeper', 'a stone statue of a hooded weeping spirit figure')]),
+       ('K5', 'ของต้องสาป 6 ชิ้น', 'g', 'objects', ': buildings show two walls and the roof', 'mud', 'the curse glow is violet', [
+        ('swShack', 'an old swamp shack on wooden stilts seen from its front corner — a door on the left wall, a small window on the right wall, '
+         'a patched roof, a rickety ladder'),
+        ('swCurseStake', 'a cursed totem stake with simple glowing violet markings (no letters)'),
+        ('swCauldron', 'a black iron cauldron bubbling over a small fire'),
+        ('swSkullPoles', 'a ring of four wooden poles topped with animal skulls'),
+        ('swBoat', 'a rotting rowboat half sunk, tilted'),
+        ('swLantern', 'a crooked pole with a hanging lantern with a pale ghostly flame')]),
+       ('K6', 'ขอบบึง ปากถ้ำ 6 ชิ้น', 'm', 'pieces of land', ': we see the top of each piece and its two front faces', 'mud',
+        'the moss and reeds are green', [
+        ('swRootWallW', 'a wide wall of twisted roots and dead trunks with mist at its foot, about four times a person\'s height, for the edge '
+         'of the map'),
+        ('swRootWallN', 'a narrow section of the same wall'),
+        ('swMound', 'a low mossy rock mound with reeds'),
+        ('swBank', 'a long muddy bank with reeds, running from lower left to upper right'),
+        ('swCave', 'the entrance of a cave under the swamp — a dark dripping hole under a mound of roots and mud, wide enough for two people'),
+        ('swLogBridge', 'a big fallen trunk used as a bridge, running from lower left to upper right')]),
+       ('K7', 'พืชบึง 6 ชิ้น', 'm', 'small plants', ': we look a little down onto them', 'mud', 'the flowers are yellow, the glow yellow-green', [
+        ('swCattail', 'a clump of cattail reeds'),
+        ('swGrass', 'a tuft of tall marsh grass'),
+        ('swLily', 'a few lily pads with yellow flowers, lying flat'),
+        ('swGlowShroom', 'a cluster of glowing yellow-green mushrooms'),
+        ('swBramble', 'a thorny bramble bush'),
+        ('swPitcher', 'a cluster of pitcher plants')]),
+       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'm', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
+        'above at an angle', 'mud', 'the moss is green', [
+        ('swLog', 'a rotten log running from lower left to upper right'),
+        ('swStump', 'a stump with pale fungus'),
+        ('swBones', 'a skull and a few bones half in the mud'),
+        ('swSteps', 'three flat stepping stones lying flat in mud'),
+        ('swLanternFallen', 'a broken lantern lying on its side'),
+        ('swPlanks', 'a few loose floating planks lying flat')])],
+  dun=dict(name='the Cave under the Marsh (dungeon 6F) and the Cursed Temple boss room (6X)', bg='g',
+    ban='the stone has grey lichen, the curse glow is violet',
+    tex=('WET CAVE FLOOR', 'dark wet rock floor with shallow puddles, a few bubbles, thin slime streaks and small pebbles. Even all over: no '
+         'wall, no edge, nothing big.'),
+    walls=[('swDWallW', 'a wide section of dripping dark cave wall with roots and long drips of slime, about four times a person\'s height, '
+            'showing its top and two front faces'),
+           ('swDWallN', 'a narrow section of the same wall'),
+           ('swDPillar', 'a rock pillar wrapped in roots, floor to ceiling'),
+           ('swDLow', 'a LOW edge of wet rocks only knee-high, wide, for the front edge of a room (it must never hide a person behind it)'),
+           ('swDStairs', 'slimy stone steps going down into a dark doorway'),
+           ('swDTempleWall', 'a wide section of a sunken temple wall of carved dark stone with faint violet markings (no letters)')],
+    props=[('swDAltar', 'THE BOSS ROOM CENTREPIECE: a cursed stone altar on a dais with a big violet crystal glowing above it and chains '
+            'hanging from two pillars'),
+           ('swDBones', 'a pile of bones and skulls'),
+           ('swDShrooms', 'a cluster of glowing yellow-green mushrooms'),
+           ('swDIdol', 'a broken idol statue with a hooded head'),
+           ('swDPool', 'a small pool of dark water lying flat'),
+           ('swDCage', 'a rusty iron cage standing on the floor')])))
+
+B.append(dict(id='07', th='หุบเขาหิน', en='Redrock Canyons', lv='61–70', px='rk', land='rocky canyon',
+  maps='7A เชิงเขา · 7B หุบเขาหินแดง · 7C หน้าผาสูง · 7D เหมืองร้าง · 7E ยอดเขา · ดัน 7F เหมืองใต้พิภพ · บอส 7X ป้อมยักษ์ศิลา',
+  scene=['Redrock Canyons, a rugged canyon of red rock, old mines and the ruins of stone giants, on a bright dry afternoon',
+    'COLOURS: warm red-orange and tan layered rock with cool violet-blue shadows, dusty ochre ground, dark green hardy pines, weathered grey '
+    'timber, a few blue and gold ore glints.',
+    'Upper left: an abandoned mine — a timber-framed entrance in the rock, rail tracks with an ore cart, a wooden winch, crates of ore.',
+    'Along the top edge: tall layered red canyon walls, closing the map.',
+    'Middle: an open dusty canyon floor — keep it clear and roomy, players fight here. A gravel trail runs diagonally from the bottom-left '
+    'corner to the top-right corner.',
+    'Right: a deep narrow ravine crossed by a rope-and-plank bridge, a natural stone arch beside it.',
+    'Middle left, beside the trail: a miners\' camp — a canvas tent, crates and barrels, a pickaxe rack, a lantern post.',
+    'Around the edges: hardy mountain pines, twisted junipers, dry shrubs, red boulders, a balanced rock stack, the giant stone fist of a '
+    'fallen stone giant half buried.',
+    'Lower right corner: the canyon floor ends at a cliff edge. Lower left: the trail comes in between boulders.'],
+  tex=[('T1', 'rkDirt', 'ดินฝุ่นหิน (พื้นหลัก)', 'DUSTY ROCKY GROUND',
+        'dry ochre-tan dirt with small stones and pebbles spread evenly, lit from the upper left. Nothing big or eye-catching (it repeats many '
+        'times): no big rocks, no path, no plants.'),
+       ('T2', 'rkGravel', 'กรวดหิน (หย่อมสลับ)', 'SCREE GRAVEL',
+        'loose gravel and small broken red rocks lying close together. Even all over: no edge, no boulder.'),
+       ('T3', 'rkTrail', 'ทางหิน', 'STONE TRAIL',
+        'worn flat rock slabs with packed dirt and gravel between them, a few cart ruts that are short and soft. Even all over, because the game '
+        'cuts it into the shape of each trail: no edge, no straight line across it.'),
+       ('T4', 'rkSlab', 'พื้นหินแดง', 'RED ROCK SLABS',
+        'smooth layered red sandstone with thin cracks and a little dust. Even all over: no cliff edge.'),
+       ('T5', 'rkDryGrass', 'หญ้าแห้ง', 'SPARSE DRY GRASS',
+        'tan dirt with sparse tufts of dry yellow grass and a few small stones. Even all over: nothing big.')],
+  kit=[('K3', 'ต้นไม้ภูเขา 6 ต้น', 'm', 'trees', ': we look a little down onto them', 'tree', 'the needles are dark green', [
+        ('rkPineL', 'a tall hardy mountain pine'),
+        ('rkJuniper', 'a twisted juniper growing out of a small rock'),
+        ('rkDeadTree', 'a dead grey tree with broken branches'),
+        ('rkPineClump', 'a clump of two pines'),
+        ('rkPineS', 'a small young pine'),
+        ('rkOak', 'a gnarled old oak with a small crown')]),
+       ('K4', 'หิน ซากยักษ์ 6 ชิ้น', 'g', 'objects', '', 'dust', 'the rock is red, tan and grey', [
+        ('rkBoulder', 'a big red boulder about as tall as a person'),
+        ('rkRocks', 'a cluster of three smaller red rocks'),
+        ('rkBalance', 'a balanced stack of three rounded rocks'),
+        ('rkFist', 'the giant stone fist of a fallen stone giant, half buried'),
+        ('rkHelm', 'the broken stone helmet of a stone giant, half buried'),
+        ('rkCairn', 'a cairn of stacked stones with a carved totem marker on top (no letters)')]),
+       ('K5', 'เหมืองร้าง 6 ชิ้น', 'g', 'objects', ': tents and frames show two sides and the top', 'dust', 'the wood is weathered grey-brown', [
+        ('rkMineCart', 'an ore cart full of rocks standing on a short piece of rail track, running from lower left to upper right'),
+        ('rkRails', 'a short piece of rail track lying on the ground, running from lower left to upper right'),
+        ('rkWinch', 'a wooden winch crane with a rope and a hook'),
+        ('rkOreCrates', 'crates and barrels of ore'),
+        ('rkTent', 'a miners\' canvas tent'),
+        ('rkLantern', 'a wooden post with a hanging lantern and a pickaxe rack')]),
+       ('K6', 'ผาหุบเขา ปากเหมือง สะพาน 6 ชิ้น', 'g', 'pieces of land', ': we see the top of each piece and its two front faces', 'dust',
+        'the rock is red-orange', [
+        ('rkCliffW', 'a wide section of layered red canyon wall, about four times a person\'s height'),
+        ('rkCliffN', 'a narrow section of the same wall'),
+        ('rkSpire', 'a tall red rock spire'),
+        ('rkArch', 'a natural stone arch big enough to walk under'),
+        ('rkMine', 'a mine entrance — a dark opening framed by heavy timber beams in a red rock face, rail tracks going in'),
+        ('rkBridge', 'a rope-and-plank bridge running from lower left to upper right, made to lie over a ravine')]),
+       ('K7', 'พืชเขา 6 ชิ้น', 'm', 'small plants', ': we look a little down onto them', 'dust', 'the flowers are yellow or white', [
+        ('rkShrub', 'a dry mountain shrub'),
+        ('rkGrass', 'a tuft of dry grass'),
+        ('rkThorn', 'a thorny bush'),
+        ('rkYellow', 'a small cluster of yellow mountain flowers'),
+        ('rkEdel', 'a small cluster of white woolly star flowers'),
+        ('rkSucc', 'a cluster of small rock succulents')]),
+       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'g', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
+        'above at an angle', 'dust', 'the ore glints blue and gold', [
+        ('rkTools', 'a pickaxe and a shovel lying on the ground'),
+        ('rkRail', 'a broken piece of rail lying flat'),
+        ('rkSteps', 'three flat rock slabs lying flat in a short row'),
+        ('rkPile', 'a small pile of broken red rocks'),
+        ('rkOre', 'a few ore chunks with blue and gold crystal glints'),
+        ('rkBones', 'the bones of a large animal half in the dust')])],
+  dun=dict(name='the Deep Mine (dungeon 7F) and the Stone Giant\'s Fortress boss room (7X)', bg='g',
+    ban='the crystals are blue and gold',
+    tex=('MINE FLOOR', 'dark rocky floor with gravel, a few wooden planks lying here and there and small ore glints. Even all over: no wall, no '
+         'rails, no edge.'),
+    walls=[('rkDWallW', 'a wide section of mine wall — dark rock with heavy timber supports, about four times a person\'s height, showing its '
+            'top and two front faces'),
+           ('rkDWallN', 'a narrow section of the same wall'),
+           ('rkDPillar', 'a timber support column holding up the ceiling'),
+           ('rkDLow', 'a LOW edge of rubble and broken beams only knee-high, wide, for the front edge of a room (it must never hide a person behind it)'),
+           ('rkDShaft', 'a mine shaft with a wooden ladder going down into darkness'),
+           ('rkDGiantWall', 'a wide section of a giants\' fortress wall of huge rough stone blocks, about four times a person\'s height')],
+    props=[('rkDVein', 'a glowing ore vein — blue and gold crystals bursting from a rock'),
+           ('rkDCart', 'a mine cart full of glowing ore'),
+           ('rkDBarrels', 'barrels of black powder with a coil of fuse'),
+           ('rkDRubble', 'a collapsed heap of rocks and beams'),
+           ('rkDThrone', 'THE BOSS ROOM CENTREPIECE: a giant stone throne of a stone giant on a stepped dais, two huge carved stone pillars '
+            'beside it'),
+           ('rkDAnvil', 'a giant stone anvil with a huge hammer leaning on it')])))
+
+B.append(dict(id='08', th='ภูเขาไฟ', en='Emberforge Volcano', lv='71–80', px='vo', land='volcanic',
+  maps='8A ทุ่งเถ้าถ่าน · 8B ป่าหินดำ · 8C แม่น้ำลาวา · 8D โรงตีเหล็กร้าง · 8E ปากปล่องไฟ · ดัน 8F ถ้ำแมกมา · บอส 8X วิหารอัคคี',
+  scene=['Emberforge Volcano, a land of black rock, grey ash and rivers of glowing lava, in hot hazy light',
+    'COLOURS: dark basalt black and charcoal, warm grey ash, glowing orange-yellow lava with a soft warm glow on nearby rocks, rusty iron, '
+    'red-orange fire crystals; still lit from the upper left so everything reads clearly.',
+    'Upper left: an abandoned forge — a stone forge building with a big chimney and a cold furnace, a giant anvil, bellows, racks of rusty '
+    'weapons.',
+    'Along the top edge: jagged black basalt cliffs with a lava fall pouring down, closing the map.',
+    'Middle: an open plain of grey ash and black rock — keep it clear and roomy, players fight here. A path of cooled black lava flagstones '
+    'runs diagonally from the bottom-left corner to the top-right corner.',
+    'Right: a river of glowing lava with cooled black crust at its edges, crossed by a stone bridge.',
+    'Middle left, beside the path: a forest of dead black stone trees and glossy black obsidian spikes.',
+    'Around the edges: charred trees, clusters of hexagonal basalt columns, steaming vents, glowing red fire crystals, braziers on stone pillars.',
+    'Lower right corner: the ground ends at the rim of a crater with a glow rising from below. Lower left: the path comes in between basalt rocks.'],
+  tex=[('T1', 'voAsh', 'เถ้าถ่าน (พื้นหลัก)', 'ASH GROUND',
+        'soft warm-grey volcanic ash with small black rocks and a very few tiny glowing ember specks, lit from the upper left. Nothing big or '
+        'eye-catching (it repeats many times): no lava, no path, no cracks.'),
+       ('T2', 'voBasalt', 'หินบะซอลต์ (หย่อมสลับ)', 'BLACK BASALT',
+        'flat black and charcoal basalt rock with rough texture and thin cracks, a little ash in them. Even all over: no edge, no boulder.'),
+       ('T3', 'voPath', 'ทางลาวาเย็น', 'COOLED LAVA PATH',
+        'cracked flat plates of cooled black lava crust with a very faint orange glow deep in a few cracks, a little ash. Even all over, because '
+        'the game cuts it into the shape of each path: no edge, no straight line across it.'),
+       ('T4', 'voLava', 'ลาวา', 'LAVA',
+        'molten glowing orange and yellow lava with floating plates of dark cooling crust and soft bright swirls. Even all over, because the game '
+        'cuts it into the shape of each river and pool and draws the banks itself: no bank, no rocks.'),
+       ('T5', 'voScorch', 'ดินไหม้', 'SCORCHED EARTH',
+        'dark red-brown cracked scorched earth with soot and a few small charred twigs. Even all over: nothing big.')],
+  kit=[('K3', 'ต้นไม้ไหม้ 6 ต้น', 'g', 'trees', ': we look a little down onto them', 'tree', 'the leaves of the fire tree are red-orange', [
+        ('voCharTree', 'a charred dead tree with black bare branches'),
+        ('voStoneTree', 'a petrified black stone tree'),
+        ('voEmberTree', 'a dead tree with glowing orange ember cracks in its bark'),
+        ('voTreeClump', 'a clump of three charred dead trees'),
+        ('voFireTree', 'a rare tree with red-orange leaves like flames'),
+        ('voStumps', 'a cluster of burnt stumps')]),
+       ('K4', 'หินภูเขาไฟ 6 ชิ้น', 'g', 'objects', '', 'ash', 'the crystals are red-orange, the obsidian glossy black', [
+        ('voBoulder', 'a big black basalt boulder about as tall as a person'),
+        ('voColumns', 'a cluster of hexagonal basalt columns of different heights'),
+        ('voObsidian', 'a cluster of glossy black obsidian spikes'),
+        ('voCrystal', 'a cluster of glowing red-orange fire crystals'),
+        ('voVent', 'a small steaming vent mound with a soft orange glow inside'),
+        ('voCairn', 'a cairn of black lava rocks with a carved totem marker (no letters)')]),
+       ('K5', 'โรงตีเหล็กร้าง 6 ชิ้น', 'g', 'objects', ': buildings show two walls and the roof', 'ash', 'the iron is rusty brown', [
+        ('voForge', 'an abandoned stone forge building seen from its front corner — a door on the left wall, a cold furnace mouth on the right '
+         'wall, a big stone chimney'),
+        ('voAnvil', 'a giant iron anvil on a stone block with a hammer'),
+        ('voBellows', 'a big leather-and-wood forge bellows'),
+        ('voRack', 'a rack of rusty swords and axes'),
+        ('voBridge', 'a stone bridge with low walls, running from lower left to upper right, made to lie over a lava river'),
+        ('voBrazier', 'a brazier with a calm flame on a stone pillar')]),
+       ('K6', 'ผาดำ น้ำตกลาวา ปากถ้ำ 6 ชิ้น', 'g', 'pieces of land', ': we see the top of each piece and its two front faces', 'ash',
+        'the lava glows orange', [
+        ('voCliffW', 'a wide section of jagged black basalt cliff with thin glowing lava cracks, about four times a person\'s height'),
+        ('voCliffN', 'a narrow section of the same cliff'),
+        ('voLavaFall', 'a lava fall pouring down a black cliff into a small glowing lava pool'),
+        ('voPillars', 'a tall group of basalt columns'),
+        ('voRim', 'a low crater rim mound of black rock with a glow rising from behind it, much wider than tall'),
+        ('voCave', 'a magma cave entrance — a dark opening in a black rock mound with a glow deep inside, wide enough for two people')]),
+       ('K7', 'พืชเถ้า คริสตัลเล็ก 6 ชิ้น', 'g', 'small plants and crystals', ': we look a little down onto them', 'ash',
+        'the petals are orange and red, the sulfur yellow', [
+        ('voFireFlower', 'a cluster of fire flowers with glowing orange petals'),
+        ('voAshShrub', 'a dry thorny shrub covered in ash'),
+        ('voRedCrystal', 'a few small red crystals'),
+        ('voSulfur', 'a small cluster of yellow sulfur crystals'),
+        ('voCharBush', 'a burnt bush with a few red leaves'),
+        ('voSprout', 'a tiny grey plant with orange buds')]),
+       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'g', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
+        'above at an angle', 'ash', 'the glow is orange', [
+        ('voBones', 'scorched bones half in the ash'),
+        ('voBlob', 'a lumpy blob of cooled lava'),
+        ('voSteps', 'three flat basalt stepping stones lying flat in a short row'),
+        ('voSword', 'a broken sword stuck in the ash'),
+        ('voCrack', 'a small steaming crack in the ground with an orange glow, lying flat'),
+        ('voShards', 'a small pile of black obsidian shards')])],
+  dun=dict(name='the Magma Cave (dungeon 8F) and the Temple of Fire boss room (8X)', bg='g',
+    ban='the lava and fire glow orange',
+    tex=('MAGMA CAVE FLOOR', 'dark cave rock floor with a few thin glowing orange lava cracks and a little ash. Even all over: no wall, no edge, '
+         'no lava pool.'),
+    walls=[('voDWallW', 'a wide section of basalt cave wall with glowing lava seams, about four times a person\'s height, showing its top and two '
+            'front faces'),
+           ('voDWallN', 'a narrow section of the same wall'),
+           ('voDPillar', 'a basalt pillar from floor to ceiling'),
+           ('voDLow', 'a LOW edge of black rocks only knee-high, wide, for the front edge of a room (it must never hide a person behind it)'),
+           ('voDStairs', 'black stone stairs going down into a glowing doorway'),
+           ('voDTempleWall', 'a wide section of a fire temple wall of carved dark stone with fire-bird reliefs (no letters)')],
+    props=[('voDAltar', 'THE BOSS ROOM CENTREPIECE: a fire altar with a great flame bowl on a stepped dais, two carved fire-bird pillars beside it'),
+           ('voDPool', 'a small lava pool lying flat'),
+           ('voDCrystal', 'a big cluster of glowing fire crystals'),
+           ('voDBrazier', 'a chained iron brazier with a calm flame'),
+           ('voDStatue', 'a fallen statue of a fire guardian'),
+           ('voDChains', 'thick chains hanging from a stone ring post')])))
+
+B.append(dict(id='09', th='ดินแดนที่ถูกลืม', en='Forgotten Realm', lv='81–90', px='fg', land='forgotten',
+  maps='9A ที่ราบรกร้าง · 9B ป่าผลึก · 9C เมืองโบราณ · 9D หอคอยพังทลาย · 9E หุบเหวเวทมนตร์ · ดัน 9F สุสานราชวงศ์ · บอส 9X พระราชวังร้าง',
+  scene=['the Forgotten Realm, a faded ancient kingdom of white marble ruins and crystal trees, in a pale golden twilight — still lit from '
+    'the upper left',
+    'COLOURS: pale grey-lilac ground, silver-blue grass, white marble with gold trim, violet and cyan crystals that glow softly, a few gold '
+    'accents; no green anywhere.',
+    'Upper left: the ruins of an ancient city — broken white marble columns with gold bands, a marble arch, a headless statue of a crowned king.',
+    'Along the top edge: pale cliffs with violet crystal veins and the stump of a collapsed magic tower, closing the map.',
+    'Middle: open barren ground with silver grass — keep it clear and roomy, players fight here. An ancient road of cracked white marble '
+    'tiles runs diagonally from the bottom-left corner to the top-right corner.',
+    'Right: a forest of crystal trees with violet and cyan crystal leaves, and a pool of softly glowing violet-cyan magic.',
+    'Middle left, beside the road: a raised round stone platform with a faint violet glow ring (an old teleport circle), a broken golden '
+    'armillary sphere, a dry marble fountain.',
+    'Around the edges: crystal clusters, dead white trees with crystal growths, fallen statue heads, marble wall pieces, crystal lamp posts.',
+    'Lower right corner: the ground ends at the edge of a chasm with a violet glow rising from below. Lower left: the road comes in between ruins.'],
+  tex=[('T1', 'fgDust', 'ดินร้าง (พื้นหลัก)', 'PALE BARREN GROUND',
+        'pale grey-lilac dusty ground with fine cracks and a few tiny pebbles, lit from the upper left. Nothing big or eye-catching (it repeats '
+        'many times): no path, no crystals, no plants.'),
+       ('T2', 'fgSilver', 'หญ้าเงิน (หย่อมสลับ)', 'SILVER GRASS',
+        'short pale silver-blue grass growing evenly, a few tiny white flowers. Even all over (the game blends it softly): no path, nothing big. '
+        'No green.'),
+       ('T3', 'fgMarble', 'ถนนหินอ่อน', 'ANCIENT MARBLE ROAD',
+        'cracked white marble tiles laid diagonally at 45 degrees with thin gold seams, some tiles broken, a little lilac dust. Even all over, '
+        'because the game cuts it into the shape of each road: no edge, no border.'),
+       ('T4', 'fgMagic', 'สระเวท', 'MAGIC POOL',
+        'a still liquid glowing softly in violet and cyan swirls with tiny sparkles. Even all over, because the game cuts it into the shape of '
+        'each pool: no bank, no reflections.'),
+       ('T5', 'fgShards', 'พื้นเศษคริสตัล', 'CRYSTAL SHARD GROUND',
+        'pale ground scattered evenly with small violet and cyan crystal shards that catch the light. Even all over: no big crystal.')],
+  kit=[('K3', 'ต้นไม้คริสตัล 6 ต้น', 'g', 'crystal trees', ': we look a little down onto them', 'tree', 'the crystals are violet and cyan', [
+        ('fgCrystalTreeV', 'a tall tree with a pale trunk and leaves of glowing violet crystal'),
+        ('fgCrystalTreeC', 'a tree with leaves of glowing cyan crystal'),
+        ('fgCrystalClump', 'a clump of two crystal trees'),
+        ('fgDeadTree', 'a dead white tree with crystal growths on its branches'),
+        ('fgSapling', 'a small crystal sapling'),
+        ('fgGiantCrystal', 'a giant cluster of violet crystals as tall as a tree')]),
+       ('K4', 'ซากหินอ่อน 6 ชิ้น', 'g', 'ruins', '', 'dust', 'the marble is white with gold', [
+        ('fgColumn', 'a broken white marble column with gold bands'),
+        ('fgArch', 'a white marble arch big enough to walk through'),
+        ('fgKing', 'a headless marble statue of a king in a long robe'),
+        ('fgHead', 'a fallen marble statue head with a crown, half sunk'),
+        ('fgWallA', 'a broken marble wall section running from lower left to upper right'),
+        ('fgWallB', 'the same wall section running from upper left to lower right')]),
+       ('K5', 'ของเวทโบราณ 6 ชิ้น', 'g', 'objects', '', 'dust', 'the glow is violet and cyan, the metal gold', [
+        ('fgTower', 'the stump of a collapsed magic tower of white stone with a faint violet rune ring around it (simple marks, no letters)'),
+        ('fgCircle', 'a raised round stone platform with a faint violet glow ring on its top (an old teleport circle)'),
+        ('fgOrrery', 'a broken golden armillary sphere on a stone stand'),
+        ('fgFountain', 'a dry white marble fountain'),
+        ('fgLamp', 'a lamp post topped with a glowing cyan crystal'),
+        ('fgBanner', 'a tattered royal banner on a gold pole, faded blue with a gold crown shape')]),
+       ('K6', 'ผาซีด ขอบเหว ประตูสุสาน 6 ชิ้น', 'g', 'pieces of land', ': we see the top of each piece and its two front faces', 'dust',
+        'the crystals are violet', [
+        ('fgCliffW', 'a wide section of pale grey-lilac cliff with violet crystal veins, about four times a person\'s height'),
+        ('fgCliffN', 'a narrow section of the same cliff'),
+        ('fgSpire', 'a tall violet crystal spire'),
+        ('fgChasm', 'the broken edge of a chasm — a long piece of pale rock edge with a violet glow rising from below, running from lower left to upper right'),
+        ('fgTombGate', 'the gate of a royal tomb — a carved stone doorway with a gold seal, half sunk into a mound (a dungeon entrance)'),
+        ('fgRubble', 'a mound of collapsed tower rubble with marble blocks')]),
+       ('K7', 'พืชซีด 6 ชิ้น', 'g', 'small plants', ': we look a little down onto them', 'dust', 'the plants are silver, white, cyan or violet', [
+        ('fgGrass', 'a tuft of pale silver grass'),
+        ('fgGhostFlower', 'a cluster of white flowers that glow softly'),
+        ('fgSmallCrystal', 'a few small violet crystals'),
+        ('fgDryShrub', 'a dry white shrub'),
+        ('fgBlueFlower', 'a cluster of luminous cyan flowers'),
+        ('fgSprout', 'small cyan crystal sprouts')]),
+       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'g', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
+        'above at an angle', 'dust', 'the gold is warm yellow', [
+        ('fgFragments', 'broken white marble fragments'),
+        ('fgCrown', 'a fallen golden crown lying on the ground'),
+        ('fgOrb', 'a cracked crystal orb lying on the ground'),
+        ('fgTiles', 'three flat marble tiles lying flat in a short row'),
+        ('fgArmour', 'old pieces of gold-trimmed armour lying on the ground'),
+        ('fgGiantBones', 'the white bones of a giant beast half sunk')])],
+  dun=dict(name='the Royal Tomb (dungeon 9F) and the Abandoned Palace boss room (9X)', bg='g',
+    ban='the marble is dark with gold, the glow violet',
+    tex=('ROYAL TOMB FLOOR', 'polished dark marble floor tiles laid diagonally at 45 degrees with thin gold inlay lines and a little dust. Even '
+         'all over: no wall, no edge, no carpet.'),
+    walls=[('fgDWallW', 'a wide section of royal tomb wall — dark marble with gold trim and carved reliefs of kings (no letters), about four '
+            'times a person\'s height, showing its top and two front faces'),
+           ('fgDWallN', 'a narrow section of the same wall'),
+           ('fgDPillar', 'a dark marble pillar with gold bands, floor to ceiling'),
+           ('fgDLow', 'a LOW edge of fallen marble blocks only knee-high, wide, for the front edge of a room (it must never hide a person behind it)'),
+           ('fgDStairs', 'marble stairs going down into a dark doorway with a gold frame'),
+           ('fgDPalaceWall', 'a wide section of a palace wall of white marble with tall arched windows and torn banners')],
+    props=[('fgDSarco', 'a royal sarcophagus of dark stone with gold decoration'),
+           ('fgDThrone', 'THE BOSS ROOM CENTREPIECE: an abandoned golden throne on a high stepped dais, torn royal banners hanging behind it'),
+           ('fgDChandelier', 'a fallen crystal chandelier lying broken on the floor'),
+           ('fgDTreasure', 'a heap of gold coins with a crown and a jewelled sword'),
+           ('fgDKnight', 'a statue of a knight holding a sword point-down'),
+           ('fgDCandles', 'a tall candelabrum with calm candle flames')])))
+
+B.append(dict(id='10', th='เขตชายแดน', en='The Last Frontier', lv='91–99', px='fr', land='frontier',
+  maps='10A เส้นทางชายแดน · 10B ป้อมร้าง · 10C สนามรบเก่า · 10D กำแพงทวีป · 10E หุบเขาปลายโลก · ดัน 10F ป้อมปราการใต้ดิน · 10X ประตูแห่งดินแดนใหม่ (ปิด)',
+  scene=['the Last Frontier, a windswept highland at the edge of the continent, scarred by an old war, on a cool bright afternoon',
+    'COLOURS: dry golden-green grass, cool grey-blue stone, dark earth, rusty iron, faded red war banners, white clouds below the cliffs.',
+    'Upper left: an abandoned wooden fort — a gate tower, a palisade wall, an army tent, a supply wagon.',
+    'Along the top edge: a huge ancient stone wall with battlements and towers (the Continental Wall), about six people tall, closing the map.',
+    'Middle: an old battlefield of trampled earth and grass — keep it clear and roomy, players fight here. An old stone road runs diagonally '
+    'from the bottom-left corner to the top-right corner.',
+    'Right: broken siege engines, spears and shields stuck in the ground, a tattered red war banner.',
+    'Middle left, beside the road: a stone watchtower and a broken spiked barricade.',
+    'Around the edges: wind-bent lone pines, a dead battlefield tree, grey rocks with lichen, gorse bushes, thistles.',
+    'Lower right corner: the land ends at a cliff edge dropping into a sea of white clouds — the end of the world. Lower left: the road comes '
+    'in between rocks.'],
+  tex=[('T1', 'frGrass', 'หญ้าลมแรง (พื้นหลัก)', 'WINDSWEPT GRASS',
+        'short dry grass in golden green and straw gold, all bent the same way by the wind, a few tiny stones. Nothing big or eye-catching (it '
+        'repeats many times): no path, no rocks, no flowers.'),
+       ('T2', 'frEarth', 'ดินสนามรบ (หย่อมสลับ)', 'SCARRED EARTH',
+        'trampled dark earth with hoof prints, boot prints, small stones and a few broken arrow shafts. Even all over: nothing big.'),
+       ('T3', 'frRoad', 'ถนนหินเก่า', 'OLD STONE ROAD',
+        'worn grey cobblestones with grass in the joints, a few missing stones. Even all over, because the game cuts it into the shape of each '
+        'road: no edge, no border.'),
+       ('T4', 'frMud', 'โคลนแอ่งน้ำ', 'MUD AND PUDDLES',
+        'dark wet mud with shallow puddles that reflect a little sky blue, wheel ruts that are short and soft. Even all over: no edge.'),
+       ('T5', 'frRock', 'หินที่ราบสูง', 'ROCKY HIGHLAND',
+        'flat grey rock with lichen spots and a little grass in the cracks. Even all over: no cliff edge, no boulder.')],
+  kit=[('K3', 'ต้นไม้ที่ราบสูง 6 ต้น', 'm', 'trees', ': we look a little down onto them', 'tree', 'the needles and leaves are green', [
+        ('frPine', 'a wind-bent lone pine leaning one way'),
+        ('frDeadTree', 'a dead battlefield tree with a broken branch'),
+        ('frCypress', 'a tall slim dark cypress'),
+        ('frPineClump', 'a clump of two wind-bent pines'),
+        ('frSmallTree', 'a small hardy tree with a few leaves'),
+        ('frOldTree', 'a big old tree with a hanging lantern on one branch')]),
+       ('K4', 'สนามรบ 6 ชิ้น', 'g', 'objects', '', 'earth', 'the banner is faded red, the iron rusty brown', [
+        ('frCatapult', 'a broken wooden siege catapult'),
+        ('frSpears', 'a cluster of spears and round shields stuck in the ground'),
+        ('frBanner', 'a tattered red war banner on a tall pole'),
+        ('frBarricadeA', 'a broken spiked wooden barricade running from lower left to upper right'),
+        ('frBarricadeB', 'the same barricade running from upper left to lower right'),
+        ('frKnight', 'a giant broken stone statue of an armoured knight')]),
+       ('K5', 'ป้อมร้าง 6 ชิ้น', 'g', 'objects', ': buildings show two walls and the roof', 'earth', 'the wood is weathered brown', [
+        ('frGateTower', 'an abandoned wooden fort gate tower with a closed gate on its left wall'),
+        ('frPalisadeA', 'a wooden palisade of sharpened logs running from lower left to upper right'),
+        ('frPalisadeB', 'the same palisade running from upper left to lower right'),
+        ('frStoneTower', 'a round stone watchtower with a wooden roof'),
+        ('frArmyTent', 'a big army tent with a faded red flag'),
+        ('frWagon', 'a supply wagon with crates and barrels')]),
+       ('K6', 'กำแพงทวีป ผา ขอบโลก 6 ชิ้น', 'm', 'pieces of land', ': we see the top of each piece and its two front faces', 'earth',
+        'the grass on top is green, the clouds white', [
+        ('frWallW', 'a wide section of the great Continental Wall — huge grey stone blocks with battlements, about six times a person\'s height'),
+        ('frWallTower', 'a tower of the same great wall, taller than the wall'),
+        ('frCliffW', 'a wide section of grey rock cliff with grass on its top, about four times a person\'s height'),
+        ('frEdge', 'the end of the world — a long piece of cliff edge with a sea of white clouds below it, running from lower left to upper right'),
+        ('frFortDoor', 'the entrance of an underground fortress — a heavy iron door set into a rocky hill (a dungeon entrance)'),
+        ('frGate', 'a giant sealed stone gate with glowing totem carvings (simple shapes, no letters), firmly closed')]),
+       ('K7', 'พืชที่ราบสูง 6 ชิ้น', 'm', 'small plants', ': we look a little down onto them', 'earth', 'the flowers are yellow or white', [
+        ('frGrass', 'a tuft of dry grass bent by the wind'),
+        ('frThistle', 'a cluster of thistles with pale blue heads'),
+        ('frWhite', 'a small cluster of white flowers'),
+        ('frGorse', 'a golden-yellow gorse bush'),
+        ('frReeds', 'a clump of reeds'),
+        ('frSapling', 'a small pine sapling')]),
+       ('K8', 'ของเล็กบนพื้น 6 ชิ้น', 'g', 'small objects', '. Things that lie flat on the ground look squashed, like a flat stone seen from '
+        'above at an angle', 'earth', 'the iron is rusty brown', [
+        ('frSword', 'a broken sword stuck in the ground'),
+        ('frHelmShield', 'a helmet and a round shield lying on the ground'),
+        ('frArrows', 'a cluster of arrows stuck in the ground'),
+        ('frSteps', 'three flat stepping stones lying flat in a short row'),
+        ('frSkullHelm', 'a skull inside an old dented helmet'),
+        ('frRocks', 'a few grey rocks with lichen')])],
+  dun=dict(name='the Underground Fortress (dungeon 10F)', bg='g', ban='the iron is dark grey, the fire orange',
+    tex=('FORTRESS FLOOR', 'dark grey square stone floor tiles laid diagonally at 45 degrees, worn and cracked, a little straw. Even all over: '
+         'no wall, no edge, no carpet.'),
+    walls=[('frDWallW', 'a wide section of fortress wall — dark grey stone with iron bands and a torch bracket, about four times a person\'s '
+            'height, showing its top and two front faces'),
+           ('frDWallN', 'a narrow section of the same wall'),
+           ('frDPillar', 'a square stone pillar with an iron brazier on top'),
+           ('frDLow', 'a LOW edge of fallen stones only knee-high, wide, for the front edge of a room (it must never hide a person behind it)'),
+           ('frDPortcullis', 'a doorway in a stone wall with a raised iron portcullis'),
+           ('frDStairs', 'stone stairs going down into a dark doorway')],
+    props=[('frDRack', 'a weapon rack with spears and swords'),
+           ('frDTable', 'a war council table with a rolled map and figures (no letters)'),
+           ('frDBallista', 'a siege ballista'),
+           ('frDBarrels', 'a pile of barrels and crates'),
+           ('frDBanner', 'a standing war banner'),
+           ('frDCell', 'an iron prison cell door set in a small wall section')])))
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+def foot(f):
+    return {'tree': '', 'grass': ', with a few blades of grass growing against its foot', 'moss': ', with a little moss against its foot',
+            'sand': ', with a little sand drifted against its foot', 'mud': ', with a little mud against its foot',
+            'dust': ', with a little dust and gravel against its foot', 'ash': ', with a little grey ash against its foot',
+            'earth': ', with a little earth and grass against its foot', 'snow': ', with a little soft snow piled against its foot',
+            'rubble': ', with a little rubble against its foot', 'none': ''}[f]
+
+
+def scene_box(b):
+    s = b['scene']
+    bul = '\n'.join('• ' + x for x in s[2:])
+    return ('Draw ONE finished game-scene picture of a map from my 2.5D fantasy MMORPG, as the player would see it — no characters, no '
+            'monsters, no animals, no UI, no text.\n\n'
+            'LOOK: exactly the rendering of my game in the attached pictures — picture 1 is a real screenshot of my snowy map, picture 3 '
+            'shows single pieces from it at their real sizes: a stylized 3D game world rendered to look hand-painted; every rock, cliff, tree '
+            'and building has solid rounded 3D volume; soft toon shading in 2–3 tones that follows the forms; one warm golden key light from '
+            'the upper left, soft cool shadow sides, soft shadows falling to the lower right; thin clean dark-brown hand-drawn outlines on the '
+            'main shapes; matte painted textures that read clearly; warm, slightly retro storybook colours. The ground is one smooth continuous '
+            'painted surface: different grounds melt softly into each other with no hard lines, no tiles, no grid, and every object sits '
+            'firmly on the ground with a soft contact shadow. Not photorealistic, not glossy plastic, not a flat 2D drawing, not pixel art, '
+            'no blur, no depth of field. This is a DIFFERENT land from the snowy map: copy its rendering, camera and sizes, never its snow, '
+            'pines or Viking buildings.\n\n'
+            'CAMERA: copy the camera of the attached grey guide picture (picture 2) — copy only its angle and sizes, never its grid lines, '
+            'grey blocks or colours. A fixed high isometric game camera looking down at about 38 degrees with the whole world turned 45 '
+            'degrees: paths, cliff edges, walls and fences run diagonally across the picture, every building shows two walls and its roof, a '
+            'round thing on the ground is an ellipse 1.6 times wider than tall; no perspective (far things are not smaller), no fisheye. '
+            'Size: a hero would be about 40 pixels tall, a house door about 50 pixels, a big tree about 220 pixels.\n\n'
+            '%s\n\nSCENE — %s:\n%s\n\n'
+            'FORMAT: 1536×1024 landscape; the scene fills the whole picture to every edge (no frame, no border, no vignette, no sky). Never '
+            'any text, letters, numbers, logo or UI.') % (s[1], s[0], bul)
+
+
+def tex_box(b, t, title, desc):
+    return ('Draw ONE seamless, tileable ground texture for my 2.5D fantasy MMORPG: %s — for the %s map: painted like the ground in the '
+            'map picture earlier in this chat (or the attached map picture): same painting style, same colours, same light.\n\n'
+            'Seen straight from above: %s\n\n%s\n\n%s\n\n%s') % (title, b['land'], desc, SEAM, TLOOK, TFMT)
+
+
+def sheet_box(b, kind, view, ft, bg, ban, items, intro=None):
+    bgs, never = BG[bg]
+    lst = '; '.join('(%d) %s' % (i + 1, d) for i, (_, d) in enumerate(items))
+    if ft == 'tree':
+        base = ('each tree stands with the bottom of its trunk at the bottom of the tree; no ground, no mound under it, no cast shadow')
+    else:
+        base = 'the bottom of each piece is where it sits on the ground%s; no ground patch around it, no cast shadow' % foot(ft)
+    src = intro or ('rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my '
+                    'attached kit picture')
+    return ('Draw SIX separate %s for the same %s map, %s: %s\n\n'
+            'Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective)%s.\n\n'
+            'The six %s: %s.\n\n'
+            'SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; %s. '
+            'Background: solid flat pure %s, no gradient — never use %s on the pieces (%s). No text, letters or logo.') % (
+        kind, b['land'], src, STYLE, view, kind, lst, base, bgs, never, ban)
+
+
+def dun_boxes(b):
+    d = b['dun']
+    src = 'for %s, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture' % d['name']
+    t = ('Draw ONE seamless, tileable ground texture for my 2.5D fantasy MMORPG: %s — for %s: painted in the same style, colours and light as '
+         'the map picture earlier in this chat (or the attached map picture).\n\nSeen straight from above: %s\n\n%s\n\n%s\n\n%s') % (
+        d['tex'][0], d['name'], d['tex'][1], SEAM, TLOOK, TFMT)
+    w = sheet_box(b, 'wall pieces', ': we see the top of each piece and its two front faces', 'rubble', d['bg'], d['ban'], d['walls'], intro=src)
+    p = sheet_box(b, 'dungeon objects', '', 'none', d['bg'], d['ban'], d['props'], intro=src)
+    return [('D0', 'พื้นดันเจี้ยน', t, b['px'] + 'DFloor'), ('D1', 'ผนัง เสา ทางลง 6 ชิ้น', w, None), ('D2', 'ของในดัน + ชิ้นกลางห้องบอส 6 ชิ้น', p, None)]
+
+
+def boxes(b):
+    out = []
+    if b.get('scene'):
+        out.append(('S', 'ภาพลองลุค (ส่งกล่องนี้ก่อน)', scene_box(b), None, None))
+    for code, name, th, title, desc in b['tex']:
+        out.append((code, 'ลายพื้น ' + th, tex_box(b, code, title, desc), [name], None))
+    for code, th, bg, kind, view, ft, ban, items in b['kit']:
+        bg_th = 'พื้นเขียว' if bg == 'g' else 'พื้นบานเย็น'
+        out.append((code, '%s (%s)' % (th, bg_th), sheet_box(b, kind, view, ft, bg, ban, items), [n for n, _ in items], None))
+    d = b['dun']
+    for code, th, txt, nm in dun_boxes(b):
+        items = d['walls'] if code == 'D1' else d['props'] if code == 'D2' else None
+        names = [nm] if nm else [n for n, _ in items]
+        if code != 'D0':
+            th = '%s (%s)' % (th, 'พื้นเขียว' if d['bg'] == 'g' else 'พื้นบานเย็น')
+        out.append((code, th, txt, names, None))
+    return out
+
+
+def md_biome(b, only=None):
+    L = []
+    L.append('## ไบโอม %s %s · %s (Lv %s)' % (b['id'], b['th'], b['en'], b['lv']))
+    L.append('ช่องในผัง: %s' % b['maps'])
+    if b.get('snow'):
+        L.append('ชุดหิมะ iso มีแล้ว 42 ชิ้น + ลายพื้น 6 แบบ (ISO_MAP_TH.md §9–10) → ขอเพิ่มแค่หมู่บ้านร้าง (4D) + ดันถ้ำน้ำแข็ง (4F) + ห้องบัลลังก์ (4X). '
+                 'แชตใหม่: แนบ `iso_style_ref.jpg` + `iso_kit_ref.jpg` (ไม่ต้องมีภาพลองลุค — ภาพแมพหิมะคือแบบอยู่แล้ว)')
+    else:
+        L.append('แชต ChatGPT ใหม่ 1 แชต: **กล่อง S** แนบ 3 รูป `iso_style_ref.jpg` · `iso_camera_guide.jpg` · `iso_kit_ref.jpg` → ส่งภาพมาให้ผมดูก่อน · '
+                 'ผ่านแล้วส่งกล่องที่เหลือ**ในแชตเดิม**ทีละกล่อง (ถ้าเปิดแชตใหม่ แนบภาพ S ที่ได้ + `iso_kit_ref.jpg`)')
+    L.append('')
+    for code, th, txt, names, _ in boxes(b):
+        if only and code not in only:
+            continue
+        nm = (' → `%s`' % ' · '.join(names)) if names else ''
+        L.append('**%s-%s %s**%s' % (b['id'], code, th, nm))
+        L.append('```')
+        L.append(txt)
+        L.append('```')
+        L.append('')
+    return '\n'.join(L)
+
+
+HEAD = """# ชุดภาพแมพ iso 2.5D ของโลกใหม่ — พรอมต์ ChatGPT (สร้างจาก `tools/iso_world_prompts.py` อย่าแก้มือ)
+
+เจ้าของ 2026-11-29: "ทำแมพใหม่ได้ไหม อาร์ทสไตล์แบบแมพหิมะที่ทำใหม่ ทำให้เนียนๆสวยๆ ขอพร้อมเจนรูปหน่อย"
+→ ได้ = ทำแบบแมพหิมะ isoField ทุกไบโอม: เจน **ชุดชิ้นส่วน** (ลายพื้นต่อกันไม่เห็นรอย + ของตั้ง 6 ชิ้นต่อแผ่น) แล้วโค้ดประกอบเป็นแมพกี่แมพก็ได้
+(วิธีเดียวกับ ISO_MAP_TH.md §8–11) · ความเนียนมาจากโค้ด: ลายพื้นหลายแบบกลืนกันขอบนุ่ม, ทางเดินขอบนุ่ม, เงาแดด + เงาติดพื้นทุกชิ้น (isoAO), ของวางตามกติกา (§11)
+
+## ใช้ยังไง
+- **1 ไบโอม = 1 แชต ChatGPT ใหม่** · ส่ง **S (ภาพลองลุค)** ก่อน แนบ 3 รูป: `tools/ref/iso_style_ref.jpg` (ภาพจริงจากแมพหิมะในเกม) · `tools/ref/iso_camera_guide.jpg` (มุมกล้อง/ขนาด) · `tools/ref/iso_kit_ref.jpg` (ชิ้นเดี่ยวของชุดหิมะตามขนาดในเกม) — ทั้ง 3 เป็นงานของเราเอง
+- ส่งภาพ S มาให้ผมดู → ผ่านแล้วส่ง T1–T5 · K3–K8 · D0–D2 **ในแชตเดิม** ทีละกล่อง (กล่องพูดถึง "the map picture earlier in this chat")
+- ทุกกล่องครบในตัว ไม่ต้องส่ง 'prompt 0' · ห้ามแนบไฟล์ .md นี้ให้ ChatGPT
+- ต่อไบโอม: 1 ภาพลองลุค + 5 ลายพื้น + 6 แผ่นของตั้ง (36 ชิ้น) + ดันเจี้ยน (1 ลายพื้น + 12 ชิ้น รวมชิ้นกลางห้องบอส)
+- เมือง T1–T5 ยังไม่ทำ (เจ้าของจะออกแบบธีมเมืองใหม่เอง) · ไบโอม 04 หิมะใช้ชุดเดิม + ขอเพิ่มหมู่บ้านร้าง/ถ้ำน้ำแข็ง
+
+## ลำดับแนะนำ
+01 ทุ่งหญ้า (จุดเริ่ม ผู้เล่นเห็นก่อน) → 02 ป่าใหญ่ → 03 ป่าโบราณ → 05 ทะเลทราย → 06 บึง → 07 หุบเขาหิน → 08 ภูเขาไฟ → 09 ดินแดนที่ถูกลืม → 10 ชายแดน → 04 ส่วนเพิ่ม
+ระหว่างรอ ผมสร้างแมพไบโอม 04 (หิมะ) จากชุดเดิมได้เลย
+
+## ประโยคแก้รูป (ต่อท้ายแล้วส่งในแชตเดิม)
+- ไม่ทแยง / กล้องต่ำ → `Redo: the same picture with the isometric camera of the grey guide — the world turned 45 degrees so paths and walls run diagonally, seen from higher above.`
+- แบน 2D → `Redo: make it look more like a 3D game world — stronger rounded volume and soft 3D shading, keep the hand-drawn outlines.`
+- เหมือนจริง / มันไป → `Redo: less realistic — matte painted textures, simple soft toon shading, clean hand-drawn outlines.`
+- ลอกหิมะ/สนมาจากรูปอ้างอิง → `Redo: this land has no snow and no pine trees — keep only the rendering style of the reference.`
+- ของใหญ่/เล็กไป → `Redo: everything smaller (bigger) — a person would be about 40 pixels tall and a door about 50 pixels.`
+- ลายพื้นเห็นรอยต่อ / มีของใหญ่ → `Redo: smaller even details all over, nothing big, and it must tile seamlessly on all four edges.`
+- แผ่นชิ้นมีพื้น/เงา → `Redo: each piece alone on the flat background, no ground patch and no shadow under it.`
+- สีพื้นหลังไปติดบนชิ้น → `Redo: never use the background colour on the pieces.`
+
+## ตอนรูปมา (ผมทำ)
+- ตัดด้วย `tools/iso_art.py` (เพิ่มตาราง SHEETS / P ต่อไบโอม · ชื่อชิ้นตามที่เขียนไว้ใต้ชื่อกล่อง) → `maps/iso/<ชื่อ>.webp` + `maps/iso-cat.js`
+- ลายพื้น: `seamless_tex.py` + บีบแนวตั้ง ×0.62
+- สร้างแมพของแต่ละช่องในผังทีละไบโอม (กติกาวางของแบบ isoField: ป่าเป็นผืน ขอบนุ่ม, ของเล็กอยู่ที่ของมันควรอยู่, เงาติดพื้น) แล้วเปลี่ยนช่องในโลก (`tools/world/build_v1.py` MAP) จากแมพเก่าเป็นแมพใหม่ · ภาพจากในเกมส่งให้ดูก่อนทุกไบโอม
+
+"""
+
+
+def main():
+    a = sys.argv[1:]
+    if a and a[0] == 'single':
+        bid = a[1]
+        only = set(a[2].split(',')) if len(a) > 2 else None
+        b = next(x for x in B if x['id'] == bid)
+        print(md_biome(b, only))
+        return
+    order = ['01', '02', '03', '05', '06', '07', '08', '09', '10', '04']
+    doc = HEAD + '\n'.join(md_biome(next(x for x in B if x['id'] == i)) for i in order)
+    open(R + 'ISO_WORLD_PROMPTS_TH.md', 'w').write(doc)
+    n = sum(len(boxes(b)) for b in B)
+    print('ISO_WORLD_PROMPTS_TH.md', n, 'boxes', len(doc), 'chars')
+
+
+if __name__ == '__main__':
+    main()

@@ -107,7 +107,8 @@ const HERO={   /* weapon swing + impact for normal attacks and physical skills; 
   lion:{sw:'sw_fist',hit:'hit_punch',el:{A:'phys',B:'bolt'}},kitsune:{sw:'',cast:'fire',hit:'fire_hit',el:{A:'fire',B:'holy'}},
   bastet:{sw:'',cast:'dark',hit:'dark_hit',el:{A:'dark',B:'dark'}},anubis:{sw:'sw_chain',hit:'hit_blunt',el:{A:'phys',B:'dark'}},
   raven:{sw:'sw_thrust',hit:'hit_pierce',el:{A:'phys',B:'holy'}},wukong:{sw:'sw_staff',hit:'hit_blunt',el:{A:'phys',B:'phys'},rings:1,only:['fire','water','wind']},
-  drake:{sw:'sw_great',hit:'hit_blade_heavy',blade:1,el:{A:'fire',B:'earth'}}};
+  drake:{sw:'sw_great',hit:'hit_blade_heavy',blade:1,el:{A:'fire',B:'earth'}},
+  hyena:{sw:'sw_dagger',hit:'hit_blade',blade:1,el:{A:'phys',B:'dark'}}};
 const ch=()=>{try{return CHAR;}catch(e){return 'wolf';}};
 function hero(){return HERO[ch()]||HERO.wolf;}
 /* element / kind of a skill from its name + Thai text (works for skills added later too); OVR = hand fixes */

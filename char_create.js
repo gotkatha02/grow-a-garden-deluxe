@@ -24,12 +24,13 @@ const HEROES=[
  {k:'anubis',n:'Anubis Jackal',r:'Flail Knight',land:'อียิปต์',home:'egyT',d:'หมาจิ้งจอกผู้เฝ้าดูอัต เหวี่ยงลูกตุ้มโซ่ หมุนรุม หรือเกี่ยวตัดสิน',A:'Flail Dervish · หมุน กวาด แรงเหวี่ยง',B:'Judge of the Dead · เกี่ยว ตรึง ตัดสิน'},
  {k:'sheep',n:'Golden Sheep',r:'Healer',land:'กรีก',home:'grkT',d:'แกะขนทองผู้รักษา ฮีลเพื่อนหรือสะกดศัตรูด้วยเพลง',A:'Asclepian Healer · ฮีล โล่',B:"Medea's Enchanter · สะกด หลับ คำสาป"},
  {k:'lion',n:'Olympian Lion',r:'Thunder Champion',land:'กรีก',home:'grkT',d:'สิงโตขาวนักมวยปล้ำแห่งโอลิมปัส ทุ่มศัตรู หรือเรียกสายฟ้าแบบซุส',A:'Olympian Pankration · จับ ทุ่ม ปล้ำ',B:'Thunder King · สายฟ้า หอก ประจุ'},
- {k:'drake',n:'Forgeborn Drake',r:'Dragon Smith',land:'กรีก',home:'grkT',d:'ลูกมังกรช่างตีเหล็กจากเตาใต้ภูเขาไฟเอตนา ไฟเผาให้ร้อนแล้วหินชุบ สู้จนเลือดมังกรเต็มแล้วแปลงร่างเป็นมังกร',A:"Etna's Magma Blade · ชุบแล้วระเบิดลาวา แปลงเป็นมังกรลาวา",B:'Stone Oracle of Delphi · ชุบแล้วเป็นหิน แปลงเป็นมังกรภูผายักษ์'}];
+ {k:'drake',n:'Forgeborn Drake',r:'Dragon Smith',land:'กรีก',home:'grkT',d:'ลูกมังกรช่างตีเหล็กจากเตาใต้ภูเขาไฟเอตนา ไฟเผาให้ร้อนแล้วหินชุบ สู้จนเลือดมังกรเต็มแล้วแปลงร่างเป็นมังกร',A:"Etna's Magma Blade · ชุบแล้วระเบิดลาวา แปลงเป็นมังกรลาวา",B:'Stone Oracle of Delphi · ชุบแล้วเป็นหิน แปลงเป็นมังกรภูผายักษ์'},
+ {k:'hyena',n:'Rift Corsair',r:'Trickster',land:'รอยแยก',home:'capT',d:'โจรสลัดไฮยีน่าที่หลุดออกมาจากรอยแยกกลางเมืองหลวง ถือมีดสติเลตโตคริสตัลเล่มเดียว เงาของเขาลุกขึ้นเป็นคณะร่างเงาที่ตีตาม และขโมยท่าของฮีโร่ทุกดินแดน',A:'Laughing Assassin · จ้อง 3 ครั้งให้ตะลึงงัน แล้วอ้อมไปแทงหลัง',B:'Shadow Chaser · ขโมยท่าเก็บใส่กระเป๋า ทาหน้ากากศัตรู ฮาครบแล้วท่าขโมยออกเอง'}];
 const SN={str:'STR',agi:'AGI',vit:'VIT',int:'INT',dex:'DEX',luk:'LUK'},ORDER=['str','agi','vit','int','dex','luk'];   /* RO stats (2026-11-22): the hero bonus roll, hexagon */
 const anySave=()=>{try{for(const h of HEROES){const o=JSON.parse(localStorage.getItem('af_prog_v1_'+h.k)||'{}');if(o.mode)return true;}}catch(e){}return false;};
 function roll(k){const b=Object.assign({},CLASS_BASE[k]||CLASS_BASE.wolf);for(let i=0;i<3;i++)b[ORDER[Math.floor(Math.random()*6)]]++;for(let i=0;i<3;i++)b[ORDER[Math.floor(Math.random()*6)]]--;
   for(const s of ORDER)b[s]=Math.max(3,Math.min(12,b[s]+1));return b;}
-const PORT={wukong:'assets/heroes/wukong/portrait.webp',drake:'assets/heroes/drake/portrait.webp',sheep:'assets/heroes/sheep/portrait.webp'};   /* heroes without tree art yet: a crop of the owner's design sheet */
+const PORT={wukong:'assets/heroes/wukong/portrait.webp',drake:'assets/heroes/drake/portrait.webp',sheep:'assets/heroes/sheep/portrait.webp',hyena:'assets/heroes/hyena/portrait.webp'};   /* heroes without tree art yet: a crop of the owner's design sheet */
 const art=k=>{try{return (SKILL_BG_ALL[k]&&SKILL_BG_ALL[k].basic)||PORT[k]||null;}catch(e){return PORT[k]||null;}};
 function radar(st){const R=70,c=90,pts=ORDER.map((s,i)=>{const a=-Math.PI/2+i*Math.PI/3,v=(st[s]||0)/12;return [c+Math.cos(a)*R*v,c+Math.sin(a)*R*v];});
   const ring=f=>ORDER.map((s,i)=>{const a=-Math.PI/2+i*Math.PI/3;return `${c+Math.cos(a)*R*f},${c+Math.sin(a)*R*f}`;}).join(' ');
@@ -133,7 +134,7 @@ function frame(body,foot){ov.innerHTML=`<div class="cc"><div class="cc-hd"><b>Cr
    ← → keys / a tap on a shadow / the dots turn the line like a carousel. Heroes without a picture yet: their tree art in a
    soft vignette, else a plain silhouette (raven). Hippo 2026-11-24: his front three-quarter view of the new look. */
 const SELA=['wolf','rhino','owl','jaguar','axolotl','croc','cat','dragon','wukong','kitsune','bastet','anubis','sheep','lion','drake','hippo'];
-const LANDC={'นอร์ส':'#c6e6f8','แอซเท็ก':'#ffd9a0','ญี่ปุ่น':'#fbcfdc','อียิปต์':'#f8de98','กรีก':'#d6defb'};
+const LANDC={'นอร์ส':'#c6e6f8','แอซเท็ก':'#ffd9a0','ญี่ปุ่น':'#fbcfdc','อียิปต์':'#f8de98','กรีก':'#d6defb','รอยแยก':'#e4d2fb'};
 const ARR=`<svg viewBox="0 0 44 68"><defs><linearGradient id="ccag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeab0"/><stop offset=".48" stop-color="#d9a24a"/><stop offset="1" stop-color="#8e5a1c"/></linearGradient></defs>
   <path d="M38 4 L5 34 L38 64 L29 34 Z" fill="url(#ccag)" stroke="#3a2410" stroke-width="3.2" stroke-linejoin="round"/><path d="M31 15 L14 34 L31 53" fill="none" stroke="#fff4d2" stroke-width="2" stroke-linecap="round" opacity=".75"/>
   <circle cx="29" cy="34" r="3.2" fill="#fff4d2" stroke="#3a2410" stroke-width="1.6"/></svg>`;

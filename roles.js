@@ -23,7 +23,7 @@ if(typeof SKILLS==='undefined'||/[?&]roles=0/.test(location.search))return;   /*
 const R={wolf:{A:'fight',B:'mage'},rhino:{A:'tank',B:'ctrl'},owl:{A:'dmg',B:'ctrl'},jaguar:{A:'dmg',B:'debuf'},croc:{A:'fight',B:'ctrl'},
   axolotl:{A:'mage',B:'sup'},cat:{A:'dmg',B:'fight'},hippo:{A:'tank',B:'ctrl'},sheep:{A:'sup',B:'debuf'},dragon:{A:'fight',B:'mage'},
   lion:{A:'tank',B:'mage'},kitsune:{A:'mage',B:'debuf'},bastet:{A:'debuf',B:'summ'},anubis:{A:'fight',B:'dmg'},raven:{A:'dmg',B:'mage'},
-  wukong:{A:'dmg',B:'summ'},drake:{A:'fight',B:'ctrl'}};
+  wukong:{A:'dmg',B:'summ'},drake:{A:'fight',B:'ctrl'},hyena:{A:'dmg',B:'debuf'}};
 /* k = damage vs a fighter (bench targets at Lv 60, best damage build: damage 2,450 · mage 2,250 · fighter 2,050 · summoner 1,950 ·
    debuffer 1,800 · controller 1,650 · tank 1,500 · support 1,400) */
 const DEF={
@@ -47,7 +47,7 @@ function calcBuild(){let a=0,b=0;if(!(typeof testMode!=='undefined'&&testMode))f
     if(s.br==='A')a+=LV[k];else if(s.br==='B')b+=LV[k];}
   if(a!==b)return a>b?'A':'B';
   /* a tie: test mode (every skill maxed) or a new hero → two-way heroes by their stronger power, pure heroes A */
-  const ab=['wolf','jaguar','owl','hippo','dragon','lion','raven','drake'].includes(CHAR);
+  const ab=['wolf','jaguar','owl','hippo','dragon','lion','raven','drake','hyena'].includes(CHAR);
   return ab&&typeof D!=='undefined'&&D&&D.mag>D.patk?'B':'A';}
 function buildBr(){const o=window.__ROLE_BR;if(o==='A'||o==='B')return o;const t=performance.now();if(t-_bt>300){_bt=t;_bb=calcBuild();}return _bb;}
 const roleOfKey=k=>{const b=brOf(k);return role(b==='basic'?buildBr():b);};

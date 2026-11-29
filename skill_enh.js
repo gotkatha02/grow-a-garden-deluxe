@@ -89,6 +89,9 @@ const HERO={
   T('znSkin','Basalt Scales','shield',[4]),T('znLeap','Blade Tremor','cc',[.8],{cc:'stun'}),T('znRoar','Wyrm Call','buff',[30],{T:6}),
   T('zaRush','Ember Wake','splash',[.5],{R:80}),T('zaAnvil','Second Strike','echo',[.6]),T('zaGuard','Obsidian Riposte','buff',[30,55],{T:5}),T('zaUlt','Ash Cloud','cc',[1.5],{cc:'stun'}),
   T('zbChain','Bedrock Bind','sp',[15]),T('zbMono','Shard Rain','splash',[.5],{R:90}),T('zbAegis','Marble Bulwark','shield',[3,5]),T('zbUlt','Stone Gaze','cc',[1.5],{cc:'stun'})],
+ hyena:[   /* only 5 rows of his tree have room (Cackle, Voice Mimic, Mirror Mask, the two ultimates): the other rows already hold 4+ levels with their enhancements */
+  T('ynCackle','Hyena Chorus','cc',[.8],{cc:'stun'}),T('ynVoice','Echoing Call','sp',[10,20]),T('yaUlt','Encore Bow','buff',[40],{T:8}),
+  T('ybMirror','Hall of Mirrors','shield',[2,4]),T('ybUlt','Ringmaster Drum','cdr',[3])],
  wukong:[
   T('gnCloud','Cloud Trail','buff',[20,35],{T:5}),T('gnPeach','Peach Pit','res',[2,3],{res:'wkBeat',th:'ท่าออโต้ทุกท่า +2 / +3 จังหวะ'}),T('gnSub','Iron Brow','shield',[3,5]),
   T('gaSmash','Pillar Stun','cc',[.8],{cc:'stun'}),T('gaNeedle','Needle Echo','echo',[.5,.8]),T('gaSplit','Splitter Sweep','splash',[.5,.8],{R:80}),T('gaUlt','Rebel Roar','buff',[40],{T:10}),

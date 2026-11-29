@@ -24,6 +24,8 @@
    kitsune (2.5D Nine-Tail Miko, window.KIT_ART, 2026-11-29): kneeling seiza, the staff lying beside her, 8 real views in the asked
    order → assets/sit/kitsune25_* by `tools/sheet_state.py tools/clips/kitsune25_sit.json` (pics mode); k .52 = her head vs the 2.5D
    idle frames (the same scale as her pose sheets), cx = her head centre, fy = the knees' ground line (the staff lies below it).
+   hyena (2.5D Rift Corsair, window.HYN_ART, 2026-11-29): cross-legged, the dagger spun on a fingertip, ChatGPT drew NE twice and no NW →
+   picture 6 mirrored as NW (`tools/sheet_state.py tools/clips/hyena25_sit.json`, pics mode); k .44 = head width vs the 2.5D idle.
    sheep (2.5D Golden Sheep, window.SHE25, 2026-11-29): legs folded to one side, the staff lying on the ground in front, 8 real
    views in the asked order → assets/sit/sheep25_* by `tools/sheet_state.py tools/clips/sheep25_sit.json` (pics mode); k .555 =
    her head vs the 2.5D idle S frame (horn half-width from the tiara gem), cx = her head centre, fy = the body's ground line
@@ -40,7 +42,9 @@
   sheep:window.SHE25?{dir:'assets/sit/sheep25_',k:.555,cx:{S:.461,SE:.413,E:.376,NE:.355,N:.416,NW:.394,W:.516,SW:.514},
     fy:{S:.859,SE:.885,E:.943,NE:.929,N:.929,NW:.921,W:.884,SW:.892},rest:1}:null,
   kitsune:window.KIT_ART?{dir:'assets/sit/kitsune25_',k:.52,cx:{S:.462,SE:.5,E:.452,NE:.489,N:.486,NW:.476,W:.489,SW:.454},
-    fy:{S:.914,SE:.908,E:.9,NE:.93,N:.956,NW:.938,W:.845,SW:.863},rest:1}:null}[CHAR];   /* wolf: the 2.5D wolf only (owner's sit sheet 2026-11-26, tools/clips/wolf25_sit.json); his atlas boxes carry HERO_K (META_K), so the picture is scaled by it too */   /* rest:1 = this file shows the 'นั่งพัก ×2' status (the cat / monkey do it in their own code) */
+    fy:{S:.914,SE:.908,E:.9,NE:.93,N:.956,NW:.938,W:.845,SW:.863},rest:1}:null,
+  hyena:window.HYN_ART?{dir:'assets/sit/hyena25_',k:.44,cx:{S:.498,SE:.482,E:.556,NE:.544,N:.498,NW:.544,W:.47,SW:.522},
+    fy:{S:1,SE:1,E:.997,NE:.997,N:.997,NW:.997,W:.997,SW:1},rest:1}:null}[CHAR];   /* wolf: the 2.5D wolf only (owner's sit sheet 2026-11-26, tools/clips/wolf25_sit.json); his atlas boxes carry HERO_K (META_K), so the picture is scaled by it too */   /* rest:1 = this file shows the 'นั่งพัก ×2' status (the cat / monkey do it in their own code) */
 if(!SIT)return;
 const IM={};if(SIT.dir)for(const d of ['S','SE','E','NE','N','NW','W','SW']){const im=new Image();im.src=SIT.dir+d+'.webp?v=1';IM[d]=im;}   /* dir null = sitting works (×2 regen) but no sitting pictures yet: the hero stays drawn standing (the 2.5D cat used it for a morning, 2026-11-27, until its sit sheet came) */
 player.sitting=false;let fade=0;

@@ -25,6 +25,12 @@ const tg=o=>o.target||(o.targets&&o.targets[0])||(o.x2!=null?{x:o.x2,y:o.y2,z:0}
 const near=(o,c,r)=>(o.targets||(o.target?[o.target]:[])).filter(e=>d2(e,c)<=r);
 const DEMO=o=>o&&o.demo;
 const lead=(o,v)=>o.lead==null?v:o.lead;
+/* the owner's effect pictures (assets/fx/hyena/hx_*.webp, cut 2026-11-29) are drawn instead of the code pieces they replace
+   (hyHead → hx_laugh · hyJawU / hyJawL → hx_jaw_open / hx_jaw_closed · hyMirror → hx_mirror · ring('stage') → hx_stage · hx_spirit behind
+   the Rift Carnival); a code piece stays while its picture loads · ?hypic=0 = code pieces only */
+const PICON=!(typeof location!=='undefined'&&/[?&]hypic=0/.test(location.search)),PIC={};
+if(PICON&&typeof Image!=='undefined')for(const n of ['stage','mirror','laugh','jaw_open','jaw_closed','spirit']){const im=new Image();im.src='assets/fx/hyena/hx_'+n+'.webp?v=1';PIC[n]=im;}
+const pic=n=>{const im=PIC[n];return im&&im.complete&&im.naturalWidth?im:null;};
 /* the stolen-skill palette: shadow ink first, the source colour inside (HYV.mix('ice') → 'hy_ice') */
 function mix(el){el=el||'rift';const key='hy_'+el;if(!PAL[key]){const q=pal(el);PAL[key]=[PAL.ink[0],PAL.rift[1],q[2],q[3],q[4]];BIT[key]=BIT[el]||BIT.rift;}return key;}
 
@@ -178,7 +184,7 @@ def('hy.troupe',{th:'Shadow Troupe เรียกคณะเงา',tab:'basic
       const S2=sys('top');bits(S2,'ink',p.x,p.y,6,6,{size:.8});if(DEMO(o)&&o.demo.img)A(new Dbl({im:o.demo.img,x:p.x,y:p.y,life:dur-dl,h:o.demo.h||58,flip:()=>e.x<p.x}));});});});
 /* Hyena's Cackle: a laughing shadow head over him, jagged laugh rings, monsters lose heart */
 def('hy.cackle',{th:"Hyena's Cackle หัวเราะคิกคัก",tab:'basic',key:'ynCackle',scene:'ring'},o=>{const h=unitAt(o),r=o.r||170,fl=Math.cos(o.phi||0)<0;
-  A(new Fn({layer:'top',life:.85,d(q){const kk=q.t/q.life,pk=back(cl(q.t/.2,0,1)),fo=cl((q.life-q.t)/.25,0,1),sh=Math.sin(q.t*42)*3*(1-kk),s=P(h.x,h.y,(h.z||0)+78+sh);glowAt(s[0],s[1],56,MAG,.45*fo);drawSpr(spr('hyHead','rift'),s[0],s[1],74*pk,Math.sin(q.t*30)*.08-.12,fo,fl);}}));
+  A(new Fn({layer:'top',life:.85,d(q){const kk=q.t/q.life,pk=back(cl(q.t/.2,0,1)),fo=cl((q.life-q.t)/.25,0,1),sh=Math.sin(q.t*42)*3*(1-kk),s=P(h.x,h.y,(h.z||0)+78+sh);glowAt(s[0],s[1],56,MAG,.45*fo);const hp=pic('laugh');drawSpr(hp||spr('hyHead','rift'),s[0],s[1],(hp?92:74)*pk,Math.sin(q.t*30)*.08-(hp?.04:.12),fo,fl);}}));
   A(new Burst({follow:h,z:78,el:'jest',r:40,n:12,life:.3,inner:.5}));for(let i=0;i<3;i++)laughRing(h.x,h.y,r,{delay:i*.13,life:.5});
   soundArcs(h,(o.phi||0),{z:60});soundArcs(h,(o.phi||0)+Math.PI,{z:60,delay:.06});
   for(const e of near(o,h,r))after(.12+d2(e,h)/900,()=>{A(new Flash({x:e.x,y:e.y,z:hz(e)*.6,el:'jest',s0:6,s1:26,life:.15}));dismay(e,o.dur||2);});});
@@ -235,7 +241,7 @@ def('hy.melt',{th:'Shadow Melt จมลงเงา',tab:'A',key:'yaMelt',scene
 def('hy.emerge',{th:'โผล่จากเงา + Ambush',tab:'A',key:'yaAmbush',scene:'duel'},o=>{const h=unitAt(o),e=tg(o);inkBurst(h.x,h.y,{s:1.15});const S=sys('top');bits(S,'ink',h.x,h.y,20,6,{size:1});
   if(DEMO(o))mvU(h,.15,(u,uu)=>{uu.alpha=u;uu.sink=1-u;});if(e&&d2(h,e)<120)after(.12,()=>{backstab(e,{s:o.big?1.25:1.1});});});
 /* Bone-Crusher Bite: shadow hyena jaws open over it and snap shut on the hit frame */
-function jaws(e,T,o){o=o||{};const w=o.w||92,fl=o.fl,z=(e.z||0)+hz(e)*.5,hg=ART.HINGE,su=spr('hyJawU','ink'),sl=spr('hyJawL','ink'),HOLD=.2,L=T+HOLD+.18;
+function jaws(e,T,o){o=o||{};{const po=pic('jaw_open'),pc=pic('jaw_closed');if(po&&pc)return jawsPic(e,T,o,po,pc);}const w=o.w||92,fl=o.fl,z=(e.z||0)+hz(e)*.5,hg=ART.HINGE,su=spr('hyJawU','ink'),sl=spr('hyJawL','ink'),HOLD=.2,L=T+HOLD+.18;
   const axU=(4+2*hg.u[0])/su.width,ayU=(4+2*hg.u[1])/su.height,axL=(4+2*hg.l[0])/sl.width,ayL=(4+2*hg.l[1])/sl.height;
   return A(new Fn({layer:'top',life:L,d(q){const t=q.t,op=t<T?Math.min(.75,eO(cl(t/(T*.75),0,1))*.75):0,snap=t<T?op:0,pk=back(cl(t/.16,0,1)),fo=cl((L-t)/.18,0,1),s=P(e.x,e.y,z),sc=w/74,wl=sl.width/su.width*w,
     hx=s[0]+(fl?1:-1)*w*.42,hy=s[1]-2;ctx.save();ctx.globalAlpha*=fo;ctx.translate(hx,hy);if(fl)ctx.scale(-1,1);ctx.scale(pk,pk);glowAt(w*.45,0,w*.7,VIO,.45);
@@ -332,7 +338,7 @@ def('hy.feint',{th:'Feint Troupe ร่างเงาเต้นล่อแ�
   for(const t of near(o,c,200))after(.3,()=>above(t,spr('hyBub','rift',2),18,{life:D-.3,dz:14}));});
 /* Mirror Mask: the mirror goes up in front of him; a blow is reflected back (and copied, from a hero echo) */
 def('hy.mirror',{th:'Mirror Mask ยกกระจกสะท้อน',tab:'B',key:'ybMirror',scene:'duel'},o=>{const h=unitAt(o),e=tg(o),a=ang(h,e),D=o.dur||1.5,TB=o.block==null?.7:o.block;
-  const m=A(new Spr({im:spr('hyMirror','rift'),w:34,follow:h,ox:Math.cos(a)*16,oy:Math.sin(a)*16+1,z:44,layer:'sorted',sortOff:2,pop:.2,s0:.3,s1:1,life:D,fo:.25,bob:1.5,glow:'#e0d0ff',gk:.8}));
+  const mp=pic('mirror'),m=A(new Spr({im:mp||spr('hyMirror','rift'),w:mp?30:34,follow:h,ox:Math.cos(a)*16,oy:Math.sin(a)*16+1,z:44,layer:'sorted',sortOff:2,pop:.2,s0:.3,s1:1,life:D,fo:.25,bob:1.5,glow:'#e0d0ff',gk:.8}));
   A(new Emit({layer:'top',life:D,every:.4,fn(){const s=P(h.x+Math.cos(a)*16,h.y+Math.sin(a)*16,44+R(-6,10));A(new Fn({layer:'top',life:.3,d(q){starAt(s[0]+R(-1,1),s[1],14*(1-q.t/.3),'#ffffff',.9,q.t*4);}}));}}));
   if(TB!=null&&TB<D)after(TB,()=>{const mx=h.x+Math.cos(a)*16,my=h.y+Math.sin(a)*16;A(new Flash({x:mx,y:my,z:44,el:'white',s0:16,s1:70,life:.22}));A(new Ring({x:mx,y:my,z:44,layer:'top',el:'rift',r0:8,r1:54,w0:6,life:.3}));
     A(new Beam({x:mx,y:my,z:44,to:e,z2:hz(e)*.6,w:10,life:.35,el:'jest'}));after(.08,()=>stabHit(e,{n:2,el:'jest',s:1.2}));SH(1.8);if(o.steal)after(.2,()=>FX.play('hy.mimic',{x:h.x,y:h.y,hero:h,target:e,lead:0,el:o.el||'gold',tro:o.tro}));});});
@@ -341,7 +347,7 @@ def('hy.belt',{th:"กระเป๋า 5 ใบ (ของที่ระล�
   for(let i=0;i<5;i++)after(i*.14,()=>{const a=-Math.PI*.9+i*Math.PI*.45,x=h.x+Math.cos(a)*30,y=h.y+Math.sin(a)*14;A(new Spr({im:spr('hyTro','rift',i),w:18,x,y,z:30,layer:'top',pop:.25,s0:.2,s1:1,life:1.6-i*.14,fo:.3,glow:pal(cols[i])[2],gk:1.3,bob:2}));});});
 /* Grand Medley (ultimate B): a circus ring, spotlights, the stolen skills one after another, masks, fireworks */
 def('hy.medley',{th:'Grand Medley (อัลติ B)',tab:'B',key:'ybUlt',scene:'big'},o=>{const h=unitAt(o),e=tg(o),c={x:o.cx==null?e.x:o.cx,y:o.cy==null?e.y:o.cy},r=o.r||300,D=3;
-  A(new Sigil({x:c.x,y:c.y,r,life:D+.6,fi:.3,fo:.4,spin:.12,tex:ART.ring('stage','rift'),layer:'ground',a:.95}));A(new Ring({x:c.x,y:c.y,el:'jest',r0:r*.3,r1:r,w0:12,life:.5}));
+  stage(c.x,c.y,r,D+.6);A(new Ring({x:c.x,y:c.y,el:'jest',r0:r*.3,r1:r,w0:12,life:.5}));
   for(let i=0;i<4;i++){const a0=i*TAU/4;spot({life:D,a:.45,r:50,col:['#fff0b0','#ffb0ef','#c8e6ff','#ffe0a0'][i],at:t=>({x:c.x+Math.cos(a0+t*1.6)*r*.55,y:c.y+Math.sin(a0+t*1.6)*r*.45})});}
   const L=near(o,c,r),tg2=L.length?L:[e];for(let i=0;i<12;i++)after(.2+i*.25,()=>{const v=tg2[i%tg2.length],el=LANDEL[i%LANDEL.length],shp=['single','cone','ground','self'][i%4];FX.play('hy.st.'+shp,{x:v.x+R(-90,90),y:v.y+R(-60,60),target:v,targets:L,el,mini:1,phi:R(0,TAU)});for(const t of L)if(Math.random()<.4)masks(t,[i%3],{dur:4});});
   after(D,()=>{for(let i=0;i<5;i++)after(i*.09,()=>{const a=R(0,TAU),d=R(0,.7)*r;firework(c.x+Math.cos(a)*d,c.y+Math.sin(a)*d*.8,R(90,150),{s:1.1});});A(new Ring({x:c.x,y:c.y,el:'rift',r0:20,r1:r,w0:16,life:.5}));
@@ -360,6 +366,7 @@ def('hy.bodydouble',{th:'Body Double ร่างเงารับแทน',ta
   after(.35,()=>{A(new Flash({x:p.x,y:p.y,z:30,el:'white',s0:20,s1:80,life:.2}));A(new Burst({x:p.x,y:p.y,z:30,el:'rift',r:36,n:12,life:.26}));firework(p.x,p.y,30,{s:.8,n:18});puffs(sys('sorted',p.y+1),'ink',p.x,p.y,16,6,34,50,30,.8);SH(2.4);});
   if(DEMO(o))mvU(h,1.1,(u,uu)=>{uu.alpha=u<.3?1:(Math.sin(u*60)>0?.25:.75);if(u>=1)uu.alpha=1;});});
 def('hy.carnival',{th:'Rift Carnival เปิดรอยแยกงานรื่นเริง',tab:'C',key:'yxCarnival',scene:'duel'},o=>{const h=unitAt(o),D=o.dur||3.5,zt=128;
+  spirit(h,D*.8);
   A(new Fn({layer:'top',life:1.1,d(q){const kk=q.t/q.life,op=kk<.35?eO(kk/.35):1-eI((kk-.35)/.65),s=P(h.x,h.y,zt),W=110*op,Hh=26*op;if(W<1)return;ctx.save();ctx.translate(s[0],s[1]);
     const lens=(sc)=>{ctx.beginPath();for(let i=0;i<=16;i++){const u=i/16,x=(u-.5)*W*2*sc,y=-Math.sin(Math.PI*u)*Hh*sc+(i%2?2:-2);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}for(let i=16;i>=0;i--){const u=i/16,x=(u-.5)*W*2*sc,y=Math.sin(Math.PI*u)*Hh*sc+(i%2?-2:2);ctx.lineTo(x,y);}ctx.closePath();};
     lens(1.25);ctx.fillStyle=rgba(INKD,.6);ctx.fill();lens(1);ctx.fillStyle='#6a24d0';ctx.fill();lens(.7);ctx.fillStyle=MAG;ctx.fill();lens(.35);ctx.fillStyle='#ffffff';ctx.fill();ctx.restore();glowAt(s[0],s[1],W*1.2,VIO,.6*op);}}));
@@ -408,9 +415,22 @@ def('hy.st.zone',{th:'ท่าขโมย: พื้นที่ค้าง',
 def('hy.st.heal',{th:'ท่าขโมย: ฮีล',tab:'steal',scene:'self'},o=>{const h=unitAt(o),el=o.el||'sakura',m=mix(el);A(new Ring({follow:h,el:m,r0:10,r1:50,w0:6,life:.45}));A(new Disc({follow:h,col:pal(el)[2],r0:24,r1:50,life:.7,a:.5}));
   H.floaters(sys('top'),[spr('hyStar',el),spr('hyStar','jest')],h.x,h.y,26,8,{s:10});A(new Flash({follow:h,z:34,el,s0:10,s1:46,life:.22}));});
 
+/* the bite with the owner's pictures: the open head lunges in, snaps to the closed head on the hit, holds, fades (same timing as the code jaws) */
+function jawsPic(e,T,o,po,pc){const w=(o.w||92)*1.05,fl=o.fl,z=(e.z||0)+hz(e)*.55,HOLD=.2,L=T+HOLD+.22;
+  return A(new Fn({layer:'top',life:L,d(q){const t=q.t,pk=back(cl(t/.16,0,1)),fo=cl((L-t)/.2,0,1),s=P(e.x,e.y,z),im=t<T?po:pc,h=w*im.height/im.width,lunge=t<T?(1-eO(cl(t/Math.max(.01,T),0,1)))*w*.18:0;
+    ctx.save();ctx.globalAlpha*=fo*(t<T?Math.min(1,.4+t/Math.max(.01,T)):1);ctx.translate(s[0],s[1]);if(fl)ctx.scale(-1,1);ctx.scale(pk,pk);glowAt(-w*.25,0,w*.55,VIO,.3);
+    ctx.drawImage(im,-w*.9-lunge,-h*.52,w,h);ctx.restore();}}));}
+/* the Grand Medley stage: the owner's circus floor (flat ellipse) — stretched to a circle once so the ground squash and a slow turn keep its shape */
+let STC=null;function stageTex(){const im=pic('stage');if(!im)return null;if(STC)return STC;const S=1024,d=S*.88;STC=cv(S,S,g=>{g.imageSmoothingQuality='high';g.drawImage(im,(S-d)/2,(S-d)/2,d,d);});return STC;}
+function stage(x,y,r,life){const tx=stageTex();if(!tx)return A(new Sigil({x,y,r,life,fi:.3,fo:.4,spin:.12,tex:ART.ring('stage','rift'),layer:'ground',a:.95}));const rot=R(-.3,.3);
+  return A(new Fn({layer:'ground',x,y,life,fi:.3,fo:.4,d(q){const a=q.fade(),s=P(x,y,0),pop=back(cl(q.t/.32,0,1)),rr=r*(.7+.3*pop);ctx.save();ctx.globalAlpha*=a*.9;ctx.translate(s[0],s[1]);ctx.scale(1,KY());ctx.rotate(rot+q.t*.08);ctx.drawImage(tx,-rr*1.14,-rr*1.14,rr*2.28,rr*2.28);ctx.restore();}}));}
+/* the ringmaster spirit (hx_spirit) rising faintly behind him (Rift Carnival) */
+function spirit(h,life){const im=pic('spirit');if(!im)return null;life=life||2.6;return A(new Fn({layer:'sorted',follow:h,sortOff:-8,life,fi:.4,fo:.7,d(q){const a=q.fade(),s=P(h.x,h.y-10,0),H2=150,w=H2*im.width/im.height,rise=eO(cl(q.t/.7,0,1));
+  ctx.save();ctx.globalAlpha*=a*.5;ctx.drawImage(im,s[0]-w/2,s[1]-H2*(.85+.15*rise)-8*(1-rise),w,H2);ctx.restore();}}));}
+
 /* ---------------------------------------------------------------------
    5. EXPORT
    --------------------------------------------------------------------- */
-window.HYV={play:(id,o)=>FX.play(id,o),mix,inked,drawInk,Dbl,inkBurst,stare,masks,spellbound,expose,silence,lure,dismay,stabHit,backstab,firework,tear,thread,laughRing,spot,darkness,jaws,tell,facePaint,LANDEL,
+window.HYV={play:(id,o)=>FX.play(id,o),mix,inked,drawInk,Dbl,inkBurst,stare,masks,spellbound,expose,silence,lure,dismay,stabHit,backstab,firework,tear,thread,laughRing,spot,darkness,jaws,tell,facePaint,LANDEL,stage,spirit,pic,
   ids:()=>FX.list.filter(m=>m.cat==='hy').map(m=>m.id)};
 })();
