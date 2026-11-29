@@ -238,6 +238,32 @@ Like a real place: every piece is built into the land — nothing floats, nothin
 SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a few blades of grass growing against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the wood is honey brown, the hay gold). No text, letters or logo.
 ```
 
+**01-K11 ของริมน้ำ 6 ชิ้น (พื้นบานเย็น)** → `glJetty · glRowboat · glRiverRocks · glWillow · glFishing · glCattails`
+```
+Draw SIX separate waterside pieces for the same sunny meadow map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we look down onto them, the water around them is NOT drawn.
+
+The six waterside pieces: (1) a short wooden jetty on round posts, its planks running from the lower left to the upper right, a coil of rope and a small lantern post at its far end — drawn with its posts going down to where the water line would be, cut flat there; (2) a small wooden rowboat pulled up on a pebbly bank, two oars lying in it; (3) a cluster of three mossy grey boulders that stand in shallow water — cut flat at the water line, a thin ring of white foam drawn round their foot; (4) a big weeping willow tree, its long hanging branches falling almost to the ground, a thick twisted trunk; (5) a fisherman's spot: a wooden stool, a wicker basket and a fishing rod leaning on a forked stick; (6) a big clump of cattail reeds and water irises standing in shallow water — cut flat at the water line.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the wood is honey brown, the stones grey, the reeds green). No text, letters or logo.
+```
+
+**01-K12 ของเพิ่มในถ้ำ 6 ชิ้น (พื้นบานเย็น)** → `glDCornerIn · glDCornerOut · glDBrazier · glDTorch · glDArch · glDRoots`
+```
+Draw SIX separate cave pieces for the same sunny meadow map, rendered exactly like the map picture earlier in this chat (or the attached one) and like the single pieces in my attached kit picture: a stylized 3D game look painted by hand — solid rounded volume, soft toon shading in 2–3 tones, one warm golden light from the upper left with soft cool shadow sides, thin clean dark-brown hand-drawn outlines, matte painted textures, warm slightly retro storybook colours. Not photorealistic, not flat 2D, not pixel art.
+
+Seen from the same high isometric game camera (about 38 degrees down, the world turned 45 degrees, no perspective): we see the top of each piece and its two front faces.
+
+The six cave pieces: (1) the inside corner of the cave wall, where a wall running from the lower left to the upper right meets one running from the upper left to the lower right — rough grey-brown rock with a little moss, about four times a person's height; (2) the outside corner of the same cave wall, sticking out towards us; (3) a standing iron brazier on three legs with a warm orange fire burning in its bowl; (4) a wooden post with a burning torch tied to its top; (5) a carved stone archway — two square pillars and a lintel, old and cracked, wide enough for three people, the space through it empty; (6) thick old tree roots hanging down from above and twisting into the floor like a pillar.
+
+Like a real place: every piece is built into the land — nothing floats, nothing looks like a sticker laid on top.
+
+SHEET: 1536×1024, a 3×2 grid, one piece per cell, centred, as big as the cell allows with empty space all round; the bottom of each piece is where it sits on the ground, with a little rubble against its foot; no ground patch around it, no cast shadow. Background: solid flat pure magenta (#FF00FF), no gradient — never use magenta, pink or purple on the pieces (the moss is green, the crystals sky blue, the fire warm orange). No text, letters or logo.
+```
+
 **01-D0 พื้นดันเจี้ยน** → `glDFloor`
 ```
 Draw ONE seamless, tileable ground texture for my 2.5D fantasy MMORPG: CAVE FLOOR — for the Underground Cave under the meadow (dungeon 1F) and the Stone Temple boss room (1X): painted in the same style, colours and light as the map picture earlier in this chat (or the attached map picture).

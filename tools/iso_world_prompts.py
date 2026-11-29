@@ -128,7 +128,29 @@ B.append(dict(id='01', th='ทุ่งหญ้า', en='Sunny Meadows', lv='1�
         ('glSign', 'a wooden signpost with two blank arrow-shaped boards (nothing written on them)'),
         ('glHay', 'a stack of three round golden hay bales'),
         ('glFenceA', 'a wooden rail fence of four posts and two rails, running from the lower left to the upper right, a few weeds at its posts'),
-        ('glFenceB', 'the same fence running from the upper left to the lower right')])],
+        ('glFenceB', 'the same fence running from the upper left to the lower right')]),
+       # 2026-11-29 19:30 extra sheets asked after the biome-01 maps were built (owner 'ให้เจนรูปอะไรเพิ่มเติมได้ไหม'):
+       # things that make the river / ponds and the cave feel lived in; every map of the biome already works without them
+       ('K11', 'ของริมน้ำ 6 ชิ้น', 'm', 'waterside pieces', ': we look down onto them, the water around them is NOT drawn', 'none',
+        'the wood is honey brown, the stones grey, the reeds green', [
+        ('glJetty', 'a short wooden jetty on round posts, its planks running from the lower left to the upper right, a coil of rope and a '
+         'small lantern post at its far end — drawn with its posts going down to where the water line would be, cut flat there'),
+        ('glRowboat', 'a small wooden rowboat pulled up on a pebbly bank, two oars lying in it'),
+        ('glRiverRocks', 'a cluster of three mossy grey boulders that stand in shallow water — cut flat at the water line, a thin ring of '
+         'white foam drawn round their foot'),
+        ('glWillow', 'a big weeping willow tree, its long hanging branches falling almost to the ground, a thick twisted trunk'),
+        ('glFishing', 'a fisherman\'s spot: a wooden stool, a wicker basket and a fishing rod leaning on a forked stick'),
+        ('glCattails', 'a big clump of cattail reeds and water irises standing in shallow water — cut flat at the water line')]),
+       ('K12', 'ของเพิ่มในถ้ำ 6 ชิ้น', 'm', 'cave pieces', ': we see the top of each piece and its two front faces', 'rubble',
+        'the moss is green, the crystals sky blue, the fire warm orange', [
+        ('glDCornerIn', 'the inside corner of the cave wall, where a wall running from the lower left to the upper right meets one running '
+         'from the upper left to the lower right — rough grey-brown rock with a little moss, about four times a person\'s height'),
+        ('glDCornerOut', 'the outside corner of the same cave wall, sticking out towards us'),
+        ('glDBrazier', 'a standing iron brazier on three legs with a warm orange fire burning in its bowl'),
+        ('glDTorch', 'a wooden post with a burning torch tied to its top'),
+        ('glDArch', 'a carved stone archway — two square pillars and a lintel, old and cracked, wide enough for three people, the space '
+         'through it empty'),
+        ('glDRoots', 'thick old tree roots hanging down from above and twisting into the floor like a pillar')])],
   dun=dict(name='the Underground Cave under the meadow (dungeon 1F) and the Stone Temple boss room (1X)', bg='m',
     ban='the moss is green, the crystals sky blue',
     tex=('CAVE FLOOR', 'damp grey-brown rock floor of flat cracked slabs with gravel between them, a few small shallow puddles and a few tiny '

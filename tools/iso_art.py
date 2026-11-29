@@ -45,8 +45,20 @@ SHEETS = {   # code: (cols, rows, names in reading order) — the boxes of ISO_M
  'P1': (3, 2, ['isoWell', 'isoWolfStatue', 'isoShrine', 'isoStallFur', 'isoStallFish', 'isoNotice']),
  'P2': (3, 2, ['isoLampPost', 'isoBrazier', 'isoBannerWolf', 'isoBannerAxe', 'isoSignpost', 'isoBench']),
  'P3': (3, 2, ['isoBarrels', 'isoCrates', 'isoCart', 'isoFishRack', 'isoHay', 'isoDummy']),
+ # biome 01 Sunny Meadows (ISO_WORLD_PROMPTS_TH.md, owner 2026-11-29): every sheet 3×2 on magenta
+ 'G3': (3, 2, ['glOakL', 'glTreeM', 'glTreeS', 'glTreeClump', 'glBlossom', 'glPoplar']),
+ 'G4': (3, 2, ['glMill', 'glFarmhouse', 'glHayBarn', 'glStones', 'glShrine', 'glHives']),
+ 'G6': (3, 2, ['glCliffW', 'glCliffN', 'glMound', 'glFalls', 'glCave', 'glBridgeS']),
+ 'G7': (3, 2, ['glBush', 'glBushFlower', 'glGrassTall', 'glDaisy', 'glWildflower', 'glReeds']),
+ 'G8': (3, 2, ['glLog', 'glStump', 'glMushroom', 'glStepStones', 'glLily', 'glPot']),
+ 'G9': (3, 2, ['glMillRuin', 'glHouseRuin', 'glFenceA', 'glFenceB', 'glWell', 'glScarecrow']),
+ 'G10': (3, 2, ['glBoulder', 'glRocks', 'glStandStone', 'glSign', 'glHay', 'glCart']),
+ 'GD1': (3, 2, ['glDWallW', 'glDWallN', 'glDPillar', 'glDRubble', 'glDStairs', 'glDTempleWall']),
+ 'GD2': (3, 2, ['glDStalag', 'glDCrystal', 'glDPool', 'glDShrooms', 'glDAltar', 'glDStatue']),
+ # the shared long-bridge kit (BR1 deck strip = `deck`, drawn by fieldmap.js cfg.deck)
+ 'BR2': (3, 2, ['brPostA', 'brPostB', 'brPier1', 'brPier2', 'brSign', 'brCoil']),
 }
-TEXS = {'T1': 'isoSnow', 'T2': 'isoSnowWind', 'T3': 'isoPath', 'T4': 'isoIce', 'T5': 'isoRock', 'T6': 'isoThaw', 'T7': 'isoCobble', 'T8': 'isoFlag'}
+TEXS = {'GT1': 'glGrass', 'GT2': 'glMeadow', 'GT3': 'glPath', 'GT4': 'glWater', 'GT5': 'glFarm', 'GD0': 'glDFloor', 'T1': 'isoSnow', 'T2': 'isoSnowWind', 'T3': 'isoPath', 'T4': 'isoIce', 'T5': 'isoRock', 'T6': 'isoThaw', 'T7': 'isoCobble', 'T8': 'isoFlag'}
 
 
 def p(t, h=None, w=None, fd=12, cr=None, cw=None, diag=None, cap='semi', sw=0, fill=0, dsp=0, foot=0): return dict(t=t, h=h, w=w, fd=fd, cr=cr, cw=cw, diag=diag, cap=cap, sw=sw, fill=fill, dsp=dsp, foot=foot)
@@ -98,6 +110,44 @@ P = {
  'isoBarrels': p('prop', h=62, fd=40, cw=.4, cap='common'), 'isoCrates': p('prop', h=62, fd=40, cw=.42, cap='common'),
  'isoCart': p('prop', w=110, fd=50, cw=.4, cap='mid'), 'isoFishRack': p('prop', h=80, fd=36, cw=.42, cap='mid'),
  'isoHay': p('prop', h=56, fd=44, cw=.42, cap='common'), 'isoDummy': p('prop', h=70, fd=26, cr=.12, cap='mid'),
+ # ---- biome 01 Sunny Meadows: trees
+ 'glOakL': p('tree', h=265, fd=30, cr=.07, cap='common', sw=.25, fill=1), 'glTreeM': p('tree', h=195, fd=18, cr=.08, cap='common', sw=.3, fill=1),
+ 'glTreeS': p('tree', h=125, fd=10, cr=.09, cap='common', sw=.45, fill=1), 'glTreeClump': p('tree', h=235, fd=40, cw=.3, cap='common', sw=.25, fill=1),
+ 'glBlossom': p('tree', h=175, fd=16, cr=.08, cap='mid', sw=.3), 'glPoplar': p('tree', h=225, fd=12, cr=.09, cap='common', sw=.3, fill=1),
+ # landmarks on their own turf (doors ≈ 65 map px)
+ 'glMill': p('big', h=360, fd=130, cw=.3, cap='unique'), 'glFarmhouse': p('big', h=270, fd=130, cw=.36, cap='unique'),
+ 'glHayBarn': p('big', h=230, fd=120, cw=.36, cap='unique'), 'glStones': p('big', h=150, fd=110, cw=.36, cap='unique'),
+ 'glShrine': p('big', h=170, fd=80, cw=.3, cap='unique'), 'glHives': p('prop', h=118, fd=70, cw=.36, cap='unique'),
+ # raised land: cliff walls, mound, waterfall, cave, the small arched footbridge
+ 'glCliffW': p('big', h=200, fd=90, cw=.46, cap='common', fill=1), 'glCliffN': p('big', h=200, fd=80, cw=.44, cap='common', fill=1),
+ 'glMound': p('big', w=250, fd=100, cw=.38, cap='mid'), 'glFalls': p('big', h=200, fd=90, cw=.42, cap='unique'),
+ 'glCave': p('big', h=190, fd=90, cw=.42, cap='unique'), 'glBridgeS': p('prop', w=170, fd=60, cap='unique'),
+ # small plants (walk through)
+ 'glBush': p('prop', h=52, fd=20, cap='common', sw=.4), 'glBushFlower': p('prop', h=52, fd=20, cap='common', sw=.4),
+ 'glGrassTall': p('prop', h=56, fd=14, cap='common', sw=1), 'glDaisy': p('prop', h=32, fd=10, cap='common', sw=.8),
+ 'glWildflower': p('prop', h=32, fd=10, cap='common', sw=.8), 'glReeds': p('prop', h=64, fd=14, cap='common', sw=.9),
+ # small things on the ground
+ 'glLog': p('prop', w=124, diag=.1, cap='mid'), 'glStump': p('prop', h=50, fd=30, cw=.3, cap='common'),
+ 'glMushroom': p('prop', h=40, fd=18, cap='common'), 'glStepStones': p('flat', w=118, cap='semi'),
+ 'glLily': p('flat', w=96, cap='common'), 'glPot': p('prop', h=40, fd=24, cw=.3, cap='mid'),
+ # the old farm
+ 'glMillRuin': p('big', h=330, fd=110, cw=.3, cap='unique'), 'glHouseRuin': p('big', h=250, fd=120, cw=.38, cap='unique'),
+ 'glFenceA': p('prop', h=62, diag=.07, cap='semi'), 'glFenceB': p('prop', h=62, diag=.07, cap='semi'),
+ 'glWell': p('prop', h=120, fd=60, cw=.36, cap='unique'), 'glScarecrow': p('prop', h=105, fd=24, cr=.1, cap='mid'),
+ 'glBoulder': p('prop', h=66, fd=36, cw=.4, cap='common'), 'glRocks': p('prop', h=46, fd=28, cw=.4, cap='common'),
+ 'glStandStone': p('prop', h=112, fd=30, cw=.3, cap='mid'), 'glSign': p('prop', h=96, fd=26, cr=.1, cap='mid'),
+ 'glHay': p('prop', h=60, fd=44, cw=.42, cap='common'), 'glCart': p('prop', w=124, fd=52, cw=.4, cap='mid'),
+ # dungeon (1F Underground Cave · 1X Stone Shrine)
+ 'glDWallW': p('big', h=230, fd=90, cw=.46, cap='common', fill=1), 'glDWallN': p('big', h=230, fd=80, cw=.42, cap='common', fill=1),
+ 'glDPillar': p('big', h=235, fd=60, cw=.32, cap='mid', fill=1), 'glDRubble': p('prop', w=170, fd=44, cw=.42, cap='common'),
+ 'glDStairs': p('big', h=200, fd=90, cw=.42, cap='unique'), 'glDTempleWall': p('big', h=180, fd=70, cw=.44, cap='mid'),
+ 'glDStalag': p('big', h=150, fd=60, cw=.36, cap='common'), 'glDCrystal': p('prop', h=120, fd=50, cw=.34, cap='mid'),
+ 'glDPool': p('prop', w=190, fd=80, cw=.42, cap='mid'), 'glDShrooms': p('prop', h=110, fd=44, cw=.3, cap='mid'),
+ 'glDAltar': p('big', h=230, fd=140, cw=.42, cap='unique'), 'glDStatue': p('big', h=180, fd=70, cw=.36, cap='unique'),
+ # bridge kit: end posts (on the banks), piles (drawn by fieldmap.js under the deck's near edge), sign, rope coil
+ 'brPostA': p('prop', h=72, fd=22, cr=.16, cap='semi'), 'brPostB': p('prop', h=74, fd=22, cr=.16, cap='semi', foot=1),
+ 'brPier1': p('prop', h=60, fd=16, cr=.2, cap='semi'), 'brPier2': p('prop', h=62, fd=20, cw=.4, cap='semi'),
+ 'brSign': p('prop', h=96, fd=26, cr=.1, cap='mid'), 'brCoil': p('prop', h=58, fd=40, cw=.4, cap='mid'),
 }
 
 
@@ -173,6 +223,15 @@ def cut_sheet(code, src):
             f = c[..., :3].astype(np.float32); mx = np.maximum(f[..., 0], f[..., 2]); g = f[..., 1] > mx
             f[..., 1] = np.where(g, mx, f[..., 1]); lum = f.mean(-1, keepdims=True); soft = (c[..., 3] < 235)[..., None] & g[..., None]
             f = np.where(soft, f * .45 + lum * .55, f); c[..., :3] = f.clip(0, 255).astype(np.uint8)
+        if code[0] in 'GB' and code not in ('B1', 'B2', 'B3'):   # magenta sheets (biome kits, bridge kit): the keyed rim keeps a pink halo → rim pixels take the colour of the nearest solid pixel deeper in
+            A = c[..., 3]; f = c[..., :3].astype(np.float32)
+            dt = nd.distance_transform_edt(A >= 128)
+            src = (A >= 250) & (dt > 9); rim = (A > 0) & (dt <= 9)
+            pink = rim & (f[..., 0] > f[..., 1] + 35) & (f[..., 2] > f[..., 1] * .84)
+            if src.any() and pink.any():
+                _, (iy, ix) = nd.distance_transform_edt(~src, return_indices=True)
+                f[pink] = f[iy[pink], ix[pink]] * .85 + f[pink] * .15
+                c[..., :3] = f.clip(0, 255).astype(np.uint8); c[..., 3] = np.where(pink & (A < 128), A // 2, A)
         o = Image.fromarray(c, 'RGBA'); gw, gh = size(nm, o); cap = round(RES * gw)
         if o.width > cap: o = o.convert('RGBa').resize((cap, max(1, round(o.height * cap / o.width))), Image.LANCZOS).convert('RGBA')
         o.save(OUT + nm + '.webp', quality=90, method=6)
@@ -202,6 +261,8 @@ def cat():
             entries[nm] = e
     for t in TEXS.values():
         if os.path.exists(OUT + t + '.webp'): entries[t] = {'t': 'tex', 'd': 'iso'}
+    # the long bridge deck strip (BR1, cut by hand: planks across, 18 planks = one repeat along x; fieldmap.js cfg.bridges draws it)
+    if os.path.exists(OUT + 'brDeck.webp'): entries['brDeck'] = {'t': 'tex', 'd': 'iso'}
     js = ('/* GENERATED by tools/iso_art.py cat — isometric 2.5D snow kit: map pieces + ground textures (ISO_MAP_TH.md §9–10).\n'
           '   Edit the P table in tools/iso_art.py and run it again; do not edit this file. Pictures: maps/iso/<name>.webp.\n'
           '   nf:1 = never mirrored (lit from the upper left like the 2.5D heroes) · ec:1 = collision centred on the anchor (the footprint middle)\n'

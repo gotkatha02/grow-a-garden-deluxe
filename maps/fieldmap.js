@@ -33,7 +33,7 @@ window.drawCodeWarp=function(g,x,y,t,ph){ph=ph||0;const p=.8+.2*Math.sin(t*.003+
   for(let k=0;k<6;k++){const a=t*.0016+k*1.047+ph;g.fillStyle=`rgba(230,250,255,${.8*p})`;g.beginPath();g.arc(x+Math.cos(a)*60,y+Math.sin(a)*23,3,0,7);g.fill();}
   g.restore();};
 /* shared ambient life (field maps and the hand-made Snow Pine use the same code) */
-window.mkFieldLife=function(E){const {CAVE,MOOD,THEME,SNOWTH,WINDK,LAKETEX,SEA,cfg,WALLS,objs,stream,isSea,inCanal,inLake,segDist,hash,breeze,viewRect,blocked,wallAt}=E,coast=E.coast||[],getPly=E.getPly||(()=>null),seaDepth=E.seaDepth||(()=>-1e9);
+window.mkFieldLife=function(E){const river=E.river,flow=[];const {CAVE,MOOD,THEME,SNOWTH,WINDK,LAKETEX,SEA,cfg,WALLS,objs,stream,isSea,inCanal,inLake,segDist,hash,breeze,viewRect,blocked,wallAt}=E,coast=E.coast||[],getPly=E.getPly||(()=>null),seaDepth=E.seaDepth||(()=>-1e9);
 const OUTDOOR=!CAVE,LIQUID=!/SeaIce|Ice/.test(LAKETEX),JUNGLY=THEME==='jungle'||MOOD==='jungle'||MOOD==='cloud'||MOOD==='gold';
 const LEAFY=JUNGLY||MOOD==='dark'||(!SNOWTH&&OUTDOOR);
 const FIRE=/torch|Torch|razier|bonfire|lamp|Lamp|lantern|Lantern|AltarFire|forge|Forge|Andon|Campfire|ctCandle/,FALLS=/Falls$|MiniFall|frozenFalls|LavaFall|vcLavaFall/,VENT=/vcVent|vcVents2|vcSulfur|vcLavaPool|vcLavaMound|vcLavaSpire|azCenote|jpOnsen|oniRocks/;
@@ -68,7 +68,7 @@ let lifeL=null,vigC=null;const glints=[],rings=[],leaves=[],flies=[],smoke=[],bi
 function lifeLists(){lifeL={fires:objs.filter(o=>(FIRE.test(o.n)&&!/Hall|house/i.test(o.n))||o.smolder),falls:objs.filter(o=>FALLS.test(o.n)),vents:objs.filter(o=>VENT.test(o.n)),founts:objs.filter(o=>/^cpFountain|Fountain$/.test(o.n)),
   leafy:objs.filter(o=>o.tree&&!/pine|Pine|spire|Spire|cliff|dead|Dead|bare|Bare|ice|Ice|crystal|vc|Burnt|bamboo|Bamboo/.test(o.n))};
   for(const o of lifeL.fires){const n=o.n;if(o.ph==null)o.ph=Math.random()*6.28;if(o.smolder){o.fy=o.smolder;o.smk=true;o.cold=true;continue;}o.fy=/torch|Torch|lamp|Lamp|lantern|Lantern/.test(n)?.86:/bonfire/.test(n)?.42:/AltarFire/.test(n)?.55:/forge|Forge/.test(n)?.9:.74;o.smk=/bonfire|razier|AltarFire|forge|Forge/.test(n);}}
-const isLiquid=(x,y)=>(SEA&&isSea(x,y))||inCanal(x,y)||(LIQUID&&cfg.lakes&&inLake(x,y));
+const isLiquid=(x,y)=>(SEA&&isSea(x,y))||inCanal(x,y)||(LIQUID&&(cfg.lakes||cfg.river)&&inLake(x,y));
 const isIce=(x,y)=>(!LIQUID&&cfg.lakes&&inLake(x,y));
 function onStream(x,y){if(!stream.length)return false;const [d,i]=segDist(x,y,stream);return d<stream[i][4]*.42;}
 /* ground level: drawn right after the baked ground, under every object */
@@ -114,8 +114,12 @@ function waterFx(g,t,dt,v){if(!lifeL)lifeLists();const vw=v.x1-v.x0,vh=v.y1-v.y0
       if(dd>400)foot.last={x:P.x,y:P.y,s:1};else if(dd>17){const s2=foot.last.s=-foot.last.s,nx=-dy/dd,ny=dx/dd;if(!isLiquid(P.x,P.y)&&!isIce(P.x,P.y))foot.push({x:P.x+nx*5*s2,y:P.y+ny*3*s2+2,a:Math.atan2(dy,dx),l:0});foot.last.x=P.x;foot.last.y=P.y;if(foot.length>70)foot.shift();}}
     for(let i=foot.length-1;i>=0;i--){const f=foot[i];f.l+=dt;if(f.l>11){foot.splice(i,1);continue;}const a=Math.min(1,(11-f.l)/4);g.fillStyle=SANDY?`rgba(150,104,56,${.42*a})`:`rgba(120,116,180,${.5*a})`;g.beginPath();g.ellipse(f.x,f.y+.8,4,2.3,f.a,0,7);g.fill();g.fillStyle=SANDY?`rgba(255,240,205,${.4*a})`:`rgba(255,252,250,${.55*a})`;g.beginPath();g.ellipse(f.x-.6,f.y-1.3,3,1.2,f.a,0,7);g.fill();}}
   critters(g,t,dt,v);
+  /* the river flows (cfg.river): short light streaks drift down the current */
+  if(river){if(flow.length<26&&Math.random()<dt*14){const i=(Math.random()*(river.length-2))|0,p=river[i];if(p[0]>v.x0-60&&p[0]<v.x1+60&&p[1]>v.y0-60&&p[1]<v.y1+60){const o=(Math.random()-.5)*p[4]*.62;flow.push({i,o,l:0,L:1.2+Math.random()*1.2,s:30+Math.random()*30,len:8+Math.random()*12});}}
+    for(let k=flow.length-1;k>=0;k--){const f=flow[k];f.l+=dt;if(f.l>f.L){flow.splice(k,1);continue;}const d=f.l*f.s,j=Math.min(river.length-1,f.i+Math.floor(d/12)),p=river[j],tx=p[3],ty=-p[2],x=p[0]+p[2]*f.o,y=p[1]+p[3]*f.o+8,a=Math.sin(f.l/f.L*Math.PI)*.5;
+      g.strokeStyle=`rgba(240,252,255,${a})`;g.lineWidth=1.6;g.beginPath();g.moveTo(x-tx*f.len*.5,y-ty*f.len*.5);g.lineTo(x+tx*f.len*.5,y+ty*f.len*.5);g.stroke();}}
   /* rings on still water */
-  if(Math.random()<dt*2.2&&rings.length<8){for(let k=0;k<4;k++){const x=v.x0+Math.random()*vw,y=v.y0+Math.random()*vh;if((LIQUID&&cfg.lakes&&inLake(x,y,-30))||inCanal(x,y)){rings.push({x,y,l:0});break;}}}
+  if(Math.random()<dt*2.2&&rings.length<8){for(let k=0;k<4;k++){const x=v.x0+Math.random()*vw,y=v.y0+Math.random()*vh;if((LIQUID&&(cfg.lakes||cfg.river)&&inLake(x,y,-30))||inCanal(x,y)){rings.push({x,y,l:0});break;}}}
   for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.l+=dt;if(r.l>2.2){rings.splice(i,1);continue;}const u=r.l/2.2;g.strokeStyle=`rgba(230,250,255,${.5*(1-u)})`;g.lineWidth=1.4;
     for(const k of [1,.6]){g.beginPath();g.ellipse(r.x,r.y,4+u*30*k,(4+u*30*k)*.42,0,0,7);g.stroke();}}
   /* cave drips: a drop falls by the wall and leaves a small ring */
@@ -308,7 +312,7 @@ for(const p of [...(cfg.paves||[]),...(cfg.roads||[]),...(cfg.squares||[])])need
 if(cfg.sea&&GREEK)for(const n of ['grBoulder1','grBoulder2','grBoulders1','grBoulders5'])need.add(n);
 if(cfg.sea&&JAPAN)for(const n of ['jpBoulder1','jpBoulder2','jpBoulders1','jpBoulders3'])need.add(n);
 if(cfg.sea&&SEAZ){for(const b of SEA_BANK)need.add(b[0]);for(const n of SEA_ROCK)need.add(n);need.add('ocLagoon');need.add('ocWetSand');need.add(SEATEX);}
-if(cfg.sea&&!SEAZ){need.add(SEATEX);need.add('texStream');for(let i=0;i<8;i++)need.add((GREEK?'grBank':JAPAN?'jpBank':'bkS')+i);for(const n of ['shoreRock1','shoreRock2','sealRock1','icicleRock1','rock4'])need.add(n);}if(cfg.lakes)need.add(LAKETEX);addAll(cfg.lakeSet);if(cfg.bridge)need.add(cfg.bridgeImg||'bridgeSP');
+if(cfg.sea&&!SEAZ){need.add(SEATEX);need.add('texStream');for(let i=0;i<8;i++)need.add((GREEK?'grBank':JAPAN?'jpBank':'bkS')+i);for(const n of ['shoreRock1','shoreRock2','sealRock1','icicleRock1','rock4'])need.add(n);}if(cfg.lakes)need.add(LAKETEX);if(cfg.river){need.add(cfg.river.tex||'glWater');need.add(cfg.river.bank||'glPath');}if(cfg.lakeBanks&&cfg.lakes){const lb=cfg.lakeBanks===true?{}:cfg.lakeBanks;need.add(lb.tex||'glWater');need.add(lb.bank||'glPath');}if(cfg.bridges)for(const n of ['brDeck','brPostA','brPostB','brPier1'])need.add(n);addAll(cfg.lakeSet);if(cfg.bridge)need.add(cfg.bridgeImg||'bridgeSP');
 const IMG={};let loaded=0,ready=false,failed=false;const NAMES=[...need].filter(n=>CAT[n]);
 const srcOf=n=>{const c=CAT[n];return base+(c.d||'viking')+'/'+(c.f||n)+'.webp';};
 for(const n of NAMES){const im=new Image();im.onload=()=>{if(++loaded===NAMES.length)build();};im.onerror=()=>{console.warn('map art missing',n);if(++loaded===NAMES.length)build();};im.src=srcOf(n);IMG[n]=im;}
@@ -364,7 +368,22 @@ const WOODS=(cfg.woods||[]).map(s=>Object.assign({m:170},s)),WTH=cfg.groves?cfg.
 function woodsD(s,x,y){if(s.e){const [cx,cy,rx,ry]=s.e;return (Math.hypot((x-cx)/rx,(y-cy)/ry)-1)*Math.min(rx,ry);}const p=s.p;let c=false,d=1e9;
   for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const xi=p[i],yi=p[i+1],xj=p[j],yj=p[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;const dx=xj-xi,dy=yj-yi,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-xi)*dx+(y-yi)*dy)/L));d=Math.min(d,Math.hypot(x-xi-t*dx,y-yi-t*dy));}return c?-d:d;}
 function woodsV(x,y){let v=-9;for(const s of WOODS){const d=woodsD(s,x,y)+(vnoise(x/110+4.1,y/110+8.3)-.5)*s.m*.55,w=WTH+.05-Math.max(0,d)/s.m*.25;if(w>v)v=w;}return v;}
-const inLake=(x,y,pad=0)=>{if(!cfg.lakes)return false;for(const l of cfg.lakes){const n=(vnoise(x/120,y/120)-.5)*.25+(vnoise(x/330+l.x*.01,y/330)-.5)*.75;if(((x-l.x)/(l.rx+pad))**2+((y-l.y)/(l.ry+pad))**2<1+n)return true;}return false;};
+const inLake0=(x,y,pad=0)=>{if(!cfg.lakes)return false;for(const l of cfg.lakes){const n=(vnoise(x/120,y/120)-.5)*.25+(vnoise(x/330+l.x*.01,y/330)-.5)*.75;if(((x-l.x)/(l.rx+pad))**2+((y-l.y)/(l.ry+pad))**2<1+n)return true;}return false;};
+/* 2026-11-29 cfg.river (iso meadow maps, owner 'ทำแมพสวยๆให้เป็นธรรมชาติ'): a river sunk into the land like RO3 —
+   {p:[[x,y],…] (centre line, splined), w (map px across), wv (width wobble, .25), tex (water texture), bank (bank soil texture), face (px of the far
+   bank's earth face, 14), bankW (muddy bank, 18)}. inLake() answers for the river too (blocking, props keep off, water life); the lakes' own drawing
+   keeps inLake0. cfg.bridges = [{a:[x,y],b:[x,y],w}] long plank bridges (the shared bridge kit: deck strip brDeck, piles brPier1, end posts
+   brPostA / brPostB): a and b stand on the two banks, w = deck width in ground units. Maps without them: unchanged. */
+const RIVC=cfg.river||null,BK=.62;let RIV=null,RIVB=null,RIVM=0;
+if(RIVC){RIV=spline(RIVC.p,12);RIV.forEach((p,i)=>{const w=RIVC.w*(1+2*(RIVC.wv??.25)*(vnoise(i*.013+3.1,7.7)-.5));p.push(w);RIVM=Math.max(RIVM,w);});
+  RIVB=new Map();RIV.forEach((p,i)=>{const k=((p[0]/160)|0)+','+((p[1]/160)|0);(RIVB.get(k)||RIVB.set(k,[]).get(k)).push(i);});}
+function inRiver(x,y,pad=0){if(!RIV)return false;const e=(vnoise(x/95+1.7,y/95+5.3)-.5)*18,rr=Math.ceil((RIVM/2+pad+12)/160),cx=(x/160)|0,cy=(y/160)|0;
+  for(let j=-rr;j<=rr;j++)for(let i=-rr;i<=rr;i++){const b=RIVB.get((cx+i)+','+(cy+j));if(b)for(const k of b){const p=RIV[k],r=p[4]/2+pad+e;if((p[0]-x)**2+(p[1]-y)**2<r*r)return true;}}return false;}
+const inLake=RIV?(x,y,pad=0)=>inLake0(x,y,pad)||inRiver(x,y,pad):inLake0;
+const BRIDGES=(cfg.bridges||[]).map(b=>{const ga=[b.a[0],b.a[1]/BK],gb=[b.b[0],b.b[1]/BK],L=Math.hypot(gb[0]-ga[0],gb[1]-ga[1]),u=[(gb[0]-ga[0])/L,(gb[1]-ga[1])/L];let v=[-u[1],u[0]];if(v[1]<0)v=[-v[0],-v[1]];
+  const W=b.w||100,M=(t,s)=>[ga[0]+u[0]*t+v[0]*s,(ga[1]+u[1]*t+v[1]*s)*BK],cs=[M(0,-W/2),M(L,-W/2),M(L,W/2),M(0,W/2)];
+  return {ga,u,v,L,W,M,cs,T:b.T??9,bb:[Math.min(...cs.map(c=>c[0]))-40,Math.min(...cs.map(c=>c[1]))-40,Math.max(...cs.map(c=>c[0]))+40,Math.max(...cs.map(c=>c[1]))+70]};});
+function onDeck(x,y,m){for(const b of BRIDGES){const gx=x-b.ga[0],gy=y/BK-b.ga[1],t=gx*b.u[0]+gy*b.u[1],s=gx*b.v[0]+gy*b.v[1];if(t>-m&&t<b.L+m&&Math.abs(s)<b.W/2-12)return true;}return false;}
 
 /* ---------- built data ---------- */
 /* texture scale (cfg.texScale {name:k}): the tile is resampled once, high quality, so a brick or cobble reads at a believable size */
@@ -549,11 +568,14 @@ function build(){try{
     return s==='E'?[W-a-inset,y]:s==='W'?[a+inset,y]:s==='N'?[x,a+inset]:[x,H-a-inset];};
   for(const l0 of cfg.land||[])note(l0.n,l0.x,l0.y);
   for(const l0 of cfg.land||[]){const c=CAT[l0.n];if(!c)continue;const l=Object.assign({},l0);
-    if(/Dock/.test(l.n)&&cfg.lakes&&c.t==='flat'){let L0=null,bd=1e9;for(const k of cfg.lakes){const d=Math.hypot(l.x-k.x,l.y-k.y);if(d<bd){bd=d;L0=k;}}const ux=(l.x-L0.x)/(bd||1),uy=(l.y-L0.y)/(bd||1);let lo=0,hi=Math.max(L0.rx,L0.ry)*1.8;for(let n=0;n<16;n++){const m=(lo+hi)/2;inLake(L0.x+ux*m,L0.y+uy*m)?lo=m:hi=m;}l.x=L0.x+ux*(lo-c.w*.2);l.y=L0.y+uy*(lo-c.w*.2)+c.h*.3;l.flip=ux<0;docks.push([l.x,l.y-c.h*.3,c.w*.42,c.h*.3]);}if(l.coast!=null&&SEA)[l.x,l.y]=coastAt(l.x,l.y,l.coast);const o=mk(l.n,l.x,l.y,{noflip:!l.flip,flip:!!l.flip,v:l.v||1,land:1,sway:l.sway??undefined,walk:l.walk,smolder:l.smolder,smx:l.smx,nowc:l.nowc});if(!o)continue;
+    if(/Dock/.test(l.n)&&cfg.lakes&&c.t==='flat'){let L0=null,bd=1e9;for(const k of cfg.lakes){const d=Math.hypot(l.x-k.x,l.y-k.y);if(d<bd){bd=d;L0=k;}}const ux=(l.x-L0.x)/(bd||1),uy=(l.y-L0.y)/(bd||1);let lo=0,hi=Math.max(L0.rx,L0.ry)*1.8;for(let n=0;n<16;n++){const m=(lo+hi)/2;inLake0(L0.x+ux*m,L0.y+uy*m)?lo=m:hi=m;}l.x=L0.x+ux*(lo-c.w*.2);l.y=L0.y+uy*(lo-c.w*.2)+c.h*.3;l.flip=ux<0;docks.push([l.x,l.y-c.h*.3,c.w*.42,c.h*.3]);}if(l.coast!=null&&SEA)[l.x,l.y]=coastAt(l.x,l.y,l.coast);const o=mk(l.n,l.x,l.y,{noflip:!l.flip,flip:!!l.flip,v:l.v||1,land:1,sway:l.sway??undefined,walk:l.walk,smolder:l.smolder,smx:l.smx,nowc:l.nowc});if(!o)continue;
     if(c.t==='flat'){o.x0=o.x-o.ax*o.w;o.y0=o.y-o.ay*o.h;ground.push(o);}else{objs.push(o);landB.push([o.x,o.y,o.w*.5,o.h*Math.min(.55,o.ay)]);}if(l.r)clearings.push([l.x,l.y-(o.h*.3),l.r]);}
   /* shore rocks never pile into a placed building */
   for(let i=objs.length-1;i>=0;i--){const o=objs[i];if(!o.coastal)continue;if(objs.some(b=>b.land&&b.w>140&&Math.abs(b.x-o.x)<b.w*.5+20&&o.y>b.y-b.h*.5&&o.y<b.y+50))objs.splice(i,1);}
   if(B){const o=mk(cfg.bridgeImg||'bridgeSP',B[0],B[1]+(cfg.bridgeDy||0),{noflip:true});if(o){o.x0=o.x-o.ax*o.w;o.y0=o.y-o.ay*o.h;ground.push(o);}}
+  /* long plank bridges: end posts on the banks (the lantern post at the b end), nothing grows on the deck's ends */
+  for(const b of BRIDGES){for(const [t,s,n] of [[14,-b.W/2+7,'brPostA'],[14,b.W/2-7,'brPostA'],[b.L-14,-b.W/2+7,'brPostB'],[b.L-14,b.W/2-7,'brPostB']]){const p=b.M(t,s),o=mk(n,p[0],p[1],{land:1,noflip:true});if(o){o.bridge=1;objs.push(o);}}
+    for(const t of [0,b.L]){const p=b.M(t,0);clearings.push([p[0],p[1],b.W*.9]);}}
   /* spacing helpers */
   const occ=new Map(),key=(x,y)=>((x/64)|0)+','+((y/64)|0);
   const far=(x,y,d)=>{const cx=(x/64)|0,cy=(y/64)|0;for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const a=occ.get((cx+i)+','+(cy+j));if(a)for(const o of a)if(Math.hypot(o.x-x,o.y-y)<d)return false;}return true;};
@@ -640,7 +662,7 @@ function build(){try{
   /* iso maps (2026-11-26): pieces round the lake shores (snow heaps, rocks), cfg.lakeBank={set,sp,skip,off:[a,b],v:[a,b]}: every sp px of shore,
      found along the ray from the lake centre like the docks, then pushed off the edge by off px — solid and depth-sorted like any piece */
   if(cfg.lakes&&cfg.lakeBank){const LB=cfg.lakeBank,of=LB.off||[10,34],vv=LB.v||[.8,1.1];for(const l of cfg.lakes){if(!l.rx)continue;const n=Math.round(2*Math.PI*Math.sqrt((l.rx*l.rx+l.ry*l.ry)/2)/(LB.sp||170));
-    for(let k=0;k<n;k++){if(rnd()<(LB.skip??.3))continue;const a=(k+R(-.3,.3))/n*6.2832,ux=Math.cos(a),uy=Math.sin(a);let lo=0,hi=Math.max(l.rx,l.ry)*1.8;for(let t=0;t<16;t++){const m=(lo+hi)/2;inLake(l.x+ux*m,l.y+uy*m)?lo=m:hi=m;}
+    for(let k=0;k<n;k++){if(rnd()<(LB.skip??.3))continue;const a=(k+R(-.3,.3))/n*6.2832,ux=Math.cos(a),uy=Math.sin(a);let lo=0,hi=Math.max(l.rx,l.ry)*1.8;for(let t=0;t<16;t++){const m=(lo+hi)/2;inLake0(l.x+ux*m,l.y+uy*m)?lo=m:hi=m;}
       const d=lo+R(of[0],of[1])*(uy<0?.6:1),x=l.x+ux*d,y=l.y+uy*d;if(inLake(x,y)||nearTrail(x,y,26)||inLand(x,y,30)||warps.some(w=>Math.hypot(w.x-x,w.y-y)<220)||!far(x,y,LB.gap||60))continue;
       PX=x;PY=y;put(mk(pickCap(LB.set,x,y),x,y,{v:R(vv[0],vv[1])}));}}}
   /* sea objects */
@@ -797,6 +819,7 @@ function buildGrid(){if(WALLS){for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){co
   if(B)for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const x=i*CELL+6,y=j*CELL+6;if(onBridge(x,y))grid[j*COLS+i]=0;}
   for(const d of docks)stampE(d[0],d[1],d[2],d[3],0,4);
   for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const x=i*CELL+6,y=j*CELL+6;if(!WALLS&&laneD(x,y)<46&&!isSea(x,y))grid[j*COLS+i]=0;}
+  if(RIV)for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const x=i*CELL+6,y=j*CELL+6;if(inRiver(x,y))grid[j*COLS+i]=onDeck(x,y,30)?0:1;else if(BRIDGES.length&&onDeck(x,y,30))grid[j*COLS+i]=0;}
   for(const w of warps){const n0=grid[((w.y/CELL)|0)*COLS+((w.x/CELL)|0)];if(n0){/* make sure the warp spot itself is open */stampE(w.x,w.y,46,30,0);}}}
 function blocked(x,y){if(x<0||y<0||x>=W||y>=H)return true;return grid[((y/CELL)|0)*COLS+((x/CELL)|0)]===1;}
 function clear(a,b){const dx=b.x-a.x,dy=b.y-a.y,n=Math.ceil(Math.hypot(dx,dy)/5);for(let i=0;i<=n;i++){const t=n?i/n:0;if(blocked(a.x+dx*t,a.y+dy*t))return false;}return true;}
@@ -966,13 +989,44 @@ function bakeRaw(ci,cj){if(!bakeOut){bakeOut=document.createElement('canvas');ba
     q.fillStyle=pat(q,r[4]||LAKETEX);q.fillRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);const g=q.createLinearGradient(0,r[1],0,r[1]+26);g.addColorStop(0,'rgba(10,30,30,.55)');g.addColorStop(1,'rgba(10,30,30,0)');q.fillStyle=g;q.fillRect(r[0],r[1],r[2]-r[0],26);
     q.fillStyle='rgba(10,30,30,.35)';q.fillRect(r[0],r[1],8,r[3]-r[1]);}
   /* lakes (frozen) */
-  if(cfg.lakes&&IMG[LAKETEX]){const cells=[];for(let y=y0-30;y<y1+30;y+=8)for(let x=x0-30;x<x1+30;x+=8)if(inLake(x,y))cells.push([x,y]);
+  if(cfg.lakes&&IMG[LAKETEX]&&!cfg.lakeBanks){const cells=[];for(let y=y0-30;y<y1+30;y+=8)for(let x=x0-30;x<x1+30;x+=8)if(inLake0(x,y))cells.push([x,y]);
     if(cells.length){/* soft-edged water: union of discs, feathered, then a darker bank peeking out underneath */
       const pb=padC(5),m=pb.g;m.setTransform(1,0,0,1,0,0);m.globalCompositeOperation='source-over';m.clearRect(0,0,CH+120,CH+120);m.translate(-x0+60,-y0+60);m.filter='blur(2.5px)';m.fillStyle='#000';m.beginPath();for(const d of cells){m.moveTo(d[0]+7,d[1]);m.arc(d[0],d[1],7,0,7);}m.fill();m.filter='none';
       const r=tmpC(1);r.g.globalCompositeOperation='copy';r.g.drawImage(pb.c,60,60,CH,CH,0,0,CH,CH);r.g.globalCompositeOperation='source-in';r.g.fillStyle=TH.lakeRim||'#3f7a5c';r.g.fillRect(0,0,CH,CH);
       q.drawImage(r.c,x0,y0+5);q.globalAlpha=.6;q.drawImage(r.c,x0+3,y0+2);q.globalAlpha=1;
       const w=tmpC(2);w.g.setTransform(1,0,0,1,0,0);w.g.globalCompositeOperation='copy';w.g.drawImage(pb.c,60,60,CH,CH,0,0,CH,CH);w.g.globalCompositeOperation='source-in';w.g.translate(-x0,-y0);w.g.fillStyle=pat(w.g,LAKETEX);w.g.fillRect(x0,y0,CH,CH);w.g.setTransform(1,0,0,1,0,0);
       q.drawImage(w.c,x0,y0);}}
+  /* the river (cfg.river): a muddy bank on both sides, the far bank's earth face in shade (the sun stands upper left, so a face looking at the
+     viewer is dark), the water under it with the far bank's shade along its top, a thin light line where it meets the near bank */
+  const WS=RIVC||(cfg.lakeBanks&&cfg.lakes?(cfg.lakeBanks===true?{}:cfg.lakeBanks):null);
+  if(WS){const inW=(x,y,p=0)=>(RIV&&inRiver(x,y,p))||(!!cfg.lakeBanks&&inLake0(x,y,p)),BW=WS.bankW??18,F=WS.face??14,cells=[],cb=[];
+    const DP=-(RIVM?RIVM*.2:60),deep=[];for(let y=y0-56;y<y1+56;y+=8)for(let x=x0-56;x<x1+56;x+=8){if(inW(x,y)){cells.push([x,y]);if(inW(x,y,DP))deep.push([x,y]);}else if(inW(x,y,BW))cb.push([x,y]);}
+    if(cells.length||cb.length){
+      const mask=(k,list,blur)=>{const pb=padC(k),m=pb.g;m.setTransform(1,0,0,1,0,0);m.globalCompositeOperation='source-over';m.clearRect(0,0,CH+120,CH+120);m.translate(-x0+60,-y0+60);m.filter=`blur(${blur}px)`;m.fillStyle='#000';m.beginPath();for(const d of list){m.moveTo(d[0]+7,d[1]);m.arc(d[0],d[1],7,0,7);}m.fill();m.filter='none';m.setTransform(1,0,0,1,0,0);return pb.c;};
+      const lay=(k,mc,dy)=>{const t=tmpC(k),g=t.g;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='copy';g.drawImage(mc,0,60-dy,CH+120,CH,-60,0,CH+120,CH);t.g.globalCompositeOperation='source-over';return t;},
+        cut=(t,mc,dy,op)=>{t.g.globalCompositeOperation=op;t.g.drawImage(mc,0,60-dy,CH+120,CH,-60,0,CH+120,CH);t.g.globalCompositeOperation='source-over';},
+        paint=(t,f,a)=>{const g=t.g;g.globalCompositeOperation='source-in';if(/^(#|rgb)/.test(f)){g.fillStyle=f;g.fillRect(0,0,CH,CH);}else{g.save();g.translate(-x0,-y0);g.fillStyle=pat(g,f)||'#7a6040';g.fillRect(x0,y0,CH,CH);g.restore();}
+          if(a){g.globalCompositeOperation='source-atop';g.fillStyle=a;g.fillRect(0,0,CH,CH);}g.globalCompositeOperation='source-over';},
+        put=(t,al)=>{q.globalAlpha=al;q.drawImage(t.c,x0,y0);q.globalAlpha=1;};
+      const BT=WS.bank||'glPath',WT=WS.tex||'glWater',mB=mask(11,cells.concat(cb),4),mR=mask(12,cells,1.4);
+      let t=lay(11,mB,4);paint(t,'rgb(40,46,20)');put(t,.22);                        /* soft shade where the grass dips to the bank */
+      t=lay(12,mB,0);paint(t,BT,'rgba(80,58,30,.3)');put(t,.9);                       /* the wet soil of the banks */
+      t=lay(13,mR,0);paint(t,BT,'rgba(58,38,20,.52)');put(t,1);                        /* the channel: its far wall shows as earth */
+      t=lay(14,mR,0);cut(t,mR,3,'destination-out');paint(t,'rgb(255,236,186)');put(t,.4);   /* sunlit lip on the far bank */
+      t=lay(13,mR,F);cut(t,mR,0,'destination-in');paint(t,WT,WS.tint||'rgba(26,84,104,.2)');put(t,1);              /* the water, its colour calmed a little */
+      if(deep.length){t=lay(14,mask(15,deep,16),0);cut(t,mR,F,'destination-in');paint(t,WS.deep||'rgb(12,62,92)');put(t,.3);}   /* deeper water in the middle */
+      t=lay(14,mR,F);cut(t,mR,0,'destination-in');cut(t,mR,F+20,'destination-out');paint(t,'rgb(14,44,62)');q.filter='blur(3px)';put(t,.34);q.filter='none';   /* shade of the far bank */
+      t=lay(14,mR,0);cut(t,mR,-3,'destination-out');paint(t,'rgb(236,250,255)');put(t,.5);}}  /* where the water laps the near bank */
+  /* long plank bridges (cfg.bridges): shadow on the water, piles under the near edge with ripples, the plank ends of the near edge, the deck */
+  for(const b of BRIDGES){const bb=b.bb;if(bb[2]<x0-BP||bb[0]>x1+BP||bb[3]<y0-BP||bb[1]>y1+BP)continue;const cs=b.cs,T=b.T,im=IMG.brDeck,pile=IMG.brPier1;
+    q.save();q.filter='blur(6px)';q.fillStyle='rgba(10,30,44,.4)';q.beginPath();cs.forEach((c,i)=>i?q.lineTo(c[0]+26,c[1]+38):q.moveTo(c[0]+26,c[1]+38));q.closePath();q.fill();q.restore();
+    for(let tt=34;tt<b.L-28;tt+=50){const p=b.M(tt,b.W/2-10);if(!inRiver(p[0],p[1]+T+14))continue;const D=16;if(pile&&pile.naturalWidth)q.drawImage(pile,p[0]-6.5,p[1]-6,13,T+D+14);
+      const yb=p[1]+T+D+6;q.lineWidth=1.4;q.strokeStyle='rgba(20,50,60,.35)';q.beginPath();q.ellipse(p[0],yb+1.5,12,4.4,0,0,3.14);q.stroke();q.strokeStyle='rgba(235,250,255,.6)';q.beginPath();q.ellipse(p[0],yb,10,3.6,0,0,7);q.stroke();}
+    const n0=b.M(0,b.W/2),n1=b.M(b.L,b.W/2);q.fillStyle='#4a3020';q.beginPath();q.moveTo(n0[0],n0[1]);q.lineTo(n1[0],n1[1]);q.lineTo(n1[0],n1[1]+T);q.lineTo(n0[0],n0[1]+T);q.closePath();q.fill();
+    q.fillStyle='rgba(255,214,160,.14)';q.beginPath();q.moveTo(n0[0],n0[1]);q.lineTo(n1[0],n1[1]);q.lineTo(n1[0],n1[1]+T*.45);q.lineTo(n0[0],n0[1]+T*.45);q.closePath();q.fill();
+    if(im&&im.naturalWidth){const iw=im.naturalWidth,ih=im.naturalHeight,s=b.W/ih,per=iw/18,Li=Math.max(per,Math.round(b.L/s/per)*per),sa=b.L/Li,u=b.u,v=b.v,ga=b.ga;
+      q.strokeStyle='rgba(24,14,8,.55)';q.lineWidth=1.2;q.beginPath();for(let k=1;k*per*sa<b.L;k++){const p=b.M(k*per*sa,b.W/2);q.moveTo(p[0],p[1]+1);q.lineTo(p[0],p[1]+T);}q.stroke();
+      q.save();q.transform(u[0]*sa,u[1]*sa*BK,v[0]*s,v[1]*s*BK,ga[0]-v[0]*s*ih/2,(ga[1]-v[1]*s*ih/2)*BK);q.fillStyle=q.createPattern(im,'repeat-x');q.fillRect(0,0,Li,ih);q.restore();}}
   /* sea */
   if(SEA){/* soft shore in layers: a pale ice shelf on the snow, clear shallows, then the deep sea fading in */
     if(SEAZ)beachShore(q,x0,y0);
@@ -1142,7 +1196,7 @@ const puffs=[];let lastT=0;
 function treePuffs(g,t,dt){if(!SNOWY||CAVE)return;const v=viewRect(g);if(breeze(t)*WINDK>.6&&Math.random()<dt*6){const b=[];for(let j=Math.floor(v.y0/CH);j<=Math.floor(v.y1/CH);j++)for(let i=Math.floor(v.x0/CH);i<=Math.floor(v.x1/CH);i++){const k=buckets.get(i+','+j);if(k)for(const o of k)if(o.tree&&o.sway&&o.x>v.x0&&o.x<v.x1&&o.y>v.y0&&o.y<v.y1+o.h)b.push(o);}
     if(b.length){const o=b[(Math.random()*b.length)|0];for(let n=0;n<6;n++)puffs.push({x:o.x+(Math.random()-.5)*o.w*.5,y:o.y-o.h*(.45+Math.random()*.4),vx:30+Math.random()*40,vy:8+Math.random()*16,l:0,L:1.4+Math.random(),r:2+Math.random()*2.5});}}
   for(let i=puffs.length-1;i>=0;i--){const p=puffs[i];p.l+=dt;if(p.l>p.L){puffs.splice(i,1);continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;const a=Math.sin(p.l/p.L*Math.PI)*.8;g.fillStyle=`rgba(255,255,255,${a})`;g.beginPath();g.arc(p.x,p.y,p.r*(1+p.l*.6),0,7);g.fill();}}
-const LIGHT=/razier|Fire|Lava|lava|Fall$|Sulfur|torch|Torch|lantern|lamp|bonfire|Forge|forge|crystal|Crystal|Ore|altar|Altar|warp/;let lightObjs=null,dark=null;const RAYC={};
+const LIGHT=/razier|Fire|Lava|lava|Fall$|Sulfur|torch|Torch|lantern|lamp|bonfire|Forge|forge|crystal|Crystal|Ore|altar|Altar|warp|DShroom|DPool/;let lightObjs=null,dark=null;const RAYC={};
 let LLc=null;
 function atmosphere(g,t,night){const cw=g.canvas.width,chh=g.canvas.height,u=Math.max(cw,chh)/1280,dt=Math.min(.05,Math.max(0,(t-lastT)/1000));lastT=t;const m=g.getTransform();
   g.save();g.setTransform(1,0,0,1,0,0);
@@ -1235,7 +1289,7 @@ function atmosphere(g,t,night){const cw=g.canvas.width,chh=g.canvas.height,u=Mat
    air:   falling leaves from broadleaf trees, butterflies by day, fireflies at night, bird flocks with ground shadows,
           drifting cloud shadows, blowing snow along the ground
    fire:  flicker glow + light pool, smoke and sparks from fires, mist at waterfalls, steam at vents, drips in caves */
-let LK=null;const lifeKit=()=>LK||(LK=window.mkFieldLife({coast,seaDepth,getPly:()=>ply,CAVE,MOOD,THEME,SNOWTH,WINDK,LAKETEX,SEA,cfg,WALLS,objs,stream,isSea,inCanal,inLake,segDist,hash,breeze,viewRect,blocked,wallAt}));
+let LK=null;const lifeKit=()=>LK||(LK=window.mkFieldLife({river:RIV,coast,seaDepth,getPly:()=>ply,CAVE,MOOD,THEME,SNOWTH,WINDK,LAKETEX,SEA,cfg,WALLS,objs,stream,isSea,inCanal,inLake,segDist,hash,breeze,viewRect,blocked,wallAt}));
 /* ---------- host interface ---------- */
 let ply={x:W/2,y:H/2},debug=false;
 function drawBase(g,t,night){if(!ready)return false;bakesThisFrame=0;const v=viewRect(g);
