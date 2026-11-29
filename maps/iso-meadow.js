@@ -62,6 +62,8 @@ const VG=[
   {main:['glLog'],set:['glStump','glMushroom','glBush','glGrassTall'],k:[2,4],r:90,forest:[.02,.16]},
   {main:['glStump'],set:['glMushroom','glMushroom','glGrassTall'],k:[2,3],r:70,forest:[.02,.16]},
   {main:['glBushFlower'],set:['glBush','glTreeS','glGrassTall','glDaisy'],k:[2,4],r:80,forest:[.02,.16]}];
+/* what grows along a raised edge (cfg.ledges foot / top dress): stones and tufts at its foot, low plants along its top */
+const FOOT=['glRocks','glGrassTall','glBush','glRocks','glGrassTall','glBushFlower'],TOP=['glGrassTall','glBush','glBushFlower','glDaisy'];
 /* the four exits of a field: 180 px in from each edge, on the side world.js gives them */
 const EX={N:{id:'gN',x:3600,y:180},S:{id:'gS',x:3600,y:5220},W:{id:'gW',x:180,y:2700},E:{id:'gE',x:7020,y:2700}};
 const ex=(sides,mv)=>sides.map(s=>Object.assign({to:'capT',at:'toS',label:''},EX[s],(mv||{})[s]||{}));
@@ -69,7 +71,7 @@ const ex=(sides,mv)=>sides.map(s=>Object.assign({to:'capT',at:'toS',label:''},EX
 /* ---------- 1A Starting Meadow (Lv 1–2): the first field outside Totem City — a quiet meadow, a lily pond, a stone circle, a wayside shrine ---------- */
 const A_POND={x:2050,y:1450,rx:560,ry:330};
 M.cE=base({name:'ทุ่งแรกเริ่ม Starting Meadow',lv:'1–2',seed:9410,
-  patches:[{tex:'glMeadow',scale:820,thr:.56,a:.9},{tex:'glPath',scale:260,thr:.25,soft:.06,a:.85,near:[[3600,2700,260,150],[760,2700,240,140]]}],
+  patches:[{tex:'glMeadow',scale:820,thr:.56,a:.9},{tex:'glPath',scale:260,thr:.25,soft:.06,a:.85,near:[[3600,2700,260,150],[760,2700,240,140],[4025,2505,130,60],[5200,4035,175,85]]}],
   woods:[{p:[4700,0,7200,0,7200,1700,6600,1900,6000,1500,5400,1280,4900,900],m:180},{p:[0,3800,900,3750,1700,4050,2400,4700,2700,5400,0,5400],m:180}],
   lakes:[A_POND],
   vign:{n:46,sp:520,strict:1,sets:[...VG,
@@ -95,7 +97,10 @@ M.cE=base({name:'ทุ่งแรกเริ่ม Starting Meadow',lv:'1–2
 const B_POND={x:2250,y:3950,rx:430,ry:260},ORCH=[];
 for(let i=0;i<4;i++)for(let j=0;j<3;j++)ORCH.push({n:'glBlossom',x:Math.round(4700+i*230+j*120),y:Math.round(1150+j*170-i*60)});
 M.cW=base({name:'ทุ่งดอกไม้ Flower Field',lv:'3–4',seed:9420,
-  patches:[{tex:'glMeadow',scale:700,thr:.47,a:.92},{tex:'glPath',scale:240,thr:.3,soft:.06,a:.85,near:[[5250,1900,260,120]]}],
+  patches:[{tex:'glMeadow',scale:700,thr:.47,a:.92},{tex:'glPath',scale:240,thr:.3,soft:.06,a:.85,near:[[5250,1900,260,120],[1915,1395,150,70]]}],
+  /* the shrine's knoll: a low grassy step with stone stairs where the path climbs it */
+  ledges:[{x:1960,y:1460,h:58,s:['B0','B','C','A','Ramp','A1'],at:4,clear:160,foot:{set:['glBushFlower','glGrassTall','glDaisy','glRocks','glBush'],sp:100,skip:.35,off:[10,24]},
+    top:{set:['glDaisy','glWildflower','glBushFlower'],sp:105,skip:.45,off:[14,32]}}],
   meadow:['glDaisy','glWildflower','glBushFlower','glDaisy','glWildflower','glGrassTall','glBushFlower'],
   woods:[{p:[0,0,3000,0,2700,450,1800,700,900,650,0,800],m:180},{p:[5600,3900,7200,3700,7200,5400,4900,5400,5200,4700],m:180}],
   lakes:[B_POND],
@@ -107,7 +112,7 @@ M.cW=base({name:'ทุ่งดอกไม้ Flower Field',lv:'3–4',seed:94
           [[3800,2650],[2900,2780],[2000,2600],[1100,2760],[180,2700]],
           [[3800,2650],[3650,3400],[3800,4200],[3600,5220]],
           [[4500,2620],[5000,2200],[5250,1950]],
-          [[2000,2600],[1950,1900],[1900,1520]]],
+          [[2000,2600],[1965,1900],[1960,1500],[1960,1420],[1915,1378]]],
   land:[...ORCH,{n:'glHives',x:5260,y:1890},{n:'glHives',x:5480,y:1830},
     {n:'glShrine',x:1900,y:1330},{n:'glStandStone',x:1700,y:1420},{n:'glSign',x:3700,y:2560},
     {n:'glPoplar',x:3500,y:3300},{n:'glPoplar',x:3990,y:3600},{n:'glPoplar',x:3480,y:3950},{n:'glPoplar',x:3990,y:4350},
@@ -116,32 +121,37 @@ M.cW=base({name:'ทุ่งดอกไม้ Flower Field',lv:'3–4',seed:94
   clearings:[[5300,1950,240],[1900,1380,230],[3800,2650,200]],
   warps:ex(['E','S','W'])});
 
-/* ---------- 1C Riverside (Lv 5–6): a river falls from the northern cliffs and winds down through the map; two long plank bridges cross it.
-   The west exit is a cave mouth (the way down into the Underground Cave). ---------- */
-const RV=[[5300,520],[5180,880],[4880,1170],[4700,1520],[4330,1820],[4020,2200],[3760,2480],[3640,2820],[3380,3180],[3020,3460],[2720,3900],[2380,4250],[2200,4680],[1960,5080],[1900,5650]];
-const C_FALLS=['glCliffW','glCliffN','glCliffW','glFalls','glCliffW','glCliffN','glCliffW','glCliffN'];
+/* ---------- 1C Riverside (Lv 5–6): the river falls out of the wooded high ground over a waterfall at the back of a cove in the northern
+   ridge and winds down through the map; two long plank bridges cross it. The west exit is a cave mouth in the side of a wooded hill
+   (the way down into the Underground Cave). ---------- */
+const RV=[[5300,478],[5180,880],[4880,1170],[4700,1520],[4330,1820],[4020,2200],[3760,2480],[3640,2820],[3380,3180],[3020,3460],[2720,3900],[2380,4250],[2200,4680],[1960,5080],[1900,5650]];
 const C_BR1=bridge([3700,2650],[-120,340],225),C_BR2=bridge([2720,3900],[-340,350],225);
 M.cSW=base({name:'ริมฝั่งน้ำ Riverside',lv:'5–6',seed:9430,
-  river:{p:RV,w:230,wv:.22,bankW:20,face:14},
+  river:{p:RV,w:230,wv:.22,bankW:20,face:14,head:[.2,620]},
   bridges:[C_BR1,C_BR2],
-  patches:[{tex:'glMeadow',scale:760,thr:.6,a:.88},{tex:'glPath',scale:220,thr:.3,soft:.06,a:.8,near:[[480,2760,240,130]]}],
-  woods:[{p:[4300,0,6500,0,6500,400,6100,470,5300,380,4500,470,4300,430],m:120},{p:[5800,3600,7200,3300,7200,5400,4600,5400,5000,4700],m:180},
+  patches:[{tex:'glMeadow',scale:760,thr:.6,a:.88},{tex:'glPath',scale:220,thr:.3,soft:.06,a:.8,near:[[720,2785,220,105],[5600,1530,130,60],[1400,4335,175,85]]}],
+  ledges:[
+    /* the river's head: a waterfall at the back of the cove in the northern ridge, the forest on the high ground above it */
+    {x:5300,y:470,h:100,s:['B0','B','C','A','Falls','B','C','A','A1'],at:4,clear:300,woods:{d:70,back:640,m:120},
+     foot:{set:[...FOOT,'glBoulder'],sp:110,skip:.25,off:[10,30]},top:{set:TOP,sp:140,skip:.5,off:[16,40]}},
+    /* the west exit: a cave mouth in the side of the wooded hill */
+    {x:700,y:2710,h:120,s:['B0','B','Cave','B1'],at:2,clear:220,woods:{d:60,back:480,m:120},
+     foot:{set:['glRocks','glMushroom','glGrassTall','glBush'],sp:100,skip:.3,off:[10,26]}}],
+  woods:[{p:[6250,0,7200,0,7200,700,6700,600,6330,460],m:150},{p:[5800,3600,7200,3300,7200,5400,4600,5400,5000,4700],m:180},
          {p:[0,0,1900,0,1700,600,800,850,0,700],m:180},
          /* the forest the west exit's hill stands in */
-         {p:[0,1700,650,1760,860,2120,780,2420,0,2470],m:120},{p:[0,2950,720,2980,920,3360,660,3700,0,3760],m:120}],
+         {p:[0,1700,650,1760,860,2120,860,2340,0,2380],m:120},{p:[0,2950,720,2980,920,3360,660,3700,0,3760],m:120}],
   vign:{n:46,sp:520,strict:1,sets:[...VG,
     {main:['glReeds'],set:['glReeds','glGrassTall','glBush'],k:[3,5],r:90,zone:RV.slice(1,-1).map(p=>[p[0],p[1],330,230])},
     {main:['glBoulder'],set:['glRocks','glReeds','glGrassTall'],k:[2,3],r:80,zone:RV.slice(1,-1).map(p=>[p[0],p[1],320,220])}]},
-  trails:[[[420,2700],[900,2780],[1800,2640],[2700,2700],[C_BR1.a[0]-60,C_BR1.a[1]],C_BR1.a],
+  trails:[[[700,2745],[1000,2800],[1800,2640],[2700,2700],[C_BR1.a[0]-60,C_BR1.a[1]],C_BR1.a],
           [C_BR1.b,[C_BR1.b[0]+80,C_BR1.b[1]+10],[4800,2860],[5800,2640],[6500,2730],[7020,2700]],
           [[3600,180],[3400,900],[3150,1600],[2950,2250],[2750,2690]],
           [[1500,2700],[1450,3400],[1800,3950],[C_BR2.a[0]-50,C_BR2.a[1]+10],C_BR2.a],
           [C_BR2.b,[C_BR2.b[0]+70,C_BR2.b[1]],[3700,4250],[4400,3800],[4900,3200],[4950,2840]]],
   land:[
-    /* the cliffs at the head of the river, the waterfall in the middle of them */
-    ...wall(wallAt(C_FALLS,3,5300),C_FALLS,[468,452,476,470,474,456,470,452]),
-    /* the cave mouth of the west exit, with rock either side */
-    {n:'glTreeM',x:280,y:2470},{n:'glOakL',x:560,y:2480},{n:'glHillCave',x:420,y:2600},{n:'glBush',x:700,y:2660},{n:'glGrassTall',x:200,y:2690},
+    /* an old oak over the cave mouth */
+    {n:'glOakL',x:700,y:2470},
     /* the river: rocks in the stream, cattails at the edges, willows on the banks, a fishing spot with its boat */
     ...[1000,1900,3600,5000].map((t,i)=>at('glRiverRocks',along(RV,t,i%2?28:-28))),
     ...[[650,1],[1400,-1],[2300,1],[3150,-1],[3900,1],[4750,-1],[5450,1]].map(([t,sd])=>at('glCattails',along(RV,t,sd*58))),
@@ -150,21 +160,25 @@ M.cSW=base({name:'ริมฝั่งน้ำ Riverside',lv:'5–6',seed:9430
     {n:'brSign',x:C_BR1.a[0]-70,y:C_BR1.a[1]-40},{n:'brCoil',x:C_BR1.b[0]+70,y:C_BR1.b[1]+40},
     {n:'brSign',x:C_BR2.b[0]+60,y:C_BR2.b[1]-36},
     {n:'glShrine',x:5600,y:1500},{n:'glStones',x:1400,y:4300}],
-  clearings:[[420,2700,230],[5600,1520,200],[1400,4320,300]],
-  warps:ex(['N','E','W'],{W:{x:420,y:2700}})});
+  clearings:[[700,2775,190],[5600,1520,200],[1400,4320,300]],
+  warps:ex(['N','E','W'],{W:{x:700,y:2728}})});
 
 /* ---------- 1D Abandoned Farm (Lv 7–8): a farm left to the weeds — ruined house and windmill, the old barn, fallow fields with
-   broken fences and scarecrows. The south exit is a cave mouth in a low rock ridge (down into the Underground Cave). ---------- */
+   broken fences and scarecrows. The south exit is a cave mouth in the side of a wooded hill (down into the Underground Cave). ---------- */
 const F1=[1750,3330],F2=[4460,3420],F3=[1720,1500],YARD=[3560,2440];
 M.cNE=base({name:'ไร่ร้าง Abandoned Farm',lv:'7–8',seed:9440,
   groves:{set:TREES,thr:.72,dens:.75},
   patches:[{tex:'glMeadow',scale:820,thr:.66,a:.85},
     {tex:'glFarm',scale:420,thr:-9,soft:.08,a:.95,near:[[...fcent(F1,9,5),430,215],[...fcent(F2,8,5),390,215],[...fcent(F3,7,4),330,180]]},
-    {tex:'glPath',scale:170,thr:.32,soft:.12,a:.85,near:[[YARD[0],YARD[1],440,210]]}],
+    {tex:'glPath',scale:170,thr:.32,soft:.12,a:.85,near:[[YARD[0],YARD[1],440,210],[4520,1680,175,80],[3620,4860,150,70]]}],
+  ledges:[
+    /* the south exit: a cave mouth in the side of the wooded hill, the hill's face rising to the west */
+    {x:3620,y:4790,h:125,s:['B0','B','B','Cave','B1'],at:3,clear:170,woods:{d:60,back:520,m:130},
+     foot:{set:['glRocks','glMushroom','glGrassTall','glBush','glRocks'],sp:105,skip:.3,off:[10,28]},top:{set:['glGrassTall','glBush'],sp:150,skip:.5,off:[16,40]}}],
   woods:[{p:[0,0,2600,0,2400,500,1400,750,0,850],m:180},{p:[5600,0,7200,0,7200,1700,6400,1500,5900,900],m:180},
          {p:[5400,4200,7200,3900,7200,5400,4500,5400],m:160},
-         /* the wooded hill of the south exit: trees on it, behind the cave and to its west */
-         {p:[2850,4330,4000,4300,4060,4560,3800,4580,3620,4500,3420,4580,3180,4620,3050,5000,3200,5400,0,5400,0,4700,1500,4560],m:140}],
+         /* the forest west of the cave hill */
+         {p:[0,4400,1500,4380,2450,4300,2620,4560,2950,4720,3150,4850,3260,5050,3300,5400,0,5400],m:140}],
   vign:{n:40,sp:540,strict:1,sets:[...VG,
     {main:['glHay'],set:['glHay','glGrassTall'],k:[2,3],r:70,zone:[[...fcent(F1,9,5),480,250],[...fcent(F2,8,5),440,250]]},
     {main:['glStump'],set:['glLog','glGrassTall','glMushroom'],k:[2,3],r:90,open:.08}]},
@@ -180,47 +194,49 @@ M.cNE=base({name:'ไร่ร้าง Abandoned Farm',lv:'7–8',seed:9440,
     ...field(F1,9,5,[3,11,17,22]),{n:'glScarecrow',x:fcent(F1,9,5)[0]+30,y:fcent(F1,9,5)[1]},
     ...field(F2,8,5,[2,9,15,20]),{n:'glScarecrow',x:fcent(F2,8,5)[0]-40,y:fcent(F2,8,5)[1]},
     ...field(F3,7,4,[5,12,18]),{n:'glScarecrow',x:fcent(F3,7,4)[0],y:fcent(F3,7,4)[1]},
-    /* the cave mouth of the south exit in its hill */
-    {n:'glTreeM',x:3470,y:4575},{n:'glOakL',x:3790,y:4590},{n:'glTreeClump',x:3620,y:4545},{n:'glHillCave',x:3620,y:4710},{n:'glOutcrop',x:3990,y:4680},{n:'glBoulder',x:3330,y:4760}],
+    /* trees on the hill above the cave */
+    {n:'glTreeM',x:3470,y:4575},{n:'glOakL',x:3790,y:4590},{n:'glTreeClump',x:3620,y:4545}],
   clearings:[[YARD[0],YARD[1],330],[4520,1660,220],[3620,4840,230],[...fcent(F1,9,5),480],[...fcent(F2,8,5),440],[...fcent(F3,7,4),380]],
   warps:ex(['E','S'],{S:{x:3620,y:4810}})});
 
-/* ---------- 1E Green Hills (Lv 9–10): a rock ridge with a waterfall feeding a pond, the windmill on the hill, a farmhouse with its yard,
-   a stone circle on the far hilltop ---------- */
-const E_RIDGE=['glCliffN','glCliffW','glCliffN','glCliffW','glFalls','glCliffW','glMound','glCliffW','glCliffN','glCliffW','glCliffN'];
-const E_FX=5200,E_RX=wallAt(E_RIDGE,4,E_FX),E_POND={x:E_FX-60,y:2120,rx:330,ry:190};
+/* ---------- 1E Green Hills (Lv 9–10): the high wooded ground of the hills ends in a long earth ridge with a waterfall in its cove feeding a
+   pond; the windmill stands on a low terrace with stone stairs up to it, a farmhouse with its yard below, a cave at the back of a little cliff
+   bay in the south-west wood, a stone circle on the far hilltop. Height is real ground (cfg.ledges, RO style), not pieces set on the grass. ---------- */
+const E_FX=5200,E_POND={x:E_FX-60,y:2120,rx:330,ry:190};
 const E_YARD=[1720,3520],HF=[1050,3850];
-/* the windmill's hill: two ledges either side of a ramp the path climbs (pieces chained end to end, see tools/iso_art.py ends) */
-const MILLHILL=[{n:'glTerraceB',x:1704,y:1692},{n:'glTerraceB',x:1880,y:1760},{n:'glRamp',x:2040,y:1775},{n:'glTerraceA',x:2192,y:1739},{n:'glTerraceA',x:2366,y:1673}];
 M.cS=base({name:'เนินเขาเขียว Green Hills',lv:'9–10',seed:9450,
-  patches:[{tex:'glMeadow',scale:780,thr:.58,a:.88},{tex:'glPath',scale:160,thr:.3,soft:.12,a:.85,near:[[E_YARD[0],E_YARD[1],320,160]]},
+  patches:[{tex:'glMeadow',scale:780,thr:.58,a:.88},{tex:'glPath',scale:160,thr:.3,soft:.12,a:.85,near:[[E_YARD[0],E_YARD[1],320,160],[2120,1640,170,70],[5700,4185,175,85]]},
     {tex:'glFarm',scale:420,thr:-9,soft:.08,a:.92,near:[[...fcent(HF,5,3),250,120]]}],
-  /* the plateau behind the ridge is forest */
-  woods:[{p:[E_RX-200,320,7200,320,7200,1640,E_RX-200,1640],m:120},
-         /* the wooded hill in the south-west with a cave in its side */
-         {p:[0,4120,1300,4100,2250,4090,2300,4300,1900,4330,1720,4250,1520,4320,1440,4700,1150,5000,1300,5400,0,5400],m:150}],
-  river:{p:[[E_FX,1770],[E_FX-30,1890],[E_FX-60,2010]],w:110,wv:.1,bankW:16,face:10},
+  ledges:[
+    /* the windmill's terrace: the path climbs its stone stairs */
+    {x:2400,y:1700,h:72,s:['B0','B','C','A','Ramp','A1'],at:4,clear:170,foot:{set:FOOT,sp:105,skip:.3,off:[10,26]},top:{set:TOP,sp:115,skip:.45,off:[16,36]}},
+    /* the east ridge: the wooded high ground, a waterfall at the back of its cove */
+    {x:E_FX,y:1760,h:100,s:['B0','B','C','A','Falls','B','C','A','In','B','C','A','A1'],at:4,clear:260,woods:{d:70,back:1500,m:120},
+     foot:{set:[...FOOT,'glBoulder'],sp:115,skip:.25,off:[10,30]},top:{set:TOP,sp:140,skip:.5,off:[16,40]}},
+    /* the south-west wood: a cave at the back of a little cliff bay */
+    {x:1700,y:4400,h:120,s:['A0','A','In','Cave','B','B1'],at:3,clear:200,woods:{d:60,back:420,m:120},
+     foot:{set:['glRocks','glMushroom','glGrassTall','glBush'],sp:105,skip:.3,off:[10,26]}}],
+  woods:[{p:[0,4100,900,4100,780,4500,720,4800,1150,5000,1300,5400,0,5400],m:150}],
+  river:{p:[[E_FX,1768],[E_FX-30,1890],[E_FX-60,2010]],w:110,wv:.1,bankW:16,face:10,head:[.4,190]},
   lakes:[E_POND],
   vign:{n:46,sp:520,strict:1,sets:[...VG,
-    {main:['glBoulder'],set:['glRocks','glGrassTall','glBush'],k:[2,3],r:90,zone:[[(E_RX+7000)/2,1820,1500,160],[2150,4480,500,140]]},
     {main:['glOutcrop'],set:['glRocks','glGrassTall','glDaisy'],k:[2,3],r:100,zone:[[4300,3700,900,300],[5700,4150,700,350]]},
     {main:['glReeds'],set:['glReeds','glGrassTall'],k:[2,3],r:70,zone:[[E_POND.x,E_POND.y,E_POND.rx+140,E_POND.ry+110]]},
     {main:['glStandStone'],set:['glRocks','glGrassTall'],k:[2,3],r:90,zone:[[5700,4150,450,260]]}]},
   trails:[[[3600,180],[3480,900],[3300,1700],[3420,2700]],
           [[3420,2700],[2400,2600],[1300,2800],[180,2700]],
           [[3420,2700],[4400,2820],[5500,2620],[6400,2760],[7020,2700]],
-          [[2400,2600],[2230,2080],[1990,1840]],[[2110,1720],[2130,1600]],
+          /* up the stairs to the mill */
+          [[2400,2600],[2380,2150],[2400,1740],[2400,1610],[2260,1605],[2130,1640]],
           [[1300,2800],[1500,3200],E_YARD]],
   land:[
-    ...wall(E_RX,E_RIDGE,[1700,1690,1700,1712,1735,1712,1700,1690,1700,1690,1702]),
-    {n:'glOutcrop',x:4285,y:1765},
-    {n:'glOakL',x:1560,y:4235},{n:'glTreeM',x:1850,y:4250},{n:'glTreeClump',x:1700,y:4205},{n:'glHillCave',x:1700,y:4370},
-    ...MILLHILL,{n:'glMill',x:2150,y:1560},{n:'glPoplar',x:1600,y:1620},{n:'glPoplar',x:2500,y:1600},
+    {n:'glTreeClump',x:1700,y:4190},
+    {n:'glMill',x:2110,y:1600},{n:'glPoplar',x:1830,y:1575},{n:'glPoplar',x:2570,y:1560},{n:'glPoplar',x:2480,y:1500},
     {n:'glWillow',x:4790,y:2070},{n:'glFishing',x:5420,y:2290},
     {n:'glFarmhouse',x:1500,y:3420},{n:'glHives',x:1960,y:3420},{n:'glHay',x:2000,y:3640},{n:'glHay',x:2070,y:3680},{n:'glCart',x:2180,y:3560},
     ...field(HF,5,3,[2]),
-    {n:'glStones',x:5700,y:4150},{n:'glSign',x:3300,y:2610}],
-  clearings:[[2150,1620,300],[E_YARD[0],E_YARD[1],250],[5700,4170,320],[1700,4500,220],[...fcent(HF,5,3),300],[2040,1850,160]],
+    {n:'glStones',x:5700,y:4150},{n:'glSign',x:3300,y:2610},{n:'glSign',x:2480,y:1800}],
+  clearings:[[2110,1640,230],[2400,1790,120],[E_YARD[0],E_YARD[1],250],[5700,4170,320],[1700,4500,220],[...fcent(HF,5,3),300]],
   warps:ex(['N','E','W'])});
 
 /* ---------- 1F Underground Cave (Lv 8–10): a cave under the meadows — rock walls, stalagmites, glowing crystals and mushrooms, an old

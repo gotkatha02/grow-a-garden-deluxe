@@ -56,7 +56,10 @@ SHEETS = {   # code: (cols, rows, names in reading order) — the boxes of ISO_M
  'GD1': (3, 2, ['glDWallW', 'glDWallN', 'glDPillar', 'glDRubble', 'glDStairs', 'glDTempleWall']),
  'GD2': (3, 2, ['glDStalag', 'glDCrystal', 'glDPool', 'glDShrooms', 'glDAltar', 'glDStatue']),
  # extra biome-01 sheets (2026-11-29 19:23): K6 v2 height of the land, K11 waterside, K12 cave extras
- 'GH6': (3, 2, ['glTerraceA', 'glTerraceB', 'glTerraceC', 'glRamp', 'glHillCave', 'glOutcrop']),
+ 'GH6': (3, 2, ['glTerraceA', 'glTerraceB', 'glTerraceC', 'glRamp', 'glHillCave', 'glOutcropTurf']),
+ # 19:59 v3 height of the land (ISO_WORLD_PROMPTS_TH.md 'ฉบับ 3'): only the earth FACE of a raised edge (the grass above and below = the map)
+ 'GL6': (3, 2, ['glLedgeA', 'glLedgeB', 'glLedgeC', 'glLedgeIn', 'glLedgeRamp', 'glLedgeCave']),
+ 'GL6B': (3, 2, ['glLedgeA0', 'glLedgeA1', 'glLedgeB0', 'glLedgeB1', 'glLedgeFalls', 'glOutcrop']),
  'G11': (3, 2, ['glJetty', 'glRowboat', 'glRiverRocks', 'glWillow', 'glFishing', 'glCattails']),
  'GD3': (3, 2, ['glDCornerIn', 'glDCornerOut', 'glDBrazier', 'glDTorch', 'glDArch', 'glDRoots']),
  # the shared long-bridge kit (BR1 deck strip = `deck`, drawn by fieldmap.js cfg.deck)
@@ -65,7 +68,7 @@ SHEETS = {   # code: (cols, rows, names in reading order) — the boxes of ISO_M
 TEXS = {'GT1': 'glGrass', 'GT2': 'glMeadow', 'GT3': 'glPath', 'GT4': 'glWater', 'GT5': 'glFarm', 'GD0': 'glDFloor', 'T1': 'isoSnow', 'T2': 'isoSnowWind', 'T3': 'isoPath', 'T4': 'isoIce', 'T5': 'isoRock', 'T6': 'isoThaw', 'T7': 'isoCobble', 'T8': 'isoFlag'}
 
 
-def p(t, h=None, w=None, fd=12, cr=None, cw=None, diag=None, cap='semi', sw=0, fill=0, dsp=0, foot=0, purple=0, turf=None): return dict(t=t, h=h, w=w, fd=fd, cr=cr, cw=cw, diag=diag, cap=cap, sw=sw, fill=fill, dsp=dsp, foot=foot, purple=purple, turf=turf)
+def p(t, h=None, w=None, fd=12, cr=None, cw=None, diag=None, cap='semi', sw=0, fill=0, dsp=0, foot=0, purple=0, turf=None, lg=None, lr=None, desp=0, fr=0): return dict(t=t, h=h, w=w, fd=fd, cr=cr, cw=cw, diag=diag, cap=cap, sw=sw, fill=fill, dsp=dsp, foot=foot, purple=purple, turf=turf, lg=lg, lr=lr, desp=desp, fr=fr)
 P = {
  # S3 trees (forest masses, lone trees, the border): anchor = trunk base
  'isoPineL': p('tree', h=270, fd=14, cr=.075, cap='common', sw=.25, fill=1), 'isoPineM': p('tree', h=205, fd=12, cr=.08, cap='common', sw=.3, fill=1),
@@ -119,9 +122,9 @@ P = {
  'glTreeS': p('tree', h=125, fd=10, cr=.09, cap='common', sw=.45, fill=1), 'glTreeClump': p('tree', h=235, fd=40, cw=.3, cap='common', sw=.25, fill=1),
  'glBlossom': p('tree', h=175, fd=16, cr=.08, cap='mid', sw=.3), 'glPoplar': p('tree', h=225, fd=12, cr=.09, cap='common', sw=.3, fill=1),
  # landmarks on their own turf (doors ≈ 65 map px)
- 'glMill': p('big', h=360, fd=130, cw=.3, cap='unique', turf=(.42, .72, .30, .11)), 'glFarmhouse': p('big', h=270, fd=130, cw=.36, cap='unique', turf=(.52, .74, .38, .12)),
- 'glHayBarn': p('big', h=230, fd=120, cw=.36, cap='unique', turf=(.5, .80, .40, .10)), 'glStones': p('big', h=150, fd=110, cw=.36, cap='unique', turf=(.5, .60, .42, .24)),
- 'glShrine': p('big', h=170, fd=80, cw=.3, cap='unique', turf=(.52, .82, .34, .09)), 'glHives': p('prop', h=118, fd=70, cw=.36, cap='unique', turf=(.53, .78, .40, .09)),
+ 'glMill': p('big', h=360, fd=130, cw=.3, cap='unique', desp=1), 'glFarmhouse': p('big', h=270, fd=130, cw=.36, cap='unique'),
+ 'glHayBarn': p('big', h=230, fd=120, cw=.36, cap='unique'), 'glStones': p('big', h=150, fd=110, cw=.36, cap='unique'),
+ 'glShrine': p('big', h=170, fd=80, cw=.3, cap='unique'), 'glHives': p('prop', h=118, fd=70, cw=.36, cap='unique'),
  # raised land: cliff walls, mound, waterfall, cave, the small arched footbridge
  'glCliffW': p('big', h=200, fd=90, cw=.46, cap='common', fill=1), 'glCliffN': p('big', h=200, fd=80, cw=.44, cap='common', fill=1),
  'glMound': p('big', w=250, fd=100, cw=.38, cap='mid'), 'glFalls': p('big', h=200, fd=90, cw=.42, cap='unique'),
@@ -151,7 +154,17 @@ P = {
  # height of the land (GH6): long earth banks (diagonal pieces → collision along their front foot), the ramp is walkable
  'glTerraceA': p('big', w=250, diag=.07, cap='common'), 'glTerraceB': p('big', w=250, diag=.07, cap='common'),
  'glTerraceC': p('big', w=200, fd=80, cw=.42, cap='common'), 'glRamp': p('big', w=190, fd=70, cap='mid'),
- 'glHillCave': p('big', w=280, fd=110, cw=.42, cap='unique', turf=(.5, .6, .5, .34, 1)), 'glOutcrop': p('big', w=200, fd=80, cw=.4, cap='mid', turf=(.56, .62, .40, .2)),
+ 'glHillCave': p('big', w=280, fd=110, cw=.42, cap='unique', turf=(.5, .6, .5, .34, 1)), 'glOutcropTurf': p('big', w=200, fd=80, cw=.4, cap='mid', turf=(.56, .62, .40, .2)),
+ # v3 ledge faces (GL6 / GL6B): placeholders until measured
+ # v3 ledge FACES (GL6 / GL6B, 2026-11-29): never placed as pieces — fieldmap.js cfg.ledges tiles them along a run's foot line, so w only
+ # sets the cut resolution. lg = kind (A face rising to the right / B falling / C convex corner / I concave corner / R ramp / V cave /
+ # F waterfall / s start cap / e end cap), lr = the special's range across the picture (ramp steps, cave mouth, falling water),
+ # fr = the top grass recoloured toward the ground texture glGrass. cat() measures each picture's painted foot line + face height (lg).
+ 'glLedgeA': p('flat', w=230, lg='A', fr=1), 'glLedgeB': p('flat', w=230, lg='B', fr=1), 'glLedgeC': p('flat', w=230, lg='C', fr=1),
+ 'glLedgeIn': p('flat', w=230, lg='I', fr=1), 'glLedgeRamp': p('flat', w=230, lg='R', lr=(.22, .62), fr=1),
+ 'glLedgeCave': p('flat', w=230, lg='V', lr=(.37, .56), fr=1), 'glLedgeA0': p('flat', w=230, lg='s', fr=1), 'glLedgeA1': p('flat', w=230, lg='e', fr=1),
+ 'glLedgeB0': p('flat', w=230, lg='s', fr=1), 'glLedgeB1': p('flat', w=230, lg='e', fr=1), 'glLedgeFalls': p('flat', w=230, lg='F', lr=(.42, .57), fr=1),
+ 'glOutcrop': p('big', w=200, fd=80, cw=.4, cap='mid'),
  # waterside (G11): rocks / reeds stand in shallow water (cut at the water line), the jetty's posts go into the water
  'glJetty': p('prop', h=118, fd=60, cw=.4, cap='unique'), 'glRowboat': p('prop', w=132, fd=50, cw=.42, cap='mid'),
  'glRiverRocks': p('prop', w=150, fd=60, cw=.42, cap='mid'), 'glWillow': p('tree', h=230, fd=30, cr=.08, cap='mid', sw=.35),
@@ -238,6 +251,68 @@ def turf(c, t):
     return o
 
 
+def fringe(c):
+    """the grass fringe on top of a ledge face (and the moss at its foot) is drawn yellower than the map's ground grass: shift it to the
+    ground texture's colour (a touch lighter: it is the sunlit edge), softly by how grassy each pixel is"""
+    rgb = c[..., :3].astype(np.float32); A = c[..., 3]
+    g = np.asarray(Image.open(OUT + 'glGrass.webp').convert('RGB'), np.float32).reshape(-1, 3).mean(0) * 1.06
+    w = np.clip((rgb[..., 1] - np.maximum(rgb[..., 0] * .86, rgb[..., 2] + 40)) / 26, 0, 1) * (A > 0)
+    if w.sum() < 50: return c
+    mean = (rgb * w[..., None]).reshape(-1, 3).sum(0) / w.sum()
+    out = rgb * (1 - w[..., None]) + (rgb * (g / np.maximum(mean, 1)))[...] * w[..., None]
+    o = c.copy(); o[..., :3] = out.clip(0, 255).astype(np.uint8); return o
+
+
+def ledge_geo(nm, im):
+    """the measured shape of a ledge face picture (picture px), read by maps/fieldmap.js cfg.ledges: the foot line f and the top
+    line t (values at u = 0 and u = 1, corners also at their vertex u = v), the face height hf the picture is scaled by, its
+    special range r (stairs / cave mouth / falling water), and 24 samples of the smoothed top (ts) and bottom (bs) edges.
+    The foot line runs under most of the painted bottom (rocks at the foot stand on it), the top line through the middle of the
+    fringe's leaf tips. Caps (s = sinks at its left end, e = at its right end) are scaled as a whole: hf = the full-height end."""
+    d = P[nm]; kind = d['lg']; a = np.asarray(im.convert('RGBA'))[..., 3]; H, Wp = a.shape; m = a > 128
+    bot = np.full(Wp, np.nan); top = np.full(Wp, np.nan)
+    for x in range(Wp):
+        ys = np.nonzero(m[:, x])[0]
+        if len(ys) > 3: bot[x], top[x] = ys[-1], ys[0]
+    ok = ~np.isnan(bot); xs = np.arange(Wp, dtype=float)
+    def smooth(v, w):
+        o = v.copy(); r = max(2, int(Wp * w))
+        for x in range(Wp):
+            s = v[max(0, x - r):x + r + 1]; s = s[~np.isnan(s)]
+            if len(s): o[x] = np.median(s)
+        return o
+    bs, ts = smooth(bot, .04), smooth(top, .04)
+    def fit(lo, hi, v, q):
+        sel = ok & (xs >= lo * Wp) & (xs <= hi * Wp)
+        A = np.vstack([xs[sel], np.ones(sel.sum())]).T; (sl, ic), *_ = np.linalg.lstsq(A, v[sel], rcond=None)
+        ic += np.quantile(v[sel] - (sl * xs[sel] + ic), q); return sl, ic
+    val = lambda L, u: L[0] * u * Wp + L[1]
+    e = {'k': kind, 'W': Wp, 'H': H}
+    if kind in 'CI':
+        mid = (bs + ts) / 2; lo, hi = int(Wp * .3), int(Wp * .7)
+        vx = (lo + int(np.nanargmax(mid[lo:hi]))) if kind == 'C' else (lo + int(np.nanargmin(mid[lo:hi]))); v = vx / Wp
+        fl, fr_ = fit(.04, v - .07, bot, .85), fit(v + .07, .96, bot, .85); tl, tr = fit(.04, v - .07, top, .5), fit(v + .07, .96, top, .5)
+        e['v'] = round(v, 4)
+        e['f'] = [round(val(fl, 0), 1), round((val(fl, v) + val(fr_, v)) / 2, 1), round(val(fr_, 1), 1)]
+        e['t'] = [round(val(tl, 0), 1), round((val(tl, v) + val(tr, v)) / 2, 1), round(val(tr, 1), 1)]
+        fu = lambda u: np.interp(u, [0, v, 1], e['f']); tu = lambda u: np.interp(u, [0, v, 1], e['t'])
+    else:
+        fl = fit(.04, .96, bot, .85); tl = fit(.04, .96, top, .5)
+        e['f'] = [round(val(fl, 0), 1), round(val(fl, 1), 1)]; e['t'] = [round(val(tl, 0), 1), round(val(tl, 1), 1)]
+        fu = lambda u: np.interp(u, [0, 1], e['f']); tu = lambda u: np.interp(u, [0, 1], e['t'])
+    us = xs / Wp
+    if kind in 'se':   # caps: the height of the full end
+        sel = ok & ((us > .86) & (us < .97) if kind == 's' else (us > .03) & (us < .14))
+        e['hf'] = round(float(np.median(fu(us[sel]) - ts[sel])), 1)
+    else:
+        sel = ok & (us > .08) & (us < .92); e['hf'] = round(float(np.median(fu(us[sel]) - tu(us[sel]))), 1)
+    if d.get('lr'): e['r'] = list(d['lr'])
+    smp = [int((i + .5) * Wp / 24) for i in range(24)]
+    e['ts'] = [round(float(ts[x]), 1) if not np.isnan(ts[x]) else None for x in smp]
+    e['bs'] = [round(float(bs[x]), 1) if not np.isnan(bs[x]) else None for x in smp]
+    return e
+
+
 def cut_sheet(code, src):
     cols, rows, names = SHEETS[code]
     os.makedirs(OUT, exist_ok=True); os.makedirs(KEEP, exist_ok=True)
@@ -270,6 +345,14 @@ def cut_sheet(code, src):
                 _, (iy, ix) = nd.distance_transform_edt(~src, return_indices=True)
                 f[pink] = f[iy[pink], ix[pink]] * .85 + f[pink] * .15
                 c[..., :3] = f.clip(0, 255).astype(np.uint8); c[..., 3] = np.where(pink & (A < 128), A // 2, A)
+        if P[nm].get('desp'):   # magenta seen through tears in a painted cloth (the mill's sails): those spots take the cloth colour round them
+            A = c[..., 3]; f = c[..., :3].astype(np.float32)
+            pink = (A > 0) & (f[..., 0] > f[..., 1] + 30) & (f[..., 2] > f[..., 1] + 18)
+            src = (A >= 200) & ~nd.binary_dilation(pink, iterations=2)
+            if pink.any() and src.any():
+                _, (iy, ix) = nd.distance_transform_edt(~src, return_indices=True)
+                f[pink] = f[iy[pink], ix[pink]]; c[..., :3] = f.clip(0, 255).astype(np.uint8)
+        if P[nm].get('fr'): c = fringe(c)
         if P[nm].get('turf'): c = turf(c, P[nm]['turf'])
         o = Image.fromarray(c, 'RGBA'); gw, gh = size(nm, o); cap = round(RES * gw)
         if o.width > cap: o = o.convert('RGBa').resize((cap, max(1, round(o.height * cap / o.width))), Image.LANCZOS).convert('RGBA')
@@ -298,6 +381,7 @@ def cat():
             if ex.get('gf'): e['gf'] = ex['gf']
             if d['sw']: e['sw'] = d['sw']
             if d['fill']: e['fill'] = 1
+            if d.get('lg'): e['lg'] = ledge_geo(nm, im)
             entries[nm] = e
     for t in TEXS.values():
         if os.path.exists(OUT + t + '.webp'): entries[t] = {'t': 'tex', 'd': 'iso'}

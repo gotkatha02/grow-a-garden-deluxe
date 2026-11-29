@@ -312,7 +312,7 @@ for(const p of [...(cfg.paves||[]),...(cfg.roads||[]),...(cfg.squares||[])])need
 if(cfg.sea&&GREEK)for(const n of ['grBoulder1','grBoulder2','grBoulders1','grBoulders5'])need.add(n);
 if(cfg.sea&&JAPAN)for(const n of ['jpBoulder1','jpBoulder2','jpBoulders1','jpBoulders3'])need.add(n);
 if(cfg.sea&&SEAZ){for(const b of SEA_BANK)need.add(b[0]);for(const n of SEA_ROCK)need.add(n);need.add('ocLagoon');need.add('ocWetSand');need.add(SEATEX);}
-if(cfg.sea&&!SEAZ){need.add(SEATEX);need.add('texStream');for(let i=0;i<8;i++)need.add((GREEK?'grBank':JAPAN?'jpBank':'bkS')+i);for(const n of ['shoreRock1','shoreRock2','sealRock1','icicleRock1','rock4'])need.add(n);}if(cfg.lakes)need.add(LAKETEX);if(cfg.river){need.add(cfg.river.tex||'glWater');need.add(cfg.river.bank||'glPath');}if(cfg.lakeBanks&&cfg.lakes){const lb=cfg.lakeBanks===true?{}:cfg.lakeBanks;need.add(lb.tex||'glWater');need.add(lb.bank||'glPath');}if(cfg.bridges)for(const n of ['brDeck','brPostA','brPostB','brPier1'])need.add(n);addAll(cfg.lakeSet);if(cfg.bridge)need.add(cfg.bridgeImg||'bridgeSP');
+if(cfg.sea&&!SEAZ){need.add(SEATEX);need.add('texStream');for(let i=0;i<8;i++)need.add((GREEK?'grBank':JAPAN?'jpBank':'bkS')+i);for(const n of ['shoreRock1','shoreRock2','sealRock1','icicleRock1','rock4'])need.add(n);}if(cfg.lakes)need.add(LAKETEX);if(cfg.river){need.add(cfg.river.tex||'glWater');need.add(cfg.river.bank||'glPath');}if(cfg.lakeBanks&&cfg.lakes){const lb=cfg.lakeBanks===true?{}:cfg.lakeBanks;need.add(lb.tex||'glWater');need.add(lb.bank||'glPath');}if(cfg.bridges)for(const n of ['brDeck','brPostA','brPostB','brPier1'])need.add(n);if(cfg.ledges)for(const L of cfg.ledges){for(const t of L.s)need.add((L.pre||'glLedge')+String(t).split('*')[0]);if(L.foot)addAll(L.foot.set);if(L.top)addAll(L.top.set);}addAll(cfg.lakeSet);if(cfg.bridge)need.add(cfg.bridgeImg||'bridgeSP');
 const IMG={};let loaded=0,ready=false,failed=false;const NAMES=[...need].filter(n=>CAT[n]);
 const srcOf=n=>{const c=CAT[n];return base+(c.d||'viking')+'/'+(c.f||n)+'.webp';};
 for(const n of NAMES){const im=new Image();im.onload=()=>{if(++loaded===NAMES.length)build();};im.onerror=()=>{console.warn('map art missing',n);if(++loaded===NAMES.length)build();};im.src=srcOf(n);IMG[n]=im;}
@@ -367,15 +367,18 @@ const GBI=SEA&&SEA.inland;const GSC=cfg.groveScale||(PRETTY?980:760);function gN
 const WOODS=(cfg.woods||[]).map(s=>Object.assign({m:170},s)),WTH=cfg.groves?cfg.groves.thr??.52:.52;
 function woodsD(s,x,y){if(s.e){const [cx,cy,rx,ry]=s.e;return (Math.hypot((x-cx)/rx,(y-cy)/ry)-1)*Math.min(rx,ry);}const p=s.p;let c=false,d=1e9;
   for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const xi=p[i],yi=p[i+1],xj=p[j],yj=p[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;const dx=xj-xi,dy=yj-yi,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-xi)*dx+(y-yi)*dy)/L));d=Math.min(d,Math.hypot(x-xi-t*dx,y-yi-t*dy));}return c?-d:d;}
-function woodsV(x,y){let v=-9;for(const s of WOODS){const d=woodsD(s,x,y)+(vnoise(x/110+4.1,y/110+8.3)-.5)*s.m*.55,w=WTH+.05-Math.max(0,d)/s.m*.25;if(w>v)v=w;}return v;}
+/* a polygon farther than 6 margins away cannot beat the grove noise (w < -.35 ≤ n), so it is skipped (bounding box, made once) */
+function woodsV(x,y){let v=-9;for(const s of WOODS){if(s.p){let b=s.bb;if(!b){b=s.bb=[1e9,1e9,-1e9,-1e9];for(let i=0;i<s.p.length;i+=2){const px=s.p[i],py=s.p[i+1];if(px<b[0])b[0]=px;if(px>b[2])b[2]=px;if(py<b[1])b[1]=py;if(py>b[3])b[3]=py;}}
+    if(b[0]-x>6*s.m||x-b[2]>6*s.m||b[1]-y>6*s.m||y-b[3]>6*s.m)continue;}const d=woodsD(s,x,y)+(vnoise(x/110+4.1,y/110+8.3)-.5)*s.m*.55,w=WTH+.05-Math.max(0,d)/s.m*.25;if(w>v)v=w;}return v;}
 const inLake0=(x,y,pad=0)=>{if(!cfg.lakes)return false;for(const l of cfg.lakes){const n=(vnoise(x/120,y/120)-.5)*.25+(vnoise(x/330+l.x*.01,y/330)-.5)*.75;if(((x-l.x)/(l.rx+pad))**2+((y-l.y)/(l.ry+pad))**2<1+n)return true;}return false;};
 /* 2026-11-29 cfg.river (iso meadow maps, owner 'ทำแมพสวยๆให้เป็นธรรมชาติ'): a river sunk into the land like RO3 —
    {p:[[x,y],…] (centre line, splined), w (map px across), wv (width wobble, .25), tex (water texture), bank (bank soil texture), face (px of the far
    bank's earth face, 14), bankW (muddy bank, 18)}. inLake() answers for the river too (blocking, props keep off, water life); the lakes' own drawing
    keeps inLake0. cfg.bridges = [{a:[x,y],b:[x,y],w}] long plank bridges (the shared bridge kit: deck strip brDeck, piles brPier1, end posts
-   brPostA / brPostB): a and b stand on the two banks, w = deck width in ground units. Maps without them: unchanged. */
+   brPostA / brPostB): a and b stand on the two banks, w = deck width in ground units. Maps without them: unchanged.
+   river.head=[k,len]: the river starts k × its width and widens to the full width over its first len px (a stream out of a waterfall). */
 const RIVC=cfg.river||null,BK=.62;let RIV=null,RIVB=null,RIVM=0;
-if(RIVC){RIV=spline(RIVC.p,12);RIV.forEach((p,i)=>{const w=RIVC.w*(1+2*(RIVC.wv??.25)*(vnoise(i*.013+3.1,7.7)-.5));p.push(w);RIVM=Math.max(RIVM,w);});
+if(RIVC){RIV=spline(RIVC.p,12);let RD=0;RIV.forEach((p,i)=>{if(i)RD+=Math.hypot(p[0]-RIV[i-1][0],p[1]-RIV[i-1][1]);const hd=RIVC.head,ht=hd?Math.min(1,RD/hd[1]):1,w=RIVC.w*(1+2*(RIVC.wv??.25)*(vnoise(i*.013+3.1,7.7)-.5))*(hd?hd[0]+(1-hd[0])*ht*ht*(3-2*ht):1);p.push(w);RIVM=Math.max(RIVM,w);});
   RIVB=new Map();RIV.forEach((p,i)=>{const k=((p[0]/160)|0)+','+((p[1]/160)|0);(RIVB.get(k)||RIVB.set(k,[]).get(k)).push(i);});}
 function inRiver(x,y,pad=0){if(!RIV)return false;const e=(vnoise(x/95+1.7,y/95+5.3)-.5)*18,rr=Math.ceil((RIVM/2+pad+12)/160),cx=(x/160)|0,cy=(y/160)|0;
   for(let j=-rr;j<=rr;j++)for(let i=-rr;i<=rr;i++){const b=RIVB.get((cx+i)+','+(cy+j));if(b)for(const k of b){const p=RIV[k],r=p[4]/2+pad+e;if((p[0]-x)**2+(p[1]-y)**2<r*r)return true;}}return false;}
@@ -427,12 +430,89 @@ function nearTrail(x,y,m){for(const P of trails){const s=segNear(P,x,y,segIndex(
 function nearStream(x,y,m){if(!stream.length)return false;return !!segNear(stream,x,y,44+m);}
 function inClearing(x,y,pad){for(const c of clearings)if(Math.hypot(x-c[0],y-c[1])<c[2]+pad)return c;return null;}
 const landB=[];
+/* ---------- 2026-11-29 cfg.ledges (iso meadow maps, owner 'ทำให้ object มันไม่ลอย ไม่เหมือนเอามาแปะๆ'): raised ground like RO —
+   a run of painted ledge FACES (glLedge A / B / C / In / Ramp / Cave / Falls and the sinking end caps A0 A1 B0 B1; their foot and top lines
+   are measured by tools/iso_art.py into VK_CAT[..].lg) chained foot to foot. Every picture is warped column by column so the feet and the
+   grassy tops of neighbours meet; seams are wobbly and feathered; faces that look away from the sun are a little darker. A run is baked
+   INTO the ground layer (the grass above and below it is the map's own ground), the band between its top edge and its foot is blocked
+   (except the stairs and the floor of a cave mouth), nothing is placed inside it, it throws its shadow on the lower ground (cfg.lit) and
+   gets a dark occlusion line along its foot (cfg.isoAO).
+   cfg.ledges=[{x,y,h,s:['B0','B','C','A','Ramp','A1'],at,pre}]: h = face height (map px), s = pieces left → right ('A*1.2' = 1.2× wider),
+   at = index of the piece whose middle (stairs / cave mouth / falls) has its foot on (x,y); no at: (x,y) = the first piece's left foot.
+   Maps without cfg.ledges: unchanged. */
+const LEDGES=[];let LB=null;
+function lgAt(L,x){const i=x-L.x0;if(i<0||i>L.n-1)return null;const a=i|0,f=i-a,b=a+1<L.n?a+1:a;return [L.F[a]+(L.F[b]-L.F[a])*f,L.T[a]+(L.T[b]-L.T[a])*f];}
+/* clear:px on a run = a glade that deep in front of its face (varied a little along it) where no grove tree grows and the grove mass does not block — so a forest never hides a cliff or its waterfall */
+function ledgeFront(x,y){for(const L of LEDGES){const c=L.dress&&L.dress.clear;if(!c||x<L.x0||x>L.x1)continue;const v=lgAt(L,x);if(v&&v[0]-v[1]>=20&&y>v[0]-8&&y<v[0]+c*(.8+.4*vnoise(x*.004+L.x0*.01,4.7)))return true;}return false;}
+function inLedge(x,y,pad){for(const L of LEDGES){if(x<L.x0||x>L.x1)continue;const v=lgAt(L,x);if(v&&v[0]-v[1]>=8&&y>v[1]-12-pad*.3&&y<v[0]+10+pad*.6)return true;}return false;}
+function buildLedges(){const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+  const pl=(a,u,v)=>v!=null?(u<v?a[0]+(a[1]-a[0])*u/v:a[1]+(a[2]-a[1])*(u-v)/(1-v)):a[0]+(a[1]-a[0])*u;
+  const tsAt=(g,u)=>{const t=Math.max(0,Math.min(23,u*24-.5)),i0=Math.floor(t),i1=Math.min(23,i0+1),f=t-i0;let a=g.ts[i0],b=g.ts[i1];if(a==null)a=b;if(b==null)b=a;return a==null?pl(g.t,u,g.v):a+(b-a)*f;};
+  for(const L0 of cfg.ledges){const pre=L0.pre||'glLedge',h=L0.h||100,P=[];
+    for(const tk of L0.s){const [nm,kk]=String(tk).split('*'),n=pre+nm,c=CAT[n],im=IMG[n];if(!c||!c.lg||!im||!im.naturalWidth){console.warn('ledge piece missing',n);continue;}
+      const g=c.lg,s=h/g.hf,k=+kk||1;P.push({g,im,s,k,cap:g.k==='s'||g.k==='e',Wo:g.W*s*k});}
+    if(!P.length)continue;
+    /* the foot's slope at a piece's left / right end (map px per px); a sinking end cap is sheared to its full-height neighbour's */
+    const slope=(p,right)=>{const g=p.g,f=g.f;return g.v!=null?(right?(f[2]-f[1])/((1-g.v)*g.W*p.k):(f[1]-f[0])/(g.v*g.W*p.k)):(f[1]-f[0])/(g.W*p.k);};
+    P.forEach((p,i)=>{if(!p.cap)return;const nb=p.g.k==='s'?P[i+1]:P[i-1];p.sl=nb&&!nb.cap?slope(nb,p.g.k==='e'):0;});
+    const fu=(p,u)=>pl(p.g.f,u,p.g.v),tu=(p,u)=>p.cap?tsAt(p.g,u):pl(p.g.t,u,p.g.v);
+    const footR=(p,x)=>p.cap?p.sl*x:(fu(p,x/p.Wo)-p.g.f[0])*p.s;
+    /* chain: each piece's left foot stands on its neighbour's foot line, 16 % of the narrower one overlapping */
+    P.forEach((p,i)=>{if(!i){p.X0=0;p.Y0=0;p.ov=0;return;}const q=P[i-1];p.ov=.16*Math.min(q.Wo,p.Wo);p.X0=q.X0+q.Wo-p.ov;p.Y0=q.Y0+footR(q,p.X0-q.X0);});
+    const last=P[P.length-1],n=Math.ceil(last.X0+last.Wo)+1,F=new Float32Array(n),T=new Float32Array(n);
+    const wOf=(i,x)=>{const p=P[i],dx=x-p.X0;if(dx<0||dx>p.Wo)return 0;let w=1;if(i&&dx<p.ov)w=sm(dx/p.ov);const q=P[i+1];if(q&&x>q.X0)w=Math.min(w,1-sm((x-q.X0)/q.ov));return w;};
+    for(let x=0;x<n;x++){let fa=0,ta=0,wa=0;for(let i=0;i<P.length;i++){const w=wOf(i,x);if(!w)continue;const p=P[i],dx=x-p.X0,u=dx/p.Wo,fy=p.Y0+footR(p,dx);fa+=fy*w;ta+=(fy-(fu(p,u)-tu(p,u))*p.s)*w;wa+=w;}
+      F[x]=wa?fa/wa:x?F[x-1]:0;T[x]=wa?ta/wa:x?T[x-1]:0;}
+    let ax=0,ay=0;if(L0.at!=null&&P[L0.at]){const p=P[L0.at],u=p.g.r?(p.g.r[0]+p.g.r[1])/2:p.g.v!=null?p.g.v:.5;ax=Math.min(n-1,Math.round(p.X0+u*p.Wo));ay=F[ax];}
+    const ox=Math.round(L0.x-ax),oy=L0.y-ay;
+    /* every picture resampled once to its size here (high quality), then warped column by column: its foot line onto F, its top line onto T */
+    for(const p of P){const w=Math.max(2,Math.round(p.Wo)),hh=Math.max(2,Math.round(p.g.H*p.s)),c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d',{willReadFrequently:true});
+      x.imageSmoothingQuality='high';x.drawImage(p.im,0,0,w,hh);try{p.d=x.getImageData(0,0,w,hh).data;}catch(e){p.d=null;}p.pw=w;p.ph=hh;}
+    let ymin=1e9,ymax=-1e9;const cols=[];
+    for(let x=0;x<n;x++){const C=[];for(let i=0;i<P.length;i++){const p=P[i],dx=x-p.X0;if(dx<0||dx>p.Wo||!p.d)continue;const u=dx/p.Wo,rs=p.ph/p.g.H,pf=fu(p,u)*rs,pt=tu(p,u)*rs,kk=p.cap?p.s/rs:(F[x]-T[x])/Math.max(4,pf-pt);
+        C.push([i,Math.min(p.pw-1.001,dx*p.pw/p.Wo),pf,kk]);ymin=Math.min(ymin,F[x]-pf*kk);ymax=Math.max(ymax,F[x]+(p.ph-pf)*kk);}cols.push(C);}
+    if(ymin>ymax)continue;ymin=Math.floor(ymin);
+    const Hc=Math.ceil(ymax-ymin)+2,cv=document.createElement('canvas');cv.width=n;cv.height=Hc;const g2=cv.getContext('2d'),id=g2.createImageData(n,Hc),D=id.data;
+    for(let x=0;x<n;x++){const C=cols[x];if(!C.length)continue;const xa=Math.max(0,x-5),xb=Math.min(n-1,x+5),sl=(F[xb]-F[xa])/Math.max(1,xb-xa),
+        fac=sl<0?Math.max(.8,1+sl*.42):1+Math.min(.03,sl*.1),hh=Math.max(1,F[x]-T[x]),q=C.length>1?P[C[1][0]]:null;
+      for(let r=0;r<Hc;r++){const y=ymin+r;let wr=1;if(q){const xs=q.X0+q.ov*(.5+(vnoise(y/34+C[1][0]*3.1+11,C[1][0]*7.7+1.3)-.5)*.62);wr=Math.max(0,Math.min(1,(x-xs)/6+.5));}
+        let R=0,G=0,Bc=0,A=0;
+        for(let k=0;k<C.length;k++){const w=C.length>1?(k?wr:1-wr):1;if(w<=0)continue;const c=C[k],p=P[c[0]],py=c[2]+(y-F[x])/c[3];if(py<0||py>p.ph-1.001)continue;
+          const sx=c[1],x0=sx|0,y0=py|0,fx=sx-x0,fy=py-y0,d=p.d,i0=(y0*p.pw+x0)*4,i1=i0+4,i2=i0+p.pw*4,i3=i2+4;
+          const a0=d[i0+3]*(1-fx)*(1-fy)*w,a1=d[i1+3]*fx*(1-fy)*w,a2=d[i2+3]*(1-fx)*fy*w,a3=d[i3+3]*fx*fy*w;
+          R+=d[i0]*a0+d[i1]*a1+d[i2]*a2+d[i3]*a3;G+=d[i0+1]*a0+d[i1+1]*a1+d[i2+1]*a2+d[i3+1]*a3;Bc+=d[i0+2]*a0+d[i1+2]*a1+d[i2+2]*a2+d[i3+2]*a3;A+=a0+a1+a2+a3;}
+        if(A<1)continue;const o=(r*n+x)*4,m=Math.max(.35,Math.min(1,(y-T[x]+.05*hh)/(.3*hh))),f=1+(fac-1)*m;
+        D[o]=Math.min(255,R/A*f);D[o+1]=Math.min(255,G/A*f);D[o+2]=Math.min(255,Bc/A*f);D[o+3]=Math.min(255,A);}}
+    g2.putImageData(id,0,0);for(const p of P)p.d=null;
+    const Fm=new Float32Array(n),Tm=new Float32Array(n);for(let i=0;i<n;i++){Fm[i]=F[i]+oy;Tm[i]=T[i]+oy;}
+    const open=[];for(const p of P)if(p.g.r&&(p.g.k==='R'||p.g.k==='V'))open.push([ox+p.X0+p.g.r[0]*p.Wo,ox+p.X0+p.g.r[1]*p.Wo,p.g.k]);
+    const Ld={x0:ox,x1:ox+n-1,n,F:Fm,T:Tm,c:bm(cv),cx:ox,cy:oy+ymin,y0:oy+ymin,y1:oy+ymax,open,h};
+    /* the shadow it throws on the lower ground: the top edge laid down along the sun (cfg.lit) — never on the face itself */
+    if(LIT){const ext=Math.ceil(SUN.sx*h*1.25)+6,m=n+ext,S=new Float32Array(m).fill(-1e9),Fx=new Float32Array(m),se=n>9?(Fm[n-1]-Fm[n-9])/8:0;
+      for(let i=0;i<m;i++)Fx[i]=i<n?Fm[i]:Fm[n-1]+se*(i-n+1);
+      for(let i=0;i+1<n;i++){const h0=Math.max(0,Fm[i]-Tm[i]),h1=Math.max(0,Fm[i+1]-Tm[i+1]),sx0=i+SUN.sx*h0,sy0=Fm[i]+SUN.sy*h0,sx1=i+1+SUN.sx*h1,sy1=Fm[i+1]+SUN.sy*h1;
+        for(let X=Math.max(0,Math.ceil(Math.min(sx0,sx1)));X<=Math.floor(Math.max(sx0,sx1))&&X<m;X++){const t=sx1===sx0?0:(X-sx0)/(sx1-sx0),yy=sy0+(sy1-sy0)*t;if(yy>S[X])S[X]=yy;}}
+      const Pth=new Path2D();let lo=1e9,hi=-1e9;Pth.moveTo(ox,Fx[0]);for(let i=0;i<m;i+=3){Pth.lineTo(ox+i,Fx[i]);lo=Math.min(lo,Fx[i]);}Pth.lineTo(ox+m-1,Fx[m-1]);
+      for(let i=m-1;i>=0;i-=3){const yy=Math.max(Fx[i],S[i]);Pth.lineTo(ox+i,yy);hi=Math.max(hi,yy);}Pth.lineTo(ox,Math.max(Fx[0],S[0]));Pth.closePath();Ld.sh=Pth;Ld.sb=[ox,lo,ox+m,hi];}
+    LEDGES.push(Ld);Ld.dress=L0;
+    /* woods:{d,back,m}: a forest mass on the high ground behind the run, d px behind its top edge, back px deep (cfg.woods shape) */
+    if(L0.woods){const o=L0.woods,d=o.d??60,bk=o.back??420,up=[],dn=[],st=Math.max(40,Math.round(n/26));for(let i=0;i<n;i+=st){if(Fm[i]-Tm[i]<h*.55)continue;up.push(ox+i,Tm[i]-d);dn.push(ox+i,Tm[i]-d-bk);}
+      if(up.length>=4){const p=[...up];for(let i=dn.length-2;i>=0;i-=2)p.push(dn[i],dn[i+1]);WOODS.push({p,m:o.m??110});}}}}
+/* the band of every ledge on the collision grid (rows whose middle lies between the top edge and the foot), kept 4-connected so nothing
+   slips through a slanted band; the stairs stay open, so does the lowest third of a cave mouth (its floor, where the exit stands) */
+function ledgeGrid(){if(!LEDGES.length)return;if(!LB)LB=new Uint8Array(COLS*ROWS);
+  for(const L of LEDGES){const i0=Math.max(0,Math.ceil((L.x0-6)/CELL)),i1=Math.min(COLS-1,Math.floor((L.x1-6)/CELL));let pj0=-1,pj1=-1;
+    for(let i=i0;i<=i1;i++){const x=i*CELL+6,v=lgAt(L,x);if(!v){pj0=-1;continue;}const hh=v[0]-v[1];let op=null;for(const o of L.open)if(x>o[0]&&x<o[1])op=o;
+      if(hh<34||(op&&op[2]==='R')){pj0=-1;continue;}
+      let j0=Math.ceil((v[1]+10-6)/CELL),j1=Math.floor((v[0]-(op?hh*.3:6)-6)/CELL);
+      if(pj0>=0){if(j0>pj1)j0=pj1;if(j1<pj0)j1=pj0;}j0=Math.max(0,j0);j1=Math.min(ROWS-1,j1);if(j1<j0){pj0=-1;continue;}
+      for(let j=j0;j<=j1;j++){grid[j*COLS+i]=1;LB[j*COLS+i]=1;}pj0=j0;pj1=j1;}}}
 /* inLand is asked for every candidate spot while a map is laid out. Only the few 'big' pieces matter, so they are kept in their own
    list instead of walking every object each time (2026-11-21: this loop alone was ~2 s of a field's loading time). Same answers as before. */
 const bigL=[];let bigDirty=false;
 objs.push=function(){for(let i=0;i<arguments.length;i++){const a=arguments[i];if(a&&a.big)bigL.push(a);}return Array.prototype.push.apply(this,arguments);};
 objs.splice=function(){bigDirty=true;return Array.prototype.splice.apply(this,arguments);};
-function inLand(x,y,pad){for(const b of landB){if(Math.abs(x-b[0])<b[2]+pad&&y>b[1]-b[3]-pad*.5&&y<b[1]+pad*1.6+20)return true;}for(const g of ground){if(Math.abs(x-g.x)<g.w*.5+pad&&y>g.y-g.h*g.ay-pad&&y<g.y+g.h*(1-g.ay)+pad*1.5)return true;}
+function inLand(x,y,pad){if(LEDGES.length&&inLedge(x,y,pad))return true;for(const b of landB){if(Math.abs(x-b[0])<b[2]+pad&&y>b[1]-b[3]-pad*.5&&y<b[1]+pad*1.6+20)return true;}for(const g of ground){if(Math.abs(x-g.x)<g.w*.5+pad&&y>g.y-g.h*g.ay-pad&&y<g.y+g.h*(1-g.ay)+pad*1.5)return true;}
   if(bigDirty){bigL.length=0;for(const o of objs)if(o.big)bigL.push(o);bigDirty=false;}
   for(const o of bigL)if(Math.abs(x-o.x)<o.w*.5+pad&&y>o.y-o.h*.35-pad&&y<o.y+pad*1.4)return true;for(const w of warps)if(Math.hypot(x-w.x,y-w.y)<110+pad)return true;return false;}
 /* planned towns: straight paved streets / plazas (walkable) and stone-lined canals (blocked) */
@@ -528,6 +608,7 @@ function artPass(){if(cfg.colorMatch===0)return;const gi=IMG[GROUND];let gr=128,
 function build(){try{
   artPass();
   paveMasks();
+  if(cfg.ledges)buildLedges();
   clearings=(cfg.clearings||[]).map(c=>c.slice());
   for(const w of cfg.warps||[])warps.push(Object.assign({},w));
   /* trails */
@@ -632,7 +713,7 @@ function build(){try{
     /* RO-style: a grove is a solid mass (blocked, packed with trees); outside it only a rare lone tree */
     if(BS&&de<band){D=1;sp=BSP;set=BS;}else if(!GS)continue;else if(n>gthr-.012){D=1;sp=54;set=GS;}else if(n>gthr-FRB){D=FRD*(1-(gthr-.012-n)/(FRB-.012));sp=78;set=GS;}else{D=openD*.2;sp=150;set=GS;}
     let fringe=!(BS&&de<band)&&(n>gthr-FRB&&n<=gthr-.012);if(BS&&de>=band&&de<band+150){D=Math.max(D,.3*(1-(de-band)/150));sp=Math.min(sp,80);set=BS;fringe=true;}
-    if(de>=band-40){if(nearTrail(x,y,40)||nearStream(x,y,40))continue;if(inClearing(x,y,0))continue;if(n<=gthr-.012&&inClearing(x,y,150))D*=.35;if(inLand(x,y,60))continue;}
+    if(de>=band-40){if(nearTrail(x,y,40)||nearStream(x,y,40))continue;if(inClearing(x,y,0))continue;if(LEDGES.length&&ledgeFront(x,y))continue;if(n<=gthr-.012&&inClearing(x,y,150))D*=.35;if(inLand(x,y,60))continue;}
     else if(nearTrail(x,y,28)||inLand(x,y,30))continue;
     if(warps.some(w=>Math.abs(x-w.x)<190&&y>w.y-90&&y<w.y+300)||laneD(x,y)<70)continue;
     if(inPave(x,y,de<band?20:50))continue;
@@ -666,6 +747,13 @@ function build(){try{
     for(let k=0;k<n;k++){if(rnd()<(LB.skip??.3))continue;const a=(k+R(-.3,.3))/n*6.2832,ux=Math.cos(a),uy=Math.sin(a);let lo=0,hi=Math.max(l.rx,l.ry)*1.8;for(let t=0;t<16;t++){const m=(lo+hi)/2;inLake0(l.x+ux*m,l.y+uy*m)?lo=m:hi=m;}
       const d=lo+R(of[0],of[1])*(uy<0?.6:1),x=l.x+ux*d,y=l.y+uy*d;if((WET?!inLake(x,y):inLake(x,y))||nearTrail(x,y,26)||inLand(x,y,30)||warps.some(w=>Math.hypot(w.x-x,w.y-y)<220)||!far(x,y,LB.gap||60))continue;
       PX=x;PY=y;put(mk(pickCap(LB.set,x,y),x,y,{v:R(vv[0],vv[1])}));}}}
+  /* cfg.ledges dress (2026-11-29): foot:{set,sp,skip,off:[a,b],v,gap,minH} = pieces along the foot of a run, on the low ground (rocks fallen
+     from the face, grass, bushes); top:{…} = along its top edge, on the high ground (bushes over the lip). Never by the stairs or a cave mouth,
+     on a path, in water or by a warp. */
+  for(const L of LEDGES){const o=L.dress||{};for(const [D,top] of [[o.foot,0],[o.top,1]]){if(!D)continue;const of=D.off||(top?[16,40]:[10,30]),vv=D.v||[.75,1],sp=D.sp||120;
+    for(let X=L.x0+sp*.4;X<L.x1;X+=sp*R(.75,1.25)){if(rnd()<(D.skip??.3))continue;const v=lgAt(L,X);if(!v||v[0]-v[1]<(D.minH??22))continue;
+      if(L.open.some(q=>X>q[0]-50&&X<q[1]+50))continue;const x=X+R(-12,12),v2=lgAt(L,x)||v,y=top?v2[1]-R(of[0],of[1]):v2[0]+R(of[0],of[1]);
+      if(nearTrail(x,y,24)||water(x,y,12)||warps.some(w=>Math.hypot(w.x-x,w.y-y)<200)||!far(x,y,D.gap||50))continue;PX=x;PY=y;put(mk(pickCap(D.set,x,y),x,y,{v:R(vv[0],vv[1])}));}}}
   /* sea objects */
   if(SEA&&cfg.seaSet)for(let i=0;i<W*H/90000;i++){const x=R(60,W-60),y=R(60,H-60),dd=seaDepth(x,y);if(dd<70||(SEA.reach&&dd>SEA.reach))continue;   /* sea.reach: only as far out as anyone on the shore can see */if(seaObjs.some(o=>Math.hypot(o.x-x,o.y-y)<150))continue;
     const n=dd<240&&rnd()<.5?pickCap(cfg.seaSet.filter(s=>/floe|wave|plank|Barrel|islet/i.test(s)),x,y):pickCap(cfg.seaSet,x,y);if(!n)continue;const o=mk(n,x,y,{v:R(.85,1.15)});if(o){o.bob=1;o.cast=0;seaObjs.push(o);}}
@@ -732,6 +820,12 @@ function build(){try{
     const outT=(x,y)=>{const o=mk(S0[Math.floor(rnd()*S0.length)],x,y,{v:R(.95,1.25)});if(o){o.solid=[];o.ell=null;o.outside=1;objs.push(o);}};
     for(let x=-60;x<W+60;x+=R(60,90)){outT(x,R(-70,-10));outT(x+R(-30,30),R(-170,-110));outT(x,H+R(20,80));outT(x+R(-30,30),H+R(110,190));}
     for(let y=-40;y<H+120;y+=R(55,80)){outT(R(-80,-20),y);outT(R(-190,-120),y+R(-25,25));outT(W+R(20,80),y);outT(W+R(120,190),y+R(-25,25));}}
+  /* nothing stands inside a ledge's face (between its top edge and its foot): trees, bushes, grass and flat decals there would float on the
+     wall — the generators were kept out by inLand, this catches what came in another way (border, vign, litter) */
+  if(LEDGES.length){const inB=(x,y)=>{for(const L of LEDGES){if(x<L.x0||x>L.x1)continue;const v=lgAt(L,x);if(v&&v[0]-v[1]>6&&y>v[1]-6&&y<v[0]+6)return true;}return false;};
+    for(let i=objs.length-1;i>=0;i--){const o=objs[i];if(!o.land&&!o.outside&&inB(o.x,o.y))objs.splice(i,1);}
+    for(let i=decals.length-1;i>=0;i--)if(inB(decals[i].x,decals[i].y))decals.splice(i,1);
+    for(const a of grassB.values())for(let i=a.length-1;i>=0;i--)if(inB(a[i].x,a[i].y))a.splice(i,1);}
   decals.sort((a,b)=>a.y-b.y);
   for(const o of objs.concat(seaObjs)){const k=((o.x/CH)|0)+','+((o.y/CH)|0);(buckets.get(k)||buckets.set(k,[]).get(k)).push(o);}
   buildGrid();
@@ -755,12 +849,15 @@ function build(){try{
       const cx=c%COLS,cy=(c/COLS)|0;let best=-1,bd=1e18;for(let i=0;i<N;i++)if(reach[i]){const d=(i%COLS-cx)**2+(((i/COLS)|0)-cy)**2;if(d<bd){bd=d;best=i;}}if(best<0)continue;
       const ax=cx*CELL+6,ay=cy*CELL+6,bx=(best%COLS)*CELL+6,by=((best/COLS)|0)*CELL+6,L=Math.hypot(bx-ax,by-ay),n=Math.ceil(L/10);
       const segD=(x,y)=>{const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(L*L||1)));return Math.hypot(x-ax-dx*t,y-ay-dy*t);};
+      if(LB){let hit=false;for(let k=0;k<=n&&!hit;k++){const t=k/n,x=ax+(bx-ax)*t,y=ay+(by-ay)*t;for(let dj=-3;dj<=3&&!hit;dj++)for(let di=-3;di<=3;di++){const ii=((x/CELL)|0)+di,jj=((y/CELL)|0)+dj;if(ii>=0&&jj>=0&&ii<COLS&&jj<ROWS&&LB[jj*COLS+ii]){hit=true;break;}}}
+        if(hit){for(const i of q)grid[i]=1;continue;}}
       for(let k=0;k<=n;k++){const t=k/n,wob=(vnoise(k*.08,cx*.1)-.5)*40,x=ax+(bx-ax)*t+(ay-by)/(L||1)*wob,y=ay+(by-ay)*t+(bx-ax)/(L||1)*wob;stampE(x,y,44,38,0);wallClear(x,y,44,38);}
       for(let i=objs.length-1;i>=0;i--){const o=objs[i];if(!o.land&&segD(o.x,o.y)<(o.big?o.w*.5:70)){objs.splice(i,1);}}carved=true;}
     if(!carved)break;
     /* re-stamp remaining solids, then refresh reachability */
     if(WALLS){const old=WV.slice();wallFinish();for(let k=0;k<grid.length;k++)if(old[k]&&!WV[k])grid[k]=0;}
     for(const o of objs){for(const s of o.solid)stamp(s[0],s[1],s[2]);if(o.ell)stampE(...o.ell,1,4);}for(const o of objs)if(o.walk)for(const w of o.walk)stampE(o.x+w[0]*(o.flip?-1:1),o.y+w[1],w[2],w[3],0,4);
+    if(LEDGES.length)ledgeGrid();
     reach.fill(0);{const q=new Int32Array(N);let h=0,t=0;const s0=((spawnPt.y/CELL)|0)*COLS+((spawnPt.x/CELL)|0);if(!grid[s0]){q[t++]=s0;reach[s0]=1;}
       while(h<t){const i=q[h++],x=i%COLS,y=(i/COLS)|0;for(const j of [x>0?i-1:-1,x<COLS-1?i+1:-1,y>0?i-COLS:-1,y<ROWS-1?i+COLS:-1])if(j>=0&&!grid[j]&&!reach[j]){reach[j]=1;q[t++]=j;}}}}
   buckets.clear();for(const o of objs.concat(seaObjs)){const k=((o.x/CH)|0)+','+((o.y/CH)|0);(buckets.get(k)||buckets.set(k,[]).get(k)).push(o);}
@@ -796,7 +893,7 @@ function maze(){const C=WBLK*9,nx=Math.floor((W-2*WBLK*2)/C),ny=Math.floor((H-2*
   for(const w of warps)out.push([sn(w.x-170),sn(w.y-200),sn(w.x+170),sn(Math.min(H-WBLK*2,w.y+100+(WALLS.fh||160)))]);for(const cl of clearings)out.push([sn(cl[0]-cl[2]),sn(cl[1]-cl[2]*.7),sn(cl[0]+cl[2]),sn(cl[1]+cl[2]*.7)]);
   for(const w of warps){let best=null,bd=1e9;for(let c=0;c<nx*ny;c++){const [x,y]=cen(c%nx,(c/nx)|0),d=Math.hypot(x-w.x,y-w.y);if(d<bd){bd=d;best=[x,y];}}out.push([sn(Math.min(w.x,best[0])-hw),sn(w.y-hw),sn(Math.max(w.x,best[0])+hw),sn(w.y+hw)],[sn(best[0]-hw),sn(Math.min(w.y,best[1])-hw),sn(best[0]+hw),sn(Math.max(w.y,best[1])+hw)]);}
   return out;}
-function footRaw(x,y){if(WBLK){if(!WALLS.noEdge&&edgeDist(x,y)<WBLK*2)return true;for(const r of rooms())if(x>=r[0]&&x<r[2]&&y>=r[1]&&y<r[3])return false;return true;}return (band0&&edgeDist(x,y)<edgeBand(x,y)-22)||(GROVES&&gN(x,y)>GTHR+.01&&!inClearing(x,y,0)&&!inLand(x,y,0))||edgeDist(x,y)<40;}
+function footRaw(x,y){if(WBLK){if(!WALLS.noEdge&&edgeDist(x,y)<WBLK*2)return true;for(const r of rooms())if(x>=r[0]&&x<r[2]&&y>=r[1]&&y<r[3])return false;return true;}return (band0&&edgeDist(x,y)<edgeBand(x,y)-22)||(GROVES&&gN(x,y)>GTHR+.01&&!inClearing(x,y,0)&&!inLand(x,y,0)&&!(LEDGES.length&&ledgeFront(x,y)))||edgeDist(x,y)<40;}
 /* near a wall mass: the footprint itself, or the lifted top just above it */
 function wallFoot(x,y,m){const fh=(WALLS.fh||150);for(const [dx,dy] of [[0,0],[m,0],[-m,0],[0,m],[0,fh],[m,fh],[-m,fh],[0,fh+m]])if(footRaw(x+dx,y+dy))return true;return false;}
 function buildGrid(){if(WALLS){for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const x=i*CELL+6,y=j*CELL+6;WF[j*COLS+i]=footRaw(x,y)?1:0;if(isSea(x,y)||inLake(x,y))grid[j*COLS+i]=1;}
@@ -806,7 +903,7 @@ function buildGrid(){if(WALLS){for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){co
     /* hand-placed pieces always stand in the open */
     for(const o of objs)if(o.land&&!o.nowc&&!/cpGate|cpTower/.test(o.n))wallClear(o.x,o.y-20,Math.max(70,o.w*.55),60);
     wallFinish();for(let k=0;k<grid.length;k++)if(WV[k])grid[k]=1;}
-  for(let j=0;j<ROWS&&!WALLS;j++)for(let i=0;i<COLS;i++){const x=i*CELL+6,y=j*CELL+6;if((band0&&edgeDist(x,y)<edgeBand(x,y)-22)||(GROVES&&gN(x,y)>GTHR+.01&&!inClearing(x,y,0)&&!inLand(x,y,0))||edgeDist(x,y)<40||isSea(x,y)||inLake(x,y))grid[j*COLS+i]=1;}
+  for(let j=0;j<ROWS&&!WALLS;j++)for(let i=0;i<COLS;i++){const x=i*CELL+6,y=j*CELL+6;if((band0&&edgeDist(x,y)<edgeBand(x,y)-22)||(GROVES&&gN(x,y)>GTHR+.01&&!inClearing(x,y,0)&&!inLand(x,y,0)&&!(LEDGES.length&&ledgeFront(x,y)))||edgeDist(x,y)<40||isSea(x,y)||inLake(x,y))grid[j*COLS+i]=1;}
   for(const P of trails)for(const p of P){if(isSea(p[0],p[1]))continue;const r=p[4]/2+26;stampE(p[0],p[1],r,r,0);}
   /* painted arenas (world bosses, maps/wboss-arenas.js): the floor is one picture, so where you can walk is drawn as shapes —
      cfg.walk = union of {e:[cx,cy,rx,ry]} / {p:[x,y,…]}, minus cfg.block (same shapes), minus cfg.blockLines {w,p} (thick polylines) */
@@ -821,6 +918,7 @@ function buildGrid(){if(WALLS){for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){co
   for(const d of docks)stampE(d[0],d[1],d[2],d[3],0,4);
   for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const x=i*CELL+6,y=j*CELL+6;if(!WALLS&&laneD(x,y)<46&&!isSea(x,y))grid[j*COLS+i]=0;}
   if(RIV)for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const x=i*CELL+6,y=j*CELL+6;if(inRiver(x,y))grid[j*COLS+i]=onDeck(x,y,30)?0:1;else if(BRIDGES.length&&onDeck(x,y,30))grid[j*COLS+i]=0;}
+  if(LEDGES.length)ledgeGrid();
   for(const w of warps){const n0=grid[((w.y/CELL)|0)*COLS+((w.x/CELL)|0)];if(n0){/* make sure the warp spot itself is open */stampE(w.x,w.y,46,30,0);}}}
 function blocked(x,y){if(x<0||y<0||x>=W||y>=H)return true;return grid[((y/CELL)|0)*COLS+((x/CELL)|0)]===1;}
 function clear(a,b){const dx=b.x-a.x,dy=b.y-a.y,n=Math.ceil(Math.hypot(dx,dy)/5);for(let i=0;i<=n;i++){const t=n?i/n:0;if(blocked(a.x+dx*t,a.y+dy*t))return false;}return true;}
@@ -1059,6 +1157,7 @@ function bakeRaw(ci,cj){if(!bakeOut){bakeOut=document.createElement('canvas');ba
   if(SNOWY&&KIND!=='snow')for(const l of lips)if(inR(l[0],l[1],20))lump(q,l[0],l[1],l[2],l[3],LIP[0],LIP[1]);
   for(const g of ground)if(inR(g.x,g.y,Math.max(g.w,g.h)))q.drawImage(g.img,g.x0,g.y0,g.w,g.h);
   for(const d of decals)if(inR(d.x,d.y,120)&&!wallAt(d.x,d.y))drawObj(q,d,0);
+  for(const L of LEDGES)if(L.x1>x0-BP&&L.x0<x1+BP&&L.y1>y0-BP&&L.y0<y1+BP)q.drawImage(IMB(L.c),L.cx,L.cy);
   const sh=[];for(let j=cj-1;j<=cj+2;j++)for(let i=ci-1;i<=ci+1;i++){const b=buckets.get(i+','+j);if(b)sh.push(...b);}sh.sort((a,b)=>a.y-b.y);
   /* ---- light and shadow on maps with cfg.lit (owner 2026-11-20: objects must sit IN the map and read as 3D, never as stickers) ----
      the sun stands in the upper left, so everything throws its shadow onto the ground to its lower right. A shadow is the
@@ -1079,6 +1178,7 @@ function bakeRaw(ci,cj){if(!bakeOut){bakeOut=document.createElement('canvas');ba
         if(i+1<COLS&&!WF[kk+1]){P.moveTo(xb-1,ya-.5);P.lineTo(xb+Lw,ya+dy-.5);P.lineTo(xb+Lw,yb+dy+.5);P.lineTo(xb-1,yb+.5);P.closePath();n++;}
         if(j+1<ROWS&&!WF[kk+COLS]){P.moveTo(xa-.5,yb-1);P.lineTo(xb+.5,yb-1);P.lineTo(xb+Lw+.5,yb+dy);P.lineTo(xa+Lw-.5,yb+dy);P.closePath();n++;}}
       if(n){g.fillStyle=`rgba(${SHRGB.join(',')},.85)`;g.fill(P,'nonzero');any=true;}}
+    for(const Lg of LEDGES)if(Lg.sh&&Lg.sb[2]>x0-60&&Lg.sb[0]<x1+60&&Lg.sb[3]>y0-60&&Lg.sb[1]<y1+60){g.fillStyle=`rgba(${SHRGB.join(',')},.85)`;g.fill(Lg.sh);any=true;}
     g.setTransform(1,0,0,1,0,0);
     if(any){q.save();q.globalCompositeOperation='multiply';q.globalAlpha=CAVE?SUN.a*.7:SUN.a;q.filter='blur(3.5px)';q.drawImage(L.c,x0-60,y0-60);q.restore();}}
   /* every other map: the earlier, lighter shadow pass (unchanged) */
@@ -1105,6 +1205,8 @@ function bakeRaw(ci,cj){if(!bakeOut){bakeOut=document.createElement('canvas');ba
       blob(o.x+fx*.08,o.y+foot*.55,fx*1.3,Math.max(fy*1.25,foot*.75,8),o.big?ap*.75:ap);
       /* buildings and cliffs have a slanted base (the contact seam below follows it); trees and the round small pieces get a dark core along the base */
       if(o.tree)blob(o.x+fx*.04,by-1,fx*.55,6,al);else if(!o.big)blob(o.x+fx*.05,by-1,fx*.95,Math.max(4.5,foot*.32),al);}
+    /* the foot of a ledge presses into the lower ground: a soft dark seam along it */
+    for(const Lg of LEDGES){if(Lg.x1<x0-90||Lg.x0>x1+90||Lg.y1<y0-90||Lg.y0>y1+90)continue;for(let X=Lg.x0+6;X<Lg.x1-6;X+=18){const v=lgAt(Lg,X);if(!v||!inR(X,v[0],60))continue;const hh=v[0]-v[1];if(hh<12)continue;blob(X,v[0]+2,22,7,Math.min(1,hh/70)*ap*.9);}}
     g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
     if(any){q.save();q.globalCompositeOperation='multiply';q.globalAlpha=1;q.filter='blur(2px)';q.drawImage(L.c,x0-60,y0-60);q.restore();q.filter='none';}}
   /* contact shadow that follows the real outline of each object's foot: the lowest slice of its silhouette, pushed a few pixels
@@ -1184,6 +1286,7 @@ function makeMinimap(){const s=384/W,c=document.createElement('canvas');c.width=
   q.fillStyle='#78b2df';for(const p of stream){q.beginPath();q.arc(p[0],p[1],p[4]*.7,0,7);q.fill();}
   if(cfg.lakes)for(const l of cfg.lakes){q.beginPath();q.ellipse(l.x,l.y,l.rx,l.ry,0,0,7);q.fill();}
   for(const o of objs){q.fillStyle=o.tree?(CAVE?'#25222f':'#3f6f55'):o.big?'#7a6050':'#8a8070';if(!o.tree&&!o.big)continue;q.beginPath();q.arc(o.x,o.y-o.h*.3,Math.max(o.w*.42,o.big?60:0),0,7);q.fill();}
+  for(const L of LEDGES){q.strokeStyle='rgba(70,46,22,.85)';q.lineWidth=26;q.lineJoin='round';q.beginPath();let st=false;for(let i=0;i<L.n;i+=8){const h=L.F[i]-L.T[i];if(h<12){st=false;continue;}const x=L.x0+i;st?q.lineTo(x,L.F[i]):q.moveTo(x,L.F[i]);st=true;}q.stroke();}
   q.fillStyle='#4fc3ff';for(const w of warps){q.beginPath();q.arc(w.x,w.y,60,0,7);q.fill();}minimap=c;}
 
 /* ---------- warps ---------- */
@@ -1342,7 +1445,7 @@ return {W,H,get ready(){return ready},get failed(){return failed},get loadP(){re
      the layout stays, so coming back only repaints the ground around the player */
   release(){const z=c=>{try{c.width=c.height=0;}catch(e){}};for(const c of chunks.values())z(c);chunks.clear();for(const k in PADC){z(PADC[k].c);delete PADC[k];}if(bakeOut){z(bakeOut);bakeOut=null;}
     for(const c of silCache.values())z(c);silCache.clear();for(const c of shCache.values())z(c);shCache.clear();if(LLc){z(LLc);LLc=null;}},
-  get spawn(){return {start:spawnPt}},isReachable:(x,y)=>!!reach&&reach[((y/CELL)|0)*COLS+((x/CELL)|0)]===1,get spawns(){return spawns},get spawnGroup(){return cfg.spawnGroup||null},get sun(){return LIT?SUN:null},get warps(){return warps},get _objs(){return objs},get _trails(){return trails},_bake:(i,j)=>bake(i,j),CH,set life(v){LIFE=!!v},
+  get spawn(){return {start:spawnPt}},isReachable:(x,y)=>!!reach&&reach[((y/CELL)|0)*COLS+((x/CELL)|0)]===1,get spawns(){return spawns},get spawnGroup(){return cfg.spawnGroup||null},get sun(){return LIT?SUN:null},get warps(){return warps},get _objs(){return objs},get _trails(){return trails},get _ledges(){return LEDGES},_bake:(i,j)=>bake(i,j),CH,set life(v){LIFE=!!v},
   _audit(){const out=[],T=o=>CAT[o.n]||{},isW=o=>T(o).t==='water',town=/stall|Stall|bench|Bench|^azCart|cargoCart|notice|Notice|sign|Sign|lamp|lantern|Lantern|banner|Banner|planter|Planter|well$|fountain|Fountain|loom|Loom|dummy|target/;
     const land=new Set();for(const o of objs)if(o.land)land.add(o);
     for(const o of objs){const nm=o.n,inW=water(o.x,o.y,0)||inCanal(o.x,o.y);
