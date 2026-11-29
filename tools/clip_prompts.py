@@ -3116,6 +3116,264 @@ SHEETS['sheep25'] = dict(
 4. ท่านั่ง: pics mode → `assets/sit/sheep25_<8 ทิศ>.webp` + รายการใน `hero_sit.js` + โหลด hero_sit.js ให้แกะ
 5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?shpose=0` · fxlab hits · herosweep / lostev / combo""")
 
+# ---- Hyena pirate (Rift Corsair) 2.5D extra pose sheets (owner 2026-11-29 08:48 'ขอพร้อมท่าพิเศษไฮยีน่าหน่อย'): ChatGPT picture
+# sheets like the sheep's / kitsune's. The hero is not built yet (HYENA_SKILLS_TH.md): his 20 clips give only idle / walk / a
+# dagger thrust / a 'pirate pose' raise, so these sheets cover the skill gestures (backflip, bite, knife fan, paint throw,
+# cackle, shadow call …). One view (front three-quarter, dagger in his RIGHT hand on the LEFT of the picture as in his 2.5D SE
+# view) + hurt / KO in 4 views + sit in 8. Things the game draws itself (shadow doubles, thrown knives, paint, masks, the
+# mirror mask, cards, confetti, darkness) are never named: the air / ground stays plain green.
+_HSTY = ("Style: the same 2.5D look as the attached picture — a stylized 3D game model with solid volume and depth, rendered "
+         "with a toon shader that imitates hand-drawn art: clean dark-brown hand-drawn-looking outlines, soft cel shading in "
+         "2–3 tones that follows the 3D forms, one warm key light from the upper left with a soft cool shadow side, a thin "
+         "bright rim light along the edges, matte painted textures (short spotted fur, a spiky mane, wool cloth, leather, "
+         "brass and gold with soft painted highlights). Not photorealistic, not glossy plastic, not a flat 2D drawing. Keep his "
+         "chibi proportions exactly as in the picture.")
+_HCAM = "Camera: the same as in the attached picture — looking down at him from about 30 degrees above, with no perspective distortion."
+_HBG = "Background: flat solid pure green #00FF00 everywhere, no gradient, no floor, no shadow under him."
+_HLOOK = ("His look (nothing added and nothing left out): a young spotted hyena pirate with tawny fur and dark spots, a dark "
+          "brown muzzle and a big black nose, a short violet stripe across the bridge of his muzzle, amber eyes under strong "
+          "dark brows, a sly smirk with one small fang; big round ears with cream insides and a gold hoop earring in his LEFT "
+          "ear; a spiky dark-brown mane. A knee-long burgundy pirate coat with gold buttons and gold trim, rolled sleeves over "
+          "a white shirt, cream forearm wraps, a brown chest strap from his right shoulder to his left hip with a gold buckle, a "
+          "brown belt with a cream sash knotted at the front, a gold chain with small trophy charms and a brass spyglass at his "
+          "LEFT hip, dark brown gloves, dark trousers, cuffed brown boots and a bushy tail with dark bands. No barrel, no hat.")
+_HDAG = ("His dagger, in every frame: one dagger with a straight violet crystal blade, a gold scallop-shell guard and a gold "
+         "grip — always the same size and shape, never bent, never longer; never a second dagger. Unless a frame says "
+         "otherwise he holds it in his RIGHT hand.")
+_HRULE = ("His earring, mane and trophy charms stay where they are in every frame. His eyes are open unless a frame says "
+          "otherwise.")
+_HVIEW = ("View: every frame shows him from the same front three-quarter view as the attached 2.5D picture — body and face "
+          "turned toward the lower right of the picture. His RIGHT hand with the dagger is on the LEFT side of the picture; "
+          "his free LEFT hand is on the right side of the picture.")
+_HVIEW4 = _KVIEW4
+_HUSE = ("Use the attached picture: the 2.5D picture of him in a front three-quarter view (turned toward the lower right) "
+         "shows exactly how he looks and how he is rendered; if more pictures of him are attached, they show him from other "
+         "sides. Copy his look and the rendering exactly, but not the standing pose.")
+_HUSEALL = ("Use the attached pictures: they show him standing, seen from five sides, exactly as he looks and how he is "
+            "rendered from each side — copy his look and the rendering exactly, but not the standing pose.")
+_HNOFX = ("No effects at all: no glow, no light on the blade, no shadows rising from the ground, no copies of him, no flying "
+          "knives, no paint splashes, no masks, no cards, no confetti, no sparkles, no smoke, no magic circles, no motion "
+          "lines, no speed lines, no dust, no symbols, no text, no numbers and no frame borders — only the hyena pirate and "
+          "his dagger; show the movement with the pose alone. The violet blade is plain crystal and never lights up. No "
+          "green anywhere on him.")
+def _hpl(t):
+    return t.replace('the attached picture', 'the attached pictures')
+def _hbox(what, n, grid, pct, frames, after='', view=_HVIEW, use=_HUSE, dag=None):
+    lay = ("Layout: landscape 1536×1024, " + _GRID25[grid] % n + ", the hyena pirate the same size in every frame — when he "
+           "crouches, kneels or lies down he gets lower, never bigger — his whole body (both ears, his tail, the coat tails "
+           "and the dagger) inside his own frame with clear empty green space around it; frames never touch or overlap. Draw "
+           "him small: standing up straight, from his ear tips to his boots, he would be only about %d%% of a frame's height."
+           % pct)
+    sty, cam = (_hpl(_HSTY), _hpl(_HCAM)) if use is _HUSEALL else (_HSTY, _HCAM)
+    L = ["2.5D game sprite sheet of the young hyena pirate — %s." % what, use, sty, cam, _HLOOK, dag or _HDAG, _HRULE, view,
+         lay, 'Frames:'] + ['%d. %s' % (i + 1, f) for i, f in enumerate(frames)]
+    if after:
+        L.append(after)
+    return '\n'.join(L + [_HBG, _HNOFX])
+_HYS = {}
+_HYS['flip'] = dict(n='①', th='ท่าตีลังกาข้ามหัว (6 เฟรม)', prio='สำคัญ',
+  use='Backflip Stab · Mirror Flip (C) · Switcheroo (โผล่หลังเป้า)',
+  frames='1 ย่อ → 2 ถีบตัว → 3–4 ตีลังกากลางอากาศ → 5 ลงพื้นหลังเป้า แทงลง (= จังหวะโดน) → 6 ลุก',
+  box=_hbox("a backflip over the enemy's head that lands in a downward stab, 6 frames", 6, '2x3', 40, [
+    "Crouch to spring: knees bent deep, body low and leaning forward, the dagger held low and back in his right hand, a "
+    "sly grin, eyes toward the lower right.",
+    "Take-off: legs pushing off the ground, his body springing up and forward, both arms swinging up, his coat tails and "
+    "tail swinging down.",
+    "Flipping, upside down: high in the air, curled into a tight forward somersault, knees tucked, the dagger held close to "
+    "his chest, coat tails flying.",
+    "Coming out of the flip: still in the air, body turning upright again, legs reaching down, the dagger raised in his "
+    "right hand with the blade pointing down.",
+    "Landing stab: landed in a low crouch on one knee, driving the dagger straight down in front of him with both hands, "
+    "the blade pointing at the ground but not touching it, his coat spread out behind him.",
+    "Rising: standing up into a cocky stance, the dagger low beside his thigh again, a smirk."],
+    "Frames 2 to 4 are in the air (feet off the ground): draw them the same size as the other frames and in the middle of "
+    "their own frames — the game moves him across the ground itself. He flips forward the way he faces."))
+_HYS['dash'] = dict(n='②', th='ท่าพุ่งแทง (4 เฟรม)', prio='สำคัญ',
+  use='Mocking Stab (พุ่งสั้นๆ) · Laughing Execution · Curtain Call · Ambush (โผล่จากเงา)',
+  frames='1 เอนตัวพุ่ง → 2 ก้าวยาวกลางพุ่ง → 3 แทงสุดแขน (= จังหวะโดน) → 4 เบรกไถล',
+  box=_hbox("a low dash that ends in a long stab, 4 frames", 4, '2x2', 45, [
+    "Dash start: leaning far forward, low to the ground, the dagger held back by his right hip, his free left arm swung "
+    "forward for balance, coat tails trailing.",
+    "Mid-dash: a long low stride, one boot off the ground, body nearly level, coat tails and tail streaming out behind.",
+    "The stab: arm fully stretched forward toward the lower right at chest height, the violet blade pointing straight "
+    "ahead, front knee deeply bent, back leg straight.",
+    "Sliding stop: boots skidding to a stop in a crouch, the dagger pulled back to his chest, a wicked grin."],
+    "The air around the blade stays plain green."))
+_HYS['bite'] = dict(n='③', th='ท่างับกระดูก (4 เฟรม)', prio='สำคัญ',
+  use='Bone-Crusher Bite · Marrow Feast',
+  frames='1 ง้างหัว อ้าปาก → 2 พุ่งงับ (= จังหวะโดน) → 3 กัดค้าง สะบัด → 4 ถอยเลียปาก',
+  box=_hbox("a savage hyena bite, 4 frames", 4, '2x2', 50, [
+    "Wind-up: head pulled back, jaws open wide showing all his teeth, eyes narrowed, shoulders hunched forward, both arms "
+    "spread a little, the dagger in his right hand.",
+    "The bite: lunging forward with his whole upper body, head thrust out toward the lower right, jaws snapping shut at "
+    "chest height of an enemy in front of him.",
+    "Holding the bite: jaws clamped shut, head tilted and twisting to one side as if shaking his prey, ears pinned back.",
+    "Pulling back: stepping back with a satisfied grin, licking his lips, the dagger low beside his thigh."],
+    "The space in front of his jaws stays plain green: nothing is in his mouth."))
+_HYS['fan'] = dict(n='④', th='ท่าโยนมีดเป็นพัด (4 เฟรม)', prio='สำคัญ',
+  use='Knife Juggle · Returning Knives (รับมีดคืน)',
+  frames='1 ง้างแขนไขว้ → 2 สะบัดโยนเป็นพัด (= จังหวะปล่อย) → 3 ตามแขน → 4 รับมีดคืนมือ',
+  box=_hbox("flinging a fan of knives forward from both hands, 4 frames", 4, '2x2', 50, [
+    "Wind-up: both arms crossed in front of his chest, the dagger in his right hand, his empty left hand flat beside it, "
+    "body twisted, eyes on the lower right.",
+    "The fling: both arms sweeping open forward and out to the sides in a wide fan toward the lower right, hands at "
+    "shoulder height, fingers spread, a big showman grin.",
+    "Follow-through: both arms still reaching wide, leaning forward on his front foot, coat tails swinging.",
+    "Catching: his right hand snapping up beside his head to catch the dagger by the grip, blade up, a smug look."],
+    "Only his own dagger exists: the game draws the thrown knives itself. The air in front of him stays plain green."))
+_HYS['throw'] = dict(n='⑤', th='ท่าขว้างหม้อสี (4 เฟรม)', prio='สำคัญ',
+  use='Scorn Mask (ปาหม้อสี) · Sleepy Mask (ระเบิดสี) · Feint Troupe (ส่งร่างไปจุด)',
+  frames='1 ง้างมือซ้ายเหนือไหล่ → 2 ขว้าง (= จังหวะปล่อย) → 3 ตามแขน → 4 กลับท่ายืน',
+  box=_hbox("an overarm throw with his free left hand, 4 frames", 4, '2x2', 50, [
+    "Wind-up: his free left hand raised back high behind his shoulder, holding nothing, body leaning back, the dagger low "
+    "in his right hand, eyes aiming at the lower right.",
+    "Throw: his left arm whipped forward overarm toward the lower right, the hand open at head height, weight on his "
+    "front foot, his coat tails swinging.",
+    "Follow-through: the left arm reaching forward and down, leaning forward, a cheeky wink.",
+    "Recovering: standing in his cocky stance again, the left hand back at his side."],
+    "His hand is empty in every frame: the game draws the thrown pot itself. The air in front of him stays plain green."))
+_HYS['brush'] = dict(n='⑥', th='ท่าปาดพู่กัน (4 เฟรม)', prio='ดี',
+  use='Weeping Mask (ปาดพัดหน้า) · Thousand Faces (สาดสีรอบตัว)',
+  frames='1 ง้างแขนซ้ายข้ามอก → 2–3 กวาดแขนเป็นพัดหน้า (= จังหวะโดน) → 4 หมุนข้อมือจบ',
+  box=_hbox("a wide sweeping swipe of his free hand like a painter's brush stroke, 4 frames", 4, '2x2', 50, [
+    "Wind-up: his free left hand reaching across his chest to his right shoulder, fingers together like holding a brush, "
+    "body twisted, the dagger low in his right hand.",
+    "The sweep: his left arm sweeping out in a wide flat arc in front of him toward the lower right, at chest height.",
+    "End of the sweep: the left arm stretched out wide to the side, palm out, body turned with it, coat tails flaring.",
+    "Flourish: a flick of the left wrist and a little bow of the head, like an artist finishing a painting."],
+    "His hand holds nothing: the game draws the brush stroke itself. The air in front of him stays plain green."))
+_HYS['laugh'] = dict(n='⑦', th='ท่าหัวเราะคิกคัก (4 เฟรม)', prio='ดี',
+  use="Hyena's Cackle · Voice Mimic (เรียกมอน) · Last Laugh · Killing Joke (มุกปิดฉาก)",
+  frames='1 สูดหายใจ → 2–3 หัวเราะลั่น (= จังหวะออก สลับได้) → 4 เช็ดน้ำตาขำ',
+  box=_hbox("a loud hyena cackle, 4 frames", 4, '2x2', 50, [
+    "Breathing in: shoulders raised, chest puffed, mouth closed in a sly grin, eyes squinting.",
+    "Cackling: head thrown back, jaws wide open in a big hyena laugh, eyes squeezed shut, his free left hand on his belly, "
+    "the dagger waving loosely in his right hand.",
+    "Cackling on: bent forward laughing, head down, shoulders shaking, the left hand slapping his knee — so frames 2 and 3 "
+    "can loop.",
+    "Wiping a tear: standing up again, wiping one eye with the back of his left glove, still grinning."],
+    "Only his voice: no sound waves, no laugh text, nothing coming out of his mouth."))
+_HYS['steal'] = dict(n='⑧', th='ท่าจ้องลอกท่า (4 เฟรม)', prio='ดี',
+  use='Mimic (จ้อง 0.6 วิแล้วลอกท่า) · Mirror Mask (ยกมือบังหน้า) · Evil Eye / Pack Encircle (จ้องเป้า)',
+  frames='1 ทำกรอบมือจ้อง (ค้างได้ตอนจ้อง) → 2 คว้า (= จังหวะลอก) → 3 ดึงกลับแนบอก → 4 ยิ้มเยาะ',
+  box=_hbox("stealing an enemy's move: staring, grabbing, pocketing, 4 frames", 4, '2x2', 50, [
+    "Staring: his free left hand held up in front of his face with the thumb and finger making a little frame, one eye "
+    "narrowed looking through it toward the lower right, body still; he can hold this pose.",
+    "Grab: his left arm snapping forward toward the lower right, fingers closing into a fist as if snatching something "
+    "out of the air.",
+    "Pocketing: the closed left fist pulled back against his chest beside the trophy chain, a smug look.",
+    "Gloating: chin up, a wide sly grin showing his fang, the left hand opening beside his face, the dagger low in his "
+    "right hand."],
+    "His hand is empty in every frame: the game draws what he steals and the mirror mask itself."))
+_HYS['shadow'] = dict(n='⑨', th='ท่าเรียกเงา / จมเงา (4 เฟรม)', prio='ดี',
+  use='Shadow Troupe · Shadow Melt · Rift Carnival · Pack Encircle (เรียกคณะเงา)',
+  frames='1 ย่อแตะพื้น → 2 มือกดพื้น (= จังหวะเงาลุก / จมลง) → 3 ลุกยกมือ → 4 กางแขนแนะนำคณะ',
+  box=_hbox("calling up his own shadow from the ground, 4 frames", 4, '2x2', 50, [
+    "Crouching: down on one knee, his free left hand reaching toward the ground in front of him, head low, the dagger "
+    "low behind him.",
+    "Pressing: his left palm flat on the ground, fingers spread, leaning over it, a sly grin; he can hold this pose.",
+    "Rising: standing up and lifting the left hand slowly upward, palm up, as if pulling something up out of the ground.",
+    "Presenting: both arms opened wide like a ringmaster presenting his troupe, chest out, a big showman grin."],
+    "The ground under his hand stays plain green: no shadow, no hole, nothing rises out of it."))
+_HYS['bow'] = dict(n='⑩', th='ท่าโค้งคำนับ (4 เฟรม)', prio='ดี',
+  use='อัลติ: Curtain Call (ปิดฉาก) · Grand Medley (เปิดเวที) · Standing Ovation / Standing Encore',
+  frames='1 ยืดตัว → 2–3 โค้งคำนับลึก (= จบอัลติ) → 4 เงยหน้ายิ้ม',
+  box=_hbox("a theatrical showman's bow, 4 frames", 4, '2x2', 50, [
+    "Presenting: standing tall, the dagger raised beside his head in his right hand, the left arm swept out wide, chin up.",
+    "Bowing: a deep bow from the waist, his right hand with the dagger pressed to his chest, his left arm swept out to the "
+    "side and back, one foot stepped behind the other.",
+    "The same bow a moment later, almost identical — only his coat tails and tail settled — so frames 2 and 3 can be held.",
+    "Rising: coming up from the bow with a cheeky wink and a grin, the dagger low beside his thigh."]))
+_HYS['hurt'] = dict(n='⑪', th='ท่าโดนตี (4 มุม)', prio='เสริม',
+  use='ทุกครั้งที่โดนตี', attach='ภาพยืน 2.5D ครบ 5 มุม',
+  frames='ภาพละ 1 ทิศ: 1 เฉียงหน้า = S + SE · 2 ข้าง = E · 3 เฉียงหลัง = NE · 4 หลัง = N',
+  box=_hbox("a hit reaction: the same flinch seen from four sides, 4 frames", 4, '2x2', 50, [
+    "Front three-quarter view: he flinches back from a hit coming from the lower right — leaning back, eyes squeezed shut, "
+    "teeth gritted, ears pinned back, his free left arm raised in front of his face, the dagger knocked back in his right "
+    "hand.",
+    "Side view facing right: the same flinch — leaning back to the left, eyes squeezed shut, his arm raised in front of his "
+    "face, the dagger knocked back.",
+    "Back three-quarter view: the same flinch seen from behind — his mane, both round ears, the burgundy coat, shoulders "
+    "hunched, the dagger tilted.",
+    "Back view: the same flinch from behind — shoulders hunched, ears pinned back, the coat and tail, the dagger tilted."],
+    view=_HVIEW4, use=_HUSEALL))
+_HYS['ko'] = dict(n='⑫', th='ท่าล้ม KO (4 มุม)', prio='เสริม',
+  use='ตอนตายในโหมดเล่น', attach='ภาพยืน 2.5D ครบ 5 มุม',
+  frames='ภาพละ 1 ทิศ · มีดตกพื้นข้างตัว',
+  box=_hbox("knocked out: lying on the ground, the same pose seen from four sides, 4 frames", 4, '2x2', 50, [
+    "Front three-quarter view: he lies flat on his back on the ground, knocked out, his head toward the lower right, eyes "
+    "closed (dizzy little swirl-shut eyes are fine), tongue poking out, arms and legs spread; the dagger lies on the ground "
+    "beside his right hand.",
+    "Side view facing right: the same pose — lying flat on his back with his head on the right, eyes closed, the dagger on "
+    "the ground beside him.",
+    "Back three-quarter view: the same pose — lying flat with his head toward the upper right; we see his mane, ears, the "
+    "coat and his boots.",
+    "Back view: the same pose — lying flat with his head away from us; we see the soles of his boots, the coat and his "
+    "tail."],
+    "Draw him at the same scale as standing: if he stood up he would be about half of a frame's height.",
+    view=_HVIEW4, use=_HUSEALL,
+    dag=("His dagger: " + _HDAG.split('His dagger, in every frame: ')[1].split(' Unless a frame')[0] +
+         " In this sheet it lies on the ground beside him; he does not hold it.")))
+SHEETS['hyena25'] = dict(
+  title='ไฮยีน่าโจรสลัดรอยแยก 2.5D — ภาพแผ่นท่าเสริม 12 แผ่น + ภาพท่านั่ง 8 มุม',
+  boxHead='## กล่องพรอมต์ (ภาษาอังกฤษ วางทีละกล่อง · ①–⑩ แนบภาพยืน 2.5D มุมเฉียงหน้า · ⑪ ⑫ ⑬ แนบครบ 5 มุม)',
+  header="""เจ้าของ 2026-11-29 08:48 "ขอพร้อมท่าพิเศษไฮยีน่าหน่อย" → ภาพแผ่นท่าเสริมจาก ChatGPT แบบเดียวกับแกะ / จิ้งจอก / บาสเทต 2.5D (`tools/sheet_state.py` ตัดเข้าแอตลาสได้ตรงๆ) · ภาพยืน 2.5D ของเจ้าของไม่อยู่ใน repo — เจ้าของแนบเอง
+
+## ทำไมต้องมีท่าเสริม
+คลิป 20 ตัว (`HYENA25_CLIP_PROMPTS_TH.md`) ให้แค่ ยืน · เดิน · แทงมีด (ตีปกติ) · ท่าโจรสลัดอวดของ (buff) — แต่สกิลใน `HYENA_SKILLS_TH.md` มีทั้งตีลังกาข้ามหัว งับ โยนมีดเป็นพัด ขว้างหม้อสี ปาดพู่กัน หัวเราะ จ้องลอกท่า เรียกเงา โค้งคำนับ → ถ้าไม่มีแผ่นพวกนี้ ทุกท่าจะใช้ท่าอวดของท่าเดียว · ตัวละครยังไม่มีในเกม ทำภาพเก็บไว้ก่อนได้
+
+## วิธีใช้
+- เปิดแชต ChatGPT ใหม่ 1 แชต · ①–⑩ แนบ**ภาพยืน 2.5D มุมเฉียงหน้า** (หันขวาล่าง · มีดอยู่ซ้ายของภาพ) · ⑪ ⑫ ⑬ แนบครบ 5 มุม
+- วางทีละกล่อง ได้รูปแล้วค่อยวางกล่องต่อไป · ทำ ①–⑤ ก่อน (สำคัญสุด)
+- ไม่แนบชีตตัวตลกแบบ 2 · ห้ามแนบไฟล์ .md นี้ให้ ChatGPT
+- มุมเดียวพอ: เกมกลับด้านเองตอนหันซ้าย · ตอนหันขึ้นใช้เฟรมคลิป
+
+## กติกาในทุกกล่อง
+- ลุค / กล้อง / หน้าตาทั้งตัว / พื้นเขียว = บรรทัดเดียวกันทุกกล่อง
+- มีดเล่มเดียว ใบคริสตัลม่วง กั่นทองรูปเปลือกหอย ไม่งอไม่ยาวขึ้น · ปกติถือมือขวา ซ้ายของภาพ · ใบมีดไม่เรืองแสง
+- ต่างหูหูซ้าย · ของที่ระลึก + กล้องส่องทางไกลสะโพกซ้าย · ไม่มีถัง ไม่มีหมวก
+- ไม่วาดของที่เกมวาดเอง (ร่างเงา มีดที่โยน หม้อสี รอยพู่กัน หน้ากาก หน้ากากกระจก ไพ่ พลุ ความมืด) → อากาศ / พื้นตรงนั้น 'plain green'""",
+  boxes=_HYS,
+  fixes="""แก้รูป (ส่งต่อท้ายในแชตเดิม):
+- ตัวแบนเหมือนภาพวาด → `Redo: make him look like the attached 2.5D picture — a 3D game model with rounded volume and soft 3D shading, clean hand-drawn outlines.`
+- เฟรมชนกัน / หลุดกรอบ → `Redo: draw him smaller so each frame, including both ears, the tail and the dagger, fits inside its own area with green space around it.`
+- ตัวโตไม่เท่ากัน → `Redo: draw him the same size in every frame; when he crouches or kneels he gets lower, not bigger.`
+- มีดสองเล่ม / ยาวเป็นดาบ → `Redo: one short dagger with a violet crystal blade and a gold shell guard in every frame, the same size as in the picture.`
+- หันผิดทาง (①–⑩) → `Redo: every frame faces the lower right, the same view as the attached 2.5D picture.`
+- มือสลับข้าง → `Redo: the dagger is in his right hand, on the left side of the picture; his free left hand is on the right side.`
+- มีร่างเงา / มีดลอย / สีกระเด็น → `Redo: remove every effect and every extra object — only the hyena pirate and his one dagger on flat green.`
+- หน้าเหมือนหมา / หมาป่า → `Redo: keep his spotted hyena face exactly as in the picture: big round ears, dark short muzzle, big black nose, the violet stripe on the muzzle.`
+- แก้แค่บางเฟรม → ใช้แปรงเลือกเฉพาะเฟรมนั้นใน ChatGPT""",
+  sit=dict(n='⑬', th='ท่านั่งพัก (ภาพ 8 มุม)', prio='เสริม', use='นั่งพัก (ปุ่ม Insert / 🧘) + ฟื้น ×2',
+    head='## ภาพท่านั่ง (8 มุม)',
+    attach='แนบภาพยืน 2.5D ครบ 5 มุม แล้ววางกล่องนี้ · ห้ามแนบไฟล์ .md นี้ให้ ChatGPT',
+    box='\n'.join([
+      "2.5D game sprite sheet of the young hyena pirate — sitting down to rest, the same pose seen from 8 directions.",
+      _HUSEALL, _hpl(_HSTY), _hpl(_HCAM), _HLOOK,
+      "Pose (the same in all 8 pictures): he sits on the ground cross-legged and leans back a little, relaxed, his free left "
+      "hand resting on his knee, a lazy sly smile, eyes half-closed; he spins the dagger lazily upright on his right "
+      "fingertip in front of him; his coat spread on the ground behind him, his tail curled round beside him. " +
+      _HDAG.split(' Unless a frame')[0],
+      "Layout: landscape 1536×1024, 8 pictures in 2 rows of 4, read left to right, top row first. Each picture sits in its "
+      "own eighth of the picture, the hyena pirate the same size in every picture, his whole body (both ears, the tail and "
+      "the dagger) inside his own area with clear empty space around it — pictures never touch or overlap.",
+      "Pictures:", "1. Front view, facing us.", "2. Front three-quarter view, turned toward the lower right.",
+      "3. Side view, facing right.", "4. Back three-quarter view, turned toward the upper right.",
+      "5. Back view: we see his mane, both round ears, the burgundy coat and his tail.",
+      "6. Back three-quarter view, turned toward the upper left.", "7. Side view, facing left.",
+      "8. Front three-quarter view, turned toward the lower left.", _HBG, _HNOFX]),
+    fixes="""แก้รูป (ส่งต่อท้ายในแชตเดิม):
+- ภาพชนกัน / หลุดกรอบ → `Redo: draw him smaller so each picture, including both ears, the tail and the dagger, fits inside its own area with green space around it.`
+- มุมซ้ำ / ไม่ครบ 8 → `Redo: 8 different directions in this order: front, front three-quarter right, side right, back three-quarter right, back, back three-quarter left, side left, front three-quarter left.`
+- ท่าไม่เหมือนกันทุกภาพ → `Redo: the same sitting pose in all 8 pictures — only the direction changes.`
+- แก้บางภาพ → ใช้แปรงเลือกเฉพาะภาพนั้นใน ChatGPT"""),
+  footer="""## พอได้รูปแล้วทำต่อยังไง (โน้ตสำหรับแชตที่ทำต่อ)
+1. ต้องมี `char_hyena.js` + แอตลาส 2.5D จากคลิป 20 ตัว (`assets_hyena.js`, ท้าย `HYENA25_CLIP_PROMPTS_TH.md`) ก่อน · เก็บแผ่นดิบที่ `assets/heroes/hyena/poses25/<ท่า>.webp` ได้เลย
+2. ตัดเป็น state: `python3 -I tools/sheet_state.py tools/clips/hyena25_<ท่า>.json` (แบบ `bastet25_<ท่า>.json`) · scale = หัว (หน้า + หู) เทียบ idle SE · anchor กลางเท้า · เฟรมลอยของ ① ใช้สะโพกเหนือเท้าต่ำสุด · `sockets` = ปลายใบมีดม่วง (head) + กั่น (grip) ทุกเฟรมที่เห็นมีด · state: `flip` 6 · `dash` 4 · `bite` 4 · `fan` 4 · `throw` 4 · `brush` 4 · `laugh` 4 · `steal` 4 · `shadow` 4 · `bow` 4 · `hurt` / `ko` (views แบบ cat25 / bastet25)
+3. ไฟล์ใหม่ `hyena_pose.js` แบบ `bastet_pose.js` (เปลี่ยนแค่เฟรม ความยาว / windup / event เท่าเดิม · ใช้ตอนหัน S SE E SW W · `?hypose=0`): flip = yaFlip yxFlip ynSwitch · dash = yaMock yaExec yaUlt (ช่วงพุ่ง) + ตีครั้งแรกตอนโผล่จาก yaMelt · bite = yaBite · fan = yaJuggle · throw = ybScorn ybSleep ybFeint · brush = ybWeep yxFaces · laugh = ynCackle ynVoice yxJoke · steal = ybMimic (เฟรม 1 ค้างตอนจ้อง 0.6 วิ) ybMirror yxPack · shadow = ynTroupe yaMelt yxCarnival · bow = ท้าย yaUlt + ybUlt · hurt / ko แบบ cat_pose.js · ไม่เปลี่ยน: ตีปกติ (แทงมีด) · ปุ่มท่าขโมย (เล่นท่าอวดของ / แทง ตามชนิด)
+4. ท่านั่ง: pics mode → `assets/sit/hyena25_<8 ทิศ>.webp` + รายการใน `hero_sit.js` + โหลด hero_sit.js ให้ไฮยีน่า
+5. เช็ก: make() ทุกสกิลที่เปลี่ยน × 8 ทิศ เท่ากับ `?hypose=0` · fxlab hits · herosweep / lostev / combo""")
+
 if __name__ == '__main__':
     h = sys.argv[1]
     if len(sys.argv) > 2 and sys.argv[2] == 'sheets':
