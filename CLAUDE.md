@@ -108,7 +108,10 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   page and not designed yet: summon, shop, missions, currencies, materials, daily stages, hero level / ascension, gem levels.
   Own save: localStorage `bugsquad_home_v1`. A stage start writes opt.team / opt.boss into `bugsquad_save_v1`, drops bt,
   then opens `index.html?team=a,b&boss=0|1&new=1`. Inside an artifact (not github.io / localhost) battle and effect links
-  open the game site. Test: `python3 tools/test_home.py` (must say 0 problems).
+  open the game site. Test: `python3 tools/test_home.py` (must say 0 problems). Its artifact copy
+  (slug 2275a56d-2b6e-4575-be1d-c5a7d9250bf7) holds index.html (from home.html), js/*.js, data/build_th.json,
+  effects/effects.json, the hero pictures, assets/enemies/<island 1>.webp, clearing / sky / icon-192: after a change,
+  republish with publish_files (as index.html from home.html, plus any changed file at its own path).
 - js/build_core.js = window.BC: build rules (needOk, costs, treeEnergy, keyWhy, validate, pickWhy) copied from
   tools/check_build.py, and tree tools (startOf, pathTo, refund, planNode). Used by skills.html and home.html; tree.html
   still has its own keyWhy().
@@ -128,4 +131,5 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Prototype artifact: https://claude.ai/artifact/LSQSCE7bpRdnhdseyirHvy
 - Owl witch motion plan: https://claude.ai/artifact/QoNUKXyWN9ZnnrTv5pZGeh
 - Talent tree viewer: https://claude.ai/artifact/2YWLfw7G9mmjvXQEd9iLXa · https://gotkatha02.github.io/grow-a-garden-deluxe/tree.html
+- Game home (lobby and every menu): https://claude.ai/artifact/5FoY5pc6St3BixW7JoF2hL · https://gotkatha02.github.io/grow-a-garden-deluxe/home.html
 - Skill customization page: https://claude.ai/artifact/BJoBQ7FVpK4yoikQGRZZFW · https://gotkatha02.github.io/grow-a-garden-deluxe/skills.html
