@@ -669,7 +669,14 @@ STAGES.land1=isoStage('land1',{motes:'255,255,255',fall:'snow'});
 STAGES.land2=isoStage('land2',{motes:'255,200,140'});
 // new isometric 3D garden (owner's picture 2026-12-19, prompts/maps_island1_iso.md); cellPx = stand points in picture px
 // (heroes lower-left, foes upper-right; lanes run down-right along the iso axis). The piece-by-piece version will replace it.
-STAGES.garden_iso={dir:'maps/garden_iso/',iw:1672,ih:941,cellPx:1,back:[{n:'base',p:.95}],front:[],motes:'255,236,170',
+STAGES.garden_iso={dir:'maps/garden_iso/',iw:1672,ih:941,cellPx:1,
+  back:[{n:'base',p:.95},
+    {n:'back',p:.95,r:[230,-40,400],anim:'sway',pv:[880,360],amp:.003,sp:.6},
+    {n:'corner_tl',p:.95,r:[-60,-80,520],anim:'sway',pv:[60,420],amp:.012,sp:.8,ph:1}],
+  front:[{n:'corner_bl',p:.97,r:[-70,500,470],anim:'sway',pv:[0,941],amp:.02,sp:1.1},
+    {n:'front',p:.98,r:[500,941-215,250],anim:'sway',pv:[830,941],amp:.025,sp:1.4,ph:2},
+    {n:'corner_br',p:.97,r:[1672-470,941-400,420],anim:'sway',pv:[1672,941],amp:.012,sp:.9,ph:1}],
+  sun:[40,20],rays:'255,226,160',motes:'255,236,170',glows:[[947,66,40,'255,200,110']],dew:[[1352,815],[1280,700],[835,765]],
   cells:{L:{'0f':[520,505],'1f':[660,580],'2f':[800,655],'1b':[340,600]},R:{'0f':[960,345],'1f':[1100,420],'2f':[1240,495],'1b':[1270,350]},boss:[1150,520]}};
 const ZONE_STAGE={'1-1':'garden','1-2':'forest',boss:'forest'};
 const STAGE_PICK=['auto','garden_iso','garden','forest','land1','land2'],STAGE_NAME={auto:'ตามด่าน',garden_iso:'สวนบ้าน (ไอโซเมตริก 3D)',garden:'สวนบ้าน',forest:'ลานป่า',land1:'ลานหิมะ (ไอโซเมตริก)',land2:'ปราสาท (ไอโซเมตริก)'};
@@ -700,6 +707,8 @@ function drawStageBack(S){S.back.forEach(L=>drawLayer(S,L));if(!S.sun)return;
 const STM=[];
 function drawStageFront(S,dt){S.front.forEach(L=>drawLayer(S,L));
   layerTransform(1);ctx.save();ctx.globalCompositeOperation='lighter';
+  (S.glows||[]).forEach(([x,y,r,c],i)=>{const [wx,wy]=spx(S,x,y),k=.75+.15*Math.sin(t*7+i)+.1*Math.sin(t*13.7);   // lantern flicker
+    const g=ctx.createRadialGradient(wx,wy,0,wx,wy,r*2.4);g.addColorStop(0,`rgba(${c},${.45*k})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.fillRect(wx-r*2.4,wy-r*2.4,r*4.8,r*4.8);});
   (S.dew||[]).forEach(([x,y],i)=>{const [wx,wy]=spx(S,x,y),k=Math.max(0,Math.sin(t*1.3+i*2.1))**6;if(k<.02)return;   // dew drops twinkle
     ctx.fillStyle=`rgba(255,255,255,${.9*k})`;ctx.beginPath();ctx.moveTo(wx,wy-14*k);ctx.lineTo(wx+3,wy);ctx.lineTo(wx,wy+14*k);ctx.lineTo(wx-3,wy);ctx.fill();
     ctx.beginPath();ctx.moveTo(wx-14*k,wy);ctx.lineTo(wx,wy+3);ctx.lineTo(wx+14*k,wy);ctx.lineTo(wx,wy-3);ctx.fill();});
