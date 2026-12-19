@@ -60,6 +60,8 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   Claude cuts it into layers (sky/far, left side, right side, floor, foreground corners) with masks and animates them, as
   buildClearingLayers() does for the forest clearing. STAGES in index.html draws layers from assets/maps/<map>/.
   Per-piece prompts (prompts/maps_island1_layers.md) are only a fallback.
+  Camera style chosen 2026-12-19: style B, LOW insect-eye camera, giant plants framing both sides, ground = bottom band
+  (prompt at the end of prompts/maps_island1.md). Garden (1-1) is done: assets/maps/garden/ base + feathered cut layers.
   Lots of motion (Seven Knights). **No screen shake.**
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
 

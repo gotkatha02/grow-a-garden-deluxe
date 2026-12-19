@@ -213,11 +213,11 @@ const CL_HEROES_SQUAD=[['blue',590,545],['red',700,680],['green',810,815],['yell
 const CL_HEROES=[['owl_witch',640,660]];
 // side-view stage (owner 2026-12-19, like the reference shot): heroes on the left, enemies mirrored on the right, facing each other
 // across an open middle; zig-zag spacing so nobody hides behind anybody. lane 0/1/2 = upper/middle/lower, row b = back.
-const SLOT_L={'0f':[730,600],'1f':[560,700],'2f':[770,810],'1b':[330,660]};
+const SLOT_L={'0f':[730,655],'1f':[560,725],'2f':[770,800],'1b':[330,690]};
 const stageX=(side,lane,row)=>{const x=SLOT_L[lane+row][0];return side<0?x:1920-x;};
 const stageY=(lane,row)=>SLOT_L[lane+row][1];
 const CL_FOES=[[0,'f'],[1,'f'],[2,'f'],[1,'b']].map(([l,r])=>[stageX(1,l,r),stageY(l,r)]);
-const CL_BOSS=[1380,740];
+const CL_BOSS=[1380,760];
 const CL_GLOW=[[1160,150,90],[1711,195,120],[1722,735,90],[1458,930,90],[1332,207,40],[1378,482,60],[1527,413,60],[1378,804,60],[1665,608,70],[1240,330,45]];
 const CL_OBJS=[
  {id:'clVine',img:'vine',x:1840,y:-60,s:.85,p:1.12,anchor:'top',anim:'swing',flip:true},
@@ -592,42 +592,50 @@ function drawLife(dt){
 // ---------- layered stages (owner 2026-12-19: maps are layers that move, not one flat picture) ----------
 // each map = cut-out pictures in assets/maps/<map>/ (prompts/maps_island1.md); 'side' and 'front' pieces are drawn on the left
 // and mirrored on the right (symmetric stage). p = depth for parallax. Falls back to the forest clearing until the pictures exist.
-const STAGES={garden:{dir:'maps/garden/',back:[
-    {n:'back',p:.35,full:1},
-    {n:'clouds',p:.25,drift:12,y:20,h:340,a:.9},
-    {n:'floor',p:.9,full:1},
-    {n:'side',p:1,side:1,h:.95,x:-70,anim:'sway',amp:.010},
-    {n:'lantern',p:1,side:1,top:1,h:.42,x:250,anim:'swing',amp:.045}],
-  front:[{n:'front',p:1.15,side:1,bottom:1,h:.42,x:-90,anim:'sway',amp:.018}],rays:'255,236,170',motes:'255,240,190'}};
+// garden = the owner's picture (2026-12-19, low insect-eye camera, style B) cut into feathered full-frame layers
+// (assets/maps/garden/*.webp, same size as base). pv = pivot in picture px: sway bends around a base line, swing hangs from a point.
+const STAGES={garden:{dir:'maps/garden/',iw:1672,ih:941,back:[
+    {n:'base',p:.9},
+    {n:'leaf_top',p:.92,anim:'swing',pv:[560,0],amp:.010,sp:.9},
+    {n:'plants_l',p:.92,anim:'sway',pv:[300,548],amp:.010,sp:1},
+    {n:'plants_r',p:.92,anim:'sway',pv:[1380,548],amp:.009,sp:1.15,ph:2}],
+  front:[{n:'grass_l',p:1.06,anim:'sway',pv:[150,941],amp:.035,sp:1.6},{n:'grass_r',p:1.06,anim:'sway',pv:[1500,941],amp:.03,sp:1.5,ph:1}],
+  sun:[480,265],rays:'255,226,160',motes:'255,238,180',seeds:[1568,282],dew:[[492,163],[560,207],[612,68],[833,122],[640,205]]}};
 const ZONE_STAGE={'1-1':'garden'};
-let STAGE=null;
 Object.values(STAGES).forEach(S=>[...S.back,...S.front].forEach(L=>{const k=S.dir+L.n;if(!IMG[k]){const i=new Image();i.src='assets/'+k+'.webp';IMG[k]=i;}}));
-function stageOn(){const S=STAGES[ZONE_STAGE['1-1']];if(!S||boss)return null;const im=n=>IMG[S.dir+n];
-  return im('back').naturalWidth&&im('floor').naturalWidth?S:null;}
-function drawLayer(S,L,ph){const im=IMG[S.dir+L.n];if(!im||!im.naturalWidth)return;layerTransform(L.p);
-  if(L.full){ctx.drawImage(im,-60,-34,W+120,H+68);return;}
-  if(L.drift){const h=L.h,w=h*im.naturalWidth/im.naturalHeight,o=(t*L.drift)%w;ctx.save();ctx.globalAlpha=L.a||1;for(let x=-o-120;x<W+120;x+=w)ctx.drawImage(im,x,L.y,w,h);ctx.restore();return;}
-  const h=H*L.h,w=h*im.naturalWidth/im.naturalHeight;
-  for(const side of (L.side?[-1,1]:[-1])){ctx.save();
-    const ax=side<0?L.x+w/2:W-L.x-w/2,ay=L.top?-10:H+(L.bottom?40:20);ctx.translate(ax,ay);if(side>0)ctx.scale(-1,1);
-    const a=Math.sin(t*1.1+ph+(side>0?1.7:0))*L.amp;
-    if(L.anim==='sway')ctx.transform(1,0,-a,1,0,0);      // wind bends the top, the base stays put
-    if(L.anim==='swing')ctx.rotate(a);                   // hangs from the top and swings
-    ctx.drawImage(im,-w/2,L.top?0:-h,w,h);ctx.restore();}
-}
-function drawStageBack(S){S.back.forEach((L,i)=>drawLayer(S,L,i));
-  if(S.rays){layerTransform(.6);ctx.save();ctx.globalCompositeOperation='lighter';   // light shafts from the back, slowly breathing
-    for(let i=0;i<5;i++){const x=W/2+(i-2)*210+Math.sin(t*.2+i)*30,a=.05+.03*Math.sin(t*.5+i*1.3),g=ctx.createLinearGradient(x,0,x+(i-2)*120,H*.8);
-      g.addColorStop(0,`rgba(${S.rays},${a})`);g.addColorStop(1,`rgba(${S.rays},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-30,-20);ctx.lineTo(x+30,-20);ctx.lineTo(x+(i-2)*120+140,H*.8);ctx.lineTo(x+(i-2)*120-140,H*.8);ctx.fill();}
-    ctx.restore();}}
+function stageOn(){const S=STAGES[ZONE_STAGE['1-1']];if(!S||boss)return null;const b=IMG[S.dir+'base'];return b&&b.naturalWidth?S:null;}
+// picture px -> world (drawn like the clearing: (-60,-34) size (W+120,H+68))
+const spx=(S,x,y)=>[-60+x*(W+120)/S.iw,-34+y*(H+68)/S.ih];
+function drawLayer(S,L){const im=IMG[S.dir+L.n];if(!im||!im.naturalWidth)return;layerTransform(L.p);ctx.save();
+  if(L.anim){const [px,py]=spx(S,L.pv[0],L.pv[1]),a=Math.sin(t*(L.sp||1)+(L.ph||0))*L.amp+Math.sin(t*(L.sp||1)*2.3+(L.ph||0))*L.amp*.3;
+    ctx.translate(px,py);if(L.anim==='sway')ctx.transform(1,0,-a,1,0,0);else ctx.rotate(a);ctx.translate(-px,-py);}
+  ctx.drawImage(im,-60,-34,W+120,H+68);ctx.restore();}
+function drawStageBack(S){S.back.forEach(L=>drawLayer(S,L));
+  const [sx,sy]=spx(S,S.sun[0],S.sun[1]);layerTransform(.9);ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<6;i++){const ang=.35+i*.17+Math.sin(t*.15+i)*.03,len=1300,wd=40+i%3*30,al=.035+.025*Math.sin(t*.4+i*1.7);   // sun shafts, breathing
+    ctx.save();ctx.translate(sx,sy);ctx.rotate(ang);const g=ctx.createLinearGradient(0,0,len,0);g.addColorStop(0,`rgba(${S.rays},${al*2})`);g.addColorStop(1,`rgba(${S.rays},0)`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(len,-wd);ctx.lineTo(len,wd);ctx.lineTo(0,8);ctx.fill();ctx.restore();}
+  const g=ctx.createRadialGradient(sx,sy,0,sx,sy,260);g.addColorStop(0,`rgba(255,236,190,${.18+.05*Math.sin(t*.7)})`);g.addColorStop(1,'rgba(255,236,190,0)');ctx.fillStyle=g;ctx.fillRect(sx-260,sy-260,520,520);
+  ctx.restore();}
 const STM=[];
-function drawStageFront(S,dt){S.front.forEach((L,i)=>drawLayer(S,L,i+3));
-  if(fx&&S.motes){if(Math.random()<.5)STM.push({x:Math.random()*W,y:H*.25+Math.random()*H*.6,vx:4+Math.random()*10,vy:-4-Math.random()*6,r:1.5+Math.random()*2.5,life:0,max:7+Math.random()*5});
-    layerTransform(1.05);ctx.save();ctx.globalCompositeOperation='lighter';
-    for(let i=STM.length-1;i>=0;i--){const q=STM[i];q.life+=dt;if(q.life>q.max){STM.splice(i,1);continue;}q.x+=q.vx*dt+Math.sin(t+q.y*.02)*6*dt;q.y+=q.vy*dt;
-      const f=Math.min(1,q.life,(q.max-q.life)/2),g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*3);g.addColorStop(0,`rgba(${S.motes},${.7*f})`);g.addColorStop(1,`rgba(${S.motes},0)`);
-      ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,q.r*3,0,7);ctx.fill();}
-    ctx.restore();}}
+function drawStageFront(S,dt){S.front.forEach(L=>drawLayer(S,L));
+  layerTransform(1);ctx.save();ctx.globalCompositeOperation='lighter';
+  S.dew.forEach(([x,y],i)=>{const [wx,wy]=spx(S,x,y),k=Math.max(0,Math.sin(t*1.3+i*2.1))**6;if(k<.02)return;   // dew drops twinkle
+    ctx.fillStyle=`rgba(255,255,255,${.9*k})`;ctx.beginPath();ctx.moveTo(wx,wy-14*k);ctx.lineTo(wx+3,wy);ctx.lineTo(wx,wy+14*k);ctx.lineTo(wx-3,wy);ctx.fill();
+    ctx.beginPath();ctx.moveTo(wx-14*k,wy);ctx.lineTo(wx,wy+3);ctx.lineTo(wx+14*k,wy);ctx.lineTo(wx,wy-3);ctx.fill();});
+  ctx.restore();
+  if(!fx)return;
+  const [dx,dy]=spx(S,S.seeds[0],S.seeds[1]);
+  if(Math.random()<.025)STM.push({k:'seed',x:dx+(Math.random()-.5)*60,y:dy+(Math.random()-.5)*50,vx:-20-Math.random()*25,vy:-6-Math.random()*8,r:5,life:0,max:14,rot:Math.random()*6});
+  if(Math.random()<.45)STM.push({k:'mote',x:Math.random()*W,y:H*.15+Math.random()*H*.6,vx:4+Math.random()*10,vy:-4-Math.random()*6,r:1.5+Math.random()*2.5,life:0,max:7+Math.random()*5});
+  layerTransform(1.02);
+  for(let i=STM.length-1;i>=0;i--){const q=STM[i];q.life+=dt;if(q.life>q.max||q.x<-80){STM.splice(i,1);continue;}
+    q.x+=q.vx*dt+Math.sin(t*1.3+q.y*.02)*(q.k==='seed'?14:6)*dt;q.y+=q.vy*dt+Math.sin(t*.9+q.x*.01)*4*dt;const f=Math.min(1,q.life,(q.max-q.life)/2);
+    if(q.k==='seed'){q.rot+=dt;ctx.save();ctx.globalAlpha=.85*f;ctx.translate(q.x,q.y);ctx.rotate(Math.sin(q.rot)*.4);ctx.strokeStyle='#fffaf0';ctx.lineWidth=1.2;   // dandelion seed
+      for(let j=0;j<7;j++){const a=-Math.PI/2+(j-3)*.32;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*9,Math.sin(a)*9);ctx.stroke();}
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,10);ctx.stroke();ctx.restore();continue;}
+    ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*3);g.addColorStop(0,`rgba(${S.motes},${.7*f})`);g.addColorStop(1,`rgba(${S.motes},0)`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,q.r*3,0,7);ctx.fill();ctx.restore();}}
 function drawClearing(dt){
   const ST=stageOn();
   if(ST)drawStageBack(ST);else{
