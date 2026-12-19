@@ -383,34 +383,34 @@
   "element": "สายฟ้า",
   "kit": "effects/bear_bass/KIT_FROM_EFFECT.md",
   "kit_original": false,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Axe Bass Slam",
     "file": "effects/bear_bass/basic.html",
-    "duration_s": 2.45,
+    "duration_s": 2.08,
     "hit_times_s": [
-     1.03
+     0.6
     ]
    },
    {
     "slot": "skill",
     "name": "Stage-Opening Riff",
     "file": "effects/bear_bass/skill.html",
-    "duration_s": 4.6,
+    "duration_s": 4.47,
     "hit_times_s": [
-     1.28,
-     1.7,
-     1.82,
-     3.2
+     1.13,
+     1.55,
+     1.67,
+     3.07
     ]
    },
    {
     "slot": "ult",
     "name": "Roaring Bear Solo",
     "file": "effects/bear_bass/ult.html",
-    "duration_s": 10.05,
+    "duration_s": 9.85,
     "hit_times_s": [
      3.07,
      3.07,
@@ -430,38 +430,59 @@
      3.9,
      3.9,
      3.9,
-     4.07,
-     4.07,
-     4.07,
-     4.23,
-     4.23,
-     4.23,
-     4.4,
-     4.4,
-     4.4,
-     4.55,
-     4.55,
-     4.55,
-     4.7,
-     4.7,
-     4.7,
-     5.13,
-     5.13,
-     5.13,
-     7.13,
-     7.7
+     4.05,
+     4.05,
+     4.05,
+     4.2,
+     4.2,
+     4.2,
+     4.35,
+     4.35,
+     4.35,
+     4.52,
+     4.52,
+     4.52,
+     4.68,
+     4.68,
+     4.68,
+     5.12,
+     5.12,
+     5.12,
+     7.12,
+     7.68
     ]
    },
    {
     "slot": "talent",
     "name": "Bassline / Drop",
     "file": "effects/bear_bass/talent.html",
-    "duration_s": 3.67,
+    "duration_s": 4.65,
     "hit_times_s": [
-     1.8,
-     1.8,
-     1.8
+     2.23,
+     2.52,
+     2.82
     ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/bear_bass/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/bear_bass/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/bear_bass/buff.html",
+    "duration_s": 2.65,
+    "hit_times_s": []
    }
   ]
  },
