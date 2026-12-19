@@ -25,10 +25,12 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Do not invent new combos or mechanics for existing heroes. The original kits (the ones he already made effects for) win.
   The build-system doc (https://claude.ai/artifact/C9Vzqbrjg9vPzCuCxF91st) had new combos — all cancelled by the owner.
 - `BUILD_TH.md` (draft 2026-12-19) = skill gems (4 sockets per hero) and unique items rebuilt on KITS_TH.md. It replaces the
-  old build-system doc; its talent tree was not carried over. Gems and items never change a kit; when they clash, the kit wins.
-  `data/build_th.json` = move tags of every hero, all 45 gems / 18 items and one recommended build per hero. After any
-  change run `python3 tools/check_build.py` (must say 0 rule errors; `--md` prints the build list for BUILD_TH.md) and keep
-  BUILD_TH.md and the doc tab ระบบเสริม in step with the JSON.
+  old build-system doc; its talent tree was dropped. The new talent tree (ผังพรสวรรค์, owner chose "diverse builds" 2026-12-19) is one
+  shared tree: 6 branches of number nodes + one heart per hero, no kit changes, no secondary lines. Gems, items and the tree
+  never change a kit; when they clash, the kit wins.
+  `data/build_th.json` = move tags of every hero, all 45 gems / 18 items, the talent tree, and one recommended build
+  (gems, item, tree) per hero. After any change run `python3 tools/check_build.py` (must say 0 rule errors; `--md`
+  prints the build list for BUILD_TH.md) and keep BUILD_TH.md and the doc tab ระบบเสริม in step with the JSON.
 
 ## Design (summary — details in DESIGN_TH.md)
 - Battle: plan every hero → ACTION → heroes act in the order the player commanded → enemy phase → end of round.
