@@ -119,6 +119,36 @@
   #toast.show{opacity:1}
   @media (max-height:520px){#toast{font-size:14px}}
   @media (min-height:600px){#hud{zoom:1.3}}
+  /* ---- result screen (board SK_Result, owner OK 2026-12-19): wings + stars, stage, time, rounds, records, each hero's share of the damage ---- */
+  #resv{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;font-family:Mitr,system-ui,sans-serif;color:#4a3010;background:linear-gradient(rgba(255,238,205,.62),rgba(214,186,140,.74));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:rvIn .35s ease both}
+  #resv[hidden]{display:none}#resv.lose{background:linear-gradient(rgba(40,30,60,.74),rgba(20,14,30,.88));color:#e9e0f5}
+  @keyframes rvIn{from{opacity:0}}
+  #resv .wg{position:relative;width:420px;height:118px;flex:none}
+  #resv .wg svg.w{position:absolute;top:-4px;width:200px;height:150px;opacity:.96}#resv .wg .wl{left:0}#resv .wg .wr{right:0;transform:scaleX(-1)}
+  #resv .stars{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;align-items:flex-start;gap:2px}
+  #resv .st{display:block;filter:drop-shadow(0 3px 0 #b97a10) drop-shadow(0 0 8px rgba(255,210,90,.9));animation:stIn .5s cubic-bezier(.3,1.6,.5,1) both}
+  #resv .st.off{filter:grayscale(1) brightness(.8);opacity:.5}@keyframes stIn{from{transform:scale(0) rotate(-40deg)}}
+  #resv .big{position:absolute;left:0;right:0;top:68px;text-align:center;font-size:42px;font-weight:600;color:#fffaf0;-webkit-text-stroke:6px #8a5a1a;paint-order:stroke fill;line-height:1}
+  #resv.lose .big{-webkit-text-stroke-color:#3a2a5a;color:#d9cdee}
+  #resv .zn{font-size:16px;font-weight:600}#resv .meta{display:flex;gap:22px;font-size:15px}#resv .meta span{display:flex;align-items:center;gap:5px}
+  #resv .band{align-self:stretch;margin-top:4px;min-height:50px;background:rgba(60,40,20,.28);display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+  #resv.lose .band{background:rgba(0,0,0,.3)}
+  #resv .rt{min-width:80px;height:46px;padding:0 10px;border-radius:8px;background:#3a2a1a;border:2px solid #fff3d0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:11px;line-height:1.2}
+  #resv .rt b{font-size:15px;font-weight:600;color:#ffd27a}#resv .why{font-size:12px;font-weight:600;max-width:260px;text-align:center}
+  #resv .shr{display:flex;justify-content:center;gap:12px;margin-top:8px}
+  #resv .hc{position:relative;width:66px;display:flex;flex-direction:column;align-items:center;gap:4px}
+  #resv .hc .f{width:54px;height:54px;box-sizing:border-box;border-radius:10px;border:2px solid #fff3d0;background-color:#2b1f3c;background-repeat:no-repeat}
+  #resv .hc.mvp .f{border-color:#ffcf3a;box-shadow:0 0 12px rgba(255,207,58,.85)}
+  #resv .hc .mv{position:absolute;top:-8px;left:50%;transform:translateX(-50%);padding:0 7px;border-radius:8px;background:#ff3b52;color:#fff;font-size:11px;font-weight:700;line-height:16px}
+  #resv .hc .rbar{width:62px;height:7px;border-radius:4px;background:rgba(60,40,20,.35);overflow:hidden}#resv .hc .rbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#ffcf3a,#ff8a3d)}
+  #resv .hc small{font-size:11px;font-weight:600;line-height:1}
+  #resv .btns{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:10px;align-items:center}#resv .btns .sp{flex:1}
+  #resv .wp{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:22px;background:linear-gradient(#fff,#e4dff0);border:2px solid #fff;box-shadow:0 0 0 2px #2b160e,0 3px 0 2px #2b160e;color:#2b2340;font:500 15px Mitr,system-ui;text-decoration:none;white-space:nowrap}
+  #resv .gb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:170px;height:54px;padding:0 16px;border-radius:14px;background:linear-gradient(#fff1bd 0%,#f6cf62 46%,#dc9f33 100%);border:2px solid #fff4cf;box-shadow:0 0 0 2px #2b160e,0 4px 0 2px #2b160e,0 8px 14px rgba(0,0,0,.4);color:#3b2400;font:600 19px Mitr,system-ui;text-decoration:none;cursor:pointer}
+  #resv .gb:active,#resv .wp:active{transform:translateY(2px)}
+  #resv .hmd{position:absolute;right:6px;top:4px;width:48px;height:48px;display:grid;place-items:center}
+  #resv .hmd::before{content:"";position:absolute;inset:7px;transform:rotate(45deg);border-radius:8px;background:linear-gradient(135deg,#46336e,#1c1331);border:2px solid #ffd27a;box-shadow:0 0 0 2px #2b160e}#resv .hmd svg{position:relative}
+  @media (min-height:600px){#resv{zoom:1.3}}
   #title{position:fixed;left:12px;top:10px;z-index:5;font-size:13px;opacity:.85;background:var(--ui);padding:6px 10px;border-radius:10px;border:1px solid var(--line)}
   /* save box in the gear menu */
   #saveBox{display:grid;justify-items:end;gap:6px;background:var(--ui);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.55;text-align:right;backdrop-filter:blur(6px)}
@@ -1303,6 +1333,7 @@ function hitFoe(i,base,guard,color='#fff',big=false){
   const f=foesNow()[i];if(!f||!f.alive)return 0;
   const crit=Math.random()<.15,mult=(crit?1.5:1)*(f.lock>0?1.2:1)*(f.g<=0?1.3:1);
   const d=base*mult/f.tgh,D=foeDef(f);
+  if(CUR)DMG[CUR.id]=(DMG[CUR.id]||0)+Math.min(f.hp,d)*800*f.tgh; // result screen: each hero's share
   f.hp=Math.max(0,f.hp-d);f.g=Math.max(0,f.g-guard*(f.gs||1));f.hitT=performance.now();
   const [x,y]=foeMid(i);pop(x,y,(crit?'คริ! ':'')+Math.round(d*800*f.tgh).toLocaleString(),crit?'#ffd27a':color,big||crit);
   if(f.g<=0&&!f.broke){f.broke=true;pop(x,y-60,'เกราะแตก!','#9fe8ff',true);
@@ -1393,7 +1424,7 @@ function genEffect(h,k,mv,T){
 }
 function buffPose(){HERO.forEach(q=>{if(q.hp<=0)return;if(q.owl)owlPlay('buff');if(q.wt)wtPlay('buff');if(PA[q.id])paPlay(q.id,'buff');});}
 function numbOn(i){const f=foesNow()[i];if(!f||!f.alive)return;f.numb=Math.max(f.numb|0,2);}
-function woundOn(i){const f=foesNow()[i];if(!f||!f.alive)return;f.wd=f.wd?{r:Math.max(1,f.wd.r),left:3}:{r:1,left:3};const [x,y]=foePos(i);pop(x,y-240,'❄ ติดแผลน้ำแข็ง','#bfe8ff');}
+function woundOn(i){const f=foesNow()[i];if(!f||!f.alive)return;const o=(f.wd&&f.wd.o)||(CUR&&CUR.id)||'owl_witch';f.wd=f.wd?{r:Math.max(1,f.wd.r),left:3,o}:{r:1,left:3,o};const [x,y]=foePos(i);pop(x,y-240,'❄ ติดแผลน้ำแข็ง','#bfe8ff');}
 function ripen(i,n){const f=foesNow()[i];if(!f||!f.alive||!f.wd)return;f.wd.r=Math.min(3,f.wd.r+n);const [x,y]=foePos(i);pop(x,y-270,`❄ แผลสุก +${n}`,'#9fdcff',true);}
 async function doMove(h,k,T,extra){
   if(h.hp<=0)return;
@@ -1486,7 +1517,8 @@ async function enemyPhase(){
   BT.phase='enemy';renderHUD();
   // แผล: damage at the start of the enemy phase, 30/45/60% ATK of the owner by ripeness (KITS_TH)
   let ticked=false;
-  foesNow().forEach((f,i)=>{if(!f.alive||!f.wd)return;ticked=true;const d=.12*[0,.3,.45,.6][f.wd.r]/f.tgh;
+  foesNow().forEach((f,i)=>{if(!f.alive||!f.wd)return;ticked=true;const d=.12*[0,.3,.45,.6][f.wd.r]/f.tgh,o=f.wd.o||'owl_witch';
+    DMG[o]=(DMG[o]||0)+Math.min(f.hp,d)*800*f.tgh; // the wound's owner gets the credit on the result screen
     f.hp=Math.max(0,f.hp-d);f.hitT=performance.now();const [x,y]=foePos(i);pop(x,y-150,'❄ '+Math.round(d*800*f.tgh),'#9fdcff');
     if(f.hp<=0){f.alive=false;f.fade=1;const ft=setInterval(()=>{f.fade-=.08;if(f.fade<=0)clearInterval(ft);},40);}});
   if(ticked){toast('❄ แผลน้ำแข็งกัดกิน',800);await wait(700);if(!aliveIdx().length)return;}
@@ -1523,12 +1555,12 @@ async function endRound(){
   if(BT.auto)setTimeout(autoPlan,500/BT.spd);
 }
 async function checkWave(){
-  if(!alive().length){BT.phase='over';renderHUD();REC.lose=(REC.lose|0)+1;saveGame(true);renderRec();toast('💀 แพ้แล้ว · เริ่มใหม่',1800);await wait(1800);restart();return true;}
+  if(!alive().length){BT.phase='over';renderHUD();REC.lose=(REC.lose|0)+1;saveGame(true);renderRec();await showResult('lose');restart();return true;}
   if(aliveIdx().length)return false;
   if(boss){REC.boss=(REC.boss|0)+1;REC.bestBoss=Math.min(REC.bestBoss||1e9,BT.round);saveGame(true);renderRec();
-    toast('🏆 ชนะบอส! เริ่มใหม่',2000);await wait(2000);restart();return true;}
+    await showResult('boss');restart();return true;}
   if(BT.wave===3){REC.win=(REC.win|0)+1;REC.best=Math.min(REC.best||1e9,BT.round);saveGame(true);renderRec();
-    toast(`🏆 ผ่านด่านใน ${BT.round} รอบ ${BT.escaped?'⭐ (บิ๊กแอนท์หนีไปได้)':BT.round<=12?'⭐⭐⭐':'⭐⭐'}`,2200);await wait(2200);restart();return true;}
+    await showResult('win');restart();return true;}
   BT.wave++;toast(`คลื่น ${BT.wave}/3`,1200);await wait(1200);newFoes();fixTarget();return false;
 }
 async function runAction(){
@@ -1573,7 +1605,7 @@ function autoPlan(){
     BT.cmds.push({h,k,t:BT.target});});
   renderHUD();setTimeout(runAction,500/BT.spd);
 }
-$('bAuto').onclick=()=>{BT.auto=!BT.auto;$('bAuto').classList.toggle('on',BT.auto);if(BT.auto)autoPlan();};
+$('bAuto').onclick=()=>{BT.auto=!BT.auto;$('bAuto').classList.toggle('on',BT.auto);saveGame();if(BT.auto)autoPlan();};
 $('bFast').onclick=()=>{BT.fast=!BT.fast;$('bFast').classList.toggle('on',BT.fast);toast(BT.fast?'ย่อเอฟเฟกต์: เล่นแค่จังหวะโดน':'เอฟเฟกต์เต็ม',900);saveGame();};
 $('bSpeed').onclick=()=>{BT.spd=BT.spd===1?2:1;$('bSpeed').textContent='x'+BT.spd;$('bSpeed').classList.toggle('on',BT.spd===2);saveGame();};
 $('bDev').onclick=()=>document.querySelector('.bar').classList.toggle('open');
@@ -1598,7 +1630,36 @@ $('tbList').onclick=e=>{const c=e.target.closest('.tb-c');if(!c)return;const id=
   if(i>=0)PICK.splice(i,1);else if(PICK.length<4)PICK.push(id);else{toast('ทีมเต็มแล้ว 4 ตัว',800);return;}renderPick();};
 $('tbOwl').onclick=()=>{PICK=['owl_witch'];renderPick();};
 $('tbOk').onclick=()=>{if(!PICK.length)return;setTeam(PICK);$('teamBox').classList.add('hide');restart();saveGame();toast('ทีมใหม่: '+HERO.map(h=>h.name).join(' · '),1600);};
-function restart(){BT.escaped=false;BT.round=1;BT.pts=3;BT.wave=1;BT.cmds=[];BT.phase='plan';resetHeroes();newFoes();fixTarget();planIntents();selectNext();renderHUD();if(BT.auto)setTimeout(autoPlan,500/BT.spd);}
+// result screen (board SK_Result): stars by the stage rule above (3 = within 12 rounds, 2 = slower, 1 = the big ant escaped),
+// records instead of rewards (rewards are not designed yet), every hero's share of the damage; waits for the player
+const RVG={"map":"<path d=\"M2.5 5.5 8.5 3l7 2.5 6-2.5v15.5l-6 2.5-7-2.5-6 2.5z\" fill=\"{c}\"/><path d=\"M8.5 3v15.5M15.5 5.5V21\" stroke=\"#2a1b47\" stroke-width=\"1.4\"/>","team":"<circle cx=\"8\" cy=\"8\" r=\"3.2\" fill=\"{c}\"/><circle cx=\"16.5\" cy=\"8\" r=\"3.2\" fill=\"{c}\"/><path d=\"M1.8 20c0-4 2.8-6.4 6.2-6.4s6.2 2.4 6.2 6.4zM10.6 20c.2-3.9 2.7-6.4 5.9-6.4 3.4 0 5.7 2.4 5.7 6.4z\" fill=\"{c}\"/>","clock2":"<circle cx=\"12\" cy=\"12.5\" r=\"8.5\" stroke=\"{c}\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M12 7.5v5l3.2 2\" stroke=\"{c}\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>","turn":"<path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3\" stroke=\"{c}\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M19.6 3.6v4.6H15\" stroke=\"{c}\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","chev2":"<path d=\"M5 5l7 7-7 7M12 5l7 7-7 7\" stroke=\"{c}\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","home":"<path d=\"M3.5 11.5 12 4.2l8.5 7.3M6 9.6V20h4.6v-5.6h2.8V20H18V9.6\" stroke=\"{c}\" stroke-width=\"2.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","trophy":"<path d=\"M7 3.5h10v6a5 5 0 0 1-10 0z\" fill=\"{c}\"/><path d=\"M7 5.5H3.5c0 3 1.5 5 3.8 5.3M17 5.5h3.5c0 3-1.5 5-3.8 5.3\" stroke=\"{c}\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M10.5 14h3v3.5h3.5v3h-10v-3h3.5z\" fill=\"{c}\"/>","crown":"<path d=\"M2.5 19.5 4.4 6.2l5.7 5.7L12 3l1.9 8.9 5.7-5.7 1.9 13.3z\" fill=\"{c}\"/>","star":"<path d=\"M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z\" fill=\"{c}\"/>"};
+const rvg=(k,s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${RVG[k].replace(/\{c\}/g,c)}</svg>`;
+function rvWing(){let f='';for(const [a,L] of [[-30,150],[-18,170],[-6,178],[6,168],[18,150],[30,124]])f+=`<g transform="rotate(${a} 190 92)"><path d="M190 92 C 160 ${(86-L*.08).toFixed(0)}, ${(190-L*.55).toFixed(0)} ${(80-L*.1).toFixed(0)}, ${190-L} 90 C ${(190-L*.55).toFixed(0)} ${(98+L*.02).toFixed(0)}, 160 100, 190 98 z" fill="#fffaf0" stroke="#e8c27a" stroke-width="1.4"/></g>`;return f;}
+function rvStar(r,on,i){return `<svg class="st${on?'':' off'}" width="${2*r}" height="${2*r}" viewBox="0 0 24 24" style="animation-delay:${.25+i*.18}s" aria-hidden="true"><defs><linearGradient id="rvs${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".55" stop-color="#ffcf3a"/><stop offset="1" stop-color="#e59a12"/></linearGradient></defs><path d="M12 1.8l3.1 6.7 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.6 1.4-7.2-5.3-5 7.2-.9z" fill="url(#rvs${i})" stroke="#fff3c4" stroke-width=".6"/></svg>`;}
+function showResult(kind){return new Promise(done=>{
+  BT.phase='over';renderHUD();
+  let el=$('resv');if(!el){document.body.insertAdjacentHTML('beforeend','<div id="resv" hidden></div>');el=$('resv');}
+  const win=kind!=='lose',stars=kind==='win'?(BT.escaped?1:BT.round<=12?3:2):0,tot=HERO.reduce((a,h)=>a+(DMG[h.id]||0),0);
+  const share=HERO.map(h=>[h,(DMG[h.id]||0)/(tot||1)]),top=Math.max(...share.map(x=>x[1]),.001),mvp=tot?share.reduce((a,b)=>b[1]>a[1]?b:a)[0]:null;
+  const t=BT.t0?Math.round((Date.now()-BT.t0)/1000):0,tm=t?`${String(t/60|0).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`:'—';
+  const ink=win?'#4a3010':'#e9e0f5',ch=rvg('chev2',20,'#6b4300');
+  const why=kind==='win'?(stars===3?'ชนะภายใน 12 รอบ ได้ 3 ดาว':stars===2?'เกิน 12 รอบ ได้ 2 ดาว · ภายใน 12 รอบได้ 3 ดาว':'บิ๊กแอนท์หนีไปได้ ได้ 1 ดาว'):kind==='boss'?'ชนะราชินีราเงา':'ฮีโร่ล้มหมด · ลองเปลี่ยนทีมหรือลำดับท่า';
+  const tiles=kind==='boss'?[['ชนะบอส',(REC.boss|0)+' ครั้ง'],['ดีสุด',REC.bestBoss?REC.bestBoss+' รอบ':'—']]:kind==='win'?[['ผ่านด่าน',(REC.win|0)+' ครั้ง'],['ดีสุด',REC.best?REC.best+' รอบ':'—']]:[['แพ้',(REC.lose|0)+' ครั้ง'],['คลื่น',BT.wave+'/3']];
+  el.className=win?'':'lose';
+  el.innerHTML=`<div class="wg">${win?`<svg class="w wl" viewBox="0 0 200 150">${rvWing()}</svg><svg class="w wr" viewBox="0 0 200 150">${rvWing()}</svg>`:''}
+    <div class="stars">${kind==='boss'?`<span class="st" style="animation-delay:.25s">${rvg('crown',76,'#ffcf3a')}</span>`:[0,1,2].map(i=>`<span style="margin-top:${i===1?0:12}px">${rvStar(i===1?38:30,i<stars,i)}</span>`).join('')}</div>
+    <b class="big">${kind==='lose'?'แพ้':kind==='boss'?'ชนะบอส!':'ชนะ!'}</b></div>
+  <div class="zn">${boss?'1-6 ต้นไม้แม่ · ราชินีราเงา':'1-1 สวนบ้าน'}</div>
+  <div class="meta"><span>${rvg('clock2',18,ink)}${tm}</span><span>${rvg('turn',18,ink)}${BT.round} รอบ</span></div>
+  <div class="band">${tiles.map(([a,b])=>`<div class="rt">${a}<b>${b}</b></div>`).join('')}<span class="why">${why}</span></div>
+  ${tot?`<div class="shr">${share.map(([h,p])=>`<div class="hc${h===mvp?' mvp':''}">${h===mvp?'<span class="mv">MVP</span>':''}<div class="f" style="${faceCss(h.id,50)}"></div><div class="rbar"><i style="width:${Math.round(p/top*100)}%"></i></div><small>${Math.round(p*100)}%</small></div>`).join('')}</div>`:''}
+  <a class="hmd" href="home.html" aria-label="หน้าหลัก">${rvg('home',22,'#fff')}</a>
+  <div class="btns"><a class="wp" href="home.html#stages">${rvg('map',18,'#2b2340')}แผนที่</a><a class="wp" href="home.html#team">${rvg('team',18,'#2b2340')}ทีม</a><span class="sp"></span>
+    <button class="gb" id="rvAgain">${win?'เล่นอีกครั้ง':'ลองอีกครั้ง'}</button>${win?`<a class="gb" href="home.html#stages">ด่านต่อไป${ch}</a>`:''}</div>`;
+  el.hidden=false;
+  $('rvAgain').onclick=()=>{el.hidden=true;done();};
+});}
+function restart(){for(const k in DMG)delete DMG[k];BT.t0=Date.now();BT.escaped=false;BT.round=1;BT.pts=3;BT.wave=1;BT.cmds=[];BT.phase='plan';resetHeroes();newFoes();fixTarget();planIntents();selectNext();renderHUD();if(BT.auto)setTimeout(autoPlan,500/BT.spd);}
 // the battle keeps going while other maps are shown; coming back only redraws the HUD
 function syncMode(){
   const on=mapMode==='clearing';$('hud').style.display=on?'':'none';
@@ -1617,6 +1678,7 @@ document.getElementById('bUlt').onclick=()=>{if(BT.phase!=='plan')return;BT.phas
 // settings + records always; the battle itself only while planning (start of each round), so a reload never lands mid-action.
 const SAVE_KEY='bugsquad_save_v1';
 const REC={};          // records: win / lose / boss = counts, best / bestBoss = fewest rounds
+const DMG={};          // this fight: damage dealt by each hero (result screen)
 let SV=null,saveOK=false; // SV = what is in storage; saveOK turns on after boot so the first restart() cannot wipe a save
 function foeSave(f){return {hp:+f.hp.toFixed(4),g:+f.g.toFixed(4),alive:!!f.alive,lock:f.lock|0,stun:!!f.stun,broke:!!f.broke,lane:f.lane,row:f.row,name:f.name,tgh:f.tgh,boss:!!f.boss,kind:f.kind||null,empty:!!f.empty,gs:f.gs||1,age:f.age|0,crown:f.crown|0,flee:f.flee|0,fled:!!f.fled,wd:f.wd?{r:f.wd.r,left:f.wd.left}:null,numb:f.numb|0,
   intent:f.intent?{kind:f.intent.kind,h:f.intent.h?f.intent.h.id:null,lane:f.intent.lane,row:f.intent.row,txt:f.intent.txt}:null};}
@@ -1630,7 +1692,7 @@ function snapBattle(){return {escaped:!!BT.escaped,round:BT.round,pts:BT.pts,wav
 function saveGame(endFight){
   if(!saveOK)return;
   const d=SV||{v:1};
-  d.at=Date.now();d.opt={map:mapMode,stage:stagePick,boss,fx,shake:SHAKE,spd:BT.spd,fast:!!BT.fast,team:HERO.map(h=>h.id),main:BT.main||null};d.rec=REC;
+  d.at=Date.now();d.opt={map:mapMode,stage:stagePick,boss,fx,shake:SHAKE,spd:BT.spd,fast:!!BT.fast,auto:!!BT.auto,team:HERO.map(h=>h.id),main:BT.main||null};d.rec=REC;
   if(endFight)delete d.bt;else if(BT.phase==='plan')d.bt=snapBattle();
   SV=d;try{localStorage.setItem(SAVE_KEY,JSON.stringify(d));}catch(e){}
 }
@@ -1671,6 +1733,7 @@ function boot(){
     SHAKE=!!o.shake;$('bShake').classList.toggle('on',SHAKE);
     BT.spd=o.spd===2?2:1;$('bSpeed').textContent='x'+BT.spd;$('bSpeed').classList.toggle('on',BT.spd===2);
     BT.fast=!!o.fast;$('bFast').classList.toggle('on',BT.fast);
+    BT.auto=!!o.auto;$('bAuto').classList.toggle('on',BT.auto); // home.html's team screen can switch auto on
     Object.assign(REC,d.rec||{});setTitle();
     if(Array.isArray(o.team))setTeam(o.team);
     if(o.main)BT.main=o.main; // ★ ตัวหลัก, picked on home.html's team screen (KITS_TH: crown, shards, grudge, signals go to this hero)

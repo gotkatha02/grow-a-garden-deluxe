@@ -66,7 +66,11 @@ async def main():
             e6=await dbg(pg)
             if e6['rec'].get('win'): break
         print('records', e6['rec'])
-        await pg.wait_for_timeout(2500)
+        # the result screen waits for the player (wings, stars, damage share); "เล่นอีกครั้ง" starts a new fight
+        await pg.wait_for_selector('#resv:not([hidden])', timeout=8000)
+        print('result screen:', (await pg.inner_text('#resv .big')), '| stars lit:', await pg.evaluate("document.querySelectorAll('#resv .st:not(.off)').length"))
+        await pg.screenshot(path=OUT+'r_result.jpg',type='jpeg',quality=80)
+        await pg.click('#rvAgain'); await pg.wait_for_timeout(600)
         e7=await dbg(pg); print('after win', e7['round'], e7['wave'], e7['phase'])
         await pg.reload(); await pg.wait_for_timeout(1500)
         e8=await dbg(pg); print('records after reload', e8['rec'], 'round', e8['round'])
