@@ -56,6 +56,8 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   Seven Knights-style battle draft (owner asked 2026-12-19 "อยากได้คล้ายๆ seven knight", waiting for his OK, DESIGN_TH.md
   section แบบ Seven Knights): 3 boards SK_* on the same canvas, docs/ui/12_sk_*–14_sk_*, made by design/ui_canvas/gen_sk.py.
   Layout only (hero row with move icons, turn list left, wave track top, tags over heads, big numbers); rules unchanged.
+  Owner 22:57 "หน้าเมนูอื่นๆด้วยสิ" = go ahead with the battle screen + menus in the same style: 7 more boards (lobby on the
+  iso garden, hero, team, map, summon, victory, bag frame) docs/ui/15_sk_*–21_sk_*, design/ui_canvas/gen_sk_menus.py.
 
 ## Art and prompts
 - Chibi 2D, about 2.5 heads; the SCORPION boy picture is the style / proportion / detail reference for everyone

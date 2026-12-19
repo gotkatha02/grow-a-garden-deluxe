@@ -22,7 +22,9 @@ FONT = "Mitr, 'Noto Sans Thai', sans-serif"
 
 # hero picture: (width, height, face x, face y, head span) as fractions of the picture
 FACE = {'lion': (336, 420, .52, .25, .31), 'white_tiger': (338, 420, .55, .27, .30),
-        'owl_witch': (303, 311, .58, .44, .30), 'scorpion': (321, 420, .57, .29, .30)}
+        'owl_witch': (303, 311, .58, .44, .30), 'scorpion': (321, 420, .57, .29, .30),
+        'bat': (195, 420, .55, .25, .26), 'dragonfly_fairy': (381, 420, .58, .17, .24), 'hyena': (357, 420, .52, .27, .32),
+        'red': (292, 420, .50, .32, .30), 'spider': (351, 420, .55, .32, .25), 'wolf': (304, 420, .60, .27, .27)}
 
 
 def face(hid, W, H=None, k=1.05):
@@ -68,7 +70,9 @@ ELG = {  # same shapes as TAGG in index.html (14 box)
     'ดิน': '<path d="M1.4 12 5.5 4.2l2.7 4.3 1.7-2.4L12.6 12z" fill="{c}"/>',
     'น้ำแข็ง': '<path d="M7 1.5v11M2.2 4.2l9.6 5.6M2.2 9.8l9.6-5.6" stroke="{c}" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
     'น้ำ': '<path d="M7 1.7c2.8 3.6 4.2 5.7 4.2 7.4a4.2 4.2 0 0 1-8.4 0c0-1.7 1.4-3.8 4.2-7.4z" fill="{c}"/>',
-    'แสง': '<path d="M4.4 7a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0M7 1v2M7 11v2M1 7h2M11 7h2M2.8 2.8l1.4 1.4M9.8 9.8l1.4 1.4M2.8 11.2l1.4-1.4M9.8 4.2l1.4-1.4" stroke="{c}" stroke-width="1.3" fill="none" stroke-linecap="round"/>'}
+    'แสง': '<path d="M4.4 7a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0M7 1v2M7 11v2M1 7h2M11 7h2M2.8 2.8l1.4 1.4M9.8 9.8l1.4 1.4M2.8 11.2l1.4-1.4M9.8 4.2l1.4-1.4" stroke="{c}" stroke-width="1.3" fill="none" stroke-linecap="round"/>',
+    'สายฟ้า': '<path d="M8 1 3 8h3.5L5.5 13 11 5.5H7.5z" fill="{c}"/>',
+    'มืด': '<path d="M9.5 1.8a5.2 5.2 0 1 0 2.7 8.9A4.4 4.4 0 0 1 9.5 1.8z" fill="{c}"/>'}
 
 
 def ic(name, size, c='#fff', style=''):
@@ -464,6 +468,7 @@ def guide():
     return ''.join(s)
 
 
-board('SK_Battle_Plan', 'แบบ 7K หน้าวางแผน', 844, 390, scene('plan'))
-board('SK_Battle_Action', 'แบบ 7K ช่วงลงมือ', 844, 390, scene('action'))
-board('SK_Guide', 'แบบ 7K เทียบของเดิม', 1280, 748, guide(), bg='#120c1a')
+if __name__ == '__main__':
+    board('SK_Battle_Plan', 'แบบ 7K หน้าวางแผน', 844, 390, scene('plan'))
+    board('SK_Battle_Action', 'แบบ 7K ช่วงลงมือ', 844, 390, scene('action'))
+    board('SK_Guide', 'แบบ 7K เทียบของเดิม', 1280, 748, guide(), bg='#120c1a')
