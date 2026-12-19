@@ -25,6 +25,7 @@
 - `BUILD_TH.md` ระบบเสริม เจมปรับสกิลและไอเทมยูนีค (ร่าง)
 - `data/build_th.json` ข้อมูลเจม ไอเทม และชุดแนะนำของทุกตัว · `tools/check_build.py` ตรวจว่าชุดแนะนำใส่ได้จริง
 - `tree.html` ผังพรสวรรค์แบบใยที่ซูมและแตะดูได้ อ่านจาก data/build_th.json · `tools/make_tree.py` สร้างผังใยและทางแนะนำของทุกตัวลงไฟล์ข้อมูล · https://gotkatha02.github.io/grow-a-garden-deluxe/tree.html
+- `skills.html` หน้าปรับแต่งสกิล: เลือกฮีโร่ ใส่เจม 4 ช่องกับไอเทมยูนีค หน้าคิดพลังงานและตรวจกติกาแบบเดียวกับ `tools/check_build.py` (ทดสอบด้วย `tools/test_skills_page.py`) · https://gotkatha02.github.io/grow-a-garden-deluxe/skills.html
 - `CLAUDE.md` กติกาสำหรับ Claude ในแชทต่อๆ ไป
 - `tools/test_save.py` สคริปต์ทดสอบเซฟ
 

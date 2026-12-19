@@ -86,6 +86,13 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   data/build_th.json; its keyWhy() copies key_ok() in tools/check_build.py, so change both together. Its artifact copy
   (slug 0c7f46c4-15a8-407b-807d-ff103b05aec1) holds its own data/build_th.json: after a JSON or page change, republish
   with publish_files (as index.html from tree.html, as data/build_th.json from the JSON).
+- skills.html = skill customization screen (pick a hero, tap a socket to put a gem or the unique item; live energy and
+  rule checks, warns when a keystone of the recommended tree stops working; ▶ plays the move's effect). It fetches
+  data/build_th.json and effects/effects.json; its needOk() / costs() / treeEnergy() / keyWhy() copy need_ok(), costs(),
+  tree_energy() and key_ok() in tools/check_build.py: change them together and run `python3 tools/test_skills_page.py`
+  (must say 0 mismatches). Its artifact copy (slug 53777d5b-f0e4-4d27-b7f1-94193503eae9) holds its own copies of the two
+  JSON files and the hero pictures (assets/heroes/*.webp and assets/<squad id>.webp, assets/owl_witch.webp): after a
+  change, republish with publish_files (as index.html from skills.html, plus any changed file at its own path).
 
 ## Testing and publishing
 - Serve: `python3 -m http.server 8765` in the repo; Playwright with `/usr/bin/google-chrome --no-sandbox`.
@@ -100,3 +107,4 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Prototype artifact: https://claude.ai/artifact/LSQSCE7bpRdnhdseyirHvy
 - Owl witch motion plan: https://claude.ai/artifact/QoNUKXyWN9ZnnrTv5pZGeh
 - Talent tree viewer: https://claude.ai/artifact/2YWLfw7G9mmjvXQEd9iLXa · https://gotkatha02.github.io/grow-a-garden-deluxe/tree.html
+- Skill customization page: https://claude.ai/artifact/BJoBQ7FVpK4yoikQGRZZFW · https://gotkatha02.github.io/grow-a-garden-deluxe/skills.html

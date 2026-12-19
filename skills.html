@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปรับแต่งสกิล</title>
+<meta name="claude:search" content="หน้าปรับแต่งสกิลของเกมเทิร์นเบสทีมแมลงแบบ Honkai: Star Rail เลือกฮีโร่ 35 ตัว แล้วใส่เจมปรับสกิลลงช่องของท่าตีธรรมดา สกิล และอัลติ กับไอเทมยูนีค 1 ชิ้น หน้านี้คำนวณพลังงานและตรวจกติกาการใส่ให้ทันที พื้นสีม่วงเข้ม รูปฮีโร่ชิบิตัวใหญ่ เจมเป็นรูปทรงสีตามสาย คล้ายหน้าอัปเกรดตัวละครในเกมกาชา">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#170f22;--p:#211830;--p2:#2b1f3c;--line:#ffffff1f;--ink:#f3eefc;--mute:#b6aacb;--gold:#e8c27a;--bad:#ffab95;--ok:#9fe6b8;--el:#e8c27a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Mitr,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:500;line-height:1.15}b{font-weight:500}a{color:var(--gold)}
+button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}.mute{color:var(--mute)}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--p2);cursor:pointer;line-height:1.3;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}.pri{background:var(--gold);border-color:var(--gold);color:#1b1426;font-weight:500}
+.card{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:#ffffff0d;font-size:14px;line-height:1.6}
+.dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gdefs"></defs></svg>
+
+<header class="w top">
+<style>.top{padding-block:24px 4px}.top h1{font-size:clamp(34px,7vw,50px);line-height:1.05}.top p{margin-top:8px;max-width:64ch}.tag{display:inline-block;margin-top:12px;padding:3px 12px;border-radius:99px;border:1px solid #e8c27a66;color:var(--gold);font-size:14px}.navl{display:inline-block;margin:12px 0 0 10px;font-size:15px;white-space:nowrap}@media(max-height:520px) and (orientation:landscape){.top{padding-block:12px 0}.top h1{font-size:30px}.top p{display:none}}</style>
+<h1>ปรับแต่งสกิล</h1>
+<p class="mute">ใส่เจมปรับสกิลได้ 4 ช่อง (ตีธรรมดา 1 · สกิล 2 · อัลติ 1) กับไอเทมยูนีค 1 ชิ้น แตะช่องเพื่อใส่เจม หน้านี้คิดพลังงานและตรวจกติกาให้ทันที</p>
+<span class="tag">ร่าง 2026-12-19 · เจม 45 ชนิด ไอเทม 18 ชิ้น</span><a class="navl" id="treeLink" href="tree.html">ผังพรสวรรค์ →</a>
+</header>
+
+<main class="w tool" id="tool">
+<style>
+.tool{display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr);padding-block:16px 28px}
+@media(min-width:760px){.tool{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
+@media(min-width:760px) and (min-height:900px){.left{position:sticky;top:12px}}
+.left,.right{display:grid;gap:14px}
+@media(max-width:759px){.left,.right{display:contents}.stage{order:1}.acts{order:2}#moves{order:3}.sum{order:4}.rules{order:5}}
+.stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);height:clamp(250px,46vh,400px);background:radial-gradient(60% 62% at 50% 58%,color-mix(in srgb,var(--el) 42%,transparent),transparent 72%),linear-gradient(180deg,#2a1d3e,#170f22)}
+.stage::after{content:"";position:absolute;left:18%;right:18%;bottom:13%;height:16px;border-radius:50%;background:#0000006e;filter:blur(6px)}
+#pic{position:absolute;left:50%;bottom:12%;height:78%;max-width:88%;object-fit:contain;transform:translateX(-50%);z-index:1;filter:drop-shadow(0 6px 18px #0008)}
+.who{position:absolute;left:14px;right:14px;bottom:10px;z-index:2;display:flex;flex-wrap:wrap;align-items:end;gap:6px 10px}
+.who h2{font-size:clamp(24px,5.4vw,32px);text-shadow:0 2px 10px #000c;margin-right:4px}
+.who .chip{background:#170f22c4;backdrop-filter:blur(4px)}
+.nav{position:absolute;top:42%;z-index:3;width:44px;height:56px;border-radius:12px;border:1px solid var(--line);background:#170f22a8;font-size:26px;cursor:pointer}
+.nav.p{left:8px}.nav.n{right:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts .btn{flex:1 1 auto}
+</style>
+<div class="left">
+  <section class="stage" id="stage" aria-label="ฮีโร่ที่เลือก">
+    <img id="pic" alt="">
+    <button class="nav p" id="prev" aria-label="ตัวก่อนหน้า">‹</button>
+    <button class="nav n" id="next" aria-label="ตัวถัดไป">›</button>
+    <div class="who"><h2 id="hname">กำลังโหลด…</h2><span id="hchips"></span></div>
+  </section>
+  <div class="acts">
+    <button class="btn pri" id="pickHero">เลือกฮีโร่</button>
+    <button class="btn" id="useRec">ใช้ชุดแนะนำ</button>
+    <button class="btn" id="clearAll">ถอดเจมทั้งหมด</button>
+  </div>
+
+  <section class="card sum" id="sum" aria-live="polite">
+  <style>
+  .sum h3{font-size:20px}.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  .fig{background:var(--p2);border-radius:12px;padding:10px 10px 8px}.fig b{display:block;font-size:30px;line-height:1.1;color:var(--gold)}.fig span{font-size:14px;color:var(--mute)}
+  .fig small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:4px}
+  .rh{display:flex;gap:4px;margin-top:14px}.rh i{flex:1;height:12px;border-radius:6px;background:#ffffff22}.rh i.s{background:var(--gold)}
+  .rt{font-size:15px;margin-top:6px}
+  .chk{margin-top:12px;display:grid;gap:6px;font-size:15px}.chk p{padding:8px 12px;border-radius:10px;background:#ffffff0b;line-height:1.45}.chk .ok{color:var(--ok)}.chk .no{color:var(--bad)}
+  .tg{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15px;min-height:44px;cursor:pointer}.tg input{width:22px;height:22px;accent-color:var(--gold)}
+  .play{margin-top:12px;font-size:15px;line-height:1.5;border-left:3px solid var(--gold);padding-left:12px}
+  </style>
+    <h3>พลังงานหลังใส่เจม</h3>
+    <div class="figs">
+      <div class="fig"><span>สกิลใช้</span><b id="fSkill"></b><small id="fSkillW"></small></div>
+      <div class="fig"><span>ตีธรรมดาได้</span><b id="fGain"></b><small id="fGainW"></small></div>
+      <div class="fig"><span>อัลติใช้</span><b id="fUlt"></b><small id="fUltW"></small></div>
+    </div>
+    <div class="rh" id="rh" aria-hidden="true"></div>
+    <p class="rt" id="rt"></p>
+    <label class="tg"><input type="checkbox" id="useTree" checked><span id="treeTxt">นับผังแนะนำด้วย</span></label>
+    <div class="chk" id="chk"></div>
+    <p class="play" id="play"></p>
+  </section>
+</div>
+
+<div class="right">
+  <section id="moves" class="moves" aria-label="ท่าและช่องเจม">
+  <style>
+  .moves{display:grid;gap:12px}
+  .mv{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .mh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .sl{font-size:14px;padding:1px 10px;border-radius:99px;background:var(--gold);color:#1b1426;font-weight:500}
+  .sl.u{background:linear-gradient(90deg,#ffcc4f,#ff7d5e)}.sl.t{background:#74e2a0}.sl.i{background:#c9a7ff}
+  .mn{font-size:19px;flex:1 1 auto}
+  .see{min-height:44px;padding:0 12px;font-size:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags span{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:0 8px}
+  .cost{margin-top:8px;font-size:15px}.cost b{color:var(--gold);font-size:18px}.cost s{color:var(--mute);margin-right:4px}
+  .socks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+  .sock{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;border-radius:14px;border:1px solid var(--line);background:var(--p2);cursor:pointer;text-align:left;line-height:1.3}
+  .sock.e{border-style:dashed;color:var(--mute);justify-content:center;background:transparent}
+  .sock.bad{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+  .sock .gn{display:block;font-weight:500}.sock small{display:block;font-size:13px;color:var(--mute)}
+  .star{color:#ffd76a;font-style:normal;margin-left:3px}
+  .gi{flex:none;filter:drop-shadow(0 2px 4px #0007)}
+  .err{margin-top:8px;font-size:14px;color:var(--bad);line-height:1.45}
+  .nos{margin-top:8px;font-size:15px;color:var(--mute)}
+  .ib{margin-top:10px;font-size:15px;line-height:1.5}.ib p+p{margin-top:4px}
+  </style>
+  </section>
+
+  <section class="card rules">
+  <style>.rules h3{font-size:20px}.rules ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.5}.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px}.lg span{display:inline-flex;align-items:center;gap:6px}</style>
+    <h3>กติกาการใส่เจม</h3>
+    <ul>
+      <li>ช่อง: ตีธรรมดา 1 · สกิล 2 · อัลติ 1 · พรสวรรค์ไม่มีช่อง</li>
+      <li>ราคาของเจมบนตีธรรมดา = ได้พลังงานจากการตีน้อยลง (ปกติ +20) · บนสกิล = ใช้พลังงานมากขึ้น (ปกติ 30 ต่ำสุด 10) · บนอัลติ = จ่ายพลังงานของตัวเองเพิ่มจากแต้มทีม 3</li>
+      <li>เจม 3 แบบ: เปลี่ยนรูป (เปลี่ยนเป้าหรือวิธีจ่าย ใส่ได้ท่าละ 1 เม็ด) · เติม (เพิ่มผล) · เงื่อนไข (ทำงานเมื่อเข้าเงื่อนไข)</li>
+      <li>เจมใส่ได้เฉพาะท่าที่ป้ายตรง เช่นท่าตี ท่าเป้าเดี่ยว ท่าที่ใส่เพื่อน</li>
+      <li>★ ตรงสาย: ฮีโร่สายเดียวกับเจมได้ผลเพิ่ม</li>
+      <li>เจมชนิดเดียวใส่สองท่าในตัวเดียวไม่ได้ แต่ฮีโร่หลายตัวใช้เจมชนิดเดียวกันได้ · ตัวเลขเป็นของเจมเลเวล 1 (เลเวล 5 = ×1.4)</li>
+      <li>หน้านี้ตรวจตามกติกาเดียวกับสคริปต์ตรวจชุดแนะนำ (tools/check_build.py) และนับพลังงานจากผังแนะนำได้ถ้าเปิดไว้</li>
+    </ul>
+    <div class="lg" id="legend"></div>
+  </section>
+</div>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+<style>
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:#07040cc4}
+.panel{position:relative;width:min(640px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--p);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:14px 16px 0}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:20px;max-height:84vh}}
+.st{display:flex;align-items:center;gap:10px}.st h3{flex:1;font-size:20px}
+.fl{flex:none;display:flex;gap:6px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}.fl::-webkit-scrollbar{display:none}
+.fl button{flex:none;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--p2);font-size:14px;cursor:pointer}
+.fl button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1426}
+#shBody{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+.lst{overflow-y:auto;min-height:0;flex:1 1 auto;padding-bottom:16px;display:grid;align-content:start;gap:8px;overscroll-behavior:contain}
+.gr{border:1px solid var(--line);border-radius:14px;background:var(--p2)}
+.gr.no{opacity:.62}.gr.cur{border-color:var(--gold)}
+.gh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;width:100%;padding:10px 12px;background:none;border:0;cursor:pointer;text-align:left;line-height:1.35}
+.gh .gi{grid-row:span 3}.gh b{font-size:17px}.gh small{font-size:13px;color:var(--mute)}
+.gh .gx{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gh .why{font-size:13px;color:var(--bad)}
+.rec{font-size:12px;color:#1b1426;background:#74e2a0;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.gd{display:none;padding:0 14px 14px;font-size:15px;line-height:1.5}.gr.open .gd{display:block}
+.gd p+p{margin-top:6px}.gd i{font-style:normal;color:var(--mute)}.gd .btn{margin-top:10px;width:100%}
+.roster{display:grid;align-content:start;gap:14px;padding-bottom:16px;overflow-y:auto;min-height:0;flex:1 1 auto;overscroll-behavior:contain}
+.roster h4{margin:0 0 6px;font-weight:500;font-size:15px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.rb{display:grid;justify-items:center;gap:2px;padding:6px 4px;border-radius:12px;border:1px solid var(--line);background:var(--p2);cursor:pointer;font-size:13px;line-height:1.3;text-align:center}
+.rb img{width:64px;height:64px;object-fit:contain}.rb[aria-current=true]{border-color:var(--gold)}
+</style>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <div class="st"><h3 id="shT">เลือกเจม</h3><button class="btn" data-close aria-label="ปิด">✕</button></div>
+    <div id="shBody"></div>
+  </div>
+</div>
+
+<div class="fx" id="fx" hidden>
+<style>.fx{position:fixed;inset:0;z-index:30;background:#07050a;display:flex;flex-direction:column}.fx[hidden]{display:none}.fxt{display:flex;align-items:center;gap:10px;padding:8px 10px}.fxt b{flex:1;font-size:16px}.fx iframe{flex:1;border:0;width:100%}</style>
+  <div class="fxt"><b id="fxT"></b><button class="btn" id="fxX" aria-label="ปิด">✕</button></div>
+  <iframe id="fxF" title="เอฟเฟกต์ท่า"></iframe>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EXT=!/(github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname);
+const PAGES='https://gotkatha02.github.io/grow-a-garden-deluxe/';
+const TREE_URL=EXT?'https://claude.ai/artifact/2YWLfw7G9mmjvXQEd9iLXa':'tree.html';
+const SLOTS=['basic','skill','ult'];
+const SLOT_TH={basic:'ตีธรรมดา',skill:'สกิล',ult:'อัลติ',talent:'พรสวรรค์'};
+const KIND_TH={reshape:'เปลี่ยนรูป',add:'เติม',cond:'เงื่อนไข'};
+const LINE_ORDER=['ขบวนการ','แผล','ส่งไม้','ทุบเกราะ','มงกุฎ','รับแทน'];
+const GLINES=['ทั่วไป','แผล','ส่งไม้','ทุบเกราะ','มงกุฎ','รับแทน','ขบวนการ'];
+const LK={'ทั่วไป':'gen','แผล':'wnd','ส่งไม้':'rel','ทุบเกราะ':'brk','มงกุฎ':'crn','รับแทน':'tnk','ขบวนการ':'sqd'};
+const LC={gen:'#d9d0ea',wnd:'#b98aff',rel:'#52cbff',brk:'#ff7d5e',crn:'#ffcc4f',tnk:'#dbb582',sqd:'#ff6b8a'};
+const EL={'ไฟ':'#ff6a4d','ลม':'#6fe0c8','พิษ':'#b98aff','ดิน':'#d9a66b','สายฟ้า':'#ffe066','น้ำแข็ง':'#9fdcff','น้ำ':'#4da6ff','แสง':'#fff0a8','มืด':'#9a7cff'};
+const TG={'เดี่ยว':'เป้าเดี่ยว','ข้าง':'เป้ากับตัวข้างๆ','ทุกตัว':'ศัตรูทุกตัว','เด้ง':'เด้งหลายเป้า','เพื่อน':'เพื่อน 1 ตัว','ทีม':'ทั้งทีม','ตัวเอง':'ตัวเอง'};
+const NEED_TH={'ตี':'ใส่ได้เฉพาะท่าตี','เป้าเดี่ยวหรือข้าง':'ต้องเป็นท่าตีเป้าเดี่ยวหรือเป้ากับตัวข้างๆ','เป้าข้างหรือทุกตัว':'ต้องเป็นท่าตีเป้ากับตัวข้างๆ หรือทุกตัว',
+ 'เป้าเดี่ยว':'ต้องเป็นท่าเป้าเดี่ยว','ช่วยเพื่อน':'ต้องเป็นท่าฮีล โล่ หรือบัฟ','เป้าเพื่อน':'ต้องเป็นท่าที่ใส่เพื่อน 1 ตัว','ฮีล':'ต้องเป็นท่าฮีล','โล่':'ต้องเป็นท่าโล่',
+ 'โล่หรือฮีล':'ต้องเป็นท่าโล่หรือฮีล','โล่หรือยั่ว':'ต้องเป็นท่าโล่หรือยั่ว (หรือมีเจมล่อเป้าในท่าเดียวกัน)','ฝังแผล':'ท่านี้ต้องฝังแผล (หรือมีเจมฝังแผลในท่าเดียวกัน)',
+ 'เก็บเกี่ยว':'ท่านี้ต้องเก็บเกี่ยว (หรือมีเจมเก็บเกี่ยวในท่าเดียวกัน)','สกิล':'ใส่ได้เฉพาะสกิล','อัลติ':'ใส่ได้เฉพาะอัลติ','ตีธรรมดา':'ใส่ได้เฉพาะตีธรรมดา',
+ 'สกิลหรืออัลติ':'ใส่ได้เฉพาะสกิลหรืออัลติ','มีเกจความแค้น':'เฉพาะฮีโร่ที่มีเกจความแค้น','สมาชิกขบวนการ':'เฉพาะสมาชิกขบวนการ'};
+const ITEM_SKILL={'เงาตามติด':20},ITEM_BASIC_CAP={'กลองสัญญาณ':10},HIT_ENERGY=10;
+const heroSrc=id=>id==='owl_witch'?'assets/owl_witch.webp':['red','blue','green','yellow','pink'].includes(id)?`assets/${id}.webp`:`assets/heroes/${id}.webp`;
+const sign=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
+const toHash=id=>id.replace(/_/g,'-'),fromHash=()=>{const h=location.hash.slice(1).replace(/-/g,'_');return H[h]?h:null};
+
+let D,H={},G={},U={},FX={},NODE={},ORDER=[];
+let S={hero:null,builds:{},tree:true},sheet=null;
+
+// ---- rules: these copy need_ok(), costs(), tree_energy() and key_ok() in tools/check_build.py ----
+const has=(a,xs)=>xs.some(x=>a.includes(x));
+function needOk(need,h,slot,mv,sg){
+  const t=mv.types,tg=mv.targets,fl=mv.flags;
+  switch(need){
+    case'ตี':return t.includes('ตี');
+    case'เป้าเดี่ยวหรือข้าง':return has(tg,['เดี่ยว','ข้าง'])&&!has(tg,['ทุกตัว','เด้ง']);
+    case'เป้าข้างหรือทุกตัว':return has(tg,['ข้าง','ทุกตัว']);
+    case'เป้าเดี่ยว':return tg.includes('เดี่ยว')&&!has(tg,['ข้าง','ทุกตัว','เด้ง']);
+    case'ช่วยเพื่อน':return has(t,['ฮีล','โล่','บัฟ']);
+    case'เป้าเพื่อน':return tg.includes('เพื่อน');
+    case'ฮีล':return t.includes('ฮีล');
+    case'โล่':return t.includes('โล่');
+    case'โล่หรือฮีล':return has(t,['โล่','ฮีล']);
+    case'โล่หรือยั่ว':return has(t,['โล่','ยั่ว'])||sg.includes('ล่อเป้า');
+    case'ฝังแผล':return fl.includes('ฝังแผล')||sg.includes('ฝังแผล');
+    case'เก็บเกี่ยว':return fl.includes('เก็บเกี่ยว')||sg.includes('เก็บเกี่ยว');
+    case'สกิล':return slot==='skill';
+    case'อัลติ':return slot==='ult';
+    case'ตีธรรมดา':return slot==='basic';
+    case'สกิลหรืออัลติ':return slot==='skill'||slot==='ult';
+    case'มีเกจความแค้น':return!!h.grudge;
+    case'สมาชิกขบวนการ':return!!h.squad;
+  }
+  return false;
+}
+function statSum(ids,label){
+  let tot=0;
+  for(const i of ids)for(const st of(NODE[i]&&NODE[i].stats)||[])if(st.startsWith(label+' ')){
+    const v=st.slice(label.length+1).replace(/%$/,'');tot+=parseInt(v.slice(1),10)*(/^[−-]/.test(v)?-1:1);
+  }
+  return tot;
+}
+function treeEnergy(h){
+  const t=(D.builds[h.id]&&D.builds[h.id].tree)||{},ids=t.nodes||[],names=(t.keys||[]).map(k=>NODE[k].name);
+  let skill=names.includes('ตามไม่ลดละ')?10:0;
+  if(has(h.moves.skill.targets,['เพื่อน','ทีม']))skill+=statSum(ids,'ท่าที่ใส่เพื่อนใช้พลังงาน');
+  return{skill,gain:statSum(ids,'ตีธรรมดาได้พลังงาน')+(names.includes('เก็บแรง')?15:0),keys:t.keys||[]};
+}
+const gemsOf=(b,slot)=>b.gems[slot].filter(Boolean);
+function costs(h,b){
+  const e=ns=>ns.reduce((s,n)=>s+(typeof G[n].load==='number'?G[n].load:0),0);
+  const tp=ns=>ns.reduce((s,n)=>s+(typeof G[n].load==='string'?parseInt(G[n].load.slice(2),10):0),0);
+  const te=S.tree?treeEnergy(h):{skill:0,gain:0,keys:[]};
+  const gB=e(gemsOf(b,'basic')),gS=e(gemsOf(b,'skill')),iS=ITEM_SKILL[b.unique]||0;
+  let gain=Math.max(0,20-gB)+te.gain,capped=false;
+  if(b.unique in ITEM_BASIC_CAP&&gain>ITEM_BASIC_CAP[b.unique]){gain=ITEM_BASIC_CAP[b.unique];capped=true}
+  const skill=Math.max(10,30+gS+iS+te.skill);
+  return{gain,skill,tp:3+tp(gemsOf(b,'ult')),ue:e(gemsOf(b,'ult')),gB,gS,iS,te,capped,basics:Math.ceil(skill/(gain+HIT_ENERGY))};
+}
+function keyWhy(needs,h,b){
+  if(needs==='none')return'';
+  const mv=Object.values(h.moves),gm=SLOTS.flatMap(s=>gemsOf(b,s)),it=b.unique;
+  const ally=mv.some(m=>has(m.types,['ฮีล','โล่','บัฟ'])&&has(m.targets,['เพื่อน','ทีม']));
+  switch(needs){
+    case'hit':return mv.some(m=>m.types.includes('ตี'))?'':'ไม่มีท่าที่ทำดาเมจ';
+    case'wound':if(!(mv.some(m=>m.flags.includes('ฝังแผล'))||gm.includes('ฝังแผล')))return'ไม่มีท่าหรือเจมที่ฝังแผล';
+      return it==='แผลไม่ปิด'?'ถือแผลไม่ปิด แผลของตัวนี้ไม่กัดเอง':'';
+    case'follow':return h.followup||gm.includes('รับไม้')||gm.includes('ตีรัว')||it==='เงาตามติด'?'':'ไม่มีการตีตาม ทั้งในชุดสกิล เจมรับไม้หรือตีรัว และไอเทมเงาตามติด';
+    case'single':return mv.some(m=>m.types.includes('ตี')&&m.targets.includes('เดี่ยว'))?'':'ไม่มีท่าโจมตีเป้าเดี่ยว';
+    case'ult':return has(h.moves.ult.types,['ตี','ฮีล','โล่','บัฟ'])?'':'อัลติไม่มีดาเมจ ฮีล โล่ หรือบัฟให้แรงขึ้น';
+    case'basic_hit':if(!h.moves.basic.types.includes('ตี'))return'ตีธรรมดาไม่ทำดาเมจ';
+      return it==='กลองสัญญาณ'?'ถือกลองสัญญาณ ตีธรรมดาได้พลังงานไม่เกิน 10 อยู่แล้ว':'';
+    case'ally':if(!ally)return'ไม่มีท่าที่ฮีล โล่ หรือบัฟให้เพื่อน';
+      return it==='นาฬิกาเดินกลับ'?'ถือนาฬิกาเดินกลับ ลงมือหลังศัตรูเสมอ จึงกันให้เพื่อนในรอบนั้นไม่ทัน':'';
+    case'ally_any':return ally?'':'ไม่มีท่าที่ฮีล โล่ หรือบัฟให้เพื่อน';
+    case'no_taunt_item':return it==='ตราล่อเป้า'?'ถือตราล่อเป้า ซึ่งตั้งรับไม่ได้ จุดนี้จึงไม่ทำงาน':'';
+  }
+  return'';
+}
+function validate(h,b){
+  const sock={},list=[],seen={};
+  for(const slot of SLOTS){
+    const sg=gemsOf(b,slot);let reshape=0;
+    b.gems[slot].forEach((n,i)=>{
+      if(!n)return;const g=G[n],bad=[];
+      if(g.kind==='reshape'&&++reshape>1)bad.push('ท่านี้มีเจมเปลี่ยนรูปแล้ว ใส่ได้ท่าละ 1 เม็ด');
+      if(seen[n])bad.push(`ใส่ที่${SLOT_TH[seen[n]]}แล้ว ห้ามซ้ำในตัวเดียว`);else seen[n]=slot;
+      for(const need of g.needs)if(!needOk(need,h,slot,h.moves[slot],sg))bad.push(NEED_TH[need]);
+      if(bad.length)sock[slot+':'+i]=bad.join(' · ');
+    });
+  }
+  const c=costs(h,b),rec=D.builds[h.id]||{};
+  if(c.basics>3&&!rec.skill_rare)list.push(`พลังงานไม่พอ: ต้องตีธรรมดา ${c.basics} ครั้งต่อสกิล 1 ครั้ง (ไม่ควรเกิน 3)`);
+  if(S.tree)for(const k of c.te.keys){const why=keyWhy(NODE[k].needs,h,b);if(why)list.push(`จุดหลัก ${NODE[k].name} ในผังแนะนำไม่ทำงาน: ${why}`)}
+  return{sock,list,c};
+}
+
+// ---- state ----
+const fresh=hid=>{
+  const r=D.builds[hid]||{gems:{}},b={gems:{},unique:r.unique||null};
+  for(const s of SLOTS){const a=(r.gems[s]||[]).slice(0,D.sockets[s]);while(a.length<D.sockets[s])a.push(null);b.gems[s]=a}
+  return b;
+};
+const cur=()=>S.builds[S.hero]||(S.builds[S.hero]=fresh(S.hero));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function save(){try{localStorage.setItem('bugsquad_skills_v1',JSON.stringify(S))}catch(e){}}
+function changed(){save();render()}
+
+// ---- drawing ----
+function gemDefs(){
+  const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),f=x=>Math.round(Math.max(0,Math.min(255,x*k)));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+  let s='';
+  for(const[k,c]of Object.entries(LC)){
+    const stops=k==='sqd'?['#ff4d5e','#4da3ff','#ffd84d','#6be07a','#ff7ad1'].map((x,i)=>`<stop offset="${i*25}%" stop-color="${x}"/>`).join('')
+      :`<stop offset="0" stop-color="${shade(c,1.25)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,.55)}"/>`;
+    s+=`<linearGradient id="g-${k}" x1="0" y1="0" x2="1" y2="1">${stops}</linearGradient>`;
+  }
+  $('#gdefs').innerHTML=s;
+}
+function gemIcon(g,size){
+  const k=LK[g.line]||'gen',shape=g.kind==='reshape'?'<path d="M12 2.4 20.4 7.2v9.6L12 21.6 3.6 16.8V7.2z"/>':g.kind==='cond'?'<path d="M12 2 21.6 12 12 22 2.4 12z"/>':'<circle cx="12" cy="12" r="9"/>';
+  return`<svg class="gi" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><g fill="url(#g-${k})" stroke="#ffffffb0" stroke-width="1">${shape}</g><path d="M7.6 9.2c1.1-1.7 3-2.6 4.9-2.3" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
+}
+const headParts=g=>{const p=g.head.split(' · ');return{cost:p[1]||'',fit:p.slice(2).filter(x=>!x.startsWith('★')).join(' · '),star:(p.find(x=>x.startsWith('★'))||'').replace(/^★\s*/,'')}};
+const starOn=(g,h)=>!!headParts(g).star&&h.lines.includes(g.line);
+const fx=(hid,slot)=>(FX[hid]&&FX[hid].effects.find(m=>m.slot===slot))||null;
+
+function render(){
+  const h=H[S.hero],b=cur(),v=validate(h,b),c=v.c,rec=D.builds[h.id]||{},fxe=FX[h.id]||{};
+  // stage
+  document.documentElement.style.setProperty('--el',EL[fxe.element]||'#e8c27a');
+  const pic=$('#pic');pic.src=heroSrc(h.id);pic.alt=h.name;
+  $('#hname').textContent=h.name;
+  const chips=[];
+  if(fxe.element)chips.push(`<span class="chip" style="color:${EL[fxe.element]||'#fff'}"><i class="dot"></i><span style="color:var(--ink)">ธาตุ${esc(fxe.element)}</span></span>`);
+  for(const l of h.lines)chips.push(`<span class="chip" style="border-color:${LC[LK[l]]}88">สาย${esc(l)}</span>`);
+  chips.push(`<span class="chip">${esc(h.role)}</span>`);
+  if(h.grudge)chips.push('<span class="chip">มีเกจความแค้น</span>');
+  $('#hchips').innerHTML=chips.join(' ');
+  // moves
+  const moveCard=slot=>{
+    const mv=h.moves[slot],m=fx(h.id,slot),name=m?m.name:SLOT_TH[slot];
+    const tags=mv?[...mv.types,...mv.targets.map(x=>TG[x]||x),...mv.flags]:[];
+    let cost='';
+    if(slot==='basic')cost=c.gain===20?'ตีแล้วได้พลังงาน <b>+20</b>':`ตีแล้วได้พลังงาน <s>+20</s><b>+${c.gain}</b>`;
+    if(slot==='skill')cost=c.skill===30?'ใช้พลังงาน <b>30</b>':`ใช้พลังงาน <s>30</s><b>${c.skill}</b>`;
+    if(slot==='ult')cost=(c.tp===3?'ใช้แต้มทีม <b>3</b>':`ใช้แต้มทีม <s>3</s><b>${c.tp}</b>`)+(c.ue?` · จ่ายพลังงานของตัวเอง <b>${c.ue}</b>`:'');
+    if(slot==='talent')cost='ทำงานเองตามเงื่อนไขในชุดสกิล';
+    const see=m?(EXT?`<a class="btn see" href="${PAGES}effects/${h.id}/${slot}.html" target="_blank" rel="noopener">▶ ดูท่า</a>`:`<button class="btn see" data-see="${slot}">▶ ดูท่า</button>`):'';
+    let socks='',errs=[];
+    if(slot!=='talent'){
+      socks='<div class="socks">'+b.gems[slot].map((n,i)=>{
+        const bad=v.sock[slot+':'+i];if(bad)errs.push(`${n}: ${bad}`);
+        if(!n)return`<button class="sock e" data-sock="${slot}:${i}" aria-label="ใส่เจมช่อง ${i+1} ของ${SLOT_TH[slot]}">＋ ใส่เจม</button>`;
+        const g=G[n],hp=headParts(g);
+        return`<button class="sock${bad?' bad':''}" data-sock="${slot}:${i}">${gemIcon(g,34)}<span><span class="gn">${esc(n)}${starOn(g,h)?'<i class="star">★</i>':''}</span><small>${KIND_TH[g.kind]} · ${esc(hp.cost)}</small></span></button>`;
+      }).join('')+'</div>';
+    }
+    return`<article class="mv"><div class="mh"><span class="sl${slot==='ult'?' u':slot==='talent'?' t':''}">${SLOT_TH[slot]}</span><b class="mn">${esc(name)}</b>${see}</div>
+      ${tags.length?`<div class="tags">${tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<p class="cost">${cost}</p>${socks}
+      ${slot==='talent'?'<p class="nos">พรสวรรค์ไม่มีช่องเจม</p>':''}${errs.map(x=>`<p class="err">${esc(x)}</p>`).join('')}</article>`;
+  };
+  const it=b.unique&&U[b.unique];
+  const item=`<article class="mv"><div class="mh"><span class="sl i">ไอเทมยูนีค</span><b class="mn">${it?esc(it.name):'ยังไม่ถือ'}</b></div>
+    <div class="socks"><button class="sock${it?'':' e'}" id="itemBtn">${it?'เปลี่ยนไอเทม':'＋ เลือกไอเทม'}</button></div>
+    ${it?`<div class="ib"><p><b>กฎใหม่:</b> ${esc(it.rule)}</p><p><b>ราคา:</b> ${esc(it.cost)}</p>${it.team?'<p class="mute">ทั้งทีมใส่ได้ทีมละ 1 ชิ้น</p>':''}</div>`:'<p class="nos">ไอเทมแหกกติกาให้ผู้ถือ 1 ข้อ แลกกับราคาที่เห็นชัด</p>'}</article>`;
+  $('#moves').innerHTML=$('#moves').querySelector('style').outerHTML+['basic','skill','ult','talent'].map(moveCard).join('')+item;
+  // summary
+  const tr=S.tree?c.te:{skill:0,gain:0};
+  $('#fSkill').textContent=c.skill;
+  $('#fSkillW').textContent='พลังงาน · '+['30 พื้นฐาน',c.gS?`${sign(c.gS)} เจม`:'',c.iS?`${sign(c.iS)} ไอเทม`:'',tr.skill?`${sign(tr.skill)} ผัง`:'',c.skill===10&&30+c.gS+c.iS+tr.skill<10?'ต่ำสุด 10':''].filter(Boolean).join(' ');
+  $('#fGain').textContent='+'+c.gain;
+  $('#fGainW').textContent='พลังงาน · '+['20 พื้นฐาน',c.gB?`${sign(-c.gB)} เจม`:'',tr.gain?`${sign(tr.gain)} ผัง`:'',c.capped?'ไอเทมจำกัด 10':''].filter(Boolean).join(' ');
+  $('#fUlt').textContent=c.tp;
+  $('#fUltW').textContent='แต้มทีม · '+(c.ue?`จ่ายพลังงานของตัวเอง ${c.ue} ด้วย`:'เริ่ม 3 ได้ +1 ทุกรอบ');
+  const rounds=c.basics+1;
+  $('#rh').innerHTML=Array.from({length:Math.min(rounds,8)},(_,i)=>`<i class="${i===Math.min(rounds,8)-1?'s':''}"></i>`).join('');
+  $('#rt').textContent=`ใช้สกิลได้ทุก ${rounds} รอบ: ตีธรรมดา ${c.basics} ครั้ง (ได้ครั้งละ ${c.gain} บวกโดนตีราว ${HIT_ENERGY}) แล้วใช้สกิล`+(rec.skill_rare?' · ตัวนี้ตั้งใจใช้สกิลนานๆ ครั้ง':'');
+  const keys=((rec.tree||{}).keys||[]).map(k=>NODE[k].name);
+  const tt=treeEnergy(h),tparts=[keys.length?`จุดหลัก ${keys.join(' + ')}`:'ไม่ลงจุดหลัก',tt.skill?`สกิล ${sign(tt.skill)}`:'',tt.gain?`ตีธรรมดา ${sign(tt.gain)}`:''].filter(Boolean);
+  $('#useTree').checked=S.tree;
+  $('#treeTxt').innerHTML=`นับผังแนะนำด้วย (${esc(tparts.join(' · '))}) · <a href="${TREE_URL}#${toHash(h.id)}">ดูผัง</a>`;
+  const bad=Object.values(v.sock).length;
+  $('#chk').innerHTML=(bad||v.list.length)?[...Object.entries(v.sock).map(([k,x])=>{const[s,i]=k.split(':');return`<p class="no">✗ ${SLOT_TH[s]} ช่อง ${+i+1} (${esc(b.gems[s][i])}): ${esc(x)}</p>`}),...v.list.map(x=>`<p class="no">✗ ${esc(x)}</p>`)].join('')
+    :'<p class="ok">✓ ใส่ได้ตามกติกาทุกช่อง</p>';
+  const isRec=same(b,fresh(h.id));
+  $('#play').innerHTML=rec.play?(isRec?`<b>วิธีเล่นชุดแนะนำ:</b> ${esc(rec.play)}`:`<b>ตอนนี้ไม่ใช่ชุดแนะนำ</b> · ชุดแนะนำเล่นแบบนี้: ${esc(rec.play)}`):'';
+  $('#useRec').disabled=isRec;
+  $('#clearAll').disabled=SLOTS.every(s=>!gemsOf(b,s).length)&&!b.unique;
+  if(location.hash.slice(1)!==toHash(h.id))history.replaceState(null,'','#'+toHash(h.id));
+  if(sheet)drawSheet();
+}
+
+// ---- sheets ----
+function openSheet(s){sheet=Object.assign({line:'ใส่ได้',open:null},s);$('#sheet').hidden=false;drawSheet();setTimeout(()=>{const f=$('#sheet [data-close].btn');f&&f.focus()},0)}
+function closeSheet(){sheet=null;$('#sheet').hidden=true}
+function pickWhy(g,h,b,slot,i){
+  const dup=SLOTS.find(s=>b.gems[s].some((n,j)=>n===g.name&&!(s===slot&&j===i)));
+  if(dup)return`ใส่ที่${SLOT_TH[dup]}แล้ว ห้ามซ้ำในตัวเดียว`;
+  const t=JSON.parse(JSON.stringify(b));t.gems[slot][i]=g.name;
+  return validate(h,t).sock[slot+':'+i]||'';
+}
+function drawSheet(){
+  const h=H[S.hero],b=cur(),body=$('#shBody');
+  if(sheet.mode==='roster'){
+    $('#shT').textContent='เลือกฮีโร่';
+    body.innerHTML='<div class="roster">'+LINE_ORDER.map(l=>{const hs=ORDER.filter(id=>H[id].lines[0]===l);
+      return hs.length?`<div><h4>สาย${esc(l)}</h4><div class="rg">${hs.map(id=>`<button class="rb" data-hero="${id}" aria-current="${id===S.hero}"><img src="${heroSrc(id)}" alt="" loading="lazy">${esc(H[id].name)}</button>`).join('')}</div></div>`:''}).join('')+'</div>';
+    return;
+  }
+  if(sheet.mode==='item'){
+    $('#shT').textContent='เลือกไอเทมยูนีค';
+    const recI=(D.builds[h.id]||{}).unique;
+    body.innerHTML='<div class="lst" style="padding-top:10px">'+[{name:null},...D.uniques].map(u=>{
+      const on=b.unique===u.name,open=sheet.open===(u.name||'-');
+      if(!u.name)return`<div class="gr${on?' cur':''}"><button class="gh" data-item="-"><span></span><span><b>ไม่ถือไอเทม</b></span></button></div>`;
+      return`<div class="gr${on?' cur':''}${open?' open':''}"><button class="gh" data-open="${esc(u.name)}"><span></span><span><b>${esc(u.name)}</b>${u.name===recI?'<span class="rec">แนะนำ</span>':''}${u.team?' <small>· ทั้งทีมใส่ได้ทีมละ 1</small>':''}</span><span></span><span class="gx">${esc(u.rule)}</span></button>
+        <div class="gd"><p><b>กฎใหม่:</b> ${esc(u.rule)}</p><p><b>ราคา:</b> ${esc(u.cost)}</p><p><i>เข้ากับ:</i> ${esc(u.fits)}</p><button class="btn pri" data-item="${esc(u.name)}"${on?' disabled':''}>${on?'ถืออยู่':'ถือไอเทมนี้'}</button></div></div>`;
+    }).join('')+'</div>';
+    return;
+  }
+  const{slot,i}=sheet,curN=b.gems[slot][i],recG=((D.builds[h.id]||{}).gems||{})[slot]||[];
+  $('#shT').textContent=`เจมสำหรับ${SLOT_TH[slot]} ช่อง ${i+1}`;
+  const rows=D.gems.map((g,k)=>({g,k,why:pickWhy(g,h,b,slot,i),star:starOn(g,h)}));
+  rows.sort((a,z)=>(a.g.name===curN?-1:z.g.name===curN?1:0)||(!!a.why-!!z.why)||(z.star-a.star)||(GLINES.indexOf(a.g.line)-GLINES.indexOf(z.g.line))||(a.k-z.k));
+  const okN=rows.filter(r=>!r.why).length;
+  const fl=['ใส่ได้','ทั้งหมด',...GLINES];
+  const shown=rows.filter(r=>sheet.line==='ใส่ได้'?!r.why||r.g.name===curN:sheet.line==='ทั้งหมด'||r.g.line===sheet.line);
+  body.innerHTML=`<div class="fl" role="group" aria-label="กรองเจม">${fl.map(x=>`<button data-line="${x}" aria-pressed="${sheet.line===x}">${x==='ใส่ได้'?`ใส่ได้ (${okN})`:x}</button>`).join('')}</div>
+   <div class="lst">${curN?`<button class="btn" data-take>ถอด ${esc(curN)} ออก</button>`:''}${shown.map(({g,why,star})=>{
+    const hp=headParts(g),open=sheet.open===g.name,isCur=g.name===curN;
+    return`<div class="gr${why&&!isCur?' no':''}${isCur?' cur':''}${open?' open':''}"><button class="gh" data-open="${esc(g.name)}" aria-expanded="${open}">${gemIcon(g,38)}
+      <span><b>${esc(g.name)}</b>${star?'<i class="star">★</i>':''}${recG.includes(g.name)?'<span class="rec">แนะนำ</span>':''}</span>
+      <small>${KIND_TH[g.kind]} · ${esc(hp.cost)} · สาย${esc(g.line)}</small>
+      ${why&&!isCur?`<span class="why">${esc(why)}</span>`:`<span class="gx">${esc(g.effect)}</span>`}</button>
+      <div class="gd"><p>${esc(g.effect)}</p>${g.play?`<p><i>เปลี่ยนการเล่น:</i> ${esc(g.play)}</p>`:''}${g.worth?`<p><i>คุ้มเมื่อ:</i> ${esc(g.worth)}</p>`:''}
+      <p><i>ใส่ได้:</i> ${esc(hp.fit||'ท่าใดก็ได้')}</p>${hp.star?`<p><i>★ ตรงสาย${esc(g.line)}:</i> ${esc(hp.star)}${star?' (ตัวนี้ได้)':' (ตัวนี้ไม่ได้)'}</p>`:''}
+      ${isCur?'<p class="mute">ใส่อยู่ช่องนี้</p>':why?`<p class="why" style="color:var(--bad)">${esc(why)}</p>`:`<button class="btn pri" data-put="${esc(g.name)}">ใส่ช่องนี้</button>`}</div></div>`;
+   }).join('')||'<p class="mute">ไม่มีเจมในกลุ่มนี้</p>'}</div>`;
+}
+
+// ---- effect viewer (only where the effect pages live beside this page) ----
+function openFx(slot){
+  const h=H[S.hero],m=fx(h.id,slot);if(!m)return;
+  $('#fxT').textContent=`${h.name} · ${SLOT_TH[slot]} · ${m.name}`;$('#fxF').src=`effects/${h.id}/${slot}.html`;$('#fx').hidden=false;$('#fxX').focus();
+}
+function closeFx(){$('#fx').hidden=true;$('#fxF').src='about:blank'}
+
+// ---- events ----
+function setHero(id){if(!H[id])return;S.hero=id;changed()}
+function step(d){const i=ORDER.indexOf(S.hero);setHero(ORDER[(i+d+ORDER.length)%ORDER.length])}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#pickHero').onclick=()=>openSheet({mode:'roster'});
+$('#useRec').onclick=()=>{S.builds[S.hero]=fresh(S.hero);changed()};
+$('#clearAll').onclick=()=>{const b=cur();for(const s of SLOTS)b.gems[s]=b.gems[s].map(()=>null);b.unique=null;changed()};
+$('#useTree').onchange=e=>{S.tree=e.target.checked;changed()};
+$('#moves').addEventListener('click',e=>{
+  const sk=e.target.closest('[data-sock]'),see=e.target.closest('[data-see]');
+  if(sk){const[slot,i]=sk.dataset.sock.split(':');openSheet({mode:'gem',slot,i:+i,open:cur().gems[slot][+i]})}
+  else if(see)openFx(see.dataset.see);
+  else if(e.target.closest('#itemBtn'))openSheet({mode:'item',open:cur().unique});
+});
+$('#sheet').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('[data-close]'))return closeSheet();
+  const hb=t.closest('[data-hero]');if(hb){closeSheet();return setHero(hb.dataset.hero)}
+  const ln=t.closest('[data-line]');if(ln){sheet.line=ln.dataset.line;return drawSheet()}
+  const op=t.closest('[data-open]');if(op){sheet.open=sheet.open===op.dataset.open?null:op.dataset.open;return drawSheet()}
+  const b=cur();
+  const put=t.closest('[data-put]');if(put){b.gems[sheet.slot][sheet.i]=put.dataset.put;closeSheet();return changed()}
+  if(t.closest('[data-take]')){b.gems[sheet.slot][sheet.i]=null;closeSheet();return changed()}
+  const itb=t.closest('[data-item]');if(itb){b.unique=itb.dataset.item==='-'?null:itb.dataset.item;closeSheet();return changed()}
+});
+$('#fxX').onclick=closeFx;
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!$('#fx').hidden)closeFx();else if(sheet)closeSheet()}
+  else if(!sheet&&$('#fx').hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
+});
+addEventListener('hashchange',()=>{const id=fromHash();if(id&&id!==S.hero)setHero(id)});
+
+// ---- start ----
+function start(saved){
+  let st=saved&&saved.builds?saved:null;
+  if(!st)try{st=JSON.parse(localStorage.getItem('bugsquad_skills_v1')||'null')}catch(e){}
+  if(st&&st.builds)for(const[hid,b]of Object.entries(st.builds)){
+    if(!H[hid]||!b||!b.gems)continue;
+    const ok=SLOTS.every(s=>Array.isArray(b.gems[s])&&b.gems[s].length===D.sockets[s]&&b.gems[s].every(n=>n===null||G[n]))&&(b.unique===null||U[b.unique]);
+    if(ok)S.builds[hid]={gems:b.gems,unique:b.unique};
+  }
+  if(st&&typeof st.tree==='boolean')S.tree=st.tree;
+  S.hero=fromHash()||(st&&H[st.hero]?st.hero:ORDER[0]);
+  const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>S);
+  render();
+}
+Promise.all([fetch('data/build_th.json').then(r=>r.json()),fetch('effects/effects.json').then(r=>r.json()).catch(()=>[])]).then(([d,fxl])=>{
+  D=d;for(const h of D.heroes)H[h.id]=h;for(const g of D.gems)G[g.name]=g;for(const u of D.uniques)U[u.name]=u;
+  for(const n of D.talent_tree.nodes)NODE[n.id]=n;for(const e of fxl)FX[e.id]=e;
+  ORDER=LINE_ORDER.flatMap(l=>D.heroes.filter(h=>h.lines[0]===l).map(h=>h.id));
+  for(const h of D.heroes)if(!ORDER.includes(h.id))ORDER.push(h.id);
+  gemDefs();
+  window.__skills={check:(hid,b,tree=true)=>{const was=S.tree;S.tree=tree;const v=validate(H[hid],b);S.tree=was;
+    return{sock:Object.keys(v.sock),list:v.list,skill:v.c.skill,gain:v.c.gain,tp:v.c.tp,ue:v.c.ue,basics:v.c.basics}},fresh};
+  $('#legend').innerHTML=[['reshape','เปลี่ยนรูป'],['add','เติม'],['cond','เงื่อนไข']].map(([k,t])=>`<span>${gemIcon({line:'ทั่วไป',kind:k},22)}${t}</span>`).join('')
+    +GLINES.map(l=>`<span>${gemIcon({line:l,kind:'add'},18)}สาย${l}</span>`).join('');
+  $('#treeLink').href=TREE_URL;
+  const hot=window.claude&&window.claude.hot;
+  if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||null);
+}).catch(err=>{$('#hname').textContent='โหลดข้อมูลไม่ได้';console.error(err)});
+}
+</script>
+</body>
+</html>
