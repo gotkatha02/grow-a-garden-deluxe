@@ -109,3 +109,36 @@ Isometric 3D game foreground prop cluster, square image 1:1 (1200x1200), no char
 ```
 Isometric 3D game foreground prop cluster, wide image 2:1 (1600x800), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, very close to the camera at tiny-insect scale. A low row of tiny brown and cream mushrooms, grass tufts, clover and two rounded mossy stones, all growing up from the bottom edge, the top half of the image empty. Low golden evening sunlight from the upper left. Isolated on a solid flat pure magenta background #FF00FF, no ground, no cast shadow on the background, clean edges.
 ```
+
+## 1-4 ลำธารรากไม้ แบบเจนแยกชิ้น (2026-12-20)
+ลำธารใต้รากไม้ยักษ์ น้ำเริ่มเป็นสีม่วง ราเงาโผล่จริง · เวลาเปลี่ยนเป็นพลบค่ำ แสงฟ้าอมม่วง (เข้มกว่า 1-3)
+
+### 1. ground · ตลิ่งกรวดกลาง (ภาพเต็ม ไม่ต้องตัด)
+```
+Isometric 3D game battle floor, wide 16:9, 1920x1080, no characters, no text, no UI, no plants or props standing up. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours). True isometric 2:1 camera from high above, about 30 degrees down. A large flat dry sandbar of smooth pebbles, damp sand and moss inside a stream bed under giant tree roots, seen at tiny-insect scale; the dry sandbar is a diamond shape whose long axis runs from the lower left to the upper right and fills the middle of the image. A shallow clear stream flows around it along the top edge and the right edge of the image only, with gentle ripples and small flat stones; toward the right the water turns a glowing murky purple and thin violet mold threads creep onto the pebbles. Flat tree roots lie across the bottom-left corner. Dusk lighting: soft lilac and blue sky light from the upper left, the last warm orange glow low on the horizon, violet glow reflected from the purple water. Colour palette: slate blue, sand beige, moss green, glowing violet.
+```
+
+### 2. back · แนวรากไม้ยักษ์ด้านบน (พื้นชมพูม่วง)
+```
+Isometric 3D game background prop strip, very wide image 3:1 (2400x800), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, tiny-insect scale. Huge twisted tree roots arching like bridges along the back edge of a stream bed, a small waterfall trickling between two roots on the left, wet mossy stones, ferns and reeds; toward the right the roots are wrapped in thick dark purple mold with glowing violet veins and a few dark shadowy mold tendrils reaching out; behind them a soft blurred dusk forest. Dusk lighting from the upper left, lilac and blue with a warm rim. Isolated on a solid flat pure magenta background #FF00FF below and around the objects, no ground, no cast shadow on the background, clean edges.
+```
+
+### 3. corner_tl · มุมซ้ายบน หินริมน้ำกับต้นกก (พื้นชมพูม่วง)
+```
+Isometric 3D game prop cluster, square image 1:1 (1200x1200), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, tiny-insect scale. A pile of wet mossy river stones with tall reeds and cattails, a floating leaf boat, small blue forget-me-not flowers and a glowing firefly lantern mushroom, with a root reaching in from the upper left corner. Dusk lighting from the upper left, lilac and blue with a warm rim. Isolated on a solid flat pure magenta background #FF00FF, no ground, no cast shadow on the background, clean edges.
+```
+
+### 4. corner_bl · มุมซ้ายล่าง รากไม้กับเฟิร์นใกล้กล้อง (พื้นชมพูม่วง)
+```
+Isometric 3D game foreground prop cluster, square image 1:1 (1200x1200), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, very close to the camera at tiny-insect scale. A thick mossy tree root curling out of the bottom-left corner with fern fronds, a cluster of small pale blue glowing mushrooms, a few pebbles and dew drops. The cluster fills the lower left and thins out toward the upper right. Dusk lighting from the upper left, lilac and blue with a warm rim. Isolated on a solid flat pure magenta background #FF00FF, no ground, no cast shadow on the background, clean edges.
+```
+
+### 5. corner_br · มุมขวาล่าง รากไม้ที่ราเงากิน (พื้นเขียว)
+```
+Isometric 3D game foreground prop cluster, square image 1:1 (1200x1200), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, very close to the camera at tiny-insect scale. A rotting tree root growing from the bottom-right corner, swallowed by thick dark purple shadow mold with glowing violet veins, dark shadowy tendrils lifting from it, small mold blobs dripping into a pool of glowing purple water at its foot, a few violet spores floating up. The cluster fills the lower right and thins out toward the upper left. Dusk lighting from the upper left, the mold glowing strongly. Isolated on a solid flat pure green background #00FF00, no ground, no cast shadow on the background, clean edges.
+```
+
+### 6. front · หินกับกกหน้าสุดตรงกลางล่าง (พื้นชมพูม่วง)
+```
+Isometric 3D game foreground prop cluster, wide image 2:1 (1600x800), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, very close to the camera at tiny-insect scale. A low row of smooth wet pebbles, short reeds, moss and two rounded river stones, all growing up from the bottom edge, the top half of the image empty. Dusk lighting from the upper left, lilac and blue with a warm rim. Isolated on a solid flat pure magenta background #FF00FF, no ground, no cast shadow on the background, clean edges.
+```
