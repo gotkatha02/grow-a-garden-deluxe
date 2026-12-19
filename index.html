@@ -729,9 +729,20 @@ STAGES.garden_iso={dir:'maps/garden_iso/',iw:1672,ih:941,cellPx:1,
     {n:'corner_br',p:.97,r:[1672-470,941-400,420],anim:'sway',pv:[1672,941],amp:.012,sp:.9,ph:1}],
   sun:[40,20],rays:'255,226,160',motes:'255,236,170',glows:[[958,3,38,'255,200,110']],dew:[[1352,815],[1280,700],[835,765]],
   cells:isoMirror([880,515],{'0f':[500,545],'1f':[640,620],'2f':[780,695],'1b':[330,600]})};
+// 1-2 forest clearing, iso, from the owner's 6 pieces (2026-12-20): mold creeps in on the right (violet glows, spores)
+STAGES.forest_iso={dir:'maps/forest_iso/',iw:1672,ih:941,cellPx:1,
+  back:[{n:'base',p:.95},
+    {n:'back',p:.95,r:[160,-130,430],anim:'sway',pv:[830,250],amp:.003,sp:.6},
+    {n:'corner_tl',p:.95,r:[-60,-70,440],anim:'sway',pv:[100,370],amp:.01,sp:.8,ph:1}],
+  front:[{n:'corner_bl',p:.97,r:[-70,500,470],anim:'sway',pv:[0,941],amp:.02,sp:1.1},
+    {n:'front',p:.98,r:[490,941-200,230],anim:'sway',pv:[830,941],amp:.025,sp:1.4,ph:2},
+    {n:'corner_br',p:.97,r:[1672-450,941-420,440],anim:'sway',pv:[1672,941],amp:.012,sp:.9,ph:1}],
+  sun:[40,20],rays:'255,222,150',motes:'255,236,170',spore:'205,150,255',
+  glows:[[1441,631,60,'190,120,255'],[1267,20,44,'190,120,255'],[1560,560,34,'190,120,255']],dew:[[310,760],[200,700]],
+  cells:isoMirror([880,515],{'0f':[500,545],'1f':[640,620],'2f':[780,695],'1b':[330,600]})};
 // owner 2026-12-19: every stage is isometric. Until each zone has its own iso map, the iso garden stands in.
-const ZONE_STAGE={'1-1':'garden_iso','1-2':'garden_iso',boss:'garden_iso'};
-const STAGE_PICK=['auto','garden_iso','garden','forest','land1','land2'],STAGE_NAME={auto:'ตามด่าน',garden_iso:'สวนบ้าน (ไอโซเมตริก 3D)',garden:'สวนบ้าน',forest:'ลานป่า',land1:'ลานหิมะ (ไอโซเมตริก)',land2:'ปราสาท (ไอโซเมตริก)'};
+const ZONE_STAGE={'1-1':'garden_iso','1-2':'forest_iso',boss:'forest_iso'};
+const STAGE_PICK=['auto','garden_iso','forest_iso','garden','forest','land1','land2'],STAGE_NAME={auto:'ตามด่าน',garden_iso:'สวนบ้าน (ไอโซเมตริก 3D)',forest_iso:'ลานป่า (ไอโซเมตริก 3D)',garden:'สวนบ้าน',forest:'ลานป่า',land1:'ลานหิมะ (ไอโซเมตริก)',land2:'ปราสาท (ไอโซเมตริก)'};
 let stagePick='auto';
 const MAPQ=new URLSearchParams(location.search).get('map');
 Object.values(STAGES).forEach(S=>[...S.back,...S.front].forEach(L=>{const k=S.dir+L.n;if(!IMG[k]){const i=new Image();i.src='assets/'+k+'.webp';IMG[k]=i;}}));
