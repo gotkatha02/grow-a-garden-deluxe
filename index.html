@@ -617,7 +617,8 @@ function clSlot(x,y,s,i){
     const sh=172*k*D.h*(boss?1.8:1),sw=sh*im.naturalWidth/im.naturalHeight,since=performance.now()-(F.hitT||0);
     F._r={x0:x-sw/2,x1:x+sw/2,y0:y-sh+b-4,y1:y,fx:x,fy:y,sh};
     const jx=since<220?Math.sin(since/18)*6*(1-since/220):0,sq=1+Math.sin(t*2.2+i)*.015;
-    if(!(BT.live&&F.inCine)){ctx.save();ctx.translate(x+jx,y);ctx.scale(1/sq,sq);ctx.drawImage(im,-sw/2,-sh+b-4,sw,sh);
+    const [aox,aoy]=typeof foeAtkOffset==='function'?foeAtkOffset(F):[0,0];
+    if(!(BT.live&&F.inCine)){ctx.save();ctx.translate(x+jx+aox,y+aoy);ctx.scale(1/sq,sq);ctx.drawImage(im,-sw/2,-sh+b-4,sw,sh);
     if(since<220){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.55*(1-since/220);ctx.drawImage(im,-sw/2,-sh+b-4,sw,sh);}
     ctx.restore();}h=sh*.92;
   }
@@ -944,6 +945,7 @@ function drawClearing(dt){
   if(boss)list.push({y:CL_BOSS[1],d:()=>clSlot(CL_BOSS[0],CL_BOSS[1],2.1,0)});
   else CL_FOES.forEach(([x,y],k)=>list.push({y,d:()=>clSlot(x,y,1,k)}));
   list.sort((a,b)=>a.y-b.y).forEach(u=>u.d());
+  if(typeof drawEnFx==='function')drawEnFx(dt);
   HTAGS.forEach(a=>heroTag(...a));HTAGS.length=0;
   drawPops(dt);
   if(ST){drawStageFront(ST,dt);return;}
@@ -1710,6 +1712,69 @@ async function stanceCounter(i){
   await cine(T,'counter',i,()=>{hitFoe(i,.12*2.4*(red?2:1),.2,red?'#ff9aa0':'#dfefff',true);T.stripes=Math.min(15,(T.stripes|0)+1);if(red)T.grudge=0;
     const [x,y]=heroPos(T.id);pop(x,y-300,red?'⚔ สวนกลับ x2!':'⚔ สวนกลับ!',red?'#ff9aa0':'#cfe2ff',true);});
   CTX=keep;CUR=null;renderHUD();await wait(300);}
+// ---------- enemy attack effects (owner 2026-12-20: "เอฟเฟกต์ศัตรูตอนโจมตี") ----------
+// Every enemy attack moves the enemy (lunge, charge, hop) and draws its own effect from it to the hero; the damage lands at
+// the effect's impact (enemyStrike() resolves then). Big moves hit every hero in the lane/row. No screen shake.
+const ENFX=[],EPART=[];
+const ATK_STYLE={fruit_ant:'lunge',scout_ant:'pebble',cabbage_slug:'slime',aphid_trio:'hop',big_ant:'charge',mold:'tendril',queen:'beam'};
+const ATK_T={lunge:[620,.42],charge:[820,.46],hop:[560,.5],pebble:[700,.72],slime:[760,.74],tendril:[780,.5],beam:[1050,.55],wave:[1200,.6]};
+function enemyStrike(i,hs,big){
+  const f=foesNow()[i];if(!f)return Promise.resolve();const D=foeDef(f);
+  const st=big?(f.boss?'wave':'charge'):f.boss?'beam':(ATK_STYLE[f.kind]||(D.el==='มืด'?'tendril':'lunge'));
+  const [dur0,hitAt]=ATK_T[st],dur=dur0/BT.spd,[fx,fy]=foeMid(i),[px,py]=foePos(i);
+  const tg=hs.filter(Boolean).map(h=>{const [x,y]=heroPos(h.id);return [x,y-100,y];});
+  const col=ELC[D.el]?ELC[D.el][1]:'#ff9a9a',t0=performance.now();
+  if(['lunge','charge','hop'].includes(st)&&tg[0]){const [tx,,ty]=tg[0];f.atkA={t0,dur,dx:(tx-px)*(st==='charge'?.62:.5),dy:(ty-py)*.5,hop:st==='hop'};}
+  if(st==='beam'||st==='wave')f.atkA={t0,dur,dx:-30,dy:-10,rear:1};
+  ENFX.push({t0,dur,st,fx,fy,tg,col,hitAt,boss:!!f.boss,sparked:false});
+  return new Promise(r=>setTimeout(r,dur*hitAt));}
+function foeAtkOffset(F){const A=F.atkA;if(!A)return [0,0];const q=(performance.now()-A.t0)/A.dur;if(q>=1){F.atkA=null;return [0,0];}
+  const e=q<.38?1-Math.pow(1-q/.38,3):q<.55?1:1-Math.pow((q-.55)/.45,2);
+  if(A.rear){const r=q<.4?q/.4:q<.6?1-(q-.4)/.2*1.6:Math.max(0,-.6+(q-.6)/.4*.6);return [A.dx*r,A.dy*r];}
+  return [A.dx*e,A.dy*e-(A.hop?Math.sin(Math.min(1,q/.5)*Math.PI)*60:0)];}
+function spark(x,y,c,n,sp,life){for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=sp*(.4+Math.random()*.8);EPART.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.2,c,life:0,max:life*(.6+Math.random()*.6),r:2+Math.random()*3});}}
+function drawEnFx(dt){
+  const now=performance.now();layerTransform(.95);
+  for(let n=ENFX.length-1;n>=0;n--){const E=ENFX[n],q=(now-E.t0)/E.dur;if(q>=1.15){ENFX.splice(n,1);continue;}if(q<0)continue;
+    const hit=q>=E.hitAt,a=hit?Math.max(0,1-(q-E.hitAt)/(1.15-E.hitAt)):0;
+    if(hit&&!E.sparked){E.sparked=true;E.tg.forEach(([x,y])=>spark(x,y,E.col,E.st==='wave'||E.st==='charge'?26:14,E.st==='wave'?520:360,.55));}
+    ctx.save();ctx.lineCap='round';
+    for(const [x,y] of E.tg){
+      const pre=Math.min(1,q/E.hitAt);
+      if(E.st==='pebble'||E.st==='slime'){ // a thrown stone / slime glob on an arc
+        if(!hit){const px=E.fx+(x-E.fx)*pre,py=E.fy+(y-E.fy)*pre-Math.sin(pre*Math.PI)*170;
+          for(let k=5;k>=0;k--){const pp=Math.max(0,pre-k*.035),tx=E.fx+(x-E.fx)*pp,ty=E.fy+(y-E.fy)*pp-Math.sin(pp*Math.PI)*170;ctx.globalAlpha=.25*(1-k/6);ctx.fillStyle=E.st==='slime'?'#c8f27a':'#e8d2a0';ctx.beginPath();ctx.arc(tx,ty,(E.st==='slime'?22:15)*(1-k/8),0,7);ctx.fill();}
+          ctx.globalAlpha=1;ctx.fillStyle=E.st==='slime'?'#a8e05a':'#8a6a4a';ctx.strokeStyle='#2a1a10';ctx.lineWidth=3;ctx.beginPath();
+          if(E.st==='slime')ctx.ellipse(px,py,28,21,pre*4,0,7);else ctx.arc(px,py,17,0,7);ctx.fill();ctx.stroke();}
+        else{ctx.globalAlpha=a;ctx.fillStyle=E.st==='slime'?'rgba(168,224,90,.85)':'rgba(220,190,140,.8)';
+          for(let k=0;k<7;k++){const ang=k/7*Math.PI*2,rr=(1-a)*70+20;ctx.beginPath();ctx.arc(x+Math.cos(ang)*rr,y+Math.sin(ang)*rr*.5,16*a+4,0,7);ctx.fill();}
+          if(E.st==='slime'){ctx.fillStyle='rgba(168,224,90,.7)';for(let k=0;k<4;k++){ctx.beginPath();ctx.ellipse(x-30+k*20,y+20+(1-a)*60,6,12,0,0,7);ctx.fill();}}}}
+      else if(E.st==='tendril'||E.st==='beam'){ // mold tendril / the queen's dark beam
+        const w=E.st==='beam'?34:15,ext=hit?1:pre,ex=E.fx+(x-E.fx)*ext,ey=E.fy+(y-E.fy)*ext;
+        ctx.globalAlpha=hit?a:1;ctx.globalCompositeOperation='lighter';
+        for(let L=0;L<3;L++){ctx.strokeStyle=L===0?'rgba(150,60,220,.55)':L===1?'rgba(200,120,255,.6)':'rgba(255,230,255,.8)';ctx.lineWidth=w*(1.8-L*.6);
+          ctx.beginPath();ctx.moveTo(E.fx,E.fy);const mx=(E.fx+ex)/2,my=(E.fy+ey)/2-(E.st==='beam'?20:60)+Math.sin(now/90)*18;ctx.quadraticCurveTo(mx,my,ex,ey);ctx.stroke();}
+        if(hit){ctx.fillStyle=`rgba(200,120,255,${.5*a})`;ctx.beginPath();ctx.arc(x,y,40+(1-a)*90,0,7);ctx.fill();}
+        ctx.globalCompositeOperation='source-over';}
+      else if(E.st==='wave'){ // big move: a ring of dark mold bursting up under each hero
+        if(!hit){ctx.globalAlpha=.35+.4*pre;ctx.strokeStyle='#d18aff';ctx.lineWidth=4;ctx.setLineDash([12,10]);ctx.beginPath();ctx.ellipse(x,y+100,110*pre+30,40*pre+12,0,0,7);ctx.stroke();ctx.setLineDash([]);}
+        else{ctx.globalCompositeOperation='lighter';const R=60+(1-a)*160;const g=ctx.createRadialGradient(x,y+60,0,x,y+60,R);g.addColorStop(0,`rgba(220,140,255,${.7*a})`);g.addColorStop(1,'rgba(120,30,200,0)');
+          ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y+60,R,R*.7,0,0,7);ctx.fill();
+          for(let k=0;k<6;k++){const xx=x-70+k*28,hh=(1-a)*140+40;ctx.strokeStyle=`rgba(190,100,255,${a})`;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(xx,y+100);ctx.quadraticCurveTo(xx+Math.sin(k)*20,y+100-hh*.6,xx+10,y+100-hh);ctx.stroke();}
+          ctx.globalCompositeOperation='source-over';}}
+      else{ // lunge / charge / hop: claw slashes at the hero
+        if(hit){ctx.globalAlpha=a;ctx.globalCompositeOperation='lighter';const R=E.st==='charge'?125:95,n=E.st==='hop'?3:2;
+          for(let k=0;k<n;k++){ctx.strokeStyle=k%2?E.col:'#ffffff';ctx.lineWidth=(E.st==='charge'?18:12)*a+3;ctx.beginPath();
+            const off=(k-(n-1)/2)*24;ctx.arc(x+off,y+off*.3,R,-2.4+(1-a)*.4,-.6+(1-a)*.4);ctx.stroke();}
+          if(E.st==='charge'){ctx.strokeStyle=`rgba(255,230,170,${a})`;ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,y+80,140*(1.4-a),45*(1.4-a),0,0,7);ctx.stroke();}
+          ctx.globalCompositeOperation='source-over';}}
+    }
+    ctx.restore();}
+  // dust trail behind a charging enemy
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let k=EPART.length-1;k>=0;k--){const P=EPART[k];P.life+=dt;if(P.life>P.max){EPART.splice(k,1);continue;}P.x+=P.vx*dt;P.y+=P.vy*dt;P.vy+=500*dt;P.vx*=.96;
+    ctx.globalAlpha=1-P.life/P.max;ctx.fillStyle=P.c;ctx.beginPath();ctx.arc(P.x,P.y,P.r,0,7);ctx.fill();}
+  ctx.restore();}
 let ATKI=null;
 async function enemyPhase(){
   CUR=null;
@@ -1728,10 +1793,11 @@ async function enemyPhase(){
     const [x,y]=foePos(i);
     if(f.stun){pop(x,y-250,f.intent.kind!=='one'?'ท่าถูกขัด!':'มึน ข้ามตา','#ffe680',true);toast(`${f.name} มึน ลงมือไม่ได้`,900);await wait(800);continue;}
     const D=foeDef(f);
-    if(f.intent.kind==='one'){let h=f.intent.h;if(h.hp<=0)h=alive()[0];toast(`${f.boss?'👑':'⚔'} ${f.name} โจมตี ${h.name}`,800);await wait(450);
-      const dmg=(f.boss?.18:D.atk/1000*(1+.1*(f.crown|0)))*SOLO.atk*(f.numb>0?.9:1);f.hitT=performance.now()-400;
+    if(f.intent.kind==='one'){let h=f.intent.h;if(h.hp<=0)h=alive()[0];toast(`${f.boss?'👑':'⚔'} ${f.name} โจมตี ${h.name}`,800);await wait(200);
+      const dmg=(f.boss?.18:D.atk/1000*(1+.1*(f.crown|0)))*SOLO.atk*(f.numb>0?.9:1);
       const n=D.trio?Math.max(1,Math.ceil(f.hp*3-1e-6)):1;
-      for(let q=0;q<n;q++){if(h.hp<=0)break;hurt(h,dmg*(.85+Math.random()*.3));if(n>1)await wait(220);}
+      for(let q=0;q<n;q++){if(h.hp<=0)break;await enemyStrike(i,[h]);hurt(h,dmg*(.85+Math.random()*.3));if(n>1)await wait(120);}
+      await wait(250);
       renderHUD();await stanceCounter(i);}
     else if(f.intent.kind==='summon'){
       const j=BT.foes.findIndex(q=>!q.alive);toast(`📯 ${f.name} เป่านกหวีด!`,900);await wait(500);
@@ -1741,7 +1807,7 @@ async function enemyPhase(){
       else{f.alive=false;f.fade=1;f.escaped=true;BT.escaped=true;const ft=setInterval(()=>{f.fade-=.05;if(f.fade<=0)clearInterval(ft);},40);
         toast('💨 บิ๊กแอนท์ขนผลไม้หนีไปได้! ชนะแต่ได้ดาวน้อยลง',1800);await wait(900);}}
     else{const hs=f.intent.kind==='lane'?alive().filter(h=>h.lane===f.intent.lane):alive().filter(h=>h.row==='f');
-      toast(`👑 ${f.name} ปล่อยท่าใหญ่!`,1000);await wait(550);hs.forEach(h=>hurt(h,.32*SOLO.atk*(f.numb>0?.9:1),true));renderHUD();await stanceCounter(i);}
+      toast(`👑 ${f.name} ปล่อยท่าใหญ่!`,1000);await wait(250);await enemyStrike(i,hs,true);hs.forEach(h=>hurt(h,.32*SOLO.atk*(f.numb>0?.9:1),true));await wait(300);renderHUD();await stanceCounter(i);}
     renderHUD();await wait(650);
   }
 }

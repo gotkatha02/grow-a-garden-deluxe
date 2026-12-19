@@ -175,6 +175,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   gems, dmgMul/armMul, after-hit gems, items); raw hits use hitFoe0(). CTX = the move being done (set in doMove(), which
   wraps doMove0()). heal()/shieldTo()/tauntBy()/takenMul()/defMul()/woundTurns()/harvest() carry the rest. Not in battle yet
   (do nothing at all): BOFF_G / BOFF_I. Tests: window.__B, window.__BLD.
+- Enemy attack effects (owner 2026-12-20): enemyPhase() awaits enemyStrike(i, heroes, big) → damage at impact; styles per
+  kind in ATK_STYLE (lunge, charge, hop, pebble, slime, tendril, beam; big move = wave), drawn by drawEnFx() after the units,
+  enemy body moves by foeAtkOffset() inside clSlot(). New enemies: add their kind to ATK_STYLE.
 - Battle tags (UI design step 1, owner OK 2026-12-19): enemy tag in clSlot() = element icon (elIcon, TAGG glyph paths) +
   HP/armor plate, intent bubble with the target hero's face (heroImg), status chips via tagChips() (wound + ripeness, numb,
   ant crown, armor broken); names only on leaders/bosses. Hero tag over the head: heroTag() (element, HP, white shield end,
