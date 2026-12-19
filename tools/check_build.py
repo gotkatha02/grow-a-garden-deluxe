@@ -3,8 +3,10 @@
 
 Checks every recommended build: sockets per move, at most 1 reshape gem per move, no gem twice on one hero,
 every gem's tag needs met by the move, unique items exist, and the skill is affordable at least every 4 rounds
-(basic gain + 10 for being hit per round). Talent tree (ผังพรสวรรค์): 10 points, branch nodes in order, at most one heart,
-and each heart only on heroes it can work for. Then counts how many heroes use each gem, item and heart.
+(basic gain + 10 for being hit per round, counting the talent tree). Talent tree (ผังพรสวรรค์แบบใย, made by
+tools/make_tree.py): every build spends exactly 40 points on nodes joined to its own role start, never through another
+role's start, at most 2 keystones, each keystone only on heroes it can work for. Then counts how many heroes use each
+gem, item, keystone and notable.
 Usage: python3 tools/check_build.py [--md]   (--md prints the build list as markdown)
 """
 import json, sys, os
@@ -45,17 +47,21 @@ def need_ok(need, hero, slot, move, slot_gems):
 ITEM_SKILL = {'เงาตามติด': 20}     # unique items that change energy: skill cost +X
 ITEM_BASIC_CAP = {'กลองสัญญาณ': 10}  # basic attack gives at most X energy
 
-def costs(build):
+def costs(build, tree_gain=0):
     e = lambda names: sum(gems[n]['load'] for n in names if isinstance(gems[n]['load'], int))
     tp = lambda names: sum(int(gems[n]['load'][2:]) for n in names if isinstance(gems[n]['load'], str))
     g, item = build['gems'], build.get('unique')
-    gain = max(0, 20 - e(g.get('basic', [])))
+    gain = max(0, 20 - e(g.get('basic', []))) + tree_gain
     if item in ITEM_BASIC_CAP: gain = min(gain, ITEM_BASIC_CAP[item])
     return {'basic_gain': gain, 'skill_cost': 30 + e(g.get('skill', [])) + ITEM_SKILL.get(item, 0),
             'ult_tp': 3 + tp(g.get('ult', [])), 'ult_energy': e(g.get('ult', []))}
 
 TREE = D['talent_tree']
-BRANCH = {b['name']: b for b in TREE['branches']}
+NODE = {n['id']: n for n in TREE['nodes']}
+ADJ = {i: set() for i in NODE}
+for a, b in TREE['edges']: ADJ[a].add(b); ADJ[b].add(a)
+START = {s['role']: s['node'] for s in TREE['starts']}
+REGION_TH = {r['id']: r['name'] for r in TREE['regions']}
 
 def ally_support(h):
     return any(set(m['types']) & {'ฮีล', 'โล่', 'บัฟ'} and set(m['targets']) & {'เพื่อน', 'ทีม'} for m in h['moves'].values())
@@ -63,32 +69,73 @@ def ally_support(h):
 def applies_wounds(h, b):
     return any('ฝังแผล' in m['flags'] for m in h['moves'].values()) or any('ฝังแผล' in g for g in b['gems'].values())
 
-# tree.html copies these rules in heartWhy() for the tree viewer: change both together.
-def heart_ok(heart, h, b):
+# tree.html copies these rules in keyWhy() for the tree viewer: change both together.
+def key_ok(needs, h, b):
     gems_all = {n for g in b['gems'].values() for n in g}
-    item = b.get('unique')
+    item, mv = b.get('unique'), h['moves'].values()
     return {
-        'เขี้ยว': any('ตี' in m['types'] for m in h['moves'].values()),
-        'พิษ': applies_wounds(h, b) and item != 'แผลไม่ปิด',
-        'ไล่ล่า': h.get('followup') or bool(gems_all & {'รับไม้', 'ตีรัว'}) or item == 'เงาตามติด',
-        'ไม้ตาย': bool(set(h['moves']['ult']['types']) & {'ตี', 'ฮีล', 'โล่', 'บัฟ'}),
-        'ผู้ช่วย': ally_support(h) and item != 'นาฬิกาเดินกลับ',
-        'ภูผา': item != 'ตราล่อเป้า',
-    }[heart]
+        'hit': any('ตี' in m['types'] for m in mv),
+        'wound': applies_wounds(h, b) and item != 'แผลไม่ปิด',
+        'follow': h.get('followup') or bool(gems_all & {'รับไม้', 'ตีรัว'}) or item == 'เงาตามติด',
+        'single': any('ตี' in m['types'] and 'เดี่ยว' in m['targets'] for m in mv),
+        'ult': bool(set(h['moves']['ult']['types']) & {'ตี', 'ฮีล', 'โล่', 'บัฟ'}),
+        'basic_hit': 'ตี' in h['moves']['basic']['types'] and item != 'กลองสัญญาณ',
+        'ally': ally_support(h) and item != 'นาฬิกาเดินกลับ',
+        'ally_any': ally_support(h),
+        'no_taunt_item': item != 'ตราล่อเป้า',
+        'none': True,
+    }[needs]
 
-def tree_skill_delta(h, b):
+def stat_sum(ids, label):
+    """Sum of '<label> +N' / '<label> −N' over the given nodes."""
+    tot = 0
+    for i in ids:
+        for st in NODE[i].get('stats', []):
+            if st.startswith(label + ' '):
+                v = st[len(label) + 1:].rstrip('%')
+                tot += int(v[1:]) * (-1 if v[0] in '−-' else 1)
+    return tot
+
+def tree_energy(h, b):
+    """(skill cost change, basic attack energy change) from the talent tree."""
     t = b.get('tree') or {}
-    d = 10 if t.get('heart') == 'ไล่ล่า' else 0
-    s = h['moves']['skill']
-    if t.get('nodes', {}).get('ผู้ช่วย', 0) >= 4 and set(s['targets']) & {'เพื่อน', 'ทีม'}: d -= 5
-    return d
+    ids = t.get('nodes', [])
+    names = {NODE[k]['name'] for k in t.get('keys', [])}
+    skill = 10 if 'ตามไม่ลดละ' in names else 0
+    if set(h['moves']['skill']['targets']) & {'เพื่อน', 'ทีม'}: skill += stat_sum(ids, 'ท่าที่ใส่เพื่อนใช้พลังงาน')
+    gain = stat_sum(ids, 'ตีธรรมดาได้พลังงาน') + (15 if 'เก็บแรง' in names else 0)
+    return skill, gain
+
+def check_tree(hid, h, b, errors):
+    t = b.get('tree')
+    if not t: errors.append(f'{hid}: no talent tree'); return
+    start = START.get(h.get('start'))
+    if not start: errors.append(f'{hid}: no role start for {h.get("start")}'); return
+    ids = t['nodes']
+    bad = [i for i in ids if i not in NODE]
+    if bad: errors.append(f'{hid}: unknown nodes {bad}'); return
+    if len(set(ids)) != len(ids): errors.append(f'{hid}: a node twice')
+    if len(ids) != TREE['points']: errors.append(f'{hid}: tree spends {len(ids)} of {TREE["points"]} points')
+    if any(NODE[i]['kind'] == 'start' for i in ids): errors.append(f'{hid}: passes through a role start')
+    seen, q = {start}, [start]
+    while q:
+        u = q.pop()
+        for v in ADJ[u]:
+            if v in ids and v not in seen: seen.add(v); q.append(v)
+    cut = [i for i in ids if i not in seen]
+    if cut: errors.append(f'{hid}: nodes not joined to the start: {cut[:4]}')
+    keys = [i for i in ids if NODE[i]['kind'] == 'key']
+    if sorted(keys) != sorted(t.get('keys', [])): errors.append(f'{hid}: keys list does not match the nodes')
+    if len(keys) > TREE['max_keys']: errors.append(f'{hid}: {len(keys)} keystones')
+    for k in keys:
+        if not key_ok(NODE[k]['needs'], h, b): errors.append(f'{hid}: keystone {NODE[k]["name"]} cannot work for this build')
 
 HIT_ENERGY = 10  # a hero is hit about once a round
 
 def basics_between_skills(c):
     return -(-c['skill_cost'] // (c['basic_gain'] + HIT_ENERGY))
 
-errors, use_g, use_u, use_heart, use_branch = [], Counter(), Counter(), Counter(), Counter()
+errors, use_g, use_u, use_key, use_not = [], Counter(), Counter(), Counter(), Counter()
 for hid, b in D['builds'].items():
     if hid not in heroes:
         errors.append(f'{hid}: no such hero'); continue
@@ -107,30 +154,19 @@ for hid, b in D['builds'].items():
             for need in gems[n]['needs']:
                 if not need_ok(need, h, slot, h['moves'][slot], names):
                     errors.append(f'{hid} {slot}: {n} needs {need}')
-    c = costs(b)
-    c['skill_cost'] = max(10, c['skill_cost'] + tree_skill_delta(h, b))
+    t_skill, t_gain = tree_energy(h, b)
+    c = costs(b, t_gain)
+    c['skill_cost'] = max(10, c['skill_cost'] + t_skill)
     if not b.get('skill_rare') and basics_between_skills(c) > 3:
         errors.append(f'{hid}: skill {c["skill_cost"]} needs {basics_between_skills(c)} basics in between (gain {c["basic_gain"]})')
     u = b.get('unique')
     if u:
         if u not in uniques: errors.append(f'{hid}: unknown unique {u}')
         else: use_u[u] += 1
-    t = b.get('tree')
-    if not t:
-        errors.append(f'{hid}: no talent tree')
-    else:
-        nodes, heart = t['nodes'], t.get('heart')
-        for br, n in nodes.items():
-            if br not in BRANCH: errors.append(f'{hid}: unknown branch {br}')
-            elif not 0 < n <= len(BRANCH[br]['nodes']): errors.append(f'{hid}: {br} has {n} nodes')
-            else: use_branch[br] += 1
-        spent = sum(nodes.values()) * TREE['node_cost'] + (TREE['heart_cost'] if heart else 0)
-        if spent != TREE['points']: errors.append(f'{hid}: tree spends {spent} of {TREE["points"]} points')
-        if heart:
-            if heart not in BRANCH: errors.append(f'{hid}: unknown heart branch {heart}')
-            elif nodes.get(heart, 0) != len(BRANCH[heart]['nodes']): errors.append(f'{hid}: heart {heart} without nodes 1-4')
-            elif not heart_ok(heart, h, b): errors.append(f'{hid}: heart {BRANCH[heart]["heart"]["name"]} cannot work for this build')
-            else: use_heart[heart] += 1
+    check_tree(hid, h, b, errors)
+    for i in (b.get('tree') or {}).get('nodes', []):
+        if i in NODE and NODE[i]['kind'] == 'key': use_key[i] += 1
+        if i in NODE and NODE[i]['kind'] == 'notable': use_not[i] += 1
 missing = [h for h in heroes if h not in D['builds']]
 
 if '--md' in sys.argv:
@@ -140,8 +176,8 @@ if '--md' in sys.argv:
         for hid, b in D['builds'].items():
             h = heroes[hid]
             if h['lines'][0] != line: continue
-            c, parts = costs(b), []
-            delta = tree_skill_delta(h, b)
+            delta, t_gain = tree_energy(h, b)
+            c, parts = costs(b, t_gain), []
             c['skill_cost'] = max(10, c['skill_cost'] + delta)
             for slot in ('basic', 'skill', 'ult'):
                 names = b['gems'].get(slot, [])
@@ -150,7 +186,7 @@ if '--md' in sys.argv:
                 if slot == 'skill':
                     incl = [w for w, on in (('ไอเทม', b.get('unique') in ITEM_SKILL), ('ผัง', delta != 0)) if on]
                     txt += f' (สกิลใช้ {c["skill_cost"]}' + (' รวม' + 'และ'.join(incl) if incl else '') + ')'
-                if slot == 'basic' and c['basic_gain'] != 20: txt += f' (ตีธรรมดาได้พลังงาน {c["basic_gain"]})'
+                if slot == 'basic' and c['basic_gain'] != 20: txt += f' (ตีธรรมดาได้พลังงาน {c["basic_gain"]}' + (' รวมผัง' if t_gain else '') + ')'
                 if slot == 'ult' and (c['ult_tp'] != 3 or c['ult_energy']):
                     extra = [f'แต้มทีม {c["ult_tp"]}'] if c['ult_tp'] != 3 else []
                     if c['ult_energy']: extra.append(f'พลังงาน {c["ult_energy"]}')
@@ -159,10 +195,12 @@ if '--md' in sys.argv:
             if b.get('unique'): parts.append(f'ไอเทม: {b["unique"]}')
             t = b.get('tree')
             if t:
-                heart = t.get('heart')
-                bits = [f'{heart} (หัวใจ {BRANCH[heart]["heart"]["name"]})'] if heart else []
-                bits += [f'{br} 1–{n}' if n > 1 else f'{br} 1' for br, n in t['nodes'].items() if br != heart]
-                parts.append('ผัง: ' + ' + '.join(bits) + ('' if heart else ' (ไม่เปิดหัวใจ)'))
+                ks = [NODE[k]['name'] for k in t['keys']]
+                ns = [NODE[i]['name'] for i in t['nodes'] if NODE[i]['kind'] == 'notable']
+                reg = Counter(NODE[i].get('region') or 'ทางเชื่อม' for i in t['nodes'])
+                where = ' '.join(f'{REGION_TH.get(r, r)} {n}' for r, n in reg.most_common())
+                parts.append(f'ผัง (เริ่ม{h["start"]}): ' + ('จุดหลัก ' + ' + '.join(ks) if ks else 'ไม่ลงจุดหลัก')
+                             + f' · จุดเด่น {len(ns)} อัน: ' + ' '.join(ns) + f' · แต้มอยู่ที่ {where}')
             print(f'**{h["name"]}** · ' + ' · '.join(parts) + '\n')
             print(f'- เล่น: {b["play"]}\n')
     sys.exit(0)
@@ -173,9 +211,10 @@ for e in errors: print('  ', e)
 low = sorted((use_g[n], n) for n in gems if use_g[n] < 2)
 print('gems used by fewer than 2 heroes:', [f'{n} ({c})' + (' squad-only' if n in SQUAD_ONLY else '') for c, n in low] or 'none')
 print('unused unique items:', [u for u in uniques if not use_u[u]] or 'none')
-print('hearts:', ' · '.join(f'{BRANCH[b]["heart"]["name"]} {use_heart[b]}' for b in BRANCH), '| no heart:', sum(1 for b in D['builds'].values() if b.get('tree') and not b['tree'].get('heart')))
-low_h = [BRANCH[b]['heart']['name'] for b in BRANCH if use_heart[b] < 2]
-print('hearts used by fewer than 2 heroes:', low_h or 'none', '| branches nobody takes:', [b for b in BRANCH if not use_branch[b]] or 'none')
+KEYS = [i for i in NODE if NODE[i]['kind'] == 'key']
+print('keystones:', ' · '.join(f'{NODE[k]["name"]} {use_key[k]}' for k in KEYS), '| no keystone:', sum(1 for b in D['builds'].values() if b.get('tree') and not b['tree'].get('keys')))
+print('keystones used by fewer than 2 heroes:', [NODE[k]['name'] for k in KEYS if use_key[k] < 2] or 'none',
+      '| notables nobody takes:', [NODE[i]['name'] for i in NODE if NODE[i]['kind'] == 'notable' and not use_not[i]] or 'none')
 print('gem uses:', ' · '.join(f'{n} {use_g[n]}' for n in gems))
 print('item uses:', ' · '.join(f'{n} {use_u[n]}' for n in uniques))
 sys.exit(1 if errors or missing else 0)

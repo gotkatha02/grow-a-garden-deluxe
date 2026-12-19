@@ -45,7 +45,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ตัวหลัก"
   },
   {
    "id": "blue",
@@ -87,7 +88,8 @@
      "flags": []
     }
    },
-   "followup": true
+   "followup": true,
+   "start": "ซับ DPS"
   },
   {
    "id": "green",
@@ -131,7 +133,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซัพพอร์ต"
   },
   {
    "id": "yellow",
@@ -173,7 +176,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซัพพอร์ต"
   },
   {
    "id": "owl_witch",
@@ -215,7 +219,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซับ DPS"
   },
   {
    "id": "bat",
@@ -261,7 +266,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ตัวหลัก"
   },
   {
    "id": "spider",
@@ -305,7 +311,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซับ DPS"
   },
   {
    "id": "scorpion",
@@ -350,7 +357,8 @@
      ]
     }
    },
-   "followup": true
+   "followup": true,
+   "start": "ตัวหลัก"
   },
   {
    "id": "hyena",
@@ -396,7 +404,8 @@
      ]
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซัพพอร์ต"
   },
   {
    "id": "dragonfly_fairy",
@@ -438,7 +447,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ฮีลเลอร์"
   },
   {
    "id": "shark",
@@ -483,7 +493,8 @@
      "flags": []
     }
    },
-   "followup": true
+   "followup": true,
+   "start": "ตัวหลัก"
   },
   {
    "id": "owl_sage",
@@ -526,7 +537,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซัพพอร์ต"
   },
   {
    "id": "peacock",
@@ -568,7 +580,8 @@
      "flags": []
     }
    },
-   "followup": true
+   "followup": true,
+   "start": "ตัวหลัก"
   },
   {
    "id": "octopus_captain",
@@ -609,7 +622,8 @@
      "flags": []
     }
    },
-   "followup": true
+   "followup": true,
+   "start": "ตัวหลัก"
   },
   {
    "id": "swan",
@@ -651,7 +665,8 @@
      "flags": []
     }
    },
-   "followup": true
+   "followup": true,
+   "start": "ซับ DPS"
   },
   {
    "id": "bear_bass",
@@ -695,7 +710,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซัพพอร์ต"
   },
   {
    "id": "crane_samurai",
@@ -735,7 +751,8 @@
      "flags": []
     }
    },
-   "followup": true
+   "followup": true,
+   "start": "ฮีลเลอร์"
   },
   {
    "id": "drill_ram",
@@ -775,7 +792,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ตัวหลัก"
   },
   {
    "id": "stag_beetle",
@@ -815,7 +833,8 @@
      "flags": []
     }
    },
-   "followup": true
+   "followup": true,
+   "start": "ตัวหลัก"
   },
   {
    "id": "rhino",
@@ -856,7 +875,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซับ DPS"
   },
   {
    "id": "giraffe",
@@ -896,7 +916,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซับ DPS"
   },
   {
    "id": "tiger",
@@ -937,7 +958,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซัพพอร์ต"
   },
   {
    "id": "crow_tengu",
@@ -978,7 +1000,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "แท็งก์"
   },
   {
    "id": "kitsune",
@@ -1018,7 +1041,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ตัวหลัก"
   },
   {
    "id": "wolf",
@@ -1058,7 +1082,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ตัวหลัก"
   },
   {
    "id": "lace_lady",
@@ -1099,7 +1124,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซัพพอร์ต"
   },
   {
    "id": "lion",
@@ -1139,7 +1165,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซัพพอร์ต"
   },
   {
    "id": "phoenix",
@@ -1180,7 +1207,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ฮีลเลอร์"
   },
   {
    "id": "ox_samurai",
@@ -1220,7 +1248,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ตัวหลัก"
   },
   {
    "id": "white_tiger",
@@ -1260,7 +1289,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ตัวหลัก"
   },
   {
    "id": "armadillo",
@@ -1303,7 +1333,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "แท็งก์"
   },
   {
    "id": "bull",
@@ -1343,7 +1374,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "แท็งก์"
   },
   {
    "id": "jellyfish",
@@ -1387,7 +1419,8 @@
      "flags": []
     }
    },
-   "followup": true
+   "followup": true,
+   "start": "ซัพพอร์ต"
   },
   {
    "id": "pearl",
@@ -1427,7 +1460,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ซัพพอร์ต"
   },
   {
    "id": "betta",
@@ -1469,7 +1503,8 @@
      "flags": []
     }
    },
-   "followup": false
+   "followup": false,
+   "start": "ฮีลเลอร์"
   }
  ],
  "gems": [
@@ -2280,11 +2315,51 @@
    "play": "สั่งท้ายหลังเหลืองกับเขียว สกิลถูกลง 15 เพราะคำสั่งก่อนหน้าจุดไฟ ถ้าจุดครบได้ไฟดวงที่ 5 หุ่นยนต์มารอบถัดไป",
    "skill_rare": false,
    "tree": {
-    "heart": "เขี้ยว",
-    "nodes": {
-     "เขี้ยว": 4,
-     "ไม้ตาย": 4
-    }
+    "keys": [
+     "fang.KR"
+    ],
+    "nodes": [
+     "fang.gate",
+     "ult.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.KR",
+     "fang.M",
+     "fang.C",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "poison.R3",
+     "poison.RN",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "spoke.carry",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "blue": {
@@ -2304,11 +2379,52 @@
    "play": "เปิดรอบด้วยล็อกเป้า (สกิลใช้ 30) แดงตีเป้าที่ล็อกเมื่อไรน้ำเงินฟันตาม ครั้งแรกของรอบฟันซ้ำอีก 50% ตีธรรมดาใส่ตัวที่ตั้งท่าใหญ่ อัลติ 2 แต้มทำให้บอสช้า",
    "skill_rare": false,
    "tree": {
-    "heart": "ไล่ล่า",
-    "nodes": {
-     "ไล่ล่า": 4,
-     "เขี้ยว": 4
-    }
+    "keys": [
+     "hunt.KR",
+     "hunt.KL"
+    ],
+    "nodes": [
+     "rock.gate",
+     "hunt.gate",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.R1",
+     "rock.R2",
+     "rock.R3",
+     "rock.RN",
+     "rock.R4",
+     "rock.C",
+     "hunt.a1",
+     "hunt.L1",
+     "hunt.L2",
+     "hunt.L3",
+     "hunt.LN",
+     "hunt.L4",
+     "hunt.KL",
+     "hunt.R1",
+     "hunt.R2",
+     "hunt.R3",
+     "hunt.RN",
+     "hunt.R4",
+     "hunt.KR",
+     "hunt.M",
+     "hunt.C",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "bridge.rock-hunt.1",
+     "bridge.rock-hunt.N",
+     "bridge.rock-hunt.2",
+     "spoke.tank",
+     "bridge.hunt-poison.1",
+     "bridge.hunt-poison.N",
+     "bridge.hunt-poison.2",
+     "spoke.sub"
+    ]
    }
   },
   "green": {
@@ -2328,11 +2444,51 @@
    "play": "สั่งหลังเหลือง ดึงตาตัวหลักให้ลงมือทันที จุดไฟให้คนถัดไปและทำให้คนถัดไปถูกลง 15 อัลติ 2 แต้มเติมพลังงานทั้งทีม 15",
    "skill_rare": false,
    "tree": {
-    "heart": "ผู้ช่วย",
-    "nodes": {
-     "ผู้ช่วย": 4,
-     "ไม้ตาย": 4
-    }
+    "keys": [
+     "aid.KL"
+    ],
+    "nodes": [
+     "ult.gate",
+     "aid.gate",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.KL",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.C",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "spoke.support",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "spoke.healer"
+    ]
    }
   },
   "yellow": {
@@ -2352,12 +2508,52 @@
    "play": "ตีธรรมดาจุดไฟทุกรอบ แสงนำทางใส่คนสวมมงกุฎ โล่ค้างไว้รอท่าใหญ่ อัลติจุดไฟที่เหลือให้ครบ",
    "skill_rare": false,
    "tree": {
-    "heart": "ผู้ช่วย",
-    "nodes": {
-     "ผู้ช่วย": 4,
-     "ภูผา": 2,
-     "ไม้ตาย": 2
-    }
+    "keys": [
+     "aid.KL",
+     "aid.KR"
+    ],
+    "nodes": [
+     "aid.gate",
+     "rock.gate",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.KL",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.KR",
+     "aid.M",
+     "aid.C",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.R1",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "spoke.support",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "spoke.healer"
+    ]
    }
   },
   "owl_witch": {
@@ -2377,11 +2573,52 @@
    "play": "ตีธรรมดาฝังแผลของตัวเองที่สุก 2 สกิลเร่งสุก +2 ในท่าเดียว ราคา 30 เท่าเดิม อัลติทำให้ศัตรูทั้งแถวชา",
    "skill_rare": false,
    "tree": {
-    "heart": "พิษ",
-    "nodes": {
-     "พิษ": 4,
-     "ไม้ตาย": 4
-    }
+    "keys": [
+     "poison.KL",
+     "poison.KR"
+    ],
+    "nodes": [
+     "fang.gate",
+     "poison.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.M",
+     "fang.C",
+     "hunt.L1",
+     "hunt.L2",
+     "hunt.L3",
+     "hunt.R2",
+     "hunt.R3",
+     "hunt.M",
+     "poison.a1",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "poison.LN",
+     "poison.L4",
+     "poison.KL",
+     "poison.R4",
+     "poison.KR",
+     "poison.C",
+     "bridge.hunt-poison.1",
+     "bridge.hunt-poison.N",
+     "bridge.hunt-poison.2",
+     "spoke.sub",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "bat": {
@@ -2401,12 +2638,52 @@
    "play": "Fang Mark อยู่ 6 รอบให้ดูดได้หลายครั้ง ลงมือหลังช่วงศัตรูจึงนับการโจมตีของทั้งทีมเข้าปิดเกม และฮีลตัวเองไม่ล้น",
    "skill_rare": false,
    "tree": {
-    "heart": "พิษ",
-    "nodes": {
-     "พิษ": 4,
-     "ภูผา": 2,
-     "เขี้ยว": 2
-    }
+    "keys": [
+     "poison.KL",
+     "fang.KR"
+    ],
+    "nodes": [
+     "fang.gate",
+     "poison.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.KR",
+     "fang.M",
+     "fang.C",
+     "ult.L3",
+     "poison.a1",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "poison.LN",
+     "poison.L4",
+     "poison.KL",
+     "poison.R1",
+     "poison.R2",
+     "poison.R3",
+     "poison.RN",
+     "poison.R4",
+     "poison.M",
+     "poison.C",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "spoke.carry",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "spider": {
@@ -2426,11 +2703,51 @@
    "play": "เปิดรอบตอนยัง STILL ใยติดเป้ากับตัวข้างๆ แผลบนเป้าหลักสุก +1 เลือกยิงตัวเลือดน้อยสุดที่ติดป้ายล่า",
    "skill_rare": false,
    "tree": {
-    "heart": "เขี้ยว",
-    "nodes": {
-     "เขี้ยว": 4,
-     "พิษ": 4
-    }
+    "keys": [
+     "fang.KR"
+    ],
+    "nodes": [
+     "fang.gate",
+     "hunt.gate",
+     "poison.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.KR",
+     "fang.M",
+     "fang.C",
+     "hunt.a1",
+     "hunt.L1",
+     "hunt.L2",
+     "hunt.L3",
+     "hunt.LN",
+     "hunt.L4",
+     "hunt.M",
+     "hunt.C",
+     "poison.a1",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "poison.LN",
+     "poison.L4",
+     "poison.RN",
+     "poison.R4",
+     "poison.C",
+     "bridge.hunt-poison.1",
+     "bridge.hunt-poison.N",
+     "bridge.hunt-poison.2",
+     "spoke.sub",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "scorpion": {
@@ -2450,11 +2767,52 @@
    "play": "ไฮยีน่ากับแม่มดลงก่อน แมงป่องสั่งท้าย สกิลเร่งสุกแล้วเก็บเกี่ยวและดูดเลือด แผลที่เก็บแล้วกลับมาติดใหม่",
    "skill_rare": false,
    "tree": {
-    "heart": "เขี้ยว",
-    "nodes": {
-     "เขี้ยว": 4,
-     "พิษ": 4
-    }
+    "keys": [
+     "fang.KR",
+     "poison.KR"
+    ],
+    "nodes": [
+     "fang.gate",
+     "poison.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.KR",
+     "fang.M",
+     "fang.C",
+     "ult.L3",
+     "poison.a1",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "poison.LN",
+     "poison.L4",
+     "poison.R1",
+     "poison.R2",
+     "poison.R3",
+     "poison.RN",
+     "poison.R4",
+     "poison.KR",
+     "poison.M",
+     "poison.C",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "spoke.carry",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "hyena": {
@@ -2474,12 +2832,51 @@
    "play": "พ่นสีทั้งแถวทุก 2 รอบ แผลสุก 3 ทันที คนถัดไป (แมงป่อง) ถูกลง 15 แล้วเก็บเกี่ยวได้เลย ฆ่าตัวที่แผลเยอะแผลไหลไปบอส",
    "skill_rare": false,
    "tree": {
-    "heart": null,
-    "nodes": {
-     "ไม้ตาย": 4,
-     "ภูผา": 4,
-     "เขี้ยว": 2
-    }
+    "keys": [
+     "ult.KR"
+    ],
+    "nodes": [
+     "ult.gate",
+     "aid.gate",
+     "rock.gate",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.KR",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.M",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.R1",
+     "rock.RN",
+     "rock.R4",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "spoke.support",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2"
+    ]
    }
   },
   "dragonfly_fairy": {
@@ -2499,12 +2896,51 @@
    "play": "ฮีลตัวใกล้ตาย ×2 หรือเติมพลังงานให้ตัวหลัก ฮีลเกินเป็นโล่ อัลติ 2 แต้มเย็บทุกแผลและฮีลทั้งทีม",
    "skill_rare": false,
    "tree": {
-    "heart": "ผู้ช่วย",
-    "nodes": {
-     "ผู้ช่วย": 4,
-     "พิษ": 2,
-     "ไม้ตาย": 2
-    }
+    "keys": [
+     "aid.KL"
+    ],
+    "nodes": [
+     "aid.gate",
+     "rock.gate",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.KL",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.M",
+     "aid.C",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "spoke.healer"
+    ]
    }
   },
   "shark": {
@@ -2524,11 +2960,51 @@
    "play": "ได้สัญญาณแล้วตีตามด้วยสกิล 3 ฮิต สกิลฝังแผลทุกฮิตแล้วเก็บเกี่ยวทันทีพร้อมดูดเลือด คริบ่อยเติมพลอยเอง",
    "skill_rare": false,
    "tree": {
-    "heart": "ไล่ล่า",
-    "nodes": {
-     "ไล่ล่า": 4,
-     "พิษ": 4
-    }
+    "keys": [
+     "hunt.KR"
+    ],
+    "nodes": [
+     "fang.gate",
+     "hunt.gate",
+     "poison.gate",
+     "cross",
+     "fang.a1",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.C",
+     "hunt.a1",
+     "hunt.L1",
+     "hunt.L2",
+     "hunt.L3",
+     "hunt.LN",
+     "hunt.L4",
+     "hunt.R1",
+     "hunt.R2",
+     "hunt.R3",
+     "hunt.RN",
+     "hunt.R4",
+     "hunt.KR",
+     "hunt.M",
+     "hunt.C",
+     "poison.a1",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "poison.LN",
+     "poison.L4",
+     "poison.C",
+     "bridge.hunt-poison.1",
+     "bridge.hunt-poison.N",
+     "bridge.hunt-poison.2",
+     "spoke.sub",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "owl_sage": {
@@ -2548,12 +3024,51 @@
    "play": "เปิดรอบใส่ตัวที่ตั้งท่าใหญ่ เกราะ ×2.5 แตกง่าย บอสช้า และพรสวรรค์ทำให้แผลสุก +1",
    "skill_rare": false,
    "tree": {
-    "heart": null,
-    "nodes": {
-     "เขี้ยว": 4,
-     "ไม้ตาย": 4,
-     "ภูผา": 2
-    }
+    "keys": [
+     "ult.KR"
+    ],
+    "nodes": [
+     "ult.gate",
+     "aid.gate",
+     "fang.L2",
+     "fang.R2",
+     "fang.R3",
+     "fang.M",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.KR",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.M",
+     "aid.C",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "spoke.support"
+    ]
    }
   },
   "peacock": {
@@ -2573,11 +3088,52 @@
    "play": "เปิดรอบด้วยการติด Feather Eye เพื่อนที่ตีตามมาทำให้ยิงตาม ยิงตามครั้งแรกของรอบยิงซ้ำอีก 50% สกิลเติมโม่ใช้ 30 อัลติเปลี่ยนธาตุตามเกาะ",
    "skill_rare": false,
    "tree": {
-    "heart": "ไล่ล่า",
-    "nodes": {
-     "ไล่ล่า": 4,
-     "เขี้ยว": 4
-    }
+    "keys": [
+     "hunt.KR",
+     "hunt.KL"
+    ],
+    "nodes": [
+     "fang.gate",
+     "hunt.gate",
+     "poison.gate",
+     "cross",
+     "fang.a1",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.M",
+     "fang.C",
+     "hunt.a1",
+     "hunt.L1",
+     "hunt.L2",
+     "hunt.L3",
+     "hunt.LN",
+     "hunt.L4",
+     "hunt.KL",
+     "hunt.R1",
+     "hunt.R2",
+     "hunt.R3",
+     "hunt.RN",
+     "hunt.R4",
+     "hunt.KR",
+     "hunt.M",
+     "hunt.C",
+     "poison.a1",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "poison.R3",
+     "poison.RN",
+     "bridge.hunt-poison.1",
+     "bridge.hunt-poison.N",
+     "bridge.hunt-poison.2",
+     "spoke.sub",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "spoke.cross"
+    ]
    }
   },
   "octopus_captain": {
@@ -2597,11 +3153,52 @@
    "play": "ทิ้งสมอเป็นคำสั่งแรก ทั้งรอบเพื่อนตีเป้านี้แล้วหนวดฟาดตาม อัลติรวมหนวด 8 เส้นเป็นตีเดียวใส่บอส",
    "skill_rare": false,
    "tree": {
-    "heart": "ไล่ล่า",
-    "nodes": {
-     "ไล่ล่า": 4,
-     "ไม้ตาย": 4
-    }
+    "keys": [
+     "ult.KL",
+     "hunt.KR"
+    ],
+    "nodes": [
+     "fang.gate",
+     "hunt.gate",
+     "poison.gate",
+     "cross",
+     "fang.a1",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.C",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.KL",
+     "ult.C",
+     "hunt.a1",
+     "hunt.R1",
+     "hunt.R2",
+     "hunt.R3",
+     "hunt.RN",
+     "hunt.R4",
+     "hunt.KR",
+     "hunt.C",
+     "poison.a1",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "spoke.carry",
+     "bridge.hunt-poison.1",
+     "bridge.hunt-poison.N",
+     "bridge.hunt-poison.2",
+     "spoke.sub",
+     "bridge.poison-fang.N",
+     "spoke.cross"
+    ]
    }
   },
   "swan": {
@@ -2618,14 +3215,54 @@
     ]
    },
    "unique": "ไม้ผลัดทอง",
-   "play": "สั่งก่อนตัวหลัก ส่ง PARTNER กับสัญญาณ สัญญาณของหงส์ให้พลังงานตัวหลัก +15 ด้วย รอบก่อนใช้สกิลปล่อยหงส์ตั้งรับ สกิลจึงถูกลงเหลือ 25 และแรงขึ้น 50%",
+   "play": "สั่งก่อนตัวหลัก ส่ง PARTNER กับสัญญาณ สัญญาณของหงส์ให้พลังงานตัวหลัก +15 ด้วย รอบก่อนใช้สกิลปล่อยหงส์ตั้งรับ สกิลจึงถูกลงเหลือ 35 (รวมตามไม่ลดละ +10) และแรงขึ้น 50%",
    "skill_rare": false,
    "tree": {
-    "heart": "ไม้ตาย",
-    "nodes": {
-     "ไม้ตาย": 4,
-     "ไล่ล่า": 4
-    }
+    "keys": [
+     "hunt.KR"
+    ],
+    "nodes": [
+     "rock.gate",
+     "hunt.gate",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.R1",
+     "rock.R2",
+     "rock.R3",
+     "rock.RN",
+     "rock.R4",
+     "rock.C",
+     "hunt.a1",
+     "hunt.L1",
+     "hunt.L2",
+     "hunt.L3",
+     "hunt.LN",
+     "hunt.L4",
+     "hunt.R1",
+     "hunt.R2",
+     "hunt.R3",
+     "hunt.RN",
+     "hunt.R4",
+     "hunt.KR",
+     "hunt.M",
+     "hunt.C",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "poison.LN",
+     "bridge.rock-hunt.1",
+     "bridge.rock-hunt.N",
+     "bridge.rock-hunt.2",
+     "spoke.tank",
+     "bridge.hunt-poison.1",
+     "bridge.hunt-poison.N",
+     "bridge.hunt-poison.2",
+     "spoke.sub"
+    ]
    }
   },
   "bear_bass": {
@@ -2645,12 +3282,49 @@
    "play": "เปิดรอบ ตีธรรมดาก็ส่งสัญญาณ สกิลส่ง 2 สัญญาณ (ชุดสกิลกับจุดพลุ) เกจ AMP เต็มเร็ว อัลติ 2 แต้มส่งสัญญาณทั้งทีม",
    "skill_rare": false,
    "tree": {
-    "heart": null,
-    "nodes": {
-     "ไม้ตาย": 4,
-     "ผู้ช่วย": 4,
-     "ภูผา": 2
-    }
+    "keys": [],
+    "nodes": [
+     "ult.gate",
+     "aid.gate",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.M",
+     "aid.C",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "spoke.support",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "spoke.healer"
+    ]
    }
   },
   "crane_samurai": {
@@ -2670,11 +3344,51 @@
    "play": "สกิลฮีลทั้งทีมและให้พลังงานทุกตัว +10 ใช้ทุก 2–3 รอบ อัลติ 2 แต้มเติมนกกระเรียนเต็ม 8",
    "skill_rare": false,
    "tree": {
-    "heart": "ผู้ช่วย",
-    "nodes": {
-     "ผู้ช่วย": 4,
-     "ไม้ตาย": 4
-    }
+    "keys": [
+     "aid.KL"
+    ],
+    "nodes": [
+     "ult.gate",
+     "aid.gate",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.KL",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.M",
+     "aid.C",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "spoke.healer"
+    ]
    }
   },
   "drill_ram": {
@@ -2694,11 +3408,52 @@
    "play": "ได้สัญญาณแล้วเจาะตามด้วยสกิล (ความร้อน +2) สกิลเจาะตัวที่เกราะแตกแรงขึ้น 55% เกราะแตกแล้วลามไปตัวข้างๆ อัลติ 4 แต้มปิดบอส",
    "skill_rare": false,
    "tree": {
-    "heart": "ไล่ล่า",
-    "nodes": {
-     "ไล่ล่า": 4,
-     "เขี้ยว": 4
-    }
+    "keys": [
+     "fang.KL",
+     "fang.KR"
+    ],
+    "nodes": [
+     "fang.gate",
+     "ult.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.KL",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.KR",
+     "fang.M",
+     "fang.C",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.C",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "poison.LN",
+     "poison.L4",
+     "poison.R2",
+     "poison.R3",
+     "poison.M",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "spoke.carry",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2"
+    ]
    }
   },
   "stag_beetle": {
@@ -2718,11 +3473,51 @@
    "play": "สั่งหลังคนเปิดเกราะ หนีบซ้ำ +50% กับทุบซ้ำ +55% อัลติหนีบเป้าเดียว ×1.4 พลังงานเก็บได้ 150 พอใช้สกิลติดกัน",
    "skill_rare": false,
    "tree": {
-    "heart": "เขี้ยว",
-    "nodes": {
-     "เขี้ยว": 4,
-     "ไม้ตาย": 4
-    }
+    "keys": [
+     "fang.KR"
+    ],
+    "nodes": [
+     "fang.gate",
+     "ult.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.KR",
+     "fang.M",
+     "fang.C",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.C",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "poison.LN",
+     "poison.L4",
+     "poison.R2",
+     "poison.R3",
+     "poison.M",
+     "poison.C",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "spoke.carry",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2"
+    ]
    }
   },
   "rhino": {
@@ -2742,11 +3537,52 @@
    "play": "เปิดรอบด้วยกระสุนเจาะเกราะใส่ทุกตัว เกราะเต็มโดน ×2 เกราะที่แรดทำแตกไม่ฟื้น ตัวหลักตีแรงขึ้น 30% ตลอด",
    "skill_rare": false,
    "tree": {
-    "heart": "ภูผา",
-    "nodes": {
-     "ภูผา": 4,
-     "เขี้ยว": 4
-    }
+    "keys": [
+     "fang.KL",
+     "rock.KR"
+    ],
+    "nodes": [
+     "rock.gate",
+     "hunt.gate",
+     "poison.gate",
+     "cross",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.KL",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.C",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.R1",
+     "rock.R2",
+     "rock.R3",
+     "rock.RN",
+     "rock.R4",
+     "rock.KR",
+     "rock.C",
+     "hunt.a1",
+     "hunt.L1",
+     "hunt.L2",
+     "hunt.L3",
+     "bridge.rock-hunt.1",
+     "bridge.rock-hunt.N",
+     "bridge.rock-hunt.2",
+     "spoke.tank",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "giraffe": {
@@ -2766,11 +3602,51 @@
    "play": "เพื่อนตีเป้าไหน จักรเด้งตามไปทุบเกราะ (รอบละ 2 ครั้ง) เกราะแตกลามไปตัวข้างๆ อัลติเปลี่ยนธาตุได้ การทุบเกราะเท่าเดิม",
    "skill_rare": false,
    "tree": {
-    "heart": "ไล่ล่า",
-    "nodes": {
-     "ไล่ล่า": 4,
-     "เขี้ยว": 4
-    }
+    "keys": [
+     "hunt.KR"
+    ],
+    "nodes": [
+     "fang.gate",
+     "hunt.gate",
+     "poison.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.M",
+     "fang.C",
+     "hunt.a1",
+     "hunt.L1",
+     "hunt.L2",
+     "hunt.L3",
+     "hunt.LN",
+     "hunt.L4",
+     "hunt.R1",
+     "hunt.R2",
+     "hunt.R3",
+     "hunt.RN",
+     "hunt.R4",
+     "hunt.KR",
+     "hunt.M",
+     "hunt.C",
+     "poison.L3",
+     "bridge.hunt-poison.1",
+     "bridge.hunt-poison.N",
+     "bridge.hunt-poison.2",
+     "spoke.sub",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "tiger": {
@@ -2790,11 +3666,51 @@
    "play": "เปิดรอบด้วยหอก ดาเมจโดนทุกตัว PREY ติดเป้าหลัก อัลติฆ่าเหยื่อที่เลือดต่ำกว่า 30% แล้วได้แต้มคืน",
    "skill_rare": false,
    "tree": {
-    "heart": "เขี้ยว",
-    "nodes": {
-     "เขี้ยว": 4,
-     "ไม้ตาย": 4
-    }
+    "keys": [
+     "fang.KR"
+    ],
+    "nodes": [
+     "fang.gate",
+     "ult.gate",
+     "fang.a1",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.KR",
+     "fang.M",
+     "fang.C",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.M",
+     "aid.C",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "spoke.carry",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "spoke.support"
+    ]
    }
   },
   "crow_tengu": {
@@ -2814,12 +3730,51 @@
    "play": "ยั่วตลอดด่าน ศัตรูที่ตีโดนสวน ความแค้นส่งให้ตัวหลักที่สั่งไว้ถัดไปทุกครั้งที่ใช้สกิล",
    "skill_rare": false,
    "tree": {
-    "heart": null,
-    "nodes": {
-     "ภูผา": 4,
-     "เขี้ยว": 4,
-     "ไม้ตาย": 2
-    }
+    "keys": [
+     "rock.KL"
+    ],
+    "nodes": [
+     "aid.gate",
+     "rock.gate",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.M",
+     "aid.C",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.KL",
+     "rock.R1",
+     "rock.R2",
+     "rock.R3",
+     "rock.RN",
+     "rock.R4",
+     "rock.M",
+     "rock.C",
+     "hunt.L1",
+     "hunt.L2",
+     "hunt.L3",
+     "hunt.LN",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "bridge.rock-hunt.1",
+     "bridge.rock-hunt.N",
+     "bridge.rock-hunt.2",
+     "spoke.tank"
+    ]
    }
   },
   "kitsune": {
@@ -2839,11 +3794,52 @@
    "play": "ได้ลงมือเพิ่มจากมงกุฎแล้วใช้สกิลติดกันด้วยพลังงานที่เก็บถึง 150 จ่ายพลอยแทนพลังงานได้ ใช้เศษเกราะที่เพื่อนทุบให้ อัลติเปลี่ยนธาตุตามเกาะ",
    "skill_rare": false,
    "tree": {
-    "heart": "เขี้ยว",
-    "nodes": {
-     "เขี้ยว": 4,
-     "ไม้ตาย": 4
-    }
+    "keys": [
+     "fang.KR",
+     "ult.KL"
+    ],
+    "nodes": [
+     "fang.gate",
+     "ult.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.KR",
+     "fang.M",
+     "fang.C",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.KL",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "poison.R3",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "spoke.carry",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "wolf": {
@@ -2863,11 +3859,51 @@
    "play": "เก็บพลอยถึง 8 แล้วได้ลงมือเพิ่ม 2 ครั้ง หอนเรียกฝูง 2 รอบ หรือจ่ายพลอยแทนพลังงานใช้สกิล",
    "skill_rare": false,
    "tree": {
-    "heart": "ไม้ตาย",
-    "nodes": {
-     "ไม้ตาย": 4,
-     "เขี้ยว": 4
-    }
+    "keys": [
+     "ult.KL"
+    ],
+    "nodes": [
+     "fang.gate",
+     "ult.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.M",
+     "fang.C",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.KL",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "poison.R2",
+     "poison.R3",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "spoke.carry",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "lace_lady": {
@@ -2887,11 +3923,51 @@
    "play": "สั่งก่อนคนสวมมงกุฎ การ์ดหุ้นให้พลอย +3 รวมดอกเบี้ย สกิลถูกเหลือ 20 ตีธรรมดาแบ่งพลังงานให้คนสวม ร่มลูกไม้ค้างจนแตก",
    "skill_rare": false,
    "tree": {
-    "heart": "ผู้ช่วย",
-    "nodes": {
-     "ผู้ช่วย": 4,
-     "ไม้ตาย": 4
-    }
+    "keys": [
+     "aid.KL"
+    ],
+    "nodes": [
+     "ult.gate",
+     "aid.gate",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.KL",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.C",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "spoke.support",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "spoke.healer"
+    ]
    }
   },
   "lion": {
@@ -2911,12 +3987,49 @@
    "play": "แต่งตั้งตัวหลักตอนต้นด่านพร้อมคุ้มกัน หลังจากนั้นตีธรรมดาแบ่งพลังงานให้คนสวม อัลติ 2 แต้มให้พลอย +2 และพลังงานทั้งทีม",
    "skill_rare": false,
    "tree": {
-    "heart": null,
-    "nodes": {
-     "ผู้ช่วย": 4,
-     "ไม้ตาย": 4,
-     "ภูผา": 2
-    }
+    "keys": [],
+    "nodes": [
+     "ult.gate",
+     "rock.gate",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.M",
+     "aid.C",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "spoke.support",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2"
+    ]
    }
   },
   "phoenix": {
@@ -2936,11 +4049,52 @@
    "play": "ฮีลคนสวมมงกุฎทุกรอบ ได้พลอยกับแรง +20% ฮีลเกินเป็นโล่ อัลติ 2 แต้มให้พลอย +2",
    "skill_rare": false,
    "tree": {
-    "heart": "ผู้ช่วย",
-    "nodes": {
-     "ผู้ช่วย": 4,
-     "ไม้ตาย": 4
-    }
+    "keys": [
+     "aid.KL",
+     "aid.KR"
+    ],
+    "nodes": [
+     "ult.gate",
+     "aid.gate",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.KL",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.KR",
+     "aid.C",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "spoke.healer"
+    ]
    }
   },
   "ox_samurai": {
@@ -2960,11 +4114,51 @@
    "play": "ดึงศัตรูมาตีตัวเองให้ความแค้นขึ้น แล้วสกิลใช้ความแค้นทั้งหมดฟันแรง อัลติรวมเป็นฟันเดียว",
    "skill_rare": false,
    "tree": {
-    "heart": "ไม้ตาย",
-    "nodes": {
-     "ไม้ตาย": 4,
-     "ภูผา": 4
-    }
+    "keys": [
+     "ult.KL"
+    ],
+    "nodes": [
+     "fang.gate",
+     "ult.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.M",
+     "fang.C",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.KL",
+     "ult.C",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "poison.LN",
+     "poison.L4",
+     "poison.R2",
+     "poison.R3",
+     "poison.M",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "spoke.carry",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "white_tiger": {
@@ -2984,11 +4178,51 @@
    "play": "ตั้งท่าทุก 2 รอบด้วยสกิล 30 แบ่งดาเมจจากเพื่อนมารับเองจนความแค้นขึ้น สวนกลับ x2 รอบท่าใหญ่ให้เพื่อนตั้งรับ (ป้อมตั้งรับเหลือ 25%) เก็บลายเสือไว้ปล่อยอัลติ 4 แต้ม",
    "skill_rare": false,
    "tree": {
-    "heart": "ไม้ตาย",
-    "nodes": {
-     "ไม้ตาย": 4,
-     "ภูผา": 4
-    }
+    "keys": [
+     "ult.KL"
+    ],
+    "nodes": [
+     "fang.gate",
+     "ult.gate",
+     "cross",
+     "fang.a1",
+     "fang.L1",
+     "fang.L2",
+     "fang.L3",
+     "fang.LN",
+     "fang.L4",
+     "fang.R1",
+     "fang.R2",
+     "fang.R3",
+     "fang.RN",
+     "fang.R4",
+     "fang.M",
+     "fang.C",
+     "ult.a1",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.KL",
+     "ult.C",
+     "poison.L1",
+     "poison.L2",
+     "poison.L3",
+     "poison.LN",
+     "poison.L4",
+     "poison.R2",
+     "poison.R3",
+     "poison.M",
+     "bridge.fang-ult.1",
+     "bridge.fang-ult.N",
+     "bridge.fang-ult.2",
+     "spoke.carry",
+     "bridge.poison-fang.1",
+     "bridge.poison-fang.N",
+     "bridge.poison-fang.2",
+     "spoke.cross"
+    ]
    }
   },
   "armadillo": {
@@ -3008,11 +4242,51 @@
    "play": "สั่งก่อนซามูไรวัวทุกรอบ ดึงศัตรูมาตีตัวเอง ความแค้นได้ +15 ต่อครั้งแล้วส่งให้วัวทันที โซ่วัวหักเร็ว",
    "skill_rare": false,
    "tree": {
-    "heart": "ภูผา",
-    "nodes": {
-     "ภูผา": 4,
-     "ผู้ช่วย": 4
-    }
+    "keys": [
+     "rock.KR"
+    ],
+    "nodes": [
+     "aid.gate",
+     "rock.gate",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.M",
+     "aid.C",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.R1",
+     "rock.R2",
+     "rock.R3",
+     "rock.RN",
+     "rock.R4",
+     "rock.KR",
+     "rock.C",
+     "hunt.L1",
+     "hunt.L2",
+     "hunt.L3",
+     "hunt.LN",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "spoke.healer",
+     "bridge.rock-hunt.1",
+     "bridge.rock-hunt.N",
+     "bridge.rock-hunt.2",
+     "spoke.tank"
+    ]
    }
   },
   "bull": {
@@ -3032,11 +4306,52 @@
    "play": "รอบท่าใหญ่ใช้กำแพงไฟกับแบกรับ รับแทนทั้งแถวและคุ้มกันคนสวมมงกุฎ ความแค้นเต็มเร็ว แล้วชนทะลุทุกตัวแรงขึ้นตามความแค้น",
    "skill_rare": false,
    "tree": {
-    "heart": "ภูผา",
-    "nodes": {
-     "ภูผา": 4,
-     "เขี้ยว": 4
-    }
+    "keys": [
+     "rock.KR",
+     "rock.KL"
+    ],
+    "nodes": [
+     "aid.gate",
+     "rock.gate",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.M",
+     "aid.C",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.KL",
+     "rock.R1",
+     "rock.R2",
+     "rock.R3",
+     "rock.RN",
+     "rock.R4",
+     "rock.KR",
+     "rock.M",
+     "rock.C",
+     "hunt.L1",
+     "hunt.L2",
+     "hunt.L3",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "bridge.rock-hunt.1",
+     "bridge.rock-hunt.N",
+     "bridge.rock-hunt.2",
+     "spoke.tank"
+    ]
    }
   },
   "jellyfish": {
@@ -3056,11 +4371,51 @@
    "play": "หนวดยันต์ติดทุกคนในทีม (สวนกลับ 40%) ศัตรูที่ตีใครก็โดนช็อตและชา ตั้งรับรอบท่าใหญ่แล้วรอบถัดไปสกิลถูกลงเหลือ 25 อัลติชา 2 ชั้นทุกตัว",
    "skill_rare": false,
    "tree": {
-    "heart": "ผู้ช่วย",
-    "nodes": {
-     "ผู้ช่วย": 4,
-     "ภูผา": 4
-    }
+    "keys": [
+     "aid.KL"
+    ],
+    "nodes": [
+     "rock.gate",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "aid.a1",
+     "aid.L1",
+     "aid.L2",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.KL",
+     "aid.R1",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.M",
+     "aid.C",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.R1",
+     "rock.R2",
+     "rock.R3",
+     "rock.RN",
+     "rock.R4",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "spoke.support",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2"
+    ]
    }
   },
   "pearl": {
@@ -3080,11 +4435,52 @@
    "play": "โล่มุกทั้งทีมหนาขึ้นด้วยเศษเกราะ ศัตรูที่ตีโดนโล่โดนสวน อัลติ 4 แต้มโล่ทั้งทีม 45%",
    "skill_rare": false,
    "tree": {
-    "heart": "ผู้ช่วย",
-    "nodes": {
-     "ผู้ช่วย": 4,
-     "ภูผา": 4
-    }
+    "keys": [
+     "aid.KL",
+     "aid.KR"
+    ],
+    "nodes": [
+     "aid.gate",
+     "rock.gate",
+     "ult.R1",
+     "ult.R2",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.M",
+     "ult.C",
+     "aid.L3",
+     "aid.LN",
+     "aid.L4",
+     "aid.KL",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.KR",
+     "aid.M",
+     "aid.C",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.R1",
+     "rock.R2",
+     "rock.RN",
+     "rock.R4",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "spoke.support",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "spoke.healer"
+    ]
    }
   },
   "betta": {
@@ -3104,132 +4500,2253 @@
    "play": "ลงมือหลังช่วงศัตรู ฮีลตัวที่เลือดต่ำกว่า 35% ×2 และให้พลังงาน +10 อัลติ 2 แต้มฮีลทั้งทีม",
    "skill_rare": false,
    "tree": {
-    "heart": null,
-    "nodes": {
-     "ผู้ช่วย": 4,
-     "ไม้ตาย": 4,
-     "ภูผา": 2
-    }
+    "keys": [
+     "aid.KR"
+    ],
+    "nodes": [
+     "aid.gate",
+     "rock.gate",
+     "ult.L1",
+     "ult.L2",
+     "ult.L3",
+     "ult.LN",
+     "ult.L4",
+     "ult.R3",
+     "ult.RN",
+     "ult.R4",
+     "ult.C",
+     "aid.L2",
+     "aid.L3",
+     "aid.R1",
+     "aid.R2",
+     "aid.R3",
+     "aid.RN",
+     "aid.R4",
+     "aid.KR",
+     "aid.M",
+     "aid.C",
+     "rock.a1",
+     "rock.L1",
+     "rock.L2",
+     "rock.L3",
+     "rock.LN",
+     "rock.L4",
+     "rock.R1",
+     "rock.R2",
+     "rock.R3",
+     "rock.RN",
+     "rock.R4",
+     "rock.C",
+     "bridge.ult-aid.1",
+     "bridge.ult-aid.N",
+     "bridge.ult-aid.2",
+     "bridge.aid-rock.1",
+     "bridge.aid-rock.N",
+     "bridge.aid-rock.2",
+     "spoke.healer"
+    ]
    }
   }
  },
  "talent_tree": {
-  "points": 10,
-  "node_cost": 1,
-  "heart_cost": 2,
-  "max_hearts": 1,
+  "version": 2,
+  "points": 40,
+  "max_keys": 2,
   "rules": [
-   "ผังเดียวกันทุกตัว 6 กิ่ง แต่ละกิ่งมีโหนดเล็ก 4 โหนด (โหนดละ 1 แต้ม) กับหัวใจกิ่ง 1 อัน (2 แต้ม)",
-   "แต้มรวม 10 แต้ม: ทะลวงขั้น 6 ครั้ง ครั้งละ 1 แต้ม · เลเวล 20 40 60 80 อย่างละ 1 แต้ม · ดาวซ้ำไม่ให้แต้ม",
-   "ในกิ่งเดียวกันเปิดตามลำดับ 1 ถึง 4 · หัวใจกิ่งต้องมีโหนด 1–4 ของกิ่งนั้นครบ · เปิดหัวใจได้ 1 อันต่อตัว",
-   "ใช้แต้มได้ 2 แบบ: หัวใจ 1 อันกับโหนดเล็กของกิ่งอื่น 4 โหนด หรือโหนดเล็ก 10 โหนดโดยไม่เปิดหัวใจ",
-   "ไม่มีสายรอง ไม่เปลี่ยนชุดสกิล ★ ของเจมยังนับจากสายในชุดสกิล · โหนดที่ตัวนั้นไม่มีอะไรให้เพิ่มจะไม่ทำอะไร เช่นกิ่งพิษกับตัวที่ไม่ฝังแผล",
-   "ATK และ HP ของผังคูณค่าพลังพื้นฐาน · โบนัส % อื่นนับรวมกับเจม ใช้เพดาน +150% เดียวกัน",
+   "ผังใยเดียวใช้ร่วมกันทุกตัว 126 จุด แบ่ง 6 เขต: จุดเล็กเพิ่มค่าตัวเลข · จุดเด่นมีชื่อและแรงกว่า · จุดหลักเปลี่ยนวิธีเล่นโดยแลกกับข้อเสีย",
+   "จุดละ 1 แต้ม ตัวละ 40 แต้มตอนเลเวล 80 (ทุก 2 เลเวลได้ 1 แต้ม) · ทะลวงขั้น 2 เปิดให้ลงจุดหลักอันแรก ทะลวงขั้น 4 เปิดอันที่สอง · ดาวซ้ำไม่ให้แต้ม",
+   "แต่ละตัวเริ่มที่จุดเริ่มตามบทบาท: ตัวหลัก ซับ DPS ซัพพอร์ต ฮีลเลอร์ แท็งก์ · ลงแต้มได้เฉพาะจุดที่ต่อกับจุดที่ลงแล้ว",
+   "จุดเริ่มของบทบาทอื่นเดินผ่านไม่ได้ ต้องอ้อมไปทางเขตหรือทางเชื่อม",
+   "ลงจุดหลักได้ไม่เกิน 2 อันต่อตัว และจุดหลักแต่ละอันใช้ได้กับตัวที่เข้าเงื่อนไขของมันเท่านั้น",
+   "ไม่มีสายรอง ไม่เปลี่ยนชุดสกิล ★ ของเจมยังนับจากสายในชุดสกิล · จุดที่ตัวนั้นไม่มีอะไรให้เพิ่มจะไม่ทำอะไร เช่นดาเมจแผลกับตัวที่ไม่ฝังแผล",
+   "ATK และ HP ของผังคูณค่าพลังพื้นฐาน · อัลติแรงนับรวมฮีล โล่ และบัฟของอัลติ · บัฟที่ให้เพื่อน +X% คือค่าบัฟแรงขึ้น X% ของค่าเดิม (ATK +20% กับ +10% เป็น +22%) · โบนัส % อื่นนับรวมกับเจม ใช้เพดาน +150% เดียวกัน",
    "รีเซ็ตฟรีนอกด่าน และบันทึกไปพร้อมชุดบิลด์ (3 ชุดต่อตัว)"
   ],
-  "branches": [
+  "needs_th": {
+   "hit": "มีท่าที่ทำดาเมจ",
+   "wound": "ฝังแผลได้ และไม่ได้ถือแผลไม่ปิด",
+   "follow": "มีการตีตาม (ชุดสกิล เจมรับไม้หรือตีรัว หรือไอเทมเงาตามติด)",
+   "single": "มีท่าโจมตีเป้าเดี่ยว",
+   "ult": "อัลติมีดาเมจ ฮีล โล่ หรือบัฟ",
+   "basic_hit": "ตีธรรมดาทำดาเมจ และไม่ได้ถือกลองสัญญาณ",
+   "ally": "มีท่าที่ฮีล โล่ หรือบัฟให้เพื่อน และไม่ได้ถือนาฬิกาเดินกลับ",
+   "ally_any": "มีท่าที่ฮีล โล่ หรือบัฟให้เพื่อน",
+   "no_taunt_item": "ไม่ได้ถือตราล่อเป้า",
+   "none": "ใช้ได้ทุกตัว"
+  },
+  "regions": [
    {
+    "id": "fang",
     "name": "เขี้ยว",
     "theme": "ตีตรงและทุบเกราะ",
-    "nodes": [
-     "ATK +6%",
-     "ลดเกราะ +20%",
-     "ดาเมจใส่ศัตรูที่เกราะแตก +12%",
-     "ATK +6%"
-    ],
-    "heart": {
-     "name": "ไม่ถอย",
-     "effect": "ดาเมจทุกท่า +25%",
-     "cost": "ดาเมจที่ได้รับ +25%",
-     "play": "ตัวหลักตีแรงขึ้นแต่บางลง ทีมต้องมีคนยั่วหรือโล่ให้ก่อนช่วงศัตรู โดยเฉพาะรอบท่าใหญ่",
-     "worth": "ทีมมีแท็งก์หรือโล่คอยกัน ได้ +25% ทุกท่า แลกกับโดนตีแรงขึ้นเท่ากัน"
-    }
+    "angle": -90,
+    "lanes": [
+     "ทุบเกราะ",
+     "ตีแรง"
+    ]
    },
    {
-    "name": "พิษ",
-    "theme": "แผล",
-    "nodes": [
-     "ดาเมจแผล +12%",
-     "ATK +6%",
-     "ดาเมจเก็บเกี่ยว +12%",
-     "แผลที่ตัวนี้ฝังอยู่นานขึ้น 1 รอบ"
-    ],
-    "heart": {
-     "name": "พิษซึม",
-     "effect": "แผลของตัวนี้ทำดาเมจ +40%",
-     "cost": "ใครเก็บเกี่ยวแผลของตัวนี้ ดาเมจเก็บเกี่ยว −40%",
-     "play": "ทีมแผลแยกเป็นสองแบบ: ทีมพิษซึมปล่อยแผลกัดทุกรอบไม่ต้องเก็บ ทีมเก็บเกี่ยวให้คนฝังเลือกกิ่งอื่น",
-     "worth": "ทีมไม่มีคนเก็บเกี่ยว แผลสุก 3 ทำดาเมจ 60% เป็น 84% ATK ต่อรอบต่อแผล"
-    }
-   },
-   {
-    "name": "ไล่ล่า",
-    "theme": "ตีตาม",
-    "nodes": [
-     "ดาเมจตีตาม +12%",
-     "ATK +6%",
-     "ดาเมจตีตาม +12%",
-     "ตีตามแต่ละครั้งได้พลังงาน +5"
-    ],
-    "heart": {
-     "name": "ตามไม่ลดละ",
-     "effect": "ตีตามครั้งแรกของตัวนี้ในแต่ละรอบ ตีซ้ำอีกครั้ง 50% (ดาเมจและลดเกราะเท่านั้น นับเป็นการโจมตี 1 ครั้ง)",
-     "cost": "สกิลแพงขึ้น 10",
-     "play": "ต้องมีตีตามในชุดสกิล หรือมีคนส่งสัญญาณให้ ยอมใช้สกิลช้าลงเพื่อให้ตีตามคุ้มขึ้น",
-     "worth": "ตีตาม 100% ได้อีก 50% ทุกรอบ และนับเพิ่มให้ปิดเกมอีก 1 ครั้ง"
-    }
-   },
-   {
+    "id": "ult",
     "name": "ไม้ตาย",
     "theme": "อัลติและพลังงาน",
-    "nodes": [
-     "พลังงานเริ่มด่าน +10",
-     "อัลติแรง +10% (รวมฮีล โล่ บัฟ)",
-     "ใช้อัลติแล้วได้พลังงาน +15",
-     "อัลติแรง +10% (รวมฮีล โล่ บัฟ)"
-    ],
-    "heart": {
-     "name": "รอจังหวะ",
-     "effect": "ใช้อัลติตอนแต้มทีมเต็ม อัลติแรง +50% (ดาเมจ ฮีล โล่ และบัฟที่เป็น %)",
-     "cost": "ใช้ตอนแต้มทีมไม่เต็ม อัลติ −20%",
-     "play": "ทีมเก็บแต้มให้เต็มแล้วปล่อยอัลติใหญ่ ตัวอื่นในทีมได้ใช้อัลติน้อยลง",
-     "worth": "อัลติเป้าเดี่ยว 450% เป็น 675% (ใส่ทุ่มสุดตัวด้วยเป็น 900%) แลกกับเว้นอัลติ 1–2 รอบ"
-    }
+    "angle": -30,
+    "lanes": [
+     "อัลติ",
+     "พลังงาน"
+    ]
    },
    {
+    "id": "aid",
     "name": "ผู้ช่วย",
     "theme": "ฮีล โล่ บัฟ",
-    "nodes": [
-     "ฮีลและโล่ +8%",
-     "HP +6%",
-     "บัฟที่ให้เพื่อนแรงขึ้น 10% ของค่าเดิม (ATK +20% เป็น +22%)",
-     "ท่าที่ใส่เพื่อนใช้พลังงานน้อยลง 5"
-    ],
-    "heart": {
-     "name": "ผู้คุ้มกัน",
-     "effect": "เพื่อนที่ได้ฮีล โล่ หรือบัฟจากตัวนี้ รับดาเมจ −20% จนจบรอบ (ไม่ซ้อนกับผู้คุ้มกันของตัวอื่น)",
-     "cost": "ดาเมจของตัวนี้ −30%",
-     "play": "ใส่ฮีลหรือบัฟให้ตัวที่ป้ายเจตนาบอกว่าจะโดนตี ต้องลงมือก่อนช่วงศัตรู จึงไม่เข้ากับนาฬิกาเดินกลับ",
-     "worth": "ท่าใหญ่ 220% เหลือ 176% ต่อคน ท่าที่ใส่ทั้งทีมลดให้ทุกคน"
-    }
+    "angle": 30,
+    "lanes": [
+     "บัฟ",
+     "ฮีลโล่"
+    ]
    },
    {
+    "id": "rock",
     "name": "ภูผา",
     "theme": "ทนและรับแทน",
-    "nodes": [
-     "HP +8%",
-     "ดาเมจที่ได้รับ −6%",
-     "HP +8%",
-     "โล่ที่ได้รับ +15%"
-    ],
-    "heart": {
-     "name": "ยืนรับ",
-     "effect": "ตอนตั้งรับ (สั่งเองหรือไม่ได้สั่ง) ติดยั่วจนจบรอบ",
-     "cost": "ตั้งรับแล้วรับดาเมจมากขึ้น 10 จุด (50% เป็น 60% หรือ 25% เป็น 35% เมื่อมีป้อมตั้งรับ)",
-     "play": "รอบที่ไม่ใช้สกิล ปล่อยไว้ไม่ต้องสั่งก็ยังดึงศัตรูมาที่ตัวเอง ตัวที่มีเกจความแค้นได้แค้นจากการรับแทน",
-     "worth": "แท็งก์ที่ใช้สกิลยั่วรอบเว้นรอบได้ยั่วทุกรอบ ตัวทนที่ไม่ใช่แท็งก์ (แรด) กลายเป็นตัวกันได้"
-    }
+    "angle": 90,
+    "lanes": [
+     "ทน",
+     "ป้องกัน"
+    ]
+   },
+   {
+    "id": "hunt",
+    "name": "ไล่ล่า",
+    "theme": "ตีตามและเป้าเดี่ยว",
+    "angle": 150,
+    "lanes": [
+     "เป้าเดี่ยว",
+     "ตามติด"
+    ]
+   },
+   {
+    "id": "poison",
+    "name": "พิษ",
+    "theme": "แผล",
+    "angle": 210,
+    "lanes": [
+     "แผลแรง",
+     "เก็บเกี่ยว"
+    ]
    }
+  ],
+  "starts": [
+   {
+    "role": "ตัวหลัก",
+    "node": "start.carry",
+    "angle": -60
+   },
+   {
+    "role": "ซัพพอร์ต",
+    "node": "start.support",
+    "angle": 0
+   },
+   {
+    "role": "ฮีลเลอร์",
+    "node": "start.healer",
+    "angle": 60
+   },
+   {
+    "role": "แท็งก์",
+    "node": "start.tank",
+    "angle": 120
+   },
+   {
+    "role": "ซับ DPS",
+    "node": "start.sub",
+    "angle": 180
+   }
+  ],
+  "nodes": [
+   {
+    "id": "fang.gate",
+    "kind": "small",
+    "x": 0,
+    "y": -95,
+    "region": "fang",
+    "stats": [
+     "ATK +2%"
+    ]
+   },
+   {
+    "id": "start.carry",
+    "kind": "start",
+    "x": 48,
+    "y": -82,
+    "role": "ตัวหลัก",
+    "name": "ตัวหลัก"
+   },
+   {
+    "id": "ult.gate",
+    "kind": "small",
+    "x": 82,
+    "y": -47,
+    "region": "ult",
+    "stats": [
+     "อัลติแรง +3%"
+    ]
+   },
+   {
+    "id": "start.support",
+    "kind": "start",
+    "x": 95,
+    "y": 0,
+    "role": "ซัพพอร์ต",
+    "name": "ซัพพอร์ต"
+   },
+   {
+    "id": "aid.gate",
+    "kind": "small",
+    "x": 82,
+    "y": 47,
+    "region": "aid",
+    "stats": [
+     "ฮีลและโล่ +3%"
+    ]
+   },
+   {
+    "id": "start.healer",
+    "kind": "start",
+    "x": 48,
+    "y": 82,
+    "role": "ฮีลเลอร์",
+    "name": "ฮีลเลอร์"
+   },
+   {
+    "id": "rock.gate",
+    "kind": "small",
+    "x": 0,
+    "y": 95,
+    "region": "rock",
+    "stats": [
+     "HP +3%"
+    ]
+   },
+   {
+    "id": "start.tank",
+    "kind": "start",
+    "x": -47,
+    "y": 82,
+    "role": "แท็งก์",
+    "name": "แท็งก์"
+   },
+   {
+    "id": "hunt.gate",
+    "kind": "small",
+    "x": -82,
+    "y": 47,
+    "region": "hunt",
+    "stats": [
+     "ดาเมจตีตาม +3%"
+    ]
+   },
+   {
+    "id": "start.sub",
+    "kind": "start",
+    "x": -95,
+    "y": 0,
+    "role": "ซับ DPS",
+    "name": "ซับ DPS"
+   },
+   {
+    "id": "poison.gate",
+    "kind": "small",
+    "x": -82,
+    "y": -48,
+    "region": "poison",
+    "stats": [
+     "ดาเมจแผล +3%"
+    ]
+   },
+   {
+    "id": "cross",
+    "kind": "small",
+    "x": -48,
+    "y": -82,
+    "stats": [
+     "ATK +2%"
+    ],
+    "between": [
+     "poison",
+     "fang"
+    ]
+   },
+   {
+    "id": "fang.a1",
+    "kind": "small",
+    "x": 0,
+    "y": -155,
+    "region": "fang",
+    "stats": [
+     "ATK +2%"
+    ]
+   },
+   {
+    "id": "fang.L1",
+    "kind": "small",
+    "x": -40,
+    "y": -208,
+    "region": "fang",
+    "lane": "L",
+    "stats": [
+     "ลดเกราะ +6%"
+    ]
+   },
+   {
+    "id": "fang.L2",
+    "kind": "small",
+    "x": -65,
+    "y": -260,
+    "region": "fang",
+    "lane": "L",
+    "stats": [
+     "ลดเกราะ +6%"
+    ]
+   },
+   {
+    "id": "fang.L3",
+    "kind": "small",
+    "x": -89,
+    "y": -310,
+    "region": "fang",
+    "lane": "L",
+    "stats": [
+     "ลดเกราะ +6%"
+    ]
+   },
+   {
+    "id": "fang.LN",
+    "kind": "notable",
+    "x": -113,
+    "y": -369,
+    "region": "fang",
+    "lane": "L",
+    "name": "ทุบทะลวง",
+    "stats": [
+     "ลดเกราะ +15%",
+     "ดาเมจใส่ศัตรูที่เกราะแตก +6%"
+    ]
+   },
+   {
+    "id": "fang.L4",
+    "kind": "small",
+    "x": -109,
+    "y": -439,
+    "region": "fang",
+    "lane": "L",
+    "stats": [
+     "ดาเมจใส่ศัตรูที่เกราะแตก +4%"
+    ]
+   },
+   {
+    "id": "fang.KL",
+    "kind": "key",
+    "x": -83,
+    "y": -521,
+    "region": "fang",
+    "lane": "L",
+    "name": "ทุบไม่ยั้ง",
+    "effect": "ลดเกราะ +50%",
+    "cost": "ดาเมจใส่ศัตรูที่เกราะยังไม่แตก −20%",
+    "needs": "hit",
+    "play": "ทุบเกราะให้แตกเร็วแล้วค่อยถล่ม ตัวที่ต้องตีศัตรูเกราะเต็มบ่อยจะเสียเปรียบ",
+    "worth": "เกราะแตกเร็วขึ้นราวหนึ่งในสาม ตัวเปิดเกราะและตัวหลักสายทุบเกราะได้เศษเกราะเร็วขึ้น"
+   },
+   {
+    "id": "fang.R1",
+    "kind": "small",
+    "x": 40,
+    "y": -208,
+    "region": "fang",
+    "lane": "R",
+    "stats": [
+     "ATK +2%"
+    ]
+   },
+   {
+    "id": "fang.R2",
+    "kind": "small",
+    "x": 65,
+    "y": -260,
+    "region": "fang",
+    "lane": "R",
+    "stats": [
+     "ATK +2%"
+    ]
+   },
+   {
+    "id": "fang.R3",
+    "kind": "small",
+    "x": 89,
+    "y": -310,
+    "region": "fang",
+    "lane": "R",
+    "stats": [
+     "ATK +2%"
+    ]
+   },
+   {
+    "id": "fang.RN",
+    "kind": "notable",
+    "x": 113,
+    "y": -369,
+    "region": "fang",
+    "lane": "R",
+    "name": "แรงหมัด",
+    "stats": [
+     "ATK +5%",
+     "ดาเมจตีธรรมดา +8%"
+    ]
+   },
+   {
+    "id": "fang.R4",
+    "kind": "small",
+    "x": 109,
+    "y": -439,
+    "region": "fang",
+    "lane": "R",
+    "stats": [
+     "ATK +2%"
+    ]
+   },
+   {
+    "id": "fang.KR",
+    "kind": "key",
+    "x": 83,
+    "y": -521,
+    "region": "fang",
+    "lane": "R",
+    "name": "ไม่ถอย",
+    "effect": "ดาเมจทุกท่า +25%",
+    "cost": "ดาเมจที่ได้รับ +25%",
+    "needs": "hit",
+    "play": "ตัวหลักตีแรงขึ้นแต่บางลง ทีมต้องมีคนยั่วหรือโล่ให้ก่อนช่วงศัตรู โดยเฉพาะรอบท่าใหญ่",
+    "worth": "ทีมมีแท็งก์หรือโล่คอยกัน ได้ +25% ทุกท่า แลกกับโดนตีแรงขึ้นเท่ากัน"
+   },
+   {
+    "id": "fang.M",
+    "kind": "small",
+    "x": 0,
+    "y": -300,
+    "region": "fang",
+    "stats": [
+     "ดาเมจใส่บอส +4%"
+    ]
+   },
+   {
+    "id": "fang.C",
+    "kind": "notable",
+    "x": 0,
+    "y": -462,
+    "region": "fang",
+    "name": "เพชฌฆาต",
+    "stats": [
+     "ดาเมจใส่ศัตรูที่เลือดต่ำกว่า 35% +15%",
+     "ATK +3%"
+    ]
+   },
+   {
+    "id": "ult.a1",
+    "kind": "small",
+    "x": 134,
+    "y": -77,
+    "region": "ult",
+    "stats": [
+     "อัลติแรง +3%"
+    ]
+   },
+   {
+    "id": "ult.L1",
+    "kind": "small",
+    "x": 160,
+    "y": -139,
+    "region": "ult",
+    "lane": "L",
+    "stats": [
+     "อัลติแรง +3%"
+    ]
+   },
+   {
+    "id": "ult.L2",
+    "kind": "small",
+    "x": 193,
+    "y": -186,
+    "region": "ult",
+    "lane": "L",
+    "stats": [
+     "อัลติแรง +3%"
+    ]
+   },
+   {
+    "id": "ult.L3",
+    "kind": "small",
+    "x": 224,
+    "y": -232,
+    "region": "ult",
+    "lane": "L",
+    "stats": [
+     "อัลติแรง +3%"
+    ]
+   },
+   {
+    "id": "ult.LN",
+    "kind": "notable",
+    "x": 263,
+    "y": -282,
+    "region": "ult",
+    "lane": "L",
+    "name": "ระเบิดพลัง",
+    "stats": [
+     "อัลติแรง +10%",
+     "ใช้อัลติแล้วได้พลังงาน +10"
+    ]
+   },
+   {
+    "id": "ult.L4",
+    "kind": "small",
+    "x": 325,
+    "y": -314,
+    "region": "ult",
+    "lane": "L",
+    "stats": [
+     "อัลติแรง +3%"
+    ]
+   },
+   {
+    "id": "ult.KL",
+    "kind": "key",
+    "x": 410,
+    "y": -332,
+    "region": "ult",
+    "lane": "L",
+    "name": "รอจังหวะ",
+    "effect": "ใช้อัลติตอนแต้มทีมเต็ม อัลติแรง +50% (ดาเมจ ฮีล โล่ และบัฟที่เป็น %)",
+    "cost": "ใช้ตอนแต้มทีมไม่เต็ม อัลติ −20%",
+    "needs": "ult",
+    "play": "ทีมเก็บแต้มให้เต็มแล้วปล่อยอัลติใหญ่ ตัวอื่นในทีมได้ใช้อัลติน้อยลง",
+    "worth": "อัลติเป้าเดี่ยว 450% เป็น 675% (ใส่ทุ่มสุดตัวด้วยเป็น 900%) แลกกับเว้นอัลติ 1–2 รอบ"
+   },
+   {
+    "id": "ult.R1",
+    "kind": "small",
+    "x": 200,
+    "y": -69,
+    "region": "ult",
+    "lane": "R",
+    "stats": [
+     "พลังงานเริ่มด่าน +4"
+    ]
+   },
+   {
+    "id": "ult.R2",
+    "kind": "small",
+    "x": 258,
+    "y": -74,
+    "region": "ult",
+    "lane": "R",
+    "stats": [
+     "พลังงานเริ่มด่าน +4"
+    ]
+   },
+   {
+    "id": "ult.R3",
+    "kind": "small",
+    "x": 312,
+    "y": -78,
+    "region": "ult",
+    "lane": "R",
+    "stats": [
+     "พลังงานเริ่มด่าน +4"
+    ]
+   },
+   {
+    "id": "ult.RN",
+    "kind": "notable",
+    "x": 376,
+    "y": -87,
+    "region": "ult",
+    "lane": "R",
+    "name": "ไหลเวียน",
+    "stats": [
+     "ตีธรรมดาได้พลังงาน +5",
+     "พลังงานเริ่มด่าน +8"
+    ]
+   },
+   {
+    "id": "ult.R4",
+    "kind": "small",
+    "x": 434,
+    "y": -125,
+    "region": "ult",
+    "lane": "R",
+    "stats": [
+     "พลังงานเริ่มด่าน +4"
+    ]
+   },
+   {
+    "id": "ult.KR",
+    "kind": "key",
+    "x": 493,
+    "y": -189,
+    "region": "ult",
+    "lane": "R",
+    "name": "เก็บแรง",
+    "effect": "ตีธรรมดาได้พลังงาน +15",
+    "cost": "ดาเมจตีธรรมดา −30%",
+    "needs": "basic_hit",
+    "play": "ตีธรรมดากลายเป็นท่าเติมพลัง ใช้สกิลได้ถี่ขึ้น",
+    "worth": "ตีธรรมดาครั้งหนึ่งได้พลังงาน 35 แทน 20 สกิลที่ใช้ 40–45 ใช้สลับกับตีธรรมดาได้ทุกรอบ"
+   },
+   {
+    "id": "ult.M",
+    "kind": "small",
+    "x": 260,
+    "y": -150,
+    "region": "ult",
+    "stats": [
+     "พลังงานเริ่มด่าน +4"
+    ]
+   },
+   {
+    "id": "ult.C",
+    "kind": "notable",
+    "x": 400,
+    "y": -231,
+    "region": "ult",
+    "name": "ใจนิ่ง",
+    "stats": [
+     "อัลติแรง +6%",
+     "พลังงานเริ่มด่าน +8"
+    ]
+   },
+   {
+    "id": "aid.a1",
+    "kind": "small",
+    "x": 134,
+    "y": 77,
+    "region": "aid",
+    "stats": [
+     "บัฟที่ให้เพื่อน +3%"
+    ]
+   },
+   {
+    "id": "aid.L1",
+    "kind": "small",
+    "x": 200,
+    "y": 69,
+    "region": "aid",
+    "lane": "L",
+    "stats": [
+     "บัฟที่ให้เพื่อน +3%"
+    ]
+   },
+   {
+    "id": "aid.L2",
+    "kind": "small",
+    "x": 258,
+    "y": 74,
+    "region": "aid",
+    "lane": "L",
+    "stats": [
+     "บัฟที่ให้เพื่อน +3%"
+    ]
+   },
+   {
+    "id": "aid.L3",
+    "kind": "small",
+    "x": 312,
+    "y": 78,
+    "region": "aid",
+    "lane": "L",
+    "stats": [
+     "บัฟที่ให้เพื่อน +3%"
+    ]
+   },
+   {
+    "id": "aid.LN",
+    "kind": "notable",
+    "x": 376,
+    "y": 87,
+    "region": "aid",
+    "lane": "L",
+    "name": "เสียงเชียร์",
+    "stats": [
+     "บัฟที่ให้เพื่อน +8%",
+     "ท่าที่ใส่เพื่อนใช้พลังงาน −5"
+    ]
+   },
+   {
+    "id": "aid.L4",
+    "kind": "small",
+    "x": 434,
+    "y": 125,
+    "region": "aid",
+    "lane": "L",
+    "stats": [
+     "บัฟที่ให้เพื่อน +3%"
+    ]
+   },
+   {
+    "id": "aid.KL",
+    "kind": "key",
+    "x": 493,
+    "y": 189,
+    "region": "aid",
+    "lane": "L",
+    "name": "ผู้คุ้มกัน",
+    "effect": "เพื่อนที่ได้ฮีล โล่ หรือบัฟจากตัวนี้ รับดาเมจ −20% จนจบรอบ (ไม่ซ้อนกับผู้คุ้มกันของตัวอื่น)",
+    "cost": "ดาเมจของตัวนี้ −30%",
+    "needs": "ally",
+    "play": "ใส่ฮีลหรือบัฟให้ตัวที่ป้ายเจตนาบอกว่าจะโดนตี ต้องลงมือก่อนช่วงศัตรู จึงไม่เข้ากับนาฬิกาเดินกลับ",
+    "worth": "ท่าใหญ่ 220% เหลือ 176% ต่อคน ท่าที่ใส่ทั้งทีมลดให้ทุกคน"
+   },
+   {
+    "id": "aid.R1",
+    "kind": "small",
+    "x": 160,
+    "y": 139,
+    "region": "aid",
+    "lane": "R",
+    "stats": [
+     "ฮีลและโล่ +3%"
+    ]
+   },
+   {
+    "id": "aid.R2",
+    "kind": "small",
+    "x": 193,
+    "y": 186,
+    "region": "aid",
+    "lane": "R",
+    "stats": [
+     "ฮีลและโล่ +3%"
+    ]
+   },
+   {
+    "id": "aid.R3",
+    "kind": "small",
+    "x": 224,
+    "y": 232,
+    "region": "aid",
+    "lane": "R",
+    "stats": [
+     "ฮีลและโล่ +3%"
+    ]
+   },
+   {
+    "id": "aid.RN",
+    "kind": "notable",
+    "x": 263,
+    "y": 282,
+    "region": "aid",
+    "lane": "R",
+    "name": "มือรักษา",
+    "stats": [
+     "ฮีลและโล่ +10%",
+     "HP +4%"
+    ]
+   },
+   {
+    "id": "aid.R4",
+    "kind": "small",
+    "x": 325,
+    "y": 314,
+    "region": "aid",
+    "lane": "R",
+    "stats": [
+     "ฮีลและโล่ +3%"
+    ]
+   },
+   {
+    "id": "aid.KR",
+    "kind": "key",
+    "x": 410,
+    "y": 332,
+    "region": "aid",
+    "lane": "R",
+    "name": "เสียสละ",
+    "effect": "ฮีลและโล่ที่ใส่เพื่อน +30%",
+    "cost": "HP ของตัวนี้ −20%",
+    "needs": "ally_any",
+    "play": "ฮีลเลอร์และตัวโล่ที่ยืนหลัง ยอมบางลงเพื่อให้เพื่อนทน",
+    "worth": "ฮีลหรือโล่ 100% เป็น 130% ทุกครั้ง คุ้มเมื่อทีมมีแท็งก์ดึงศัตรูไว้"
+   },
+   {
+    "id": "aid.M",
+    "kind": "small",
+    "x": 260,
+    "y": 150,
+    "region": "aid",
+    "stats": [
+     "HP +3%"
+    ]
+   },
+   {
+    "id": "aid.C",
+    "kind": "notable",
+    "x": 400,
+    "y": 231,
+    "region": "aid",
+    "name": "ห่วงใย",
+    "stats": [
+     "ฮีลและโล่ +6%",
+     "บัฟที่ให้เพื่อน +5%"
+    ]
+   },
+   {
+    "id": "rock.a1",
+    "kind": "small",
+    "x": 0,
+    "y": 155,
+    "region": "rock",
+    "stats": [
+     "HP +3%"
+    ]
+   },
+   {
+    "id": "rock.L1",
+    "kind": "small",
+    "x": 40,
+    "y": 208,
+    "region": "rock",
+    "lane": "L",
+    "stats": [
+     "HP +3%"
+    ]
+   },
+   {
+    "id": "rock.L2",
+    "kind": "small",
+    "x": 65,
+    "y": 260,
+    "region": "rock",
+    "lane": "L",
+    "stats": [
+     "HP +3%"
+    ]
+   },
+   {
+    "id": "rock.L3",
+    "kind": "small",
+    "x": 89,
+    "y": 310,
+    "region": "rock",
+    "lane": "L",
+    "stats": [
+     "HP +3%"
+    ]
+   },
+   {
+    "id": "rock.LN",
+    "kind": "notable",
+    "x": 113,
+    "y": 369,
+    "region": "rock",
+    "lane": "L",
+    "name": "กายหิน",
+    "stats": [
+     "HP +8%",
+     "ดาเมจที่ได้รับ −4%"
+    ]
+   },
+   {
+    "id": "rock.L4",
+    "kind": "small",
+    "x": 109,
+    "y": 439,
+    "region": "rock",
+    "lane": "L",
+    "stats": [
+     "HP +3%"
+    ]
+   },
+   {
+    "id": "rock.KL",
+    "kind": "key",
+    "x": 83,
+    "y": 521,
+    "region": "rock",
+    "lane": "L",
+    "name": "หินผา",
+    "effect": "HP +40%",
+    "cost": "ดาเมจ ฮีล และโล่ของตัวนี้ −20%",
+    "needs": "none",
+    "play": "แท็งก์ที่หน้าที่หลักคือยืนรับ ไม่ได้พึ่งท่าของตัวเอง",
+    "worth": "HP ขึ้นเกือบครึ่ง แลกกับท่าของตัวเองเบาลงหนึ่งในห้า"
+   },
+   {
+    "id": "rock.R1",
+    "kind": "small",
+    "x": -40,
+    "y": 208,
+    "region": "rock",
+    "lane": "R",
+    "stats": [
+     "ดาเมจที่ได้รับ −2%"
+    ]
+   },
+   {
+    "id": "rock.R2",
+    "kind": "small",
+    "x": -65,
+    "y": 260,
+    "region": "rock",
+    "lane": "R",
+    "stats": [
+     "ดาเมจที่ได้รับ −2%"
+    ]
+   },
+   {
+    "id": "rock.R3",
+    "kind": "small",
+    "x": -89,
+    "y": 310,
+    "region": "rock",
+    "lane": "R",
+    "stats": [
+     "ดาเมจที่ได้รับ −2%"
+    ]
+   },
+   {
+    "id": "rock.RN",
+    "kind": "notable",
+    "x": -113,
+    "y": 369,
+    "region": "rock",
+    "lane": "R",
+    "name": "เกราะหนา",
+    "stats": [
+     "ดาเมจที่ได้รับ −5%",
+     "โล่ที่ได้รับ +12%"
+    ]
+   },
+   {
+    "id": "rock.R4",
+    "kind": "small",
+    "x": -109,
+    "y": 439,
+    "region": "rock",
+    "lane": "R",
+    "stats": [
+     "โล่ที่ได้รับ +6%"
+    ]
+   },
+   {
+    "id": "rock.KR",
+    "kind": "key",
+    "x": -83,
+    "y": 521,
+    "region": "rock",
+    "lane": "R",
+    "name": "ยืนรับ",
+    "effect": "ตอนตั้งรับ (สั่งเองหรือไม่ได้สั่ง) ติดยั่วจนจบรอบ",
+    "cost": "ตั้งรับแล้วรับดาเมจมากขึ้น 10 จุด (50% เป็น 60% หรือ 25% เป็น 35% เมื่อมีป้อมตั้งรับ)",
+    "needs": "no_taunt_item",
+    "play": "รอบที่ไม่ใช้สกิล ปล่อยไว้ไม่ต้องสั่งก็ยังดึงศัตรูมาที่ตัวเอง ตัวที่มีเกจความแค้นได้แค้นจากการรับแทน",
+    "worth": "แท็งก์ที่ใช้สกิลยั่วรอบเว้นรอบได้ยั่วทุกรอบ ตัวทนที่ไม่ใช่แท็งก์ (แรด) กลายเป็นตัวกันได้"
+   },
+   {
+    "id": "rock.M",
+    "kind": "small",
+    "x": 0,
+    "y": 300,
+    "region": "rock",
+    "stats": [
+     "ฮีลที่ได้รับ +5%"
+    ]
+   },
+   {
+    "id": "rock.C",
+    "kind": "notable",
+    "x": 0,
+    "y": 462,
+    "region": "rock",
+    "name": "ไม่ล้ม",
+    "stats": [
+     "HP +6%",
+     "ฮีลที่ได้รับ +10%"
+    ]
+   },
+   {
+    "id": "hunt.a1",
+    "kind": "small",
+    "x": -134,
+    "y": 77,
+    "region": "hunt",
+    "stats": [
+     "ดาเมจตีตาม +3%"
+    ]
+   },
+   {
+    "id": "hunt.L1",
+    "kind": "small",
+    "x": -160,
+    "y": 139,
+    "region": "hunt",
+    "lane": "L",
+    "stats": [
+     "ดาเมจท่าเป้าเดี่ยว +4%"
+    ]
+   },
+   {
+    "id": "hunt.L2",
+    "kind": "small",
+    "x": -193,
+    "y": 186,
+    "region": "hunt",
+    "lane": "L",
+    "stats": [
+     "ดาเมจท่าเป้าเดี่ยว +4%"
+    ]
+   },
+   {
+    "id": "hunt.L3",
+    "kind": "small",
+    "x": -224,
+    "y": 232,
+    "region": "hunt",
+    "lane": "L",
+    "stats": [
+     "ดาเมจท่าเป้าเดี่ยว +4%"
+    ]
+   },
+   {
+    "id": "hunt.LN",
+    "kind": "notable",
+    "x": -263,
+    "y": 282,
+    "region": "hunt",
+    "lane": "L",
+    "name": "จับตาย",
+    "stats": [
+     "ดาเมจท่าเป้าเดี่ยว +10%",
+     "ดาเมจใส่บอส +5%"
+    ]
+   },
+   {
+    "id": "hunt.L4",
+    "kind": "small",
+    "x": -325,
+    "y": 314,
+    "region": "hunt",
+    "lane": "L",
+    "stats": [
+     "ดาเมจท่าเป้าเดี่ยว +4%"
+    ]
+   },
+   {
+    "id": "hunt.KL",
+    "kind": "key",
+    "x": -410,
+    "y": 332,
+    "region": "hunt",
+    "lane": "L",
+    "name": "ล่าเดี่ยว",
+    "effect": "ดาเมจท่าเป้าเดี่ยว +40%",
+    "cost": "ดาเมจท่าที่โดนหลายเป้า −30%",
+    "needs": "single",
+    "play": "ตัวที่ทำดาเมจใส่เป้าเดียวเป็นหลัก เช่นล็อกเป้า ยิงตาม หรือฆ่าบอส ยอมให้ท่ากวาดแถวเบาลง",
+    "worth": "สู้บอส ท่าเป้าเดี่ยว 100% เป็น 140% แต่ท่าที่กวาดทั้งแถวเหลือ 70%"
+   },
+   {
+    "id": "hunt.R1",
+    "kind": "small",
+    "x": -200,
+    "y": 69,
+    "region": "hunt",
+    "lane": "R",
+    "stats": [
+     "ดาเมจตีตาม +4%"
+    ]
+   },
+   {
+    "id": "hunt.R2",
+    "kind": "small",
+    "x": -258,
+    "y": 74,
+    "region": "hunt",
+    "lane": "R",
+    "stats": [
+     "ดาเมจตีตาม +4%"
+    ]
+   },
+   {
+    "id": "hunt.R3",
+    "kind": "small",
+    "x": -312,
+    "y": 78,
+    "region": "hunt",
+    "lane": "R",
+    "stats": [
+     "ดาเมจตีตาม +4%"
+    ]
+   },
+   {
+    "id": "hunt.RN",
+    "kind": "notable",
+    "x": -376,
+    "y": 87,
+    "region": "hunt",
+    "lane": "R",
+    "name": "เงาไล่ล่า",
+    "stats": [
+     "ดาเมจตีตาม +10%",
+     "ตีตามแต่ละครั้งได้พลังงาน +5"
+    ]
+   },
+   {
+    "id": "hunt.R4",
+    "kind": "small",
+    "x": -434,
+    "y": 125,
+    "region": "hunt",
+    "lane": "R",
+    "stats": [
+     "ดาเมจตีตาม +4%"
+    ]
+   },
+   {
+    "id": "hunt.KR",
+    "kind": "key",
+    "x": -493,
+    "y": 189,
+    "region": "hunt",
+    "lane": "R",
+    "name": "ตามไม่ลดละ",
+    "effect": "ตีตามครั้งแรกของตัวนี้ในแต่ละรอบ ตีซ้ำอีกครั้ง 50% (ดาเมจและลดเกราะเท่านั้น นับเป็นการโจมตี 1 ครั้ง)",
+    "cost": "สกิลแพงขึ้น 10",
+    "needs": "follow",
+    "play": "ต้องมีตีตามในชุดสกิล หรือมีคนส่งสัญญาณให้ ยอมใช้สกิลช้าลงเพื่อให้ตีตามคุ้มขึ้น",
+    "worth": "ตีตาม 100% ได้อีก 50% ทุกรอบ และนับเพิ่มให้ปิดเกมอีก 1 ครั้ง"
+   },
+   {
+    "id": "hunt.M",
+    "kind": "small",
+    "x": -260,
+    "y": 150,
+    "region": "hunt",
+    "stats": [
+     "ดาเมจท่าเป้าเดี่ยว +3%"
+    ]
+   },
+   {
+    "id": "hunt.C",
+    "kind": "notable",
+    "x": -400,
+    "y": 231,
+    "region": "hunt",
+    "name": "ไม่ปล่อยเป้า",
+    "stats": [
+     "ดาเมจตีตาม +6%",
+     "ดาเมจท่าเป้าเดี่ยว +6%"
+    ]
+   },
+   {
+    "id": "poison.a1",
+    "kind": "small",
+    "x": -134,
+    "y": -78,
+    "region": "poison",
+    "stats": [
+     "ดาเมจแผล +3%"
+    ]
+   },
+   {
+    "id": "poison.L1",
+    "kind": "small",
+    "x": -200,
+    "y": -69,
+    "region": "poison",
+    "lane": "L",
+    "stats": [
+     "ดาเมจแผล +4%"
+    ]
+   },
+   {
+    "id": "poison.L2",
+    "kind": "small",
+    "x": -258,
+    "y": -74,
+    "region": "poison",
+    "lane": "L",
+    "stats": [
+     "ดาเมจแผล +4%"
+    ]
+   },
+   {
+    "id": "poison.L3",
+    "kind": "small",
+    "x": -312,
+    "y": -78,
+    "region": "poison",
+    "lane": "L",
+    "stats": [
+     "ดาเมจแผล +4%"
+    ]
+   },
+   {
+    "id": "poison.LN",
+    "kind": "notable",
+    "x": -376,
+    "y": -87,
+    "region": "poison",
+    "lane": "L",
+    "name": "พิษเข้ม",
+    "stats": [
+     "ดาเมจแผล +10%",
+     "แผลที่ตัวนี้ฝังอยู่นานขึ้น 1 รอบ"
+    ]
+   },
+   {
+    "id": "poison.L4",
+    "kind": "small",
+    "x": -434,
+    "y": -125,
+    "region": "poison",
+    "lane": "L",
+    "stats": [
+     "ดาเมจแผล +4%"
+    ]
+   },
+   {
+    "id": "poison.KL",
+    "kind": "key",
+    "x": -493,
+    "y": -189,
+    "region": "poison",
+    "lane": "L",
+    "name": "พิษซึม",
+    "effect": "แผลของตัวนี้ทำดาเมจ +40%",
+    "cost": "ใครเก็บเกี่ยวแผลของตัวนี้ ดาเมจเก็บเกี่ยว −40%",
+    "needs": "wound",
+    "play": "ทีมแผลแยกเป็นสองแบบ: ทีมพิษซึมปล่อยแผลกัดทุกรอบไม่ต้องเก็บ ทีมเก็บเกี่ยวให้คนฝังเลือกทางอื่น",
+    "worth": "ทีมไม่มีคนเก็บเกี่ยว แผลสุก 3 ทำดาเมจ 60% เป็น 84% ATK ต่อรอบต่อแผล"
+   },
+   {
+    "id": "poison.R1",
+    "kind": "small",
+    "x": -160,
+    "y": -139,
+    "region": "poison",
+    "lane": "R",
+    "stats": [
+     "ดาเมจเก็บเกี่ยว +4%"
+    ]
+   },
+   {
+    "id": "poison.R2",
+    "kind": "small",
+    "x": -193,
+    "y": -186,
+    "region": "poison",
+    "lane": "R",
+    "stats": [
+     "ดาเมจเก็บเกี่ยว +4%"
+    ]
+   },
+   {
+    "id": "poison.R3",
+    "kind": "small",
+    "x": -224,
+    "y": -232,
+    "region": "poison",
+    "lane": "R",
+    "stats": [
+     "ดาเมจเก็บเกี่ยว +4%"
+    ]
+   },
+   {
+    "id": "poison.RN",
+    "kind": "notable",
+    "x": -263,
+    "y": -282,
+    "region": "poison",
+    "lane": "R",
+    "name": "เคียวคม",
+    "stats": [
+     "ดาเมจเก็บเกี่ยว +10%",
+     "ดาเมจใส่บอส +5%"
+    ]
+   },
+   {
+    "id": "poison.R4",
+    "kind": "small",
+    "x": -325,
+    "y": -314,
+    "region": "poison",
+    "lane": "R",
+    "stats": [
+     "ดาเมจเก็บเกี่ยว +4%"
+    ]
+   },
+   {
+    "id": "poison.KR",
+    "kind": "key",
+    "x": -410,
+    "y": -332,
+    "region": "poison",
+    "lane": "R",
+    "name": "เร่งเพาะ",
+    "effect": "แผลที่ตัวนี้ฝังเริ่มที่สุก 2",
+    "cost": "แผลของตัวนี้อยู่สั้นลง 1 รอบ",
+    "needs": "wound",
+    "play": "แผลพร้อมเก็บเกี่ยวตั้งแต่รอบที่ฝัง ตัวเก็บเกี่ยวไม่ต้องรอ แต่แผลหายเร็ว ต้องเก็บให้ทัน",
+    "worth": "ทีมที่เก็บเกี่ยวทุกรอบ ได้แผลสุกเร็วขึ้น 1 รอบโดยไม่ต้องมีตัวเร่งสุก"
+   },
+   {
+    "id": "poison.M",
+    "kind": "small",
+    "x": -260,
+    "y": -150,
+    "region": "poison",
+    "stats": [
+     "ดาเมจเก็บเกี่ยว +3%"
+    ]
+   },
+   {
+    "id": "poison.C",
+    "kind": "notable",
+    "x": -400,
+    "y": -231,
+    "region": "poison",
+    "name": "แผลลึก",
+    "stats": [
+     "ดาเมจแผล +6%",
+     "ดาเมจเก็บเกี่ยว +6%"
+    ]
+   },
+   {
+    "id": "bridge.fang-ult.1",
+    "kind": "small",
+    "x": 133,
+    "y": -313,
+    "between": [
+     "fang",
+     "ult"
+    ],
+    "stats": [
+     "ATK +2%"
+    ]
+   },
+   {
+    "id": "bridge.fang-ult.N",
+    "kind": "notable",
+    "x": 180,
+    "y": -312,
+    "between": [
+     "fang",
+     "ult"
+    ],
+    "name": "ฟาดเต็มแรง",
+    "stats": [
+     "ATK +4%",
+     "อัลติแรง +5%"
+    ]
+   },
+   {
+    "id": "bridge.fang-ult.2",
+    "kind": "small",
+    "x": 205,
+    "y": -272,
+    "between": [
+     "fang",
+     "ult"
+    ],
+    "stats": [
+     "อัลติแรง +3%"
+    ]
+   },
+   {
+    "id": "spoke.carry",
+    "kind": "small",
+    "x": 108,
+    "y": -186,
+    "between": [
+     "fang",
+     "ult"
+    ],
+    "stats": [
+     "ATK +2%"
+    ]
+   },
+   {
+    "id": "bridge.ult-aid.1",
+    "kind": "small",
+    "x": 337,
+    "y": -41,
+    "between": [
+     "ult",
+     "aid"
+    ],
+    "stats": [
+     "พลังงานเริ่มด่าน +4"
+    ]
+   },
+   {
+    "id": "bridge.ult-aid.N",
+    "kind": "notable",
+    "x": 360,
+    "y": 0,
+    "between": [
+     "ult",
+     "aid"
+    ],
+    "name": "พลังส่งต่อ",
+    "stats": [
+     "อัลติแรง +5%",
+     "บัฟที่ให้เพื่อน +5%"
+    ]
+   },
+   {
+    "id": "bridge.ult-aid.2",
+    "kind": "small",
+    "x": 337,
+    "y": 41,
+    "between": [
+     "ult",
+     "aid"
+    ],
+    "stats": [
+     "บัฟที่ให้เพื่อน +3%"
+    ]
+   },
+   {
+    "id": "spoke.support",
+    "kind": "small",
+    "x": 215,
+    "y": 0,
+    "between": [
+     "ult",
+     "aid"
+    ],
+    "stats": [
+     "บัฟที่ให้เพื่อน +3%"
+    ]
+   },
+   {
+    "id": "bridge.aid-rock.1",
+    "kind": "small",
+    "x": 205,
+    "y": 272,
+    "between": [
+     "aid",
+     "rock"
+    ],
+    "stats": [
+     "ฮีลและโล่ +3%"
+    ]
+   },
+   {
+    "id": "bridge.aid-rock.N",
+    "kind": "notable",
+    "x": 180,
+    "y": 312,
+    "between": [
+     "aid",
+     "rock"
+    ],
+    "name": "โล่พี่เลี้ยง",
+    "stats": [
+     "ฮีลและโล่ +6%",
+     "HP +4%"
+    ]
+   },
+   {
+    "id": "bridge.aid-rock.2",
+    "kind": "small",
+    "x": 133,
+    "y": 313,
+    "between": [
+     "aid",
+     "rock"
+    ],
+    "stats": [
+     "HP +3%"
+    ]
+   },
+   {
+    "id": "spoke.healer",
+    "kind": "small",
+    "x": 108,
+    "y": 186,
+    "between": [
+     "aid",
+     "rock"
+    ],
+    "stats": [
+     "ฮีลและโล่ +3%"
+    ]
+   },
+   {
+    "id": "bridge.rock-hunt.1",
+    "kind": "small",
+    "x": -133,
+    "y": 313,
+    "between": [
+     "rock",
+     "hunt"
+    ],
+    "stats": [
+     "ดาเมจที่ได้รับ −2%"
+    ]
+   },
+   {
+    "id": "bridge.rock-hunt.N",
+    "kind": "notable",
+    "x": -180,
+    "y": 312,
+    "between": [
+     "rock",
+     "hunt"
+    ],
+    "name": "โต้กลับ",
+    "stats": [
+     "HP +4%",
+     "ดาเมจตีตาม +5%"
+    ]
+   },
+   {
+    "id": "bridge.rock-hunt.2",
+    "kind": "small",
+    "x": -205,
+    "y": 272,
+    "between": [
+     "rock",
+     "hunt"
+    ],
+    "stats": [
+     "ดาเมจท่าเป้าเดี่ยว +4%"
+    ]
+   },
+   {
+    "id": "spoke.tank",
+    "kind": "small",
+    "x": -107,
+    "y": 186,
+    "between": [
+     "rock",
+     "hunt"
+    ],
+    "stats": [
+     "HP +3%"
+    ]
+   },
+   {
+    "id": "bridge.hunt-poison.1",
+    "kind": "small",
+    "x": -337,
+    "y": 41,
+    "between": [
+     "hunt",
+     "poison"
+    ],
+    "stats": [
+     "ดาเมจตีตาม +4%"
+    ]
+   },
+   {
+    "id": "bridge.hunt-poison.N",
+    "kind": "notable",
+    "x": -360,
+    "y": 0,
+    "between": [
+     "hunt",
+     "poison"
+    ],
+    "name": "พิษตามรอย",
+    "stats": [
+     "ดาเมจแผล +5%",
+     "ดาเมจตีตาม +5%"
+    ]
+   },
+   {
+    "id": "bridge.hunt-poison.2",
+    "kind": "small",
+    "x": -337,
+    "y": -41,
+    "between": [
+     "hunt",
+     "poison"
+    ],
+    "stats": [
+     "ดาเมจแผล +4%"
+    ]
+   },
+   {
+    "id": "spoke.sub",
+    "kind": "small",
+    "x": -215,
+    "y": 0,
+    "between": [
+     "hunt",
+     "poison"
+    ],
+    "stats": [
+     "ดาเมจตีตาม +3%"
+    ]
+   },
+   {
+    "id": "bridge.poison-fang.1",
+    "kind": "small",
+    "x": -205,
+    "y": -272,
+    "between": [
+     "poison",
+     "fang"
+    ],
+    "stats": [
+     "ดาเมจเก็บเกี่ยว +4%"
+    ]
+   },
+   {
+    "id": "bridge.poison-fang.N",
+    "kind": "notable",
+    "x": -180,
+    "y": -312,
+    "between": [
+     "poison",
+     "fang"
+    ],
+    "name": "เขี้ยวอาบพิษ",
+    "stats": [
+     "ATK +4%",
+     "ดาเมจแผล +6%"
+    ]
+   },
+   {
+    "id": "bridge.poison-fang.2",
+    "kind": "small",
+    "x": -133,
+    "y": -313,
+    "between": [
+     "poison",
+     "fang"
+    ],
+    "stats": [
+     "ลดเกราะ +6%"
+    ]
+   },
+   {
+    "id": "spoke.cross",
+    "kind": "small",
+    "x": -108,
+    "y": -186,
+    "between": [
+     "poison",
+     "fang"
+    ],
+    "stats": [
+     "ดาเมจแผล +3%"
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "fang.gate",
+    "start.carry"
+   ],
+   [
+    "start.carry",
+    "ult.gate"
+   ],
+   [
+    "ult.gate",
+    "start.support"
+   ],
+   [
+    "start.support",
+    "aid.gate"
+   ],
+   [
+    "aid.gate",
+    "start.healer"
+   ],
+   [
+    "start.healer",
+    "rock.gate"
+   ],
+   [
+    "rock.gate",
+    "start.tank"
+   ],
+   [
+    "start.tank",
+    "hunt.gate"
+   ],
+   [
+    "hunt.gate",
+    "start.sub"
+   ],
+   [
+    "start.sub",
+    "poison.gate"
+   ],
+   [
+    "poison.gate",
+    "cross"
+   ],
+   [
+    "cross",
+    "fang.gate"
+   ],
+   [
+    "fang.a1",
+    "fang.L1"
+   ],
+   [
+    "fang.L1",
+    "fang.L2"
+   ],
+   [
+    "fang.L2",
+    "fang.L3"
+   ],
+   [
+    "fang.L2",
+    "fang.M"
+   ],
+   [
+    "fang.L3",
+    "fang.LN"
+   ],
+   [
+    "fang.LN",
+    "fang.L4"
+   ],
+   [
+    "fang.L4",
+    "fang.KL"
+   ],
+   [
+    "fang.L4",
+    "fang.C"
+   ],
+   [
+    "fang.a1",
+    "fang.R1"
+   ],
+   [
+    "fang.R1",
+    "fang.R2"
+   ],
+   [
+    "fang.R2",
+    "fang.R3"
+   ],
+   [
+    "fang.R2",
+    "fang.M"
+   ],
+   [
+    "fang.R3",
+    "fang.RN"
+   ],
+   [
+    "fang.RN",
+    "fang.R4"
+   ],
+   [
+    "fang.R4",
+    "fang.KR"
+   ],
+   [
+    "fang.R4",
+    "fang.C"
+   ],
+   [
+    "fang.gate",
+    "fang.a1"
+   ],
+   [
+    "ult.a1",
+    "ult.L1"
+   ],
+   [
+    "ult.L1",
+    "ult.L2"
+   ],
+   [
+    "ult.L2",
+    "ult.L3"
+   ],
+   [
+    "ult.L2",
+    "ult.M"
+   ],
+   [
+    "ult.L3",
+    "ult.LN"
+   ],
+   [
+    "ult.LN",
+    "ult.L4"
+   ],
+   [
+    "ult.L4",
+    "ult.KL"
+   ],
+   [
+    "ult.L4",
+    "ult.C"
+   ],
+   [
+    "ult.a1",
+    "ult.R1"
+   ],
+   [
+    "ult.R1",
+    "ult.R2"
+   ],
+   [
+    "ult.R2",
+    "ult.R3"
+   ],
+   [
+    "ult.R2",
+    "ult.M"
+   ],
+   [
+    "ult.R3",
+    "ult.RN"
+   ],
+   [
+    "ult.RN",
+    "ult.R4"
+   ],
+   [
+    "ult.R4",
+    "ult.KR"
+   ],
+   [
+    "ult.R4",
+    "ult.C"
+   ],
+   [
+    "ult.gate",
+    "ult.a1"
+   ],
+   [
+    "aid.a1",
+    "aid.L1"
+   ],
+   [
+    "aid.L1",
+    "aid.L2"
+   ],
+   [
+    "aid.L2",
+    "aid.L3"
+   ],
+   [
+    "aid.L2",
+    "aid.M"
+   ],
+   [
+    "aid.L3",
+    "aid.LN"
+   ],
+   [
+    "aid.LN",
+    "aid.L4"
+   ],
+   [
+    "aid.L4",
+    "aid.KL"
+   ],
+   [
+    "aid.L4",
+    "aid.C"
+   ],
+   [
+    "aid.a1",
+    "aid.R1"
+   ],
+   [
+    "aid.R1",
+    "aid.R2"
+   ],
+   [
+    "aid.R2",
+    "aid.R3"
+   ],
+   [
+    "aid.R2",
+    "aid.M"
+   ],
+   [
+    "aid.R3",
+    "aid.RN"
+   ],
+   [
+    "aid.RN",
+    "aid.R4"
+   ],
+   [
+    "aid.R4",
+    "aid.KR"
+   ],
+   [
+    "aid.R4",
+    "aid.C"
+   ],
+   [
+    "aid.gate",
+    "aid.a1"
+   ],
+   [
+    "rock.a1",
+    "rock.L1"
+   ],
+   [
+    "rock.L1",
+    "rock.L2"
+   ],
+   [
+    "rock.L2",
+    "rock.L3"
+   ],
+   [
+    "rock.L2",
+    "rock.M"
+   ],
+   [
+    "rock.L3",
+    "rock.LN"
+   ],
+   [
+    "rock.LN",
+    "rock.L4"
+   ],
+   [
+    "rock.L4",
+    "rock.KL"
+   ],
+   [
+    "rock.L4",
+    "rock.C"
+   ],
+   [
+    "rock.a1",
+    "rock.R1"
+   ],
+   [
+    "rock.R1",
+    "rock.R2"
+   ],
+   [
+    "rock.R2",
+    "rock.R3"
+   ],
+   [
+    "rock.R2",
+    "rock.M"
+   ],
+   [
+    "rock.R3",
+    "rock.RN"
+   ],
+   [
+    "rock.RN",
+    "rock.R4"
+   ],
+   [
+    "rock.R4",
+    "rock.KR"
+   ],
+   [
+    "rock.R4",
+    "rock.C"
+   ],
+   [
+    "rock.gate",
+    "rock.a1"
+   ],
+   [
+    "hunt.a1",
+    "hunt.L1"
+   ],
+   [
+    "hunt.L1",
+    "hunt.L2"
+   ],
+   [
+    "hunt.L2",
+    "hunt.L3"
+   ],
+   [
+    "hunt.L2",
+    "hunt.M"
+   ],
+   [
+    "hunt.L3",
+    "hunt.LN"
+   ],
+   [
+    "hunt.LN",
+    "hunt.L4"
+   ],
+   [
+    "hunt.L4",
+    "hunt.KL"
+   ],
+   [
+    "hunt.L4",
+    "hunt.C"
+   ],
+   [
+    "hunt.a1",
+    "hunt.R1"
+   ],
+   [
+    "hunt.R1",
+    "hunt.R2"
+   ],
+   [
+    "hunt.R2",
+    "hunt.R3"
+   ],
+   [
+    "hunt.R2",
+    "hunt.M"
+   ],
+   [
+    "hunt.R3",
+    "hunt.RN"
+   ],
+   [
+    "hunt.RN",
+    "hunt.R4"
+   ],
+   [
+    "hunt.R4",
+    "hunt.KR"
+   ],
+   [
+    "hunt.R4",
+    "hunt.C"
+   ],
+   [
+    "hunt.gate",
+    "hunt.a1"
+   ],
+   [
+    "poison.a1",
+    "poison.L1"
+   ],
+   [
+    "poison.L1",
+    "poison.L2"
+   ],
+   [
+    "poison.L2",
+    "poison.L3"
+   ],
+   [
+    "poison.L2",
+    "poison.M"
+   ],
+   [
+    "poison.L3",
+    "poison.LN"
+   ],
+   [
+    "poison.LN",
+    "poison.L4"
+   ],
+   [
+    "poison.L4",
+    "poison.KL"
+   ],
+   [
+    "poison.L4",
+    "poison.C"
+   ],
+   [
+    "poison.a1",
+    "poison.R1"
+   ],
+   [
+    "poison.R1",
+    "poison.R2"
+   ],
+   [
+    "poison.R2",
+    "poison.R3"
+   ],
+   [
+    "poison.R2",
+    "poison.M"
+   ],
+   [
+    "poison.R3",
+    "poison.RN"
+   ],
+   [
+    "poison.RN",
+    "poison.R4"
+   ],
+   [
+    "poison.R4",
+    "poison.KR"
+   ],
+   [
+    "poison.R4",
+    "poison.C"
+   ],
+   [
+    "poison.gate",
+    "poison.a1"
+   ],
+   [
+    "fang.R3",
+    "bridge.fang-ult.1"
+   ],
+   [
+    "bridge.fang-ult.1",
+    "bridge.fang-ult.N"
+   ],
+   [
+    "bridge.fang-ult.N",
+    "bridge.fang-ult.2"
+   ],
+   [
+    "bridge.fang-ult.2",
+    "ult.L3"
+   ],
+   [
+    "start.carry",
+    "spoke.carry"
+   ],
+   [
+    "spoke.carry",
+    "bridge.fang-ult.N"
+   ],
+   [
+    "ult.R3",
+    "bridge.ult-aid.1"
+   ],
+   [
+    "bridge.ult-aid.1",
+    "bridge.ult-aid.N"
+   ],
+   [
+    "bridge.ult-aid.N",
+    "bridge.ult-aid.2"
+   ],
+   [
+    "bridge.ult-aid.2",
+    "aid.L3"
+   ],
+   [
+    "start.support",
+    "spoke.support"
+   ],
+   [
+    "spoke.support",
+    "bridge.ult-aid.N"
+   ],
+   [
+    "aid.R3",
+    "bridge.aid-rock.1"
+   ],
+   [
+    "bridge.aid-rock.1",
+    "bridge.aid-rock.N"
+   ],
+   [
+    "bridge.aid-rock.N",
+    "bridge.aid-rock.2"
+   ],
+   [
+    "bridge.aid-rock.2",
+    "rock.L3"
+   ],
+   [
+    "start.healer",
+    "spoke.healer"
+   ],
+   [
+    "spoke.healer",
+    "bridge.aid-rock.N"
+   ],
+   [
+    "rock.R3",
+    "bridge.rock-hunt.1"
+   ],
+   [
+    "bridge.rock-hunt.1",
+    "bridge.rock-hunt.N"
+   ],
+   [
+    "bridge.rock-hunt.N",
+    "bridge.rock-hunt.2"
+   ],
+   [
+    "bridge.rock-hunt.2",
+    "hunt.L3"
+   ],
+   [
+    "start.tank",
+    "spoke.tank"
+   ],
+   [
+    "spoke.tank",
+    "bridge.rock-hunt.N"
+   ],
+   [
+    "hunt.R3",
+    "bridge.hunt-poison.1"
+   ],
+   [
+    "bridge.hunt-poison.1",
+    "bridge.hunt-poison.N"
+   ],
+   [
+    "bridge.hunt-poison.N",
+    "bridge.hunt-poison.2"
+   ],
+   [
+    "bridge.hunt-poison.2",
+    "poison.L3"
+   ],
+   [
+    "start.sub",
+    "spoke.sub"
+   ],
+   [
+    "spoke.sub",
+    "bridge.hunt-poison.N"
+   ],
+   [
+    "poison.R3",
+    "bridge.poison-fang.1"
+   ],
+   [
+    "bridge.poison-fang.1",
+    "bridge.poison-fang.N"
+   ],
+   [
+    "bridge.poison-fang.N",
+    "bridge.poison-fang.2"
+   ],
+   [
+    "bridge.poison-fang.2",
+    "fang.L3"
+   ],
+   [
+    "cross",
+    "spoke.cross"
+   ],
+   [
+    "spoke.cross",
+    "bridge.poison-fang.N"
+   ]
   ]
  }
 }

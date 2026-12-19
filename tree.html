@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ผังพรสวรรค์</title>
-<meta name="claude:search" content="ผังพรสวรรค์ (talent tree) ของเกมเทิร์นเบสทีมแมลง เป็นผังรูปดาว 6 กิ่งบนพื้นสีม่วงเข้ม แต่ละกิ่งมีจุดเรืองแสง 4 จุดและหัวใจหกเหลี่ยมที่ปลายกิ่ง เลือกฮีโร่เพื่อดูแต้มในชุดแนะนำ แตะจุดเพื่ออ่านผล และลองลงแต้มเองได้ 10 แต้ม คล้ายหน้า skill tree หรือ passive tree ในเกม RPG">
+<meta name="claude:search" content="ผังพรสวรรค์ (talent tree) ของเกมเทิร์นเบสทีมแมลง เป็นผังใยแบบ Path of Exile 126 จุดบนพื้นสีม่วงเข้ม 6 เขตสีต่างกัน มีจุดเล็ก จุดเด่น และจุดหลักหกเหลี่ยม เลือกฮีโร่เพื่อดูทางเดินแนะนำ ซูมและเลื่อนผังได้ แตะจุดเพื่ออ่านผลและลงแต้มตามทางที่สั้นที่สุด 40 แต้ม คล้าย passive skill tree ในเกม ARPG">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,51 +29,54 @@ button,select{font:inherit;color:inherit}
 <body>
 
 <header class="w top">
-<style>.top{padding-block:26px 4px}.top h1{font-size:clamp(34px,7vw,50px);line-height:1.05}.top p{margin-top:8px;max-width:60ch}.tag{display:inline-block;margin-top:12px;padding:3px 12px;border-radius:99px;border:1px solid #e8c27a66;color:var(--gold);font-size:14px}</style>
+<style>.top{padding-block:24px 4px}.top h1{font-size:clamp(34px,7vw,50px);line-height:1.05}.top p{margin-top:8px;max-width:64ch}.tag{display:inline-block;margin-top:12px;padding:3px 12px;border-radius:99px;border:1px solid #e8c27a66;color:var(--gold);font-size:14px}</style>
 <h1>ผังพรสวรรค์</h1>
-<p class="mute">ผังเดียวใช้ร่วมกันทุกตัว มี 6 กิ่ง กิ่งละ 4 โหนดเพิ่มค่า ปลายกิ่งเป็นหัวใจที่เปลี่ยนวิธีเล่น ฮีโร่แต่ละตัวมี 10 แต้มให้เลือกลง</p>
-<span class="tag">ร่าง 2026-12-19 · รอเจ้าของดู</span>
+<p class="mute">ผังใยแบบ PoE ใช้ร่วมกันทุกตัว 6 เขต 126 จุด ฮีโร่มี 40 แต้ม เริ่มที่จุดของบทบาทตัวเอง แล้วเดินออกไปทางไหนก็ได้ ลงจุดหลักได้ไม่เกิน 2 อัน</p>
+<span class="tag">ร่าง 2026-12-19 · เจ้าของเลือกขนาดกลาง ราว 120 จุด</span>
 </header>
 
 <main class="w tool" id="tool">
 <style>
-.tool{display:grid;gap:16px 36px;grid-template-columns:minmax(0,1fr);padding-block:16px 36px}
-@media(min-width:900px){.tool{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}.side{position:sticky;top:16px}}
+.tool{display:grid;gap:16px 32px;grid-template-columns:minmax(0,1fr);padding-block:16px 36px}
+@media(min-width:960px){.tool{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}.side{position:sticky;top:16px}}
 .lab{font-size:14px}
 .pick{display:flex;gap:8px;margin-top:4px}
 .pick select{flex:1;height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--p);font-size:16px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.bar .btn{padding:0 12px}
-.pts{font-size:15px}.sp{flex:1}
-#tree{display:block;width:100%;max-width:560px;margin:6px auto 0;aspect-ratio:400/440;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#rolebox{margin-top:8px}#rolebox[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.bar .btn{padding:0 12px}
+.pts{font-size:15px}.pts b{color:var(--gold)}.sp{flex:1}
+.map{position:relative;margin:10px auto 0;max-width:640px;aspect-ratio:1;border-radius:18px;background:radial-gradient(circle at 50% 50%,#2d1f45 0,#1b1229 62%,#170f22 100%);border:1px solid var(--line);overflow:hidden}
+#tree{display:block;width:100%;height:100%;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;cursor:grab}
 #tree text{font-family:Mitr,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-#tree .lb{font-size:15px;font-weight:500}#tree .hn{font-size:24px;font-weight:500;fill:var(--gold)}#tree .hs{font-size:13px;fill:var(--mute)}
-#tree .nd{cursor:pointer;outline:none}#tree .nd:focus-visible .m{stroke:#fff;stroke-width:3;stroke-opacity:1}
+#tree .rg{font-size:46px;font-weight:500}#tree .nm{display:none;font-size:20px;fill:#f3eefc}#tree .kn{display:none;font-size:22px;font-weight:500}
+#tree.z .nm,#tree.z .kn{display:block}#tree .cn{font-size:30px;font-weight:500;fill:var(--gold)}#tree .cs{font-size:22px;fill:var(--mute)}
 #tree .gl{animation:pu 2.6s ease-in-out infinite}@keyframes pu{50%{opacity:.05}}
+.zoom{position:absolute;right:8px;top:8px;display:flex;gap:6px}.zoom .btn{background:#211830dd;padding:0;width:44px;font-size:20px}
 .hint{font-size:14px;text-align:center;margin-top:8px}
-.peek{max-width:560px;margin:6px auto 0;padding:10px 14px;border-radius:14px;background:var(--p);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
-.peek p{flex:1 1 220px;font-size:15px;line-height:1.45}.peek .why{color:#ffab95}@media(min-width:900px){.peek{display:none}}
-.no{margin:6px 0 0;padding-left:20px;font-size:15px}
+.peek{max-width:640px;margin:8px auto 0;padding:10px 14px;border-radius:14px;background:var(--p);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.peek p{flex:1 1 220px;font-size:15px;line-height:1.45}.peek .why{color:#ffab95}@media(min-width:960px){.peek{display:none}}
 .side{display:grid;gap:14px}
 .card{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .card h3{font-size:20px}.card .btn{margin-top:12px}
 .bh{display:flex;gap:10px;align-items:center;font-size:15px}.bh svg{width:26px;height:26px;flex:none}
 .big{font-size:19px;margin:10px 0 2px;line-height:1.35;font-weight:400}
-.path{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
-.path li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mute)}
-.path li i{flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;font:400 13px/1 Mitr,sans-serif;color:var(--ink)}
-.path li.hx i{border-radius:6px}.path li.on i{background:var(--c);color:#170f22}.path li.cur{color:var(--ink)}.path li.cur span{font-weight:400}
 .ok{margin-top:10px;font-size:15px;color:#9fe6b8}.ok.no{color:#ffab95}
 .badge{display:inline-block;font-size:13px;font-weight:300;padding:1px 10px;border-radius:99px;background:var(--p2);color:var(--mute);margin-left:6px;vertical-align:middle}
 .sum ul{margin:10px 0 0;padding-left:20px;display:grid;gap:2px}.sum li b{color:var(--gold)}
 .hl{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--p2);font-size:15px}.hl b{color:var(--c)}
+.no{margin:6px 0 0;padding-left:20px;font-size:15px}
 </style>
 <section>
-  <label class="lab mute" for="hero">ดูชุดแนะนำของ</label>
+  <label class="lab mute" for="hero">ดูทางเดินแนะนำของ</label>
   <div class="pick"><button class="btn" id="prev" aria-label="ตัวก่อนหน้า">‹</button><select id="hero"></select><button class="btn" id="next" aria-label="ตัวถัดไป">›</button></div>
-  <div class="bar"><span class="pts" id="pts"></span><span class="sp"></span><button class="btn" id="reco">ชุดแนะนำ</button><button class="btn" id="clear">ล้างแต้ม</button></div>
-  <svg id="tree" viewBox="0 0 400 440" role="group" aria-label="ผังพรสวรรค์ 6 กิ่ง"></svg>
+  <div id="rolebox" hidden><label class="lab mute" for="role">เริ่มที่จุดของบทบาท</label><div class="pick"><select id="role"></select></div></div>
+  <div class="bar"><span class="pts" id="pts"></span><span class="sp"></span><button class="btn" id="reco">ทางแนะนำ</button><button class="btn" id="clear">ล้างแต้ม</button></div>
+  <div class="map">
+    <svg id="tree" viewBox="-650 -650 1300 1300" role="group" aria-label="ผังพรสวรรค์แบบใย 6 เขต"></svg>
+    <div class="zoom"><button class="btn" id="zin" aria-label="ซูมเข้า">+</button><button class="btn" id="zout" aria-label="ซูมออก">−</button><button class="btn" id="zfit" aria-label="ดูทั้งผัง">⤢</button></div>
+  </div>
   <div class="peek" id="peek" aria-live="polite"></div>
-  <p class="hint mute">แตะจุดเพื่อดูว่าทำอะไร แล้วลงแต้มหรือเอาแต้มคืนได้ · จุดสว่างคือลงแต้มแล้ว · หกเหลี่ยมคือหัวใจ · ขอบประคือตัวนี้เปิดไม่ได้</p>
+  <p class="hint mute">ใช้สองนิ้วซูม ลากเพื่อเลื่อน แตะจุดเพื่อดูผล · เส้นทองคือทางที่ลงแต้มแล้ว · วงใหญ่คือจุดเด่น หกเหลี่ยมคือจุดหลัก · ซูมเข้าจะเห็นชื่อ</p>
 </section>
 <aside class="side">
   <div class="card" id="det"><p class="mute">กำลังโหลดผัง…</p></div>
@@ -84,20 +87,19 @@ button,select{font:inherit;color:inherit}
 
 <section class="ref">
 <style>.ref{background:#1d1429;padding-block:36px}.ref h2,.use h2,.rule h2{font-size:clamp(26px,4.5vw,34px)}.ref .w>p,.use .w>p{margin-top:6px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:18px}
-.bc{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:18px}
+.bc{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .bc .bh svg{width:32px;height:32px}.bc h3{font-size:22px}.bc .th{font-size:14px}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}.steps li{display:flex;gap:10px;font-size:15px}
-.steps i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#170f22;display:grid;place-items:center;font:500 13px/1 Mitr,sans-serif;margin-top:1px}
-.hb{border-top:1px solid var(--line);padding-top:10px;font-size:15px;flex:1}.lk{align-self:flex-start}</style>
-<div class="w"><h2>ทั้ง 6 กิ่ง</h2><p class="mute">โหนดในกิ่งเปิดตามลำดับ 1 ถึง 4 · หัวใจต้องมีโหนดครบ 4 · เปิดหัวใจได้ตัวละ 1 อัน</p><div class="grid" id="ref"></div></div>
+.ln{border-top:1px solid var(--line);padding-top:10px;font-size:15px}.ln p+p{margin-top:4px}.ln .k{color:var(--c)}
+.lk{align-self:flex-start}</style>
+<div class="w"><h2>6 เขตกับทางเชื่อม</h2><p class="mute">แต่ละเขตแยกเป็น 2 ทาง ปลายทางละ 1 จุดหลัก ตรงกลางมีจุดเด่นอีก 1 อัน · ระหว่างเขตมีทางเชื่อมที่มีจุดเด่นผสม และจุดเริ่มของบทบาทอยู่ตรงช่องระหว่างเขต</p><div class="grid" id="ref"></div></div>
 </section>
 
 <section class="use">
 <style>.use{padding-block:36px}.ur{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
 @media(min-width:760px){.ur{grid-template-columns:220px minmax(0,1fr);column-gap:20px}.ur .uc{grid-column:2}}
 .ub{display:flex;align-items:center;gap:10px}.tk{flex:1;height:12px;border-radius:6px;background:var(--p2)}.tk i{display:block;height:100%;border-radius:6px}.ub span{font-size:15px;white-space:nowrap}.uc{display:flex;flex-wrap:wrap;gap:6px}</style>
-<div class="w"><h2>หัวใจไหนมีคนใช้</h2><p class="mute">นับจากชุดแนะนำของทั้ง <span id="nh"></span> ตัว แตะชื่อเพื่อดูผังของตัวนั้น</p><div id="use"></div></div>
+<div class="w"><h2>จุดหลักไหนมีคนใช้</h2><p class="mute">นับจากทางเดินแนะนำของทั้ง <span id="nh"></span> ตัว แตะชื่อเพื่อดูผังของตัวนั้น</p><div id="use"></div></div>
 </section>
 
 <section class="rule">
@@ -106,184 +108,279 @@ button,select{font:inherit;color:inherit}
 </section>
 
 <footer class="w foot"><style>.foot{padding-block:22px 32px;font-size:14px}</style>
-<p class="mute">อ่านข้อมูลจาก data/build_th.json ไฟล์เดียวกับที่ tools/check_build.py ตรวจ · เกมเทิร์นเบสทีมแมลง ภาค 1 ราเงากลืนป่า</p>
+<p class="mute">อ่านข้อมูลจาก data/build_th.json ไฟล์เดียวกับที่ tools/check_build.py ตรวจ · ผังสร้างด้วย tools/make_tree.py · เกมเทิร์นเบสทีมแมลง ภาค 1 ราเงากลืนป่า</p>
 </footer>
 
 <script>
 {
-const COL={'เขี้ยว':'#ff7d5e','พิษ':'#b98aff','ไล่ล่า':'#52cbff','ไม้ตาย':'#ffcc4f','ผู้ช่วย':'#74e2a0','ภูผา':'#dbb582'};
+const COL={fang:'#ff7d5e',poison:'#b98aff',hunt:'#52cbff',ult:'#ffcc4f',aid:'#74e2a0',rock:'#dbb582'};
 const ICON={
-  'เขี้ยว':['M5 4c4.2 2.3 9.8 2.3 14 0-1 6.6-3.5 12-7 17.2C8.5 16 6 10.6 5 4z',1],
-  'พิษ':['M12 2.5c3.3 5 6.6 8.2 6.6 12.3a6.6 6.6 0 0 1-13.2 0C5.4 10.7 8.7 7.5 12 2.5z',1],
-  'ไล่ล่า':['M4 5l7 7-7 7M12.5 5l7 7-7 7',0],
-  'ไม้ตาย':['M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z',1],
-  'ผู้ช่วย':['M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z',1],
-  'ภูผา':['M1.5 20.5 9 7.5l4.2 6.3 3.1-4.3 6.2 11z',1]
+  fang:['M5 4c4.2 2.3 9.8 2.3 14 0-1 6.6-3.5 12-7 17.2C8.5 16 6 10.6 5 4z',1],
+  poison:['M12 2.5c3.3 5 6.6 8.2 6.6 12.3a6.6 6.6 0 0 1-13.2 0C5.4 10.7 8.7 7.5 12 2.5z',1],
+  hunt:['M4 5l7 7-7 7M12.5 5l7 7-7 7',0],
+  ult:['M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z',1],
+  aid:['M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z',1],
+  rock:['M1.5 20.5 9 7.5l4.2 6.3 3.1-4.3 6.2 11z',1]
 };
+// which region's colour a stat belongs to (same groups as tools/make_tree.py)
+const STATREG=[['ATK','fang'],['ลดเกราะ','fang'],['ดาเมจใส่ศัตรูที่เกราะแตก','fang'],['ดาเมจใส่บอส','fang'],['ดาเมจใส่ศัตรูที่เลือดต่ำ','fang'],['ดาเมจตีธรรมดา','fang'],
+  ['ดาเมจแผล','poison'],['แผลที่ตัวนี้','poison'],['ดาเมจเก็บเกี่ยว','poison'],['ดาเมจตีตาม','hunt'],['ตีตามแต่ละครั้ง','hunt'],['ดาเมจท่าเป้าเดี่ยว','hunt'],
+  ['อัลติแรง','ult'],['ใช้อัลติแล้ว','ult'],['พลังงานเริ่มด่าน','ult'],['ตีธรรมดาได้พลังงาน','ult'],['ฮีลและโล่','aid'],['บัฟที่ให้เพื่อน','aid'],['ท่าที่ใส่เพื่อน','aid'],
+  ['HP','rock'],['ดาเมจที่ได้รับ','rock'],['โล่ที่ได้รับ','rock'],['ฮีลที่ได้รับ','rock']];
 const SLOT={basic:'ตีธรรมดา',skill:'สกิล',ult:'อัลติ',talent:'พรสวรรค์'};
 const LINES=['ขบวนการ','แผล','ส่งไม้','ทุบเกราะ','มงกุฎ','รับแทน'];
-const CX=200,CY=220,RN=[58,86,114,142],RH=170;
+const GOLD='#e8c27a',DARK='#170f22',EMPTY='#2b1f3c';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let D,T,BR=[],H={},ORDER=[];
-const S={hero:'',n:{},heart:null,sel:null};
+let D,T,N={},ADJ={},H={},ORDER=[],START={},REGNAME={},KEYS=[];
+const S={hero:'',role:'ตัวหลัก',A:new Set(),sel:null};
+let vb=[-650,-650,1300,1300];
 
-const bix=nm=>BR.findIndex(b=>b.name===nm);
-const used=()=>Object.values(S.n).reduce((a,v)=>a+v,0)*T.node_cost+(S.heart?T.heart_cost:0);
-const left=()=>T.points-used();
-const at=(i,r)=>{const a=(-90+60*i)*Math.PI/180;return[CX+r*Math.cos(a),CY+r*Math.sin(a)]};
-const f1=v=>v.toFixed(1);
+const statReg=st=>{for(const[p,r]of STATREG)if(st.startsWith(p))return r;return'fang'};
+const colOf=n=>n.kind==='start'?GOLD:n.kind==='key'?COL[n.region]:COL[statReg(n.stats[0])];
+const col2=n=>n.kind==='notable'&&n.stats[1]?COL[statReg(n.stats[1])]:colOf(n);
+const f1=v=>Math.round(v*10)/10;
 const hex=(x,y,r)=>[0,1,2,3,4,5].map(j=>{const a=(-90+60*j)*Math.PI/180;return f1(x+r*Math.cos(a))+','+f1(y+r*Math.sin(a))}).join(' ');
-const ico=(nm,x,y,s,c,o=1)=>{const[d,fill]=ICON[nm];return`<path transform="translate(${f1(x-12*s)} ${f1(y-12*s)}) scale(${s})" d="${d}" opacity="${o}" `+(fill?`fill="${c}"/>`:`fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`)};
-const icoSvg=nm=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ico(nm,12,12,1,COL[nm])}</svg>`;
+const ico=(rg,x,y,s,c,o=1)=>{const[d,fill]=ICON[rg];return`<path transform="translate(${f1(x-12*s)} ${f1(y-12*s)}) scale(${s})" d="${d}" opacity="${o}" `+(fill?`fill="${c}"/>`:`fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`)};
+const icoSvg=rg=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ico(rg,12,12,1,COL[rg])}</svg>`;
 const hname=id=>H[id]?H[id].name:'';
+const startNode=()=>START[S.hero?H[S.hero].start:S.role];
+const used=()=>S.A.size;
+const keysIn=set=>[...set].filter(i=>N[i].kind==='key');
+const placeOf=n=>n.region?'เขต'+REGNAME[n.region]:n.between?'ทางเชื่อม '+n.between.map(r=>REGNAME[r]).join('–'):'';
 
-// Same rules as heart_ok() in tools/check_build.py: change both together.
-function heartWhy(nm,hid=S.hero){
-  if(!hid)return'';
+// Same rules as key_ok() in tools/check_build.py: change both together.
+function keyWhy(needs,hid=S.hero){
+  if(!hid||needs==='none')return'';
   const h=H[hid],bd=D.builds[hid],mv=Object.values(h.moves),gm=Object.values(bd.gems).flat(),it=bd.unique;
   const any=(list,want)=>want.some(x=>list.includes(x));
-  switch(nm){
-    case'เขี้ยว':return mv.some(m=>m.types.includes('ตี'))?'':'ไม่มีท่าที่ทำดาเมจ';
-    case'พิษ':if(!(mv.some(m=>m.flags.includes('ฝังแผล'))||gm.includes('ฝังแผล')))return'ไม่มีท่าหรือเจมที่ฝังแผล';
-      return it==='แผลไม่ปิด'?'ถือแผลไม่ปิด แผลของตัวนี้ไม่กัดเอง หัวใจนี้จึงไม่มีผล':'';
-    case'ไล่ล่า':return h.followup||gm.includes('รับไม้')||gm.includes('ตีรัว')||it==='เงาตามติด'?'':'ไม่มีการตีตาม ทั้งในชุดสกิล เจมรับไม้หรือตีรัว และไอเทมเงาตามติด';
-    case'ไม้ตาย':return any(h.moves.ult.types,['ตี','ฮีล','โล่','บัฟ'])?'':'อัลติไม่มีดาเมจ ฮีล โล่ หรือบัฟให้แรงขึ้น';
-    case'ผู้ช่วย':if(!mv.some(m=>any(m.types,['ฮีล','โล่','บัฟ'])&&any(m.targets,['เพื่อน','ทีม'])))return'ไม่มีท่าที่ฮีล โล่ หรือบัฟให้เพื่อน';
+  const ally=mv.some(m=>any(m.types,['ฮีล','โล่','บัฟ'])&&any(m.targets,['เพื่อน','ทีม']));
+  switch(needs){
+    case'hit':return mv.some(m=>m.types.includes('ตี'))?'':'ไม่มีท่าที่ทำดาเมจ';
+    case'wound':if(!(mv.some(m=>m.flags.includes('ฝังแผล'))||gm.includes('ฝังแผล')))return'ไม่มีท่าหรือเจมที่ฝังแผล';
+      return it==='แผลไม่ปิด'?'ถือแผลไม่ปิด แผลของตัวนี้ไม่กัดเอง':'';
+    case'follow':return h.followup||gm.includes('รับไม้')||gm.includes('ตีรัว')||it==='เงาตามติด'?'':'ไม่มีการตีตาม ทั้งในชุดสกิล เจมรับไม้หรือตีรัว และไอเทมเงาตามติด';
+    case'single':return mv.some(m=>m.types.includes('ตี')&&m.targets.includes('เดี่ยว'))?'':'ไม่มีท่าโจมตีเป้าเดี่ยว';
+    case'ult':return any(h.moves.ult.types,['ตี','ฮีล','โล่','บัฟ'])?'':'อัลติไม่มีดาเมจ ฮีล โล่ หรือบัฟให้แรงขึ้น';
+    case'basic_hit':if(!h.moves.basic.types.includes('ตี'))return'ตีธรรมดาไม่ทำดาเมจ';
+      return it==='กลองสัญญาณ'?'ถือกลองสัญญาณ ตีธรรมดาได้พลังงานไม่เกิน 10 อยู่แล้ว':'';
+    case'ally':if(!ally)return'ไม่มีท่าที่ฮีล โล่ หรือบัฟให้เพื่อน';
       return it==='นาฬิกาเดินกลับ'?'ถือนาฬิกาเดินกลับ ลงมือหลังศัตรูเสมอ จึงกันให้เพื่อนในรอบนั้นไม่ทัน':'';
-    case'ภูผา':return it==='ตราล่อเป้า'?'ถือตราล่อเป้า ซึ่งตั้งรับไม่ได้ หัวใจนี้จึงไม่ทำงาน':'';
+    case'ally_any':return ally?'':'ไม่มีท่าที่ฮีล โล่ หรือบัฟให้เพื่อน';
+    case'no_taunt_item':return it==='ตราล่อเป้า'?'ถือตราล่อเป้า ซึ่งตั้งรับไม่ได้ จุดนี้จึงไม่ทำงาน':'';
   }
   return'';
 }
 
-function reco(){const t=S.hero&&D.builds[S.hero].tree;S.n=t?{...t.nodes}:{};S.heart=t&&t.heart||null}
-function isReco(){if(!S.hero)return false;const t=D.builds[S.hero].tree;return(t.heart||null)===S.heart&&BR.every(b=>(t.nodes[b.name]||0)===(S.n[b.name]||0))}
-function autoSel(){
-  if(S.heart){S.sel={b:bix(S.heart),k:4};return}
-  let bi=-1,bn=0;BR.forEach((b,i)=>{const n=S.n[b.name]||0;if(n>bn){bn=n;bi=i}});
-  S.sel=bi<0?{b:0,k:0}:{b:bi,k:bn-1};
+// shortest walk from the allocated set to a node; other roles' starts and other keystones are walls
+function pathTo(t){
+  const st=startNode(),have=new Set([st,...S.A]);
+  if(have.has(t))return[];
+  const prev=new Map([...have].map(a=>[a,null])),q=[...have];
+  while(q.length){
+    const u=q.shift();if(u===t)break;
+    for(const v of ADJ[u]){
+      if(prev.has(v))continue;
+      const n=N[v];if(n.kind==='start'||(n.kind==='key'&&v!==t))continue;
+      prev.set(v,u);q.push(v);
+    }
+  }
+  if(!prev.has(t))return null;
+  const out=[];let u=t;while(!have.has(u)){out.push(u);u=prev.get(u)}
+  return out.reverse();
 }
-function setHero(id){S.hero=H[id]?id:'';$('hero').value=S.hero;reco();autoSel();draw()}
+function keepAfterRemove(t){
+  const st=startNode(),left=new Set([...S.A].filter(i=>i!==t)),seen=new Set([st]),q=[st];
+  while(q.length){const u=q.pop();for(const v of ADJ[u])if(left.has(v)&&!seen.has(v)){seen.add(v);q.push(v)}}
+  seen.delete(st);return seen;
+}
+function canTake(t){
+  const n=N[t];
+  if(n.kind==='start')return{why:t===startNode()?'':'จุดเริ่มของบทบาทอื่น เดินผ่านไม่ได้'};
+  const p=pathTo(t);
+  if(!p)return{why:'ไปไม่ถึงจากจุดที่ลงแล้ว'};
+  if(n.kind==='key'){const w=keyWhy(n.needs);if(w)return{why:w,p};if(keysIn(S.A).length>=T.max_keys)return{why:`ลงจุดหลักครบ ${T.max_keys} อันแล้ว`,p}}
+  if(p.length>T.points-used())return{why:`แต้มไม่พอ: ต้องใช้ ${p.length} เหลือ ${T.points-used()}`,p};
+  return{p};
+}
+
+function reco(){const t=S.hero&&D.builds[S.hero].tree;S.A=new Set(t?t.nodes:[])}
+function isReco(){if(!S.hero)return false;const t=D.builds[S.hero].tree.nodes;return t.length===S.A.size&&t.every(i=>S.A.has(i))}
+function autoSel(){const k=keysIn(S.A);S.sel=k[0]||[...S.A].find(i=>N[i].kind==='notable')||startNode()}
+function setHero(id){S.hero=H[id]?id:'';$('hero').value=S.hero;$('rolebox').hidden=!!S.hero;reco();autoSel();draw();fit(true)}
 function step(d){const i=ORDER.indexOf(S.hero),j=i<0?(d>0?0:ORDER.length-1):(i+d+ORDER.length)%ORDER.length;setHero(ORDER[j])}
 
+// ---------- map ----------
 function drawTree(){
-  let s=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#3d2a5a" stop-opacity=".95"/><stop offset="1" stop-color="#170f22" stop-opacity="0"/></radialGradient></defs>`
-    +`<circle cx="${CX}" cy="${CY}" r="${RH+36}" fill="url(#glow)"/>`
-    +RN.map(r=>`<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".05"/>`).join('')
-    +`<polygon points="${BR.map((b,i)=>at(i,RH).map(f1).join(',')).join(' ')}" fill="none" stroke="#fff" stroke-opacity=".09" stroke-dasharray="3 5"/>`;
-  const R=[30,...RN,RH];
-  BR.forEach((b,i)=>{
-    const c=COL[b.name],n=S.n[b.name]||0,on=S.heart===b.name,why=heartWhy(b.name);
-    const[x0,y0]=at(i,30),[xh,yh]=at(i,RH-20);
-    s+=`<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(xh)}" y2="${f1(yh)}" stroke="#fff" stroke-opacity=".13" stroke-width="3" stroke-linecap="round"/>`;
-    for(let k=0;k<5;k++){if(k<4?n>k:on){const[a,b2]=at(i,R[k]),[x,y]=at(i,k<4?R[k+1]:RH-20);s+=`<line x1="${f1(a)}" y1="${f1(b2)}" x2="${f1(x)}" y2="${f1(y)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`}}
-    RN.forEach((r,k)=>{
-      const[x,y]=at(i,r),t=n>k,sel=S.sel&&S.sel.b===i&&S.sel.k===k;
-      s+=`<g class="nd" data-b="${i}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(`${b.name} ขั้น ${k+1}: ${b.nodes[k]}${t?' (ลงแต้มแล้ว)':''}`)}">`
-        +(t?`<circle cx="${f1(x)}" cy="${f1(y)}" r="17" fill="${c}" opacity=".22"/>`:'')
-        +`<circle class="m" cx="${f1(x)}" cy="${f1(y)}" r="11" fill="${t?c:'#2b1f3c'}" stroke="${c}" stroke-opacity="${t?1:.6}" stroke-width="2"/>`
-        +(sel?`<circle cx="${f1(x)}" cy="${f1(y)}" r="16" fill="none" stroke="#fff" stroke-width="2"/>`:'')+'</g>';
-    });
-    const[x,y]=at(i,RH),sel=S.sel&&S.sel.b===i&&S.sel.k===4;
-    s+=`<g class="nd" data-b="${i}" data-k="4" tabindex="0" role="button" aria-label="${esc(`หัวใจ ${b.heart.name} กิ่ง${b.name}${on?' (เปิดแล้ว)':why?' (ตัวนี้เปิดไม่ได้)':''}`)}">`
-      +(on?`<polygon class="gl" points="${hex(x,y,30)}" fill="${c}" opacity=".25"/>`:'')
-      +`<polygon class="m" points="${hex(x,y,20)}" fill="${on?c:'#2b1f3c'}" stroke="${c}" stroke-width="2"${why?' stroke-dasharray="4 3" stroke-opacity=".5"':''}/>`
-      +ico(b.name,x,y,.72,on?'#170f22':c,why?.4:1)
-      +(sel?`<polygon points="${hex(x,y,26)}" fill="none" stroke="#fff" stroke-width="2"/>`:'')+'</g>';
-    s+=`<text class="lb" x="${f1(x)}" y="${f1(y+(y<CY?-36:36))}" fill="${c}">${esc(b.name)}</text>`;
-  });
-  s+=`<circle cx="${CX}" cy="${CY}" r="30" fill="#211830" stroke="#e8c27a" stroke-width="2"/><text class="hn" x="${CX}" y="${CY-4}">${used()}</text><text class="hs" x="${CX}" y="${CY+15}">จาก ${T.points}</text>`;
+  const st=startNode(),on=i=>i===st||S.A.has(i),sel=S.sel;
+  const pre=sel&&!on(sel)?(canTake(sel).p||[]):[],prev=new Set(pre);if(pre.length)prev.add(sel);
+  let s=T.regions.map(r=>{const a=r.angle*Math.PI/180;return`<text class="rg" x="${f1(610*Math.cos(a))}" y="${f1(610*Math.sin(a))}" fill="${COL[r.id]}">${esc(r.name)}</text>`}).join('');
+  let lit='',dim='',pv='';
+  for(const[a,b]of T.edges){
+    const A=N[a],B=N[b],l=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>`;
+    if(on(a)&&on(b))lit+=l;
+    else if((prev.has(a)&&(prev.has(b)||on(b)))||(prev.has(b)&&on(a)))pv+=l;
+    else dim+=l;
+  }
+  s+=`<g stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round">${dim}</g><g stroke="${GOLD}" stroke-width="6" stroke-linecap="round">${lit}</g><g stroke="${GOLD}" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round" opacity=".9">${pv}</g>`;
+  for(const n of T.nodes){
+    const c=colOf(n),o=on(n.id),x=n.x,y=n.y,isSel=n.id===sel;
+    if(n.kind==='small'){
+      if(o)s+=`<circle cx="${x}" cy="${y}" r="20" fill="${c}" opacity=".22"/>`;
+      s+=`<circle cx="${x}" cy="${y}" r="12" fill="${o?c:EMPTY}" stroke="${c}" stroke-opacity="${o?1:.6}" stroke-width="3"/>`;
+      if(isSel)s+=`<circle cx="${x}" cy="${y}" r="19" fill="none" stroke="#fff" stroke-width="3"/>`;
+    }else if(n.kind==='notable'){
+      const c2=col2(n);
+      if(o)s+=`<circle cx="${x}" cy="${y}" r="30" fill="${c}" opacity=".22"/>`;
+      s+=`<circle cx="${x}" cy="${y}" r="20" fill="${o?c:EMPTY}" stroke="${c}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="9" fill="${o?DARK:c2}" stroke="${c2}" stroke-width="3"/>`;
+      if(isSel)s+=`<circle cx="${x}" cy="${y}" r="28" fill="none" stroke="#fff" stroke-width="3"/>`;
+      s+=`<text class="nm" x="${x}" y="${y+38}">${esc(n.name)}</text>`;
+    }else if(n.kind==='key'){
+      const why=keyWhy(n.needs);
+      if(o)s+=`<polygon class="gl" points="${hex(x,y,42)}" fill="${c}" opacity=".25"/>`;
+      s+=`<polygon points="${hex(x,y,28)}" fill="${o?c:EMPTY}" stroke="${c}" stroke-width="3"${why?' stroke-dasharray="6 5" stroke-opacity=".5"':''}/>`+ico(n.region,x,y,1.05,o?DARK:c,why?.4:1);
+      if(isSel)s+=`<polygon points="${hex(x,y,37)}" fill="none" stroke="#fff" stroke-width="3"/>`;
+      s+=`<text class="kn" x="${x}" y="${y+50}" fill="${c}">${esc(n.name)}</text>`;
+    }else{
+      const mine=n.id===st;
+      s+=`<circle cx="${x}" cy="${y}" r="22" fill="${mine?GOLD:EMPTY}" stroke="${GOLD}" stroke-width="3" stroke-opacity="${mine?1:.45}"/>`;
+      if(!mine)s+=`<path d="M${x-8} ${y-8}L${x+8} ${y+8}M${x+8} ${y-8}L${x-8} ${y+8}" stroke="${GOLD}" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>`;
+      if(isSel)s+=`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#fff" stroke-width="3"/>`;
+    }
+  }
+  s+=`<text class="cn" x="0" y="-12">${esc(N[st].role)}</text><text class="cs" x="0" y="20">${used()}/${T.points}</text>`;
   $('tree').innerHTML=s;
 }
-
-function drawBar(){
-  const u=used();
-  $('pts').textContent=`ใช้ ${u}/${T.points} แต้ม`+(u<T.points?` · เหลือ ${T.points-u}`:'');
-  $('reco').disabled=!S.hero||isReco();$('clear').disabled=!u;
+const tr=()=>$('tree');
+function setVB(){
+  const svg=tr();svg.setAttribute('viewBox',vb.map(f1).join(' '));
+  svg.classList.toggle('z',svg.clientWidth/vb[2]>.62);
+}
+function zoomAt(f,cx,cy){
+  const w=Math.min(1400,Math.max(240,vb[2]*f)),k=w/vb[2];
+  vb=[cx-(cx-vb[0])*k,cy-(cy-vb[1])*k,w,w];setVB();
+}
+function fit(hero){
+  const ids=hero&&S.A.size?[startNode(),...S.A]:null;
+  if(!ids){vb=[-650,-650,1300,1300];setVB();return}
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const i of ids){const n=N[i];x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y)}
+  const w=Math.min(1400,Math.max(520,Math.max(x1-x0,y1-y0)+160));vb=[(x0+x1)/2-w/2,(y0+y1)/2-w/2,w,w];setVB();
+}
+function toWorld(e){const r=tr().getBoundingClientRect();return[vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3]]}
+function nearest(e){
+  const[x,y]=toWorld(e),tol=30*vb[2]/tr().getBoundingClientRect().width;let best=null,bd=tol;
+  for(const n of T.nodes){const r=n.kind==='key'?28:n.kind==='notable'?20:n.kind==='start'?22:12,d=Math.hypot(n.x-x,n.y-y)-r;if(d<bd){bd=d;best=n.id}}
+  return best;
+}
+function bindMap(){
+  const svg=tr(),pts=new Map();let moved=0,t0=0,pinch=null;
+  svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1){moved=0;t0=Date.now()}pinch=null});
+  svg.addEventListener('pointermove',e=>{
+    if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),r=svg.getBoundingClientRect();
+    if(pts.size===1){const dx=e.clientX-p[0],dy=e.clientY-p[1];moved+=Math.abs(dx)+Math.abs(dy);vb[0]-=dx/r.width*vb[2];vb[1]-=dy/r.height*vb[3];setVB()}
+    else if(pts.size===2){
+      pts.set(e.pointerId,[e.clientX,e.clientY]);const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m={clientX:(a[0]+b[0])/2,clientY:(a[1]+b[1])/2};
+      if(pinch){const[wx,wy]=toWorld(m);zoomAt(pinch/d,wx,wy)}pinch=d;moved=99;return;
+    }
+    pts.set(e.pointerId,[e.clientX,e.clientY]);
+  });
+  const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(!pts.size&&moved<8&&Date.now()-t0<600){const id=nearest(e);if(id)pick(id)}if(pts.size<2)pinch=null};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);pinch=null});
+  svg.addEventListener('wheel',e=>{e.preventDefault();const[wx,wy]=toWorld(e);zoomAt(e.deltaY>0?1.15:1/1.15,wx,wy)},{passive:false});
+  $('zin').addEventListener('click',()=>zoomAt(1/1.4,vb[0]+vb[2]/2,vb[1]+vb[3]/2));
+  $('zout').addEventListener('click',()=>zoomAt(1.4,vb[0]+vb[2]/2,vb[1]+vb[3]/2));
+  $('zfit').addEventListener('click',()=>fit(false));
+  const ro=new ResizeObserver(setVB);ro.observe(svg);
 }
 
+// ---------- cards ----------
 function actBtn(){
-  const{b,k}=S.sel,nm=BR[b].name,n=S.n[nm]||0,on=S.heart===nm;
-  if(k<4){
-    if(n>k)return`<button class="btn" data-act="back">เอาแต้มคืน ${(n-k)*T.node_cost+(on?T.heart_cost:0)} แต้ม${on?' (หัวใจปิดด้วย)':''}</button>`;
-    const need=(k+1-n)*T.node_cost;
-    return need<=left()?`<button class="btn pri" data-act="take">ลงแต้มถึงขั้นนี้ (${need} แต้ม)</button>`:`<button class="btn" disabled>แต้มไม่พอ: ต้องใช้ ${need} เหลือ ${left()}</button>`;
-  }
-  if(on)return`<button class="btn" data-act="close">ปิดหัวใจ (คืน ${T.heart_cost} แต้ม)</button>`;
-  if(heartWhy(nm))return'<button class="btn" disabled>เปิดไม่ได้</button>';
-  const need=(4-n)*T.node_cost+T.heart_cost,free=left()+(S.heart?T.heart_cost:0),swap=S.heart?` แทนหัวใจ${esc(BR[bix(S.heart)].heart.name)}`:'';
-  return need<=free?`<button class="btn pri" data-act="open">${n<4?`ลงโหนดที่ขาด ${4-n} โหนดแล้วเปิดหัวใจ (${need} แต้ม)`:`เปิดหัวใจ (${T.heart_cost} แต้ม)`}${swap}</button>`:`<button class="btn" disabled>แต้มไม่พอ: ต้องใช้ ${need} เหลือ ${free}</button>`;
+  const id=S.sel,n=N[id];if(!n||n.kind==='start')return'';
+  if(S.A.has(id)){const back=S.A.size-keepAfterRemove(id).size;return`<button class="btn" data-act="back">เอาแต้มคืน ${back} แต้ม${back>1?' (รวมจุดที่ต่อจากจุดนี้)':''}</button>`}
+  const c=canTake(id);
+  if(c.why)return`<button class="btn" disabled>${esc(c.why)}</button>`;
+  return`<button class="btn pri" data-act="take">ลงแต้มตามทาง (${c.p.length} แต้ม)</button>`;
 }
-
+const statLine=n=>n.stats.map(esc).join(' · ');
 function drawPeek(){
-  const el=$('peek');if(!S.sel){el.innerHTML='';return}
-  const{b,k}=S.sel,br=BR[b],nm=br.name,c=COL[nm],why=k===4&&heartWhy(nm);
-  el.innerHTML=`<p>${k<4?`<b style="color:${c}">${esc(nm)} ขั้น ${k+1}</b> ${esc(br.nodes[k])}${S.n[nm]>k?' · ลงแล้ว':''}`
-    :`<b style="color:${c}">หัวใจ ${esc(br.heart.name)}</b> ${esc(br.heart.effect)} · ราคา: ${esc(br.heart.cost)}`}${why?`<br><span class="why">✕ เปิดไม่ได้: ${esc(why)}</span>`:''}</p>${actBtn()}`;
+  const el=$('peek'),n=N[S.sel];if(!n){el.innerHTML='';return}
+  const c=colOf(n),why=n.kind==='key'&&keyWhy(n.needs);
+  let t=n.kind==='small'?`<b style="color:${c}">จุดเล็ก</b> ${statLine(n)}`:n.kind==='notable'?`<b style="color:${c}">${esc(n.name)}</b> ${statLine(n)}`
+    :n.kind==='key'?`<b style="color:${c}">จุดหลัก ${esc(n.name)}</b> ${esc(n.effect)} · ราคา: ${esc(n.cost)}`:`<b style="color:${GOLD}">จุดเริ่ม${esc(n.role)}</b>`;
+  if(S.A.has(S.sel))t+=' · ลงแล้ว';
+  el.innerHTML=`<p>${t}${why?`<br><span class="why">✕ เปิดไม่ได้: ${esc(why)}</span>`:''}</p>${actBtn()}`;
 }
-
 function drawDet(){
-  const el=$('det');
-  if(!S.sel){el.innerHTML='<p class="mute">แตะจุดในผังเพื่อดูว่าทำอะไร</p>';return}
-  const{b,k}=S.sel,br=BR[b],nm=br.name,c=COL[nm],n=S.n[nm]||0,on=S.heart===nm;
-  let h=`<div class="bh" style="color:${c}">${icoSvg(nm)}<b>กิ่ง${esc(nm)}</b><span class="mute">· ${esc(br.theme)}</span></div>`;
-  const path='<ol class="path">'+br.nodes.map((t,i)=>`<li class="${n>i?'on':''} ${i===k?'cur':''}" style="--c:${c}"><i>${i+1}</i><span>${esc(t)}</span></li>`).join('')
-    +`<li class="hx ${on?'on':''} ${k===4?'cur':''}" style="--c:${c}"><i></i><span>หัวใจ ${esc(br.heart.name)}</span></li></ol>`;
-  if(k<4){
-    const took=n>k;
-    h+=`<p class="big">ขั้น ${k+1}: ${esc(br.nodes[k])}</p><p class="mute">${took?'ลงแต้มแล้ว':'ยังไม่ได้ลง'} · โหนดละ ${T.node_cost} แต้ม</p>`+path;
-    h+=actBtn()+(!took&&k>n&&(k+1-n)*T.node_cost<=left()?`<p class="note mute">ต้องเปิดขั้น ${n+1}${k>n+1?'–'+k:''} ก่อน จึงลงให้พร้อมกัน</p>`:'');
-  }else{
-    const hr=br.heart,why=heartWhy(nm),users=ORDER.filter(id=>D.builds[id].tree.heart===nm);
-    h+=`<p class="big">หัวใจ ${esc(hr.name)} <span class="mute">· ${T.heart_cost} แต้ม</span></p>`
-      +`<p class="note"><b>ได้</b> ${esc(hr.effect)}</p><p class="note"><b>ราคา</b> ${esc(hr.cost)}</p>`
-      +`<p class="note mute">${esc(hr.play)}</p><p class="note mute">คุ้มเมื่อ: ${esc(hr.worth)}</p>`;
+  const el=$('det'),n=N[S.sel];if(!n){el.innerHTML='<p class="mute">แตะจุดในผังเพื่อดูว่าทำอะไร</p>';return}
+  const c=colOf(n),rg=n.kind==='key'?n.region:n.kind==='start'?null:statReg(n.stats[0]);
+  let h=`<div class="bh" style="color:${c}">${rg?icoSvg(rg):''}<b>${esc(placeOf(n)||'วงใน')}</b>${n.lane?`<span class="mute">· ทาง${esc(T.regions.find(r=>r.id===n.region).lanes[n.lane==='L'?0:1])}</span>`:''}</div>`;
+  if(n.kind==='start'){
+    const mine=S.sel===startNode(),hs=ORDER.filter(i=>H[i].start===n.role);
+    h+=`<p class="big">จุดเริ่ม${esc(n.role)}</p><p class="note mute">${mine?'ตัวนี้เริ่มที่นี่ ทุกจุดที่ลงต้องต่อมาถึงจุดนี้':'จุดเริ่มของบทบาทอื่น เดินผ่านไม่ได้'}</p>`
+      +`<p class="note mute">ตัวที่เริ่มที่นี่ ${hs.length} ตัว</p><div class="chips">${hs.map(i=>`<button class="chip" data-hero="${esc(i)}">${esc(hname(i))}</button>`).join('')}</div>`;
+  }else if(n.kind==='key'){
+    const why=keyWhy(n.needs),users=ORDER.filter(i=>D.builds[i].tree.keys.includes(n.id));
+    h+=`<p class="big">จุดหลัก ${esc(n.name)}</p><p class="note"><b>ได้</b> ${esc(n.effect)}</p><p class="note"><b>ราคา</b> ${esc(n.cost)}</p>`
+      +`<p class="note mute">${esc(n.play)}</p><p class="note mute">คุ้มเมื่อ: ${esc(n.worth)}</p><p class="note mute">เงื่อนไข: ${esc(T.needs_th[n.needs])}</p>`;
     if(S.hero)h+=`<p class="ok${why?' no':''}">${why?`✕ ${esc(hname(S.hero))} เปิดไม่ได้: ${esc(why)}`:`✓ ${esc(hname(S.hero))} เปิดได้`}</p>`;
-    h+=actBtn();
-    h+=`<p class="note mute">ชุดแนะนำที่เปิดหัวใจนี้ ${users.length} ตัว</p><div class="chips">${users.map(id=>`<button class="chip" data-hero="${esc(id)}">${esc(hname(id))}</button>`).join('')}</div>`;
+    h+=actBtn()+`<p class="note mute">ทางแนะนำที่ลงจุดนี้ ${users.length} ตัว</p><div class="chips">${users.map(i=>`<button class="chip" data-hero="${esc(i)}">${esc(hname(i))}</button>`).join('')}</div>`;
+  }else{
+    h+=`<p class="big">${n.kind==='notable'?'จุดเด่น '+esc(n.name):'จุดเล็ก'}</p><p class="note">${statLine(n)}</p><p class="note mute">${S.A.has(S.sel)?'ลงแต้มแล้ว':'ยังไม่ได้ลง'} · จุดละ 1 แต้ม</p>`+actBtn();
+    const c2=!S.A.has(S.sel)&&canTake(S.sel);if(c2&&c2.p&&c2.p.length>1&&!c2.why)h+=`<p class="note mute">ต้องผ่านอีก ${c2.p.length-1} จุดก่อน เส้นประบนผังคือทางที่จะลงให้</p>`;
   }
   el.innerHTML=h;
 }
-
 function drawSum(){
   const acc=new Map(),plain=[];
-  BR.forEach(b=>{for(let i=0;i<(S.n[b.name]||0);i++){
-    const t=b.nodes[i],m=t.match(/^([^(]+?) ([+\u2212-])(\d+)(%?)(.*)$/);
+  for(const i of S.A)for(const t of N[i].stats||[]){
+    const m=t.match(/^([^(]+?) ([+\u2212-])(\d+)(%?)(.*)$/);
     if(m){const key=m[1]+'|'+m[4]+'|'+m[5],e=acc.get(key)||{l:m[1],u:m[4],r:m[5],v:0};e.v+=(m[2]==='+'?1:-1)*+m[3];acc.set(key,e)}else plain.push(t);
-  }});
-  const li=[...acc.values()].map(e=>`<li>${esc(e.l)} <b>${e.v<0?'\u2212':'+'}${Math.abs(e.v)}${e.u}</b>${esc(e.r)}</li>`).concat(plain.map(t=>`<li>${esc(t)}</li>`));
-  const hb=S.heart&&BR[bix(S.heart)],tag=S.hero?(isReco()?'ชุดแนะนำ':'แก้จากชุดแนะนำ'):'จัดเอง';
+  }
+  const li=[...acc.values()].sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).map(e=>`<li>${esc(e.l)} <b>${e.v<0?'\u2212':'+'}${Math.abs(e.v)}${e.u}</b>${esc(e.r)}</li>`).concat([...new Set(plain)].map(t=>`<li>${esc(t)}</li>`));
+  const ks=keysIn(S.A),nn=[...S.A].filter(i=>N[i].kind==='notable').map(i=>N[i].name);
+  const tag=S.hero?(isReco()?'ทางแนะนำ':'แก้จากทางแนะนำ'):'จัดเอง';
   $('sum').innerHTML=`<h3>ผลรวมของผังนี้<span class="badge">${tag}</span></h3>`
+    +ks.map(k=>`<p class="hl" style="--c:${COL[N[k].region]}"><b>จุดหลัก ${esc(N[k].name)}</b> ${esc(N[k].effect)} · ราคา: ${esc(N[k].cost)}</p>`).join('')
     +(li.length?`<ul>${li.join('')}</ul>`:'<p class="note mute">ยังไม่ได้ลงแต้ม</p>')
-    +(hb?`<p class="hl" style="--c:${COL[hb.name]}"><b>หัวใจ ${esc(hb.heart.name)}</b> ${esc(hb.heart.effect)} · ราคา: ${esc(hb.heart.cost)}</p>`:used()?'<p class="note mute">ไม่ได้เปิดหัวใจ แต้มทั้งหมดอยู่ที่โหนดเล็ก</p>':'');
+    +(nn.length?`<p class="note mute">จุดเด่น ${nn.length} อัน: ${nn.map(esc).join(' · ')}</p>`:'');
 }
-
 function drawWho(){
   const el=$('who');
-  if(!S.hero){el.innerHTML='<h3>ลองจัดเอง</h3><p class="note mute">ไม่ได้เลือกตัว จึงเปิดหัวใจได้ทุกอัน เลือกตัวละครด้านบนเพื่อดูชุดแนะนำ และดูว่าตัวนั้นเปิดหัวใจไหนได้</p>';return}
+  if(!S.hero){el.innerHTML='<h3>ลองจัดเอง</h3><p class="note mute">ไม่ได้เลือกตัว จึงลงจุดหลักได้ทุกอัน เลือกบทบาทเพื่อเปลี่ยนจุดเริ่ม หรือเลือกตัวละครด้านบนเพื่อดูทางแนะนำ</p>';return}
   const h=H[S.hero],bd=D.builds[S.hero];
   const gear=Object.entries(bd.gems).filter(([,g])=>g.length).map(([s,g])=>`${SLOT[s]||esc(s)} ${g.map(esc).join(' + ')}`).join(' · ')+(bd.unique?` · ไอเทม ${esc(bd.unique)}`:'');
-  const no=BR.map(b=>[b,heartWhy(b.name)]).filter(([,w])=>w);
-  el.innerHTML=`<h3>${esc(h.name)}</h3><p class="mute">${esc(h.role)} · สาย${h.lines.map(esc).join(' + สาย')}</p>`
+  const no=KEYS.map(k=>[N[k],keyWhy(N[k].needs)]).filter(([,w])=>w);
+  el.innerHTML=`<h3>${esc(h.name)}</h3><p class="mute">${esc(h.role)} · สาย${h.lines.map(esc).join(' + สาย')} · เริ่มที่จุด${esc(h.start)}</p>`
     +`<p class="note"><b>เจมและไอเทมของชุดแนะนำ</b> ${gear}</p><p class="note">${esc(bd.play)}</p>`
-    +`<p class="note"><b>เปิดหัวใจได้ ${BR.length-no.length} จาก ${BR.length}</b>${no.length?' ที่เปิดไม่ได้:':''}</p>`
-    +(no.length?`<ul class="no">${no.map(([b,w])=>`<li><b style="color:${COL[b.name]}">${esc(b.heart.name)}</b> ${esc(w)}</li>`).join('')}</ul>`:'');
+    +`<p class="note"><b>ลงจุดหลักได้ ${KEYS.length-no.length} จาก ${KEYS.length}</b>${no.length?' ที่ลงไม่ได้:':''}</p>`
+    +(no.length?`<ul class="no">${no.map(([k,w])=>`<li><b style="color:${COL[k.region]}">${esc(k.name)}</b> ${esc(w)}</li>`).join('')}</ul>`:'');
 }
-
-function draw(){drawTree();drawBar();drawPeek();drawDet();drawSum();drawWho()}
+function drawBar(){
+  const u=used(),k=keysIn(S.A).length;
+  $('pts').innerHTML=`ใช้ <b>${u}</b>/${T.points} แต้ม · จุดหลัก <b>${k}</b>/${T.max_keys}`;
+  $('reco').disabled=!S.hero||isReco();$('clear').disabled=!u;
+}
+function draw(){drawTree();setVB();drawBar();drawPeek();drawDet();drawSum();drawWho()}
 
 function drawRef(){
-  $('ref').innerHTML=BR.map((b,i)=>{const c=COL[b.name];return`<article class="bc" style="--c:${c}"><div class="bh">${icoSvg(b.name)}<div><h3 style="color:${c}">${esc(b.name)}</h3><p class="mute th">${esc(b.theme)}</p></div></div>`
-    +`<ol class="steps">${b.nodes.map((t,k)=>`<li><i>${k+1}</i><span>${esc(t)}</span></li>`).join('')}</ol>`
-    +`<div class="hb"><p><b style="color:${c}">หัวใจ ${esc(b.heart.name)}</b> <span class="mute">· ${T.heart_cost} แต้ม</span></p><p>${esc(b.heart.effect)}</p><p class="mute">ราคา: ${esc(b.heart.cost)}</p></div>`
-    +`<button class="btn lk" data-focus="${i}">ดูในผัง</button></article>`}).join('');
+  const lane=(r,side)=>{
+    const p=r.id+'.'+side,nn=N[p+'N'],k=N[r.id+'.K'+side];
+    return`<div class="ln" style="--c:${COL[r.id]}"><p><b>ทาง${esc(r.lanes[side==='L'?0:1])}</b> <span class="mute">จุดเล็ก ${esc(N[p+'1'].stats[0])}</span></p>`
+      +`<p>จุดเด่น <b>${esc(nn.name)}</b> ${statLine(nn)}</p><p>จุดหลัก <b class="k">${esc(k.name)}</b> ${esc(k.effect)} <span class="mute">· ราคา: ${esc(k.cost)}</span></p></div>`;
+  };
+  const regs=T.regions.map(r=>`<article class="bc"><div class="bh">${icoSvg(r.id)}<div><h3 style="color:${COL[r.id]}">${esc(r.name)}</h3><p class="mute th">${esc(r.theme)}</p></div></div>`
+    +lane(r,'L')+lane(r,'R')+`<div class="ln"><p>ตรงกลาง: จุดเด่น <b>${esc(N[r.id+'.C'].name)}</b> ${statLine(N[r.id+'.C'])}</p></div>`
+    +`<button class="btn lk" data-focus="${esc(r.id+'.C')}">ดูในผัง</button></article>`);
+  const br=T.nodes.filter(n=>n.kind==='notable'&&n.id.startsWith('bridge.')).map(n=>{
+    const ang=(Math.atan2(n.y,n.x)*180/Math.PI+360)%360,st=T.starts.find(s=>Math.abs(((s.angle%360)+360)%360-ang)<2);
+    return`<p><b>${esc(n.name)}</b> <span class="mute">${esc(n.between.map(r=>REGNAME[r]).join('–'))}${st?' · จุดเริ่ม'+esc(st.role):' · ทางข้าม'}</span><br>${statLine(n)}</p>`});
+  $('ref').innerHTML=regs.join('')+`<article class="bc"><h3>ทางเชื่อมระหว่างเขต</h3><div class="ln">${br.join('')}</div></article>`;
 }
-
 function drawUse(){
-  const g={};BR.forEach(b=>g[b.name]=[]);const none=[];
-  ORDER.forEach(id=>{const t=D.builds[id].tree;(t.heart&&g[t.heart]?g[t.heart]:none).push(id)});
-  const rows=BR.map(b=>[b.heart.name,'กิ่ง'+b.name,COL[b.name],g[b.name]]).concat([['ไม่เปิดหัวใจ','กระจายแต้ม 10 โหนด','#8e82a6',none]]);
+  const g=new Map(KEYS.map(k=>[k,[]])),none=[];
+  ORDER.forEach(id=>{const ks=D.builds[id].tree.keys;if(!ks.length)none.push(id);ks.forEach(k=>g.has(k)&&g.get(k).push(id))});
+  const rows=KEYS.map(k=>[N[k].name,'เขต'+REGNAME[N[k].region],COL[N[k].region],g.get(k)]).concat([['ไม่ลงจุดหลัก','เอาจุดเด่นเพิ่มแทน','#8e82a6',none]]);
   const mx=Math.max(1,...rows.map(r=>r[3].length));
   $('use').innerHTML=rows.map(([n,s,c,ids])=>`<div class="ur"><div><b style="color:${c}">${esc(n)}</b> <span class="mute">· ${esc(s)}</span></div>`
     +`<div class="ub"><div class="tk"><i style="width:${(ids.length/mx*100).toFixed(1)}%;background:${c}"></i></div><span>${ids.length} ตัว</span></div>`
@@ -292,64 +389,57 @@ function drawUse(){
 }
 
 function act(a){
-  const{b,k}=S.sel,nm=BR[b].name,n=S.n[nm]||0;
-  if(a==='take'&&(k+1-n)*T.node_cost<=left())S.n[nm]=k+1;
-  if(a==='back'){if(k)S.n[nm]=k;else delete S.n[nm];if(S.heart===nm)S.heart=null}
-  if(a==='open'&&!heartWhy(nm)){const need=(4-n)*T.node_cost+T.heart_cost,free=left()+(S.heart?T.heart_cost:0);if(need<=free){S.heart=nm;S.n[nm]=4}}
-  if(a==='close')S.heart=null;
+  const id=S.sel;
+  if(a==='take'){const c=canTake(id);if(c.p&&!c.why)c.p.forEach(i=>S.A.add(i))}
+  if(a==='back')S.A=keepAfterRemove(id);
   draw();
 }
-
 function toTool(){$('tool').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})}
-function pick(b,k,kb){
-  S.sel={b,k};draw();
-  if(kb)$('tree').querySelector(`.nd[data-b="${b}"][data-k="${k}"]`)?.focus();
+function pick(id){
+  S.sel=id;draw();
   const r=$('peek').getBoundingClientRect();
-  if(innerWidth<900&&r.bottom>innerHeight)scrollBy({top:r.bottom-innerHeight+12,behavior:calm?'auto':'smooth'});
+  if(innerWidth<960&&r.bottom>innerHeight)scrollBy({top:r.bottom-innerHeight+12,behavior:calm?'auto':'smooth'});
 }
 const fromHash=()=>{const id=decodeURIComponent(location.hash.slice(1)).replace(/-/g,'_');return H[id]?id:''};
 
 function bind(){
   $('hero').addEventListener('change',e=>setHero(e.target.value));
+  $('role').addEventListener('change',e=>{S.role=e.target.value;S.A=new Set();S.sel=startNode();draw();fit(false)});
   $('prev').addEventListener('click',()=>step(-1));
   $('next').addEventListener('click',()=>step(1));
   $('reco').addEventListener('click',()=>{reco();autoSel();draw()});
-  $('clear').addEventListener('click',()=>{S.n={};S.heart=null;draw()});
-  const tr=$('tree');
-  tr.addEventListener('click',e=>{
-    const m=tr.getScreenCTM();if(!m)return;
-    const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
-    let best=null,bd=24;
-    BR.forEach((b,i)=>[...RN,RH].forEach((r,k)=>{const[x,y]=at(i,r),d=Math.hypot(x-q.x,y-q.y);if(d<bd){bd=d;best=[i,k]}}));
-    if(best)pick(best[0],best[1]);
-  });
-  tr.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.b,+g.dataset.k,true)}});
+  $('clear').addEventListener('click',()=>{S.A=new Set();S.sel=startNode();draw()});
   document.addEventListener('click',e=>{
     const a=e.target.closest('[data-act]');if(a){if(!a.disabled)act(a.dataset.act);return}
     const h=e.target.closest('[data-hero]');if(h){setHero(h.dataset.hero);toTool();return}
-    const f=e.target.closest('[data-focus]');if(f){S.sel={b:+f.dataset.focus,k:4};draw();toTool()}
+    const f=e.target.closest('[data-focus]');if(f){S.sel=f.dataset.focus;draw();const n=N[S.sel];vb=[n.x-300,n.y-300,600,600];setVB();toTool()}
   });
   addEventListener('hashchange',()=>{const id=fromHash();if(id)setHero(id)});
+  bindMap();
 }
 
 function init(d,saved){
-  D=d;T=d.talent_tree;BR=T.branches;d.heroes.forEach(h=>H[h.id]=h);
-  const grp={};
-  d.heroes.forEach(h=>{if(d.builds[h.id]&&d.builds[h.id].tree)(grp[h.lines[0]]=grp[h.lines[0]]||[]).push(h)});
+  D=d;T=d.talent_tree;
+  T.nodes.forEach(n=>{N[n.id]=n;ADJ[n.id]=[]});T.edges.forEach(([a,b])=>{ADJ[a].push(b);ADJ[b].push(a)});
+  T.starts.forEach(s=>START[s.role]=s.node);T.regions.forEach(r=>REGNAME[r.id]=r.name);
+  KEYS=T.nodes.filter(n=>n.kind==='key').map(n=>n.id);
+  d.heroes.forEach(h=>H[h.id]=h);
+  const grp={};d.heroes.forEach(h=>{if(d.builds[h.id]&&d.builds[h.id].tree)(grp[h.lines[0]]=grp[h.lines[0]]||[]).push(h)});
   let o='<option value="">ลองจัดเอง (ไม่เลือกตัว)</option>';
   [...LINES,...Object.keys(grp).filter(l=>!LINES.includes(l))].forEach(l=>{if(!grp[l])return;
     o+=`<optgroup label="สาย${esc(l)}">`+grp[l].map(h=>{ORDER.push(h.id);return`<option value="${esc(h.id)}">${esc(h.name)} · ${esc(h.role)}</option>`}).join('')+'</optgroup>'});
   $('hero').innerHTML=o;
+  $('role').innerHTML=T.starts.map(s=>`<option value="${esc(s.role)}">${esc(s.role)}</option>`).join('');
   $('rules').innerHTML=T.rules.map(r=>`<li>${esc(r)}</li>`).join('');
   drawRef();drawUse();bind();
-  const ok=saved&&typeof saved.hero==='string'&&(saved.hero===''||H[saved.hero])&&saved.n&&Object.keys(saved.n).every(k=>bix(k)>=0);
-  if(ok){S.hero=saved.hero;S.n=saved.n;S.heart=bix(saved.heart)>=0?saved.heart:null;S.sel=saved.sel&&BR[saved.sel.b]?saved.sel:null;$('hero').value=S.hero;if(!S.sel)autoSel();draw()}
+  const ok=saved&&typeof saved.hero==='string'&&(saved.hero===''||H[saved.hero])&&Array.isArray(saved.A)&&saved.A.every(i=>N[i]);
+  if(ok){S.hero=saved.hero;S.role=START[saved.role]?saved.role:S.role;S.A=new Set(saved.A);S.sel=N[saved.sel]?saved.sel:null;$('hero').value=S.hero;$('role').value=S.role;$('rolebox').hidden=!!S.hero;if(!S.sel)autoSel();draw();if(saved.vb&&saved.vb.length===4){vb=saved.vb;setVB()}else fit(true)}
   else setHero(fromHash()||(H.scorpion?'scorpion':ORDER[0]));
-  window.__tree={heartWhy,S,used};
+  window.__tree={keyWhy,S,used,pathTo,canTake,N,vb:()=>vb};
 }
 
 const hot=window.claude&&window.claude.hot;
-hot&&hot.snapshot&&hot.snapshot(()=>({hero:S.hero,n:S.n,heart:S.heart,sel:S.sel}));
+hot&&hot.snapshot&&hot.snapshot(()=>({hero:S.hero,role:S.role,A:[...S.A],sel:S.sel,vb}));
 const start=saved=>fetch('data/build_th.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>init(d,saved))
   .catch(e=>{$('det').innerHTML=`<p>โหลดข้อมูลผังไม่ได้ (${esc(e.message)})</p>`});
 hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{});
