@@ -12,6 +12,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - **DESIGN_TH.md is the source of truth.** Every decision, finished skill kit, element, rule or picture approval goes into
   DESIGN_TH.md in the same reply (and into the Claude Doc copy https://claude.ai/artifact/FpQPG1whrZkDM59YtkdzYn),
   then commit + push. Do not wait for "later".
+- Original hero kits: the chat that made the skill effects uploads them to `effects/<hero_id>/KIT.md`, copied word for word
+  (owner's request 2026-12-19, prompt sent). Those files ARE the kits — read them before any work on a hero, never rewrite
+  them; when one arrives, list it under the hero in DESIGN_TH.md (link, not a retyped copy).
 - Never ask the owner to copy or paste old chat text. If something is missing, say what you will do instead.
 - Do not invent new combos or mechanics for existing heroes. The original kits (the ones he already made effects for) win.
   The build-system doc (https://claude.ai/artifact/C9Vzqbrjg9vPzCuCxF91st) had new combos — all cancelled by the owner.
@@ -48,6 +51,12 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   old saves or bump `v` (an unknown version starts a fresh fight). The map is not restored on purpose (only the battle map
   shows the HUD and the ⚙ menu).
 - The page removes the old Totem Legend service worker / 'tl-' caches of this address on load (end of index.html).
+- effects/ = the skill effects from the effect chat: effects/<hero_id>/<basic|skill|ult|talent>.html (each opens alone, with
+  its tuning panel), effects/<hero_id>/KIT.md, effects/index.html (list page), effects/effects.json (hero → effect files,
+  durations, hit times for wiring them into the battle), effects/README.md, enemies in effects/enemies/<id>/.
+  Hero ids: red blue green yellow pink squad_finisher owl_witch bear_bass scorpion phoenix wolf betta tiger dragonfly_fairy
+  giraffe hyena octopus_captain swan lace_lady bull stag_beetle pearl crane_samurai crow_tengu owl_sage kitsune ox_samurai
+  bat jellyfish drill_ram sniper_f sniper_m swordsman peacock rhino armadillo spider lion white_tiger shark.
 
 ## Testing and publishing
 - Serve: `python3 -m http.server 8765` in the repo; Playwright with `/usr/bin/google-chrome --no-sandbox`.
