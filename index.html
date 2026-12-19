@@ -1099,7 +1099,7 @@ let CUR=null;
 function foeMid(i){const f=foesNow()[i],r=f&&f._r;if(r)return [r.fx,r.y0+(r.y1-r.y0)*.4];const [x,y]=foePos(i);return [x,y-120];}
 // ---- skill effects: every hero's finished effect page (effects/<id>/hero.js) plays live over the battle ----
 // effects/cine.html?id=<id> is a transparent layer; the battle sends where the hero, mates and enemies stand.
-const CINES={};
+const CINES={};window.__CINES=CINES;   // tests
 function buildCines(){
   Object.keys(CINES).forEach(id=>{if(!HERO.some(h=>h.id===id)){CINES[id].el.remove();delete CINES[id];}});
   HERO.forEach(h=>{if(CINES[h.id]||!ROSTER[h.id])return;const el=document.createElement('iframe');
@@ -1119,7 +1119,10 @@ function w2css(x,y,p=.95){const dpr=cv.width/innerWidth,z=1+(cam.z-1)*p;
 const boxCss=b=>{if(!b)return null;const [x,y,k]=w2css(b.x,b.y);return {x,y,h:b.h*k};};
 function cine(h,slot,T,onHit){return new Promise(res=>{
   let hitDone=false;const hit=()=>{if(hitDone)return;hitDone=true;onHit&&onHit();renderHUD();};
-  const C=CINES[h.id];if(!C||!C.ready){hit();res();return;}
+  const C=CINES[h.id];if(!C){hit();res();return;}
+  // on a phone the effect file (1–4 MB) may still be loading when ACTION is pressed: wait for it (up to 15 s) instead of skipping it
+  if(!C.ready){let w=0;toast('กำลังโหลดเอฟเฟกต์ '+h.name+'…',15000);const iv=setInterval(()=>{w+=200;
+      if(C.ready||w>=15000){clearInterval(iv);$('toast').classList.remove('show');if(C.ready)cine(h,slot,T,onHit).then(res);else{hit();res();}}},200);return;}
   const F=foesNow(),used=new Set(),pick=i=>{const f=i==null?null:F[i];if(!f||!f.alive||used.has(i))return null;used.add(i);const D=foeDef(f),r=f._r;f.inCine=true;
     const o={img:'../assets/enemies/'+D.img+'.webp',h:Math.round(165*D.h*(D.elite?1.1:1)),w:f.wd?f.wd.r:0};
     if(r){const [x,y,k]=w2css(r.fx,r.fy);Object.assign(o,{x,y,h:r.sh*k});}return o;};

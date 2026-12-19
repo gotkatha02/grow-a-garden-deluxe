@@ -130,7 +130,8 @@ document.write('<script src="'+CINE_ID+'/hero.js"><\/script>');
   window.punch=function(){if(!LIVE)return punchFn.apply(this,arguments);};
   // tell the battle when the first hit lands, so its damage numbers come with the impact
   const hitFn=window.hit;window.hit=function(){if(!hitSent){hitSent=true;post({cineHit:1});}return hitFn.apply(this,arguments);};
-  const ready=()=>sprite.ready&&(!CHAR.anim||HA.ready);
+  const T0=Date.now();   // if the hero's frame clips cannot decode on this device, play the effect with the still sprite after 6 s
+  const ready=()=>sprite.ready&&(!CHAR.anim||HA.ready||Date.now()-T0>6000);
   const post=m=>{try{parent.postMessage(m,'*');}catch(_){}};
   let cur=null;const CV=document.getElementById('c');CV.style.visibility='hidden';
   addEventListener('message',async ev=>{
