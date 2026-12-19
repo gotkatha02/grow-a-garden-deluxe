@@ -2103,40 +2103,60 @@
   "element": "แสง",
   "kit": "effects/lion/KIT_FROM_EFFECT.md",
   "kit_original": false,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Lion Slash",
     "file": "effects/lion/basic.html",
-    "duration_s": 2.02,
+    "duration_s": 1.85,
     "hit_times_s": [
-     0.73
+     0.57
     ]
    },
    {
     "slot": "skill",
     "name": "Knighting",
     "file": "effects/lion/skill.html",
-    "duration_s": 5.85,
+    "duration_s": 5.08,
     "hit_times_s": []
    },
    {
     "slot": "ult",
     "name": "Lion's Roar",
     "file": "effects/lion/ult.html",
-    "duration_s": 7.97,
+    "duration_s": 7.92,
     "hit_times_s": []
    },
    {
     "slot": "talent",
     "name": "King's Army",
     "file": "effects/lion/talent.html",
-    "duration_s": 4.17,
+    "duration_s": 2.68,
     "hit_times_s": [
-     0.75,
-     1.75
+     0.7
     ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/lion/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/lion/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/lion/buff.html",
+    "duration_s": 2.65,
+    "hit_times_s": []
    }
   ]
  },
