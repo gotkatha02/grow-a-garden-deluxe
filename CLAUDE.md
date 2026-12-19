@@ -26,6 +26,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   The build-system doc (https://claude.ai/artifact/C9Vzqbrjg9vPzCuCxF91st) had new combos — all cancelled by the owner.
 - `BUILD_TH.md` (draft 2026-12-19) = skill gems (4 sockets per hero) and unique items rebuilt on KITS_TH.md. It replaces the
   old build-system doc; its talent tree was not carried over. Gems and items never change a kit; when they clash, the kit wins.
+  `data/build_th.json` = move tags of every hero, all 45 gems / 18 items and one recommended build per hero. After any
+  change run `python3 tools/check_build.py` (must say 0 rule errors; `--md` prints the build list for BUILD_TH.md) and keep
+  BUILD_TH.md and the doc tab ระบบเสริม in step with the JSON.
 
 ## Design (summary — details in DESIGN_TH.md)
 - Battle: plan every hero → ACTION → heroes act in the order the player commanded → enemy phase → end of round.
