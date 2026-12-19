@@ -1,0 +1,2074 @@
+[
+ {
+  "id": "red",
+  "name_th": "แดง ด้วงกว่าง",
+  "name_en": "Red Rhino Beetle Leader",
+  "line": "สายขบวนการ",
+  "element": "ไฟ",
+  "kit": "effects/red/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Horn Slash",
+    "file": "effects/red/basic.html",
+    "duration_s": 1.8,
+    "hit_times_s": [
+     0.45
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Horn Uppercut",
+    "file": "effects/red/skill.html",
+    "duration_s": 3.33,
+    "hit_times_s": [
+     0.9,
+     1.4,
+     1.4
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Crimson Wing Judgment",
+    "file": "effects/red/ult.html",
+    "duration_s": 10.38,
+    "hit_times_s": [
+     4.03,
+     4.22,
+     4.42,
+     5
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Squad Leader",
+    "file": "effects/red/talent.html",
+    "duration_s": 6.87,
+    "hit_times_s": [
+     3.23
+    ]
+   }
+  ]
+ },
+ {
+  "id": "blue",
+  "name_th": "น้ำเงิน ด้วงคีม",
+  "name_en": "Blue Stag Beetle Rival",
+  "line": "สายขบวนการ",
+  "element": "สายฟ้า",
+  "kit": "effects/blue/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Pincer Slash",
+    "file": "effects/blue/basic.html",
+    "duration_s": 1.92,
+    "hit_times_s": [
+     0.48
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Lightning Pincer Lock",
+    "file": "effects/blue/skill.html",
+    "duration_s": 3.55,
+    "hit_times_s": [
+     1.1
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Thunder Pincer",
+    "file": "effects/blue/ult.html",
+    "duration_s": 8.5,
+    "hit_times_s": [
+     3.33,
+     4.48,
+     4.8,
+     5.08
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Rival",
+    "file": "effects/blue/talent.html",
+    "duration_s": 2.5,
+    "hit_times_s": [
+     0.55,
+     1.05
+    ]
+   }
+  ]
+ },
+ {
+  "id": "green",
+  "name_th": "เขียว ตั๊กแตน",
+  "name_en": "Green Grasshopper Kicker",
+  "line": "สายขบวนการ",
+  "element": "ลม",
+  "kit": "effects/green/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Spring Kick",
+    "file": "effects/green/basic.html",
+    "duration_s": 1.72,
+    "hit_times_s": [
+     0.38
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Relay Leap",
+    "file": "effects/green/skill.html",
+    "duration_s": 4.33,
+    "hit_times_s": [
+     1.1
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Grasshopper Storm Dive",
+    "file": "effects/green/ult.html",
+    "duration_s": 9.15,
+    "hit_times_s": [
+     4.97,
+     5.23,
+     5.43
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Compressed Spring",
+    "file": "effects/green/talent.html",
+    "duration_s": 2.58,
+    "hit_times_s": [
+     0.75
+    ]
+   }
+  ]
+ },
+ {
+  "id": "yellow",
+  "name_th": "เหลือง หิ่งห้อย",
+  "name_en": "Yellow Firefly Guide",
+  "line": "สายขบวนการ",
+  "element": "แสง",
+  "kit": "effects/yellow/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Firefly Orb",
+    "file": "effects/yellow/basic.html",
+    "duration_s": 2.35,
+    "hit_times_s": [
+     1.17
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Guiding Light",
+    "file": "effects/yellow/skill.html",
+    "duration_s": 3.9,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "Firefly Field at Night",
+    "file": "effects/yellow/ult.html",
+    "duration_s": 8.15,
+    "hit_times_s": []
+   },
+   {
+    "slot": "talent",
+    "name": "Undying Lantern",
+    "file": "effects/yellow/talent.html",
+    "duration_s": 2.8,
+    "hit_times_s": [
+     1.33,
+     1.47,
+     1.62
+    ]
+   }
+  ]
+ },
+ {
+  "id": "squad_finisher",
+  "name_th": "ท่ารวมพลัง / หุ่นยนต์ขบวนการ",
+  "name_en": "Insect Squad Finisher",
+  "line": "สายขบวนการ",
+  "element": null,
+  "kit": "effects/squad_finisher/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "lamps",
+    "name": "Light the lamps",
+    "file": "effects/squad_finisher/lamps.html",
+    "duration_s": 3.42,
+    "hit_times_s": []
+   },
+   {
+    "slot": "finisher",
+    "name": "Squad Finisher",
+    "file": "effects/squad_finisher/finisher.html",
+    "duration_s": 14.63,
+    "hit_times_s": [
+     4.75,
+     6.05,
+     9.52,
+     11.08,
+     11.08
+    ]
+   },
+   {
+    "slot": "finisher",
+    "name": "Five-Color Combine",
+    "file": "effects/squad_finisher/mecha.html",
+    "duration_s": 21.18,
+    "hit_times_s": [
+     14.5,
+     16.13,
+     16.13
+    ]
+   }
+  ]
+ },
+ {
+  "id": "owl_witch",
+  "name_th": "แม่มดนกฮูก",
+  "name_en": "Owl Witch",
+  "line": "สายแผล",
+  "element": "น้ำแข็ง",
+  "kit": "effects/owl_witch/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-19",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "ขนนกเยือกแข็ง",
+    "file": "effects/owl_witch/basic.html",
+    "duration_s": 3.25,
+    "hit_times_s": [
+     1.05,
+     1.12,
+     1.2,
+     1.28,
+     1.35,
+     1.43,
+     1.52
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "หิมะกัดลึก",
+    "file": "effects/owl_witch/skill.html",
+    "duration_s": 3.87,
+    "hit_times_s": [
+     1.53,
+     2.27,
+     2.35
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "พายุหิมะไม้กวาด",
+    "file": "effects/owl_witch/ult.html",
+    "duration_s": 11.23,
+    "hit_times_s": [
+     3.7,
+     3.82,
+     3.93,
+     4.12,
+     4.18,
+     4.23,
+     4.42,
+     4.47,
+     4.52,
+     4.7,
+     4.77,
+     4.82,
+     5,
+     5.05,
+     5.1,
+     5.28,
+     5.33,
+     5.38,
+     5.57,
+     5.63,
+     5.68,
+     5.88,
+     5.93,
+     5.98,
+     6.17,
+     6.22,
+     6.28,
+     6.48,
+     6.53,
+     6.58,
+     7.27,
+     7.27,
+     7.27
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "นกฮูกเฝ้ารัตติกาล",
+    "file": "effects/owl_witch/talent.html",
+    "duration_s": 4.03,
+    "hit_times_s": [
+     1.73,
+     1.92,
+     2.1
+    ]
+   },
+   {
+    "slot": "hurt",
+    "name": "โดนโจมตี · ท่าเจ็บ",
+    "file": "effects/owl_witch/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "หมดสภาพ · ท่าตาย",
+    "file": "effects/owl_witch/death.html",
+    "duration_s": 4.3,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "ได้รับบัฟ · ท่าบัฟ",
+    "file": "effects/owl_witch/buff.html",
+    "duration_s": 3.23,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "bear_bass",
+  "name_th": "หมีเบส",
+  "name_en": "Punk Bear Bassist",
+  "line": "สายส่งไม้",
+  "element": "สายฟ้า",
+  "kit": "effects/bear_bass/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Axe Bass Slam",
+    "file": "effects/bear_bass/basic.html",
+    "duration_s": 2.45,
+    "hit_times_s": [
+     1.03
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Stage-Opening Riff",
+    "file": "effects/bear_bass/skill.html",
+    "duration_s": 4.6,
+    "hit_times_s": [
+     1.28,
+     1.7,
+     1.82,
+     3.2
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Roaring Bear Solo",
+    "file": "effects/bear_bass/ult.html",
+    "duration_s": 10.05,
+    "hit_times_s": [
+     3.07,
+     3.07,
+     3.07,
+     3.23,
+     3.23,
+     3.23,
+     3.4,
+     3.4,
+     3.4,
+     3.57,
+     3.57,
+     3.57,
+     3.73,
+     3.73,
+     3.73,
+     3.9,
+     3.9,
+     3.9,
+     4.07,
+     4.07,
+     4.07,
+     4.23,
+     4.23,
+     4.23,
+     4.4,
+     4.4,
+     4.4,
+     4.55,
+     4.55,
+     4.55,
+     4.7,
+     4.7,
+     4.7,
+     5.13,
+     5.13,
+     5.13,
+     7.13,
+     7.7
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Bassline / Drop",
+    "file": "effects/bear_bass/talent.html",
+    "duration_s": 3.67,
+    "hit_times_s": [
+     1.8,
+     1.8,
+     1.8
+    ]
+   }
+  ]
+ },
+ {
+  "id": "scorpion",
+  "name_th": "แมงป่อง",
+  "name_en": "Scorpion Punk",
+  "line": "สายแผล",
+  "element": "พิษ",
+  "kit": "effects/scorpion/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Hook Chain Whip",
+    "file": "effects/scorpion/basic.html",
+    "duration_s": 2.15,
+    "hit_times_s": [
+     0.85
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Venom Tail Sting",
+    "file": "effects/scorpion/skill.html",
+    "duration_s": 3.98,
+    "hit_times_s": [
+     1.03,
+     2.45,
+     2.45
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Scorpion King",
+    "file": "effects/scorpion/ult.html",
+    "duration_s": 9.37,
+    "hit_times_s": [
+     3.22,
+     3.22,
+     3.22,
+     6.28,
+     6.53,
+     6.72
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Venom Fang",
+    "file": "effects/scorpion/talent.html",
+    "duration_s": 3.47,
+    "hit_times_s": [
+     0.77,
+     0.85,
+     0.95
+    ]
+   }
+  ]
+ },
+ {
+  "id": "phoenix",
+  "name_th": "ฟีนิกซ์",
+  "name_en": "Phoenix Astronomer",
+  "line": "สายมงกุฎ",
+  "element": "ไฟ",
+  "kit": "effects/phoenix/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Falling Star",
+    "file": "effects/phoenix/basic.html",
+    "duration_s": 2.12,
+    "hit_times_s": [
+     1.08
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Star Path",
+    "file": "effects/phoenix/skill.html",
+    "duration_s": 3.38,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "Phoenix Dawn",
+    "file": "effects/phoenix/ult.html",
+    "duration_s": 9.85,
+    "hit_times_s": []
+   },
+   {
+    "slot": "talent",
+    "name": "Phoenix Constellation",
+    "file": "effects/phoenix/talent.html",
+    "duration_s": 5.02,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "wolf",
+  "name_th": "หมาป่า",
+  "name_en": "Ice Wolf Knight",
+  "line": "สายมงกุฎ",
+  "element": "น้ำแข็ง",
+  "kit": "effects/wolf/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Snow Slash",
+    "file": "effects/wolf/basic.html",
+    "duration_s": 2,
+    "hit_times_s": [
+     0.65
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Ice Fang",
+    "file": "effects/wolf/skill.html",
+    "duration_s": 3.4,
+    "hit_times_s": [
+     0.8,
+     0.98,
+     1.17,
+     1.87,
+     1.95
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Winter Hunt",
+    "file": "effects/wolf/ult.html",
+    "duration_s": 8.6,
+    "hit_times_s": [
+     4.05,
+     4.17,
+     4.28,
+     5.27,
+     5.27,
+     5.27
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Pack Leader · Alpha Turn",
+    "file": "effects/wolf/talent.html",
+    "duration_s": 5.87,
+    "hit_times_s": [
+     2.62,
+     2.77,
+     2.9,
+     2.9,
+     2.98,
+     3.07,
+     3.13,
+     3.18,
+     3.27,
+     3.33,
+     3.33,
+     3.38,
+     3.5,
+     3.5,
+     3.63,
+     3.78,
+     3.95,
+     4.13
+    ]
+   }
+  ]
+ },
+ {
+  "id": "betta",
+  "name_th": "ปลากัด",
+  "name_en": "Betta Dancer",
+  "line": "สายรับแทน",
+  "element": "น้ำ",
+  "kit": "effects/betta/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Water Ribbon Whip",
+    "file": "effects/betta/basic.html",
+    "duration_s": 2.33,
+    "hit_times_s": [
+     1.05
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Water Dance",
+    "file": "effects/betta/skill.html",
+    "duration_s": 3.83,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "Battle Fins",
+    "file": "effects/betta/ult.html",
+    "duration_s": 7.3,
+    "hit_times_s": []
+   },
+   {
+    "slot": "talent",
+    "name": "Bubble Nest",
+    "file": "effects/betta/talent.html",
+    "duration_s": 3,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "tiger",
+  "name_th": "เสือ",
+  "name_en": "Stone Age Tiger Girl",
+  "line": "สายทุบเกราะ",
+  "element": "ดิน",
+  "kit": "effects/tiger/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Stone Spear Thrust",
+    "file": "effects/tiger/basic.html",
+    "duration_s": 1.8,
+    "hit_times_s": [
+     0.55
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Declare the Hunt",
+    "file": "effects/tiger/skill.html",
+    "duration_s": 3.05,
+    "hit_times_s": [
+     1.1
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Sabertooth Roar",
+    "file": "effects/tiger/ult.html",
+    "duration_s": 8.3,
+    "hit_times_s": [
+     3.43,
+     3.88,
+     4.33,
+     5.02,
+     5.02,
+     5.02
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Share the Kill",
+    "file": "effects/tiger/talent.html",
+    "duration_s": 4.05,
+    "hit_times_s": [
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dragonfly_fairy",
+  "name_th": "นางฟ้าแมลงปอ",
+  "name_en": "Dragonfly Needle Fairy",
+  "line": "สายแผล",
+  "element": "ลม",
+  "kit": "effects/dragonfly_fairy/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Pollen Pierce",
+    "file": "effects/dragonfly_fairy/basic.html",
+    "duration_s": 2.12,
+    "hit_times_s": [
+     0.95
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Thread of Life",
+    "file": "effects/dragonfly_fairy/skill.html",
+    "duration_s": 3.68,
+    "hit_times_s": [
+     2.23
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Thousand-Needle Dance",
+    "file": "effects/dragonfly_fairy/ult.html",
+    "duration_s": 9.27,
+    "hit_times_s": [
+     3.35,
+     3.35,
+     3.42,
+     3.48,
+     3.55,
+     3.58,
+     3.62,
+     3.72,
+     3.8,
+     3.8,
+     3.83,
+     3.95,
+     4.02,
+     4.05,
+     4.1,
+     4.15,
+     4.18,
+     4.25,
+     4.32,
+     4.35,
+     4.4,
+     4.5,
+     5.08,
+     5.33,
+     5.57
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Stitched Wound · Harvest",
+    "file": "effects/dragonfly_fairy/talent.html",
+    "duration_s": 2.67,
+    "hit_times_s": [
+     0.33
+    ]
+   }
+  ]
+ },
+ {
+  "id": "giraffe",
+  "name_th": "ยีราฟ",
+  "name_en": "Giraffe Chakram Dancer",
+  "line": "สายทุบเกราะ",
+  "element": "แสง",
+  "kit": "effects/giraffe/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Twin Chakram",
+    "file": "effects/giraffe/basic.html",
+    "duration_s": 2.15,
+    "hit_times_s": [
+     0.83,
+     1.15
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Ring Dance",
+    "file": "effects/giraffe/skill.html",
+    "duration_s": 3.73,
+    "hit_times_s": [
+     0.62,
+     0.78,
+     0.98,
+     1.15,
+     1.42,
+     1.82
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Savanna Dance",
+    "file": "effects/giraffe/ult.html",
+    "duration_s": 9.68,
+    "hit_times_s": [
+     2.35,
+     3.13,
+     3.37,
+     3.55,
+     3.72,
+     3.93,
+     4.4,
+     5.73,
+     5.73,
+     5.73,
+     5.73,
+     6.3,
+     6.3,
+     6.3,
+     6.3,
+     6.53,
+     6.53,
+     6.53,
+     6.53,
+     6.68,
+     6.68,
+     6.68,
+     6.68,
+     6.83,
+     6.83,
+     6.83,
+     6.83
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Long-Necked Lookout",
+    "file": "effects/giraffe/talent.html",
+    "duration_s": 3.8,
+    "hit_times_s": [
+     0.58,
+     0.95
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hyena",
+  "name_th": "ไฮยีน่า",
+  "name_en": "Hyena Spray Artist",
+  "line": "สายแผล",
+  "element": "พิษ",
+  "kit": "effects/hyena/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Spray",
+    "file": "effects/hyena/basic.html",
+    "duration_s": 1.93,
+    "hit_times_s": [
+     0.83,
+     0.83,
+     0.83
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "City Tag",
+    "file": "effects/hyena/skill.html",
+    "duration_s": 3.92,
+    "hit_times_s": [
+     0.98,
+     1.05,
+     1.13,
+     1.23,
+     1.83,
+     2.03,
+     2.18,
+     2.3
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Bomb the City",
+    "file": "effects/hyena/ult.html",
+    "duration_s": 9.48,
+    "hit_times_s": [
+     4.55,
+     4.75,
+     4.95,
+     5.15
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Scavenger",
+    "file": "effects/hyena/talent.html",
+    "duration_s": 3.25,
+    "hit_times_s": [
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "octopus_captain",
+  "name_th": "กัปตันปลาหมึก",
+  "name_en": "Octopus Anchor Captain",
+  "line": "สายส่งไม้",
+  "element": "น้ำ",
+  "kit": "effects/octopus_captain/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Anchor Swing",
+    "file": "effects/octopus_captain/basic.html",
+    "duration_s": 2.67,
+    "hit_times_s": [
+     0.92
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Drop Anchor",
+    "file": "effects/octopus_captain/skill.html",
+    "duration_s": 3.35,
+    "hit_times_s": [
+     1.12,
+     1.68,
+     1.77
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Kraken Awakens",
+    "file": "effects/octopus_captain/ult.html",
+    "duration_s": 8.9,
+    "hit_times_s": [
+     2.63,
+     2.87,
+     3.1,
+     3.33,
+     3.57,
+     3.83,
+     4.07,
+     4.3,
+     5.9,
+     5.9,
+     5.9
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Eight Tentacles + Signal",
+    "file": "effects/octopus_captain/talent.html",
+    "duration_s": 2.98,
+    "hit_times_s": [
+     1.22
+    ]
+   }
+  ]
+ },
+ {
+  "id": "swan",
+  "name_th": "หงส์",
+  "name_en": "Swan Fencer",
+  "line": "สายส่งไม้",
+  "element": "ลม",
+  "kit": "effects/swan/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Lunge",
+    "file": "effects/swan/basic.html",
+    "duration_s": 1.48,
+    "hit_times_s": [
+     0.43,
+     0.63
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Pas de Deux",
+    "file": "effects/swan/skill.html",
+    "duration_s": 3.72,
+    "hit_times_s": [
+     0.63,
+     0.82,
+     1,
+     1.48,
+     1.58
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Swan Lake",
+    "file": "effects/swan/ult.html",
+    "duration_s": 9.4,
+    "hit_times_s": [
+     2.57,
+     2.8,
+     3.03,
+     3.27,
+     3.5,
+     3.73,
+     3.97,
+     4.2,
+     4.43,
+     4.67,
+     4.9,
+     5.13,
+     5.83,
+     6.78,
+     6.78
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Fouetté → Signal",
+    "file": "effects/swan/talent.html",
+    "duration_s": 3,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "lace_lady",
+  "name_th": "สาวลูกไม้",
+  "name_en": "Lace Parasol Lady",
+  "line": "สายมงกุฎ",
+  "element": "มืด",
+  "kit": "effects/lace_lady/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Parasol Tip",
+    "file": "effects/lace_lady/basic.html",
+    "duration_s": 1.9,
+    "hit_times_s": [
+     0.62
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Invest",
+    "file": "effects/lace_lady/skill.html",
+    "duration_s": 3.8,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "Family Parasol",
+    "file": "effects/lace_lady/ult.html",
+    "duration_s": 8,
+    "hit_times_s": []
+   },
+   {
+    "slot": "talent",
+    "name": "Dividend",
+    "file": "effects/lace_lady/talent.html",
+    "duration_s": 3.15,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "bull",
+  "name_th": "กระทิง",
+  "name_en": "Bull Football Player",
+  "line": "สายรับแทน",
+  "element": "ไฟ",
+  "kit": "effects/bull/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Shoulder Charge",
+    "file": "effects/bull/basic.html",
+    "duration_s": 1.67,
+    "hit_times_s": []
+   },
+   {
+    "slot": "skill",
+    "name": "Line Block",
+    "file": "effects/bull/skill.html",
+    "duration_s": 2.55,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "Touchdown",
+    "file": "effects/bull/ult.html",
+    "duration_s": 9.53,
+    "hit_times_s": [
+     3.23,
+     3.62,
+     3.98
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Seeing Red · Rampage",
+    "file": "effects/bull/talent.html",
+    "duration_s": 5.48,
+    "hit_times_s": [
+     2.42,
+     2.8,
+     3.15
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stag_beetle",
+  "name_th": "ด้วงคีม (ตัวเดี่ยว)",
+  "name_en": "Stag Beetle Scissor Knight",
+  "line": "สายทุบเกราะ",
+  "element": "มืด",
+  "kit": "effects/stag_beetle/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Snip",
+    "file": "effects/stag_beetle/basic.html",
+    "duration_s": 1.53,
+    "hit_times_s": [
+     0.48
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Twin Pincers",
+    "file": "effects/stag_beetle/skill.html",
+    "duration_s": 2.43,
+    "hit_times_s": [
+     0.68,
+     1.5
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Beetle's Verdict",
+    "file": "effects/stag_beetle/ult.html",
+    "duration_s": 7.5,
+    "hit_times_s": [
+     4.45,
+     5.08,
+     5.27
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Tailored Armor",
+    "file": "effects/stag_beetle/talent.html",
+    "duration_s": 2.32,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "pearl",
+  "name_th": "ไข่มุก",
+  "name_en": "Pearl Princess",
+  "line": "สายรับแทน",
+  "element": "น้ำ",
+  "kit": "effects/pearl/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Pearl Bubble",
+    "file": "effects/pearl/basic.html",
+    "duration_s": 2.23,
+    "hit_times_s": [
+     1.25
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Shell Wrap",
+    "file": "effects/pearl/skill.html",
+    "duration_s": 4.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "Giant Clam Embrace",
+    "file": "effects/pearl/ult.html",
+    "duration_s": 8.52,
+    "hit_times_s": []
+   },
+   {
+    "slot": "talent",
+    "name": "Layer of Nacre",
+    "file": "effects/pearl/talent.html",
+    "duration_s": 2.47,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "crane_samurai",
+  "name_th": "ซามูไรนกกระเรียน",
+  "name_en": "Crane Samurai",
+  "line": null,
+  "element": "แสง",
+  "kit": "effects/crane_samurai/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Quick Draw",
+    "file": "effects/crane_samurai/basic.html",
+    "duration_s": 1.93,
+    "hit_times_s": [
+     1.07
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Fold the Cranes",
+    "file": "effects/crane_samurai/skill.html",
+    "duration_s": 4.35,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "Thousand Cranes",
+    "file": "effects/crane_samurai/ult.html",
+    "duration_s": 9.43,
+    "hit_times_s": []
+   },
+   {
+    "slot": "talent",
+    "name": "Thousand-Year Blade",
+    "file": "effects/crane_samurai/talent.html",
+    "duration_s": 4,
+    "hit_times_s": [
+     2.18
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crow_tengu",
+  "name_th": "เทนงุอีกา",
+  "name_en": "Crow Tengu Samurai",
+  "line": "สายทุบเกราะ",
+  "element": "ลม",
+  "kit": "effects/crow_tengu/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Feather Slash",
+    "file": "effects/crow_tengu/basic.html",
+    "duration_s": 1.97,
+    "hit_times_s": [
+     0.58
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Crow Wing Guard",
+    "file": "effects/crow_tengu/skill.html",
+    "duration_s": 3.77,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "Tengu Storm",
+    "file": "effects/crow_tengu/ult.html",
+    "duration_s": 9.4,
+    "hit_times_s": [
+     3.87,
+     3.95,
+     4.03,
+     4.15,
+     4.23,
+     4.32,
+     4.43,
+     4.52,
+     4.6,
+     4.72,
+     4.8,
+     4.88,
+     5,
+     5.08,
+     5.17,
+     5.28,
+     5.37,
+     5.45,
+     5.87,
+     6.1,
+     6.32
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Mountain Guardian",
+    "file": "effects/crow_tengu/talent.html",
+    "duration_s": 6.8,
+    "hit_times_s": [
+     0.62
+    ]
+   }
+  ]
+ },
+ {
+  "id": "owl_sage",
+  "name_th": "นักปราชญ์นกฮูก",
+  "name_en": "Owl Scholar",
+  "line": "สายทุบเกราะ + สายแผล",
+  "element": "มืด",
+  "kit": "effects/owl_sage/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Pointer Star",
+    "file": "effects/owl_sage/basic.html",
+    "duration_s": 1.98,
+    "hit_times_s": [
+     0.85
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Weakness Analysis",
+    "file": "effects/owl_sage/skill.html",
+    "duration_s": 3.68,
+    "hit_times_s": [
+     1.97
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Night Tome",
+    "file": "effects/owl_sage/ult.html",
+    "duration_s": 10.02,
+    "hit_times_s": [
+     3.95,
+     4.03,
+     4.12,
+     4.2,
+     4.28,
+     4.37,
+     4.45,
+     4.53,
+     4.62,
+     4.7,
+     4.78,
+     4.87,
+     4.95,
+     5.03,
+     5.12,
+     5.2,
+     5.28,
+     5.37,
+     6.35,
+     6.63,
+     6.87
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Two Fields",
+    "file": "effects/owl_sage/talent.html",
+    "duration_s": 3.33,
+    "hit_times_s": [
+     1.07
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kitsune",
+  "name_th": "คิตสึเนะ",
+  "name_en": "Fox Fire Miko",
+  "line": "สายมงกุฎ",
+  "element": "ไฟ",
+  "kit": "effects/kitsune/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Naginata Slash",
+    "file": "effects/kitsune/basic.html",
+    "duration_s": 2.22,
+    "hit_times_s": [
+     0.73,
+     0.98
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Fox Fire",
+    "file": "effects/kitsune/skill.html",
+    "duration_s": 3.47,
+    "hit_times_s": [
+     0.75,
+     0.87,
+     1.02,
+     1.72
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Nine-Tail Dance",
+    "file": "effects/kitsune/ult.html",
+    "duration_s": 9.27,
+    "hit_times_s": [
+     3.48,
+     3.58,
+     3.68,
+     4.1,
+     4.2,
+     4.3,
+     4.72,
+     4.83,
+     4.95,
+     5.58,
+     5.87,
+     6.1
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Growing Tails",
+    "file": "effects/kitsune/talent.html",
+    "duration_s": 2.55,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "ox_samurai",
+  "name_th": "ซามูไรวัว",
+  "name_en": "Chained Ox Samurai",
+  "line": "สายรับแทน",
+  "element": "ดิน",
+  "kit": "effects/ox_samurai/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Chained Strike",
+    "file": "effects/ox_samurai/basic.html",
+    "duration_s": 2.27,
+    "hit_times_s": [
+     0.63
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Chain Lash",
+    "file": "effects/ox_samurai/skill.html",
+    "duration_s": 3.97,
+    "hit_times_s": [
+     1,
+     1.53,
+     1.53
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Unchained",
+    "file": "effects/ox_samurai/ult.html",
+    "duration_s": 10.9,
+    "hit_times_s": [
+     5,
+     5.2,
+     5.4,
+     6.48,
+     6.82,
+     7.05
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Five Chains",
+    "file": "effects/ox_samurai/talent.html",
+    "duration_s": 3.88,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "bat",
+  "name_th": "ค้างคาว",
+  "name_en": "Night Needle Bat",
+  "line": "สายแผล",
+  "element": "มืด",
+  "kit": "effects/bat/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Needle Prick",
+    "file": "effects/bat/basic.html",
+    "duration_s": 1.77,
+    "hit_times_s": [
+     0.48
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Sip of Life",
+    "file": "effects/bat/skill.html",
+    "duration_s": 3.77,
+    "hit_times_s": [
+     0.58,
+     1.7,
+     1.88
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Bat Night",
+    "file": "effects/bat/ult.html",
+    "duration_s": 9.1,
+    "hit_times_s": [
+     3.23,
+     3.53,
+     3.83,
+     5.82,
+     6.13,
+     6.13
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Full of Life",
+    "file": "effects/bat/talent.html",
+    "duration_s": 3.12,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "jellyfish",
+  "name_th": "แมงกะพรุน",
+  "name_en": "Jellyfish Talisman Priestess",
+  "line": "สายรับแทน",
+  "element": "สายฟ้า",
+  "kit": "effects/jellyfish/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Floating Talisman",
+    "file": "effects/jellyfish/basic.html",
+    "duration_s": 2.58,
+    "hit_times_s": [
+     1.48
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Talisman Tentacles",
+    "file": "effects/jellyfish/skill.html",
+    "duration_s": 3.43,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "Jellyfish Sea",
+    "file": "effects/jellyfish/ult.html",
+    "duration_s": 10.48,
+    "hit_times_s": [
+     4.5,
+     4.62,
+     4.75,
+     5.17,
+     5.28,
+     5.42,
+     5.83,
+     5.97,
+     6.12,
+     6.98,
+     7.23,
+     7.43
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Immortal",
+    "file": "effects/jellyfish/talent.html",
+    "duration_s": 5.68,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "drill_ram",
+  "name_th": "แกะสว่าน",
+  "name_en": "Ram Drill Miner",
+  "line": "สายทุบเกราะ",
+  "element": "ดิน",
+  "kit": "effects/drill_ram/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Light Drill",
+    "file": "effects/drill_ram/basic.html",
+    "duration_s": 1.98,
+    "hit_times_s": [
+     0.48,
+     0.67,
+     0.83
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Deep Drill",
+    "file": "effects/drill_ram/skill.html",
+    "duration_s": 4.28,
+    "hit_times_s": [
+     0.97,
+     1.13,
+     1.3,
+     1.48,
+     1.65,
+     1.82,
+     2.25
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Burrow Through",
+    "file": "effects/drill_ram/ult.html",
+    "duration_s": 10.68,
+    "hit_times_s": [
+     4.35,
+     5.42,
+     6.58,
+     7.48,
+     7.7
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Red-Hot Drill",
+    "file": "effects/drill_ram/talent.html",
+    "duration_s": 9.23,
+    "hit_times_s": [
+     4.65,
+     4.87,
+     5.02,
+     5.15,
+     5.3,
+     5.43,
+     5.83
+    ]
+   }
+  ]
+ },
+ {
+  "id": "peacock",
+  "name_th": "นกยูง",
+  "name_en": "Peacock Gunslinger",
+  "line": "สายส่งไม้",
+  "element": "แสง",
+  "kit": "effects/peacock/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Twin Shot",
+    "file": "effects/peacock/basic.html",
+    "duration_s": 1.65,
+    "hit_times_s": [
+     0.32,
+     0.57
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Spin the Cylinder",
+    "file": "effects/peacock/skill.html",
+    "duration_s": 4.18,
+    "hit_times_s": [
+     2.15
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Peacock Display",
+    "file": "effects/peacock/ult.html",
+    "duration_s": 9.18,
+    "hit_times_s": [
+     3.08,
+     3.22,
+     3.35,
+     3.48,
+     3.62,
+     3.75,
+     3.88,
+     4.02,
+     4.15,
+     4.28,
+     4.42,
+     5.05,
+     5.32,
+     5.52
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Fan the Hammer",
+    "file": "effects/peacock/talent.html",
+    "duration_s": 4.3,
+    "hit_times_s": [
+     0.9,
+     1.08,
+     1.28,
+     1.45,
+     1.65,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rhino",
+  "name_th": "แรด",
+  "name_en": "Rhino Heavy Gunner",
+  "line": "สายทุบเกราะ",
+  "element": "ไฟ",
+  "kit": "effects/rhino/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Buckshot",
+    "file": "effects/rhino/basic.html",
+    "duration_s": 1.77,
+    "hit_times_s": [
+     0.47,
+     0.47,
+     0.47
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Breaching Shell",
+    "file": "effects/rhino/skill.html",
+    "duration_s": 4.23,
+    "hit_times_s": [
+     1.78,
+     2.38,
+     2.38
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Rhino Charge",
+    "file": "effects/rhino/ult.html",
+    "duration_s": 7.6,
+    "hit_times_s": [
+     3.15,
+     3.15,
+     4.22,
+     4.52,
+     4.75
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Rhino Horn Breaker",
+    "file": "effects/rhino/talent.html",
+    "duration_s": 2.92,
+    "hit_times_s": [
+     0.72
+    ]
+   }
+  ]
+ },
+ {
+  "id": "armadillo",
+  "name_th": "ตัวนิ่ม",
+  "name_en": "Armadillo Riot Guard",
+  "line": "สายรับแทน",
+  "element": "ดิน",
+  "kit": "effects/armadillo/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Point-Blank Buckshot",
+    "file": "effects/armadillo/basic.html",
+    "duration_s": 1.78,
+    "hit_times_s": [
+     0.47
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Bodyguard",
+    "file": "effects/armadillo/skill.html",
+    "duration_s": 3.22,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "Curl and Roll",
+    "file": "effects/armadillo/ult.html",
+    "duration_s": 10.38,
+    "hit_times_s": [
+     5.33,
+     5.63,
+     5.92,
+     6.62,
+     6.62,
+     6.62
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Scale Armor",
+    "file": "effects/armadillo/talent.html",
+    "duration_s": 6.42,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "spider",
+  "name_th": "แมงมุม",
+  "name_en": "Wolf Spider Sniper",
+  "line": "สายแผล",
+  "element": "พิษ",
+  "kit": "effects/spider/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Venom Round",
+    "file": "effects/spider/basic.html",
+    "duration_s": 1.57,
+    "hit_times_s": [
+     0.43
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Web Trap",
+    "file": "effects/spider/skill.html",
+    "duration_s": 3.4,
+    "hit_times_s": [
+     1.48,
+     1.68,
+     1.85
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Eight-Eye Lock-On",
+    "file": "effects/spider/ult.html",
+    "duration_s": 8.97,
+    "hit_times_s": [
+     3.93,
+     4.07,
+     4.22,
+     4.35,
+     4.48,
+     4.62,
+     4.75,
+     4.88
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Still Ambush",
+    "file": "effects/spider/talent.html",
+    "duration_s": 3.58,
+    "hit_times_s": [
+     1.35
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lion",
+  "name_th": "สิงโต",
+  "name_en": "Lion King Knight",
+  "line": "สายมงกุฎ",
+  "element": "แสง",
+  "kit": "effects/lion/KIT_FROM_EFFECT.md",
+  "kit_original": false,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Lion Slash",
+    "file": "effects/lion/basic.html",
+    "duration_s": 2.02,
+    "hit_times_s": [
+     0.73
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Knighting",
+    "file": "effects/lion/skill.html",
+    "duration_s": 5.85,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "Lion's Roar",
+    "file": "effects/lion/ult.html",
+    "duration_s": 7.97,
+    "hit_times_s": []
+   },
+   {
+    "slot": "talent",
+    "name": "King's Army",
+    "file": "effects/lion/talent.html",
+    "duration_s": 4.17,
+    "hit_times_s": [
+     0.75,
+     1.75
+    ]
+   }
+  ]
+ },
+ {
+  "id": "white_tiger",
+  "name_th": "เสือขาว",
+  "name_en": "White Tiger Samurai",
+  "line": "สายรับแทน",
+  "element": "ลม",
+  "kit": "effects/white_tiger/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Odachi Sweep",
+    "file": "effects/white_tiger/basic.html",
+    "duration_s": 2.12,
+    "hit_times_s": [
+     0.6,
+     0.77
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Hidden Blade Stance",
+    "file": "effects/white_tiger/skill.html",
+    "duration_s": 4.87,
+    "hit_times_s": []
+   },
+   {
+    "slot": "ult",
+    "name": "White Tiger's Fang",
+    "file": "effects/white_tiger/ult.html",
+    "duration_s": 10.6,
+    "hit_times_s": [
+     6.5,
+     6.88,
+     7.2
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Tiger Stripes",
+    "file": "effects/white_tiger/talent.html",
+    "duration_s": 3.3,
+    "hit_times_s": []
+   }
+  ]
+ },
+ {
+  "id": "shark",
+  "name_th": "ฉลาม",
+  "name_en": "Sawtooth Shark Raider",
+  "line": "สายแผล + สายส่งไม้",
+  "element": "น้ำ",
+  "kit": "effects/shark/KIT.md",
+  "kit_original": true,
+  "version": "2026-12-18",
+  "effects": [
+   {
+    "slot": "basic",
+    "name": "Saw Slash",
+    "file": "effects/shark/basic.html",
+    "duration_s": 2.4,
+    "hit_times_s": [
+     0.8
+    ]
+   },
+   {
+    "slot": "skill",
+    "name": "Rip and Tear",
+    "file": "effects/shark/skill.html",
+    "duration_s": 4.43,
+    "hit_times_s": [
+     0.92,
+     1.32,
+     1.72,
+     2.13
+    ]
+   },
+   {
+    "slot": "ult",
+    "name": "Shark Frenzy",
+    "file": "effects/shark/ult.html",
+    "duration_s": 8.43,
+    "hit_times_s": [
+     3.45,
+     3.68,
+     3.93
+    ]
+   },
+   {
+    "slot": "talent",
+    "name": "Scent of Blood",
+    "file": "effects/shark/talent.html",
+    "duration_s": 4.7,
+    "hit_times_s": [
+     2.72
+    ]
+   }
+  ]
+ }
+]
