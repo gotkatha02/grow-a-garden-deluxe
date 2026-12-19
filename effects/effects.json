@@ -551,15 +551,15 @@
   "element": "ไฟ",
   "kit": "effects/phoenix/KIT_FROM_EFFECT.md",
   "kit_original": false,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Falling Star",
     "file": "effects/phoenix/basic.html",
-    "duration_s": 2.12,
+    "duration_s": 2.13,
     "hit_times_s": [
-     1.08
+     1.07
     ]
    },
    {
@@ -581,6 +581,27 @@
     "name": "Phoenix Constellation",
     "file": "effects/phoenix/talent.html",
     "duration_s": 5.02,
+    "hit_times_s": []
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/phoenix/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/phoenix/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/phoenix/buff.html",
+    "duration_s": 2.65,
     "hit_times_s": []
    }
   ]

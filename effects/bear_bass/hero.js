@@ -1323,7 +1323,7 @@ CHAR.drawBG=(c,v)=>{ const {s,ox,oy,cw,ch}=v;
   c.fillStyle="rgba(255,47,184,.18)"; c.fillRect(-1000,468,3300,3);
   const sg=c.createRadialGradient(430,360,20,430,360,330); sg.addColorStop(0,rgba(C.x,.22)); sg.addColorStop(1,rgba(C.x,0)); c.fillStyle=sg; c.fillRect(80,0,700,720);
 };
-CHAR.drawSkyScreen=(c,v)=>{ if(B.stage>0||B.sky>0){ c.globalAlpha=Math.max(B.stage,B.sky)*.9; const g=c.createLinearGradient(0,0,0,v.ch); g.addColorStop(0,"#020103"); g.addColorStop(.7,"#14040a"); g.addColorStop(1,"#2a0610"); c.fillStyle=g; c.fillRect(0,0,v.cw,v.ch); c.globalAlpha=1; } };
+CHAR.drawSkyScreen=(c,v)=>{ if(B.stage>0||B.sky>0){ c.globalAlpha=Math.max(B.stage,B.sky)*(LIVE()?.62:.9); const g=c.createLinearGradient(0,0,0,v.ch); g.addColorStop(0,"#020103"); g.addColorStop(.7,"#14040a"); g.addColorStop(1,"#2a0610"); c.fillStyle=g; c.fillRect(0,0,v.cw,v.ch); c.globalAlpha=1; } };
 CHAR.drawBack=(c,g)=>{ drawSpotlights(c,g); drawAmps(c,g);
   if(B.sky>0&&!g){ const vy=VR()[1]; c.globalCompositeOperation="lighter"; c.globalAlpha=B.sky*.5; c.drawImage(SPR.soft(C.p),B.skyX-450,vy-260,900,420); c.globalAlpha=1; c.globalCompositeOperation="source-over"; } };
 CHAR.drawMid=(c,g)=>{ if(LIVE()) return; // AMP gauge (the battle shows its own)
