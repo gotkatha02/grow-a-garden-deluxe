@@ -169,6 +169,12 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - index.html hooks for home.html (2026-12-19): 🏠 button #bHome → home.html; ?boss=1 picks the boss room; ?new=1 skips the
   saved fight; ?main=<id> sets BT.main (★ main hero, saved as opt.main; home.html's team screen picks it); the link options
   are removed from the address after boot (a reload resumes from the save).
+- Builds in battle (owner 2026-12-20): index.html loads js/build_core.js + data/build_th.json (BREADY) and builds BLD[id] from
+  home.html's current set (bugsquad_home_v1) or the recommended build: tree stats (bStats), keystones (Ky), gems per slot (Gm),
+  item (It), costs (BC.costs → skCost/ulCost/basicGain). Every hit of a commanded move goes hitFoe() → hitOne() (reshape
+  gems, dmgMul/armMul, after-hit gems, items); raw hits use hitFoe0(). CTX = the move being done (set in doMove(), which
+  wraps doMove0()). heal()/shieldTo()/tauntBy()/takenMul()/defMul()/woundTurns()/harvest() carry the rest. Not in battle yet
+  (do nothing at all): BOFF_G / BOFF_I. Tests: window.__B, window.__BLD.
 - Battle tags (UI design step 1, owner OK 2026-12-19): enemy tag in clSlot() = element icon (elIcon, TAGG glyph paths) +
   HP/armor plate, intent bubble with the target hero's face (heroImg), status chips via tagChips() (wound + ripeness, numb,
   ant crown, armor broken); names only on leaders/bosses. Hero tag over the head: heroTag() (element, HP, white shield end,
