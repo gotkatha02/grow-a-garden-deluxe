@@ -49,6 +49,11 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Elements (provisional): 9, no reactions, only advantage. Cycle ไฟ → ลม → พิษ → ดิน → สายฟ้า → น้ำแข็ง → น้ำ → ไฟ
   (arrow points at the loser), แสง ⇄ มืด. Advantage ×1.25, disadvantage ×0.8, enemy element shown as an icon.
 
+- UI rule (owner 2026-12-19: "กดง่าย เข้าใจง่าย ไม่รก"): main screens show pictures, icons and numbers only; tap = select,
+  long-press = details; buttons at least 44 px, main button bottom-right; a line's gauge shows only when the team uses it;
+  say why something can't be done. The UI design canvas (12 screens) is the plan for the next UI work: link below,
+  pictures in docs/ui/, source in design/ui_canvas/ (its pictures are canvas uploads, ids in blobs.json).
+
 ## Art and prompts
 - Chibi 2D, about 2.5 heads; the SCORPION boy picture is the style / proportion / detail reference for everyone
   (thin outline, flat cel shading, matte colours, medium detail). The insect squad has no wings.
@@ -135,4 +140,5 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Owl witch motion plan: https://claude.ai/artifact/QoNUKXyWN9ZnnrTv5pZGeh
 - Talent tree viewer: https://claude.ai/artifact/2YWLfw7G9mmjvXQEd9iLXa · https://gotkatha02.github.io/grow-a-garden-deluxe/tree.html
 - Game home (lobby and every menu): https://claude.ai/artifact/5FoY5pc6St3BixW7JoF2hL · https://gotkatha02.github.io/grow-a-garden-deluxe/home.html
+- UI design canvas (which screens the game needs, how each looks): https://claude.ai/artifact/Tq5Xf9ENbEdDWwWaazfZpM · pictures docs/ui/
 - Skill customization page: https://claude.ai/artifact/BJoBQ7FVpK4yoikQGRZZFW · https://gotkatha02.github.io/grow-a-garden-deluxe/skills.html
