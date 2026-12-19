@@ -72,7 +72,8 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   the boss stage for now. ZONE_STAGE picks the map; ?map=<name> forces one for testing.
   The isometric boards (land1 snow field, land2 castle) are playable battle stages too (owner 2026-12-19 "เอาไอโซเมตริกมาใช้"):
   isoStage() in STAGES, units stand on board cells (cells L/R/boss, cellC), placeUnits() sets every position each frame.
-  ⚙ → 🗺 picks the stage (STAGE_PICK, saved as opt.stage; 'auto' = ZONE_STAGE). Not decided yet: iso for every stage or side view.
+  ⚙ → 🗺 picks the stage (STAGE_PICK, saved as opt.stage; 'auto' = ZONE_STAGE). New iso 3D garden: STAGES.garden_iso
+  (owner's picture; cellPx = stand points in picture px); a piece-by-piece version is coming (prompts/maps_island1_iso.md). Not decided yet: iso for every stage or side view.
   Lots of motion (Seven Knights). **No screen shake.**
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
 

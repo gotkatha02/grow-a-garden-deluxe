@@ -619,17 +619,21 @@ const isoStage=(L,extra)=>Object.assign({dir:'',iw:IW,ih:IH,map:[ISO_F[0],ISO_F[
   cells:{L:{'0f':[2.4,6],'1f':[4,6.3],'2f':[5.6,6],'1b':[3.2,7.7]},R:{'0f':[2.4,3],'1f':[4,2.7],'2f':[5.6,3],'1b':[4.8,1.3]},boss:[4.6,3.5]}},extra);
 STAGES.land1=isoStage('land1',{motes:'255,255,255',fall:'snow'});
 STAGES.land2=isoStage('land2',{motes:'255,200,140'});
+// new isometric 3D garden (owner's picture 2026-12-19, prompts/maps_island1_iso.md); cellPx = stand points in picture px
+// (heroes lower-left, foes upper-right; lanes run down-right along the iso axis). The piece-by-piece version will replace it.
+STAGES.garden_iso={dir:'maps/garden_iso/',iw:1672,ih:941,cellPx:1,back:[{n:'base',p:.95}],front:[],motes:'255,236,170',
+  cells:{L:{'0f':[520,505],'1f':[660,580],'2f':[800,655],'1b':[340,600]},R:{'0f':[960,345],'1f':[1100,420],'2f':[1240,495],'1b':[1270,350]},boss:[1150,520]}};
 const ZONE_STAGE={'1-1':'garden','1-2':'forest',boss:'forest'};
-const STAGE_PICK=['auto','garden','forest','land1','land2'],STAGE_NAME={auto:'ตามด่าน',garden:'สวนบ้าน',forest:'ลานป่า',land1:'ลานหิมะ (ไอโซเมตริก)',land2:'ปราสาท (ไอโซเมตริก)'};
+const STAGE_PICK=['auto','garden_iso','garden','forest','land1','land2'],STAGE_NAME={auto:'ตามด่าน',garden_iso:'สวนบ้าน (ไอโซเมตริก 3D)',garden:'สวนบ้าน',forest:'ลานป่า',land1:'ลานหิมะ (ไอโซเมตริก)',land2:'ปราสาท (ไอโซเมตริก)'};
 let stagePick='auto';
 const MAPQ=new URLSearchParams(location.search).get('map');
 Object.values(STAGES).forEach(S=>[...S.back,...S.front].forEach(L=>{const k=S.dir+L.n;if(!IMG[k]){const i=new Image();i.src='assets/'+k+'.webp';IMG[k]=i;}}));
 function stageOn(){const S=STAGES[MAPQ&&STAGES[MAPQ]?MAPQ:stagePick!=='auto'&&STAGES[stagePick]?stagePick:ZONE_STAGE[boss?'boss':'1-1']];if(!S)return null;const b=IMG[S.dir+S.back[0].n];return b&&b.naturalWidth?S:null;}
 // where everybody stands on the current stage (side-view slots, or the cells of an isometric board)
-function placeUnits(S){const pos=(side,l,r)=>{if(S&&S.cells){const c=S.cells[side<0?'L':'R'][l+r];return spx(S,...cellC(c[0],c[1]));}return [stageX(side,l,r),stageY(l,r)];};
+function placeUnits(S){const pos=(side,l,r)=>{if(S&&S.cells){const c=S.cells[side<0?'L':'R'][l+r];return S.cellPx?spx(S,c[0],c[1]):spx(S,...cellC(c[0],c[1]));}return [stageX(side,l,r),stageY(l,r)];};
   HERO.forEach((h,i)=>{const c=CL_HEROES[i];if(c&&c[0]===h.id){const p=pos(-1,h.lane,h.row);c[1]=p[0];c[2]=p[1];}});
   FOE_LR.forEach(([l,r],i)=>{const p=pos(1,l,r);CL_FOES[i][0]=p[0];CL_FOES[i][1]=p[1];});
-  const b=S&&S.cells?spx(S,...cellC(...S.cells.boss)):[1380,760];CL_BOSS[0]=b[0];CL_BOSS[1]=b[1];}
+  const b=S&&S.cells?(S.cellPx?spx(S,...S.cells.boss):spx(S,...cellC(...S.cells.boss))):[1380,760];CL_BOSS[0]=b[0];CL_BOSS[1]=b[1];}
 // picture px -> world (drawn like the clearing: (-60,-34) size (W+120,H+68))
 const spx=(S,x,y)=>S.map?[(x-S.map[0])*S.map[2]+W/2,(y-S.map[1])*S.map[2]+H/2]:[-60+x*(W+120)/S.iw,-34+y*(H+68)/S.ih];
 function drawLayer(S,L){const im=IMG[S.dir+L.n];if(!im||!im.naturalWidth)return;layerTransform(L.p);ctx.save();if(L.mul)ctx.globalCompositeOperation='multiply';
