@@ -94,6 +94,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   assets/maps/mush_iso/. Key new pieces with tools/key_piece.py (border-connected background, so purple on magenta stays solid).
   Lots of motion (Seven Knights). **No screen shake.**
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
+- Gem and unique-item icons (owner asked 2026-12-20): 7 sheets of 3×3 from tools/make_gem_item_prompts.py → prompts/gem_item_icons.md
+  and docs/gem_item_prompts.html (copy page). Gem cut = kind (hexagon reshape, diamond condition, round add), colour = line.
+  When the owner sends the sheets: cut to assets/icons/gems/NN.webp and assets/icons/items/NN.webp (NN = order in data/build_th.json).
 
 ## Files
 - index.html = the battle page; home.html is the lobby (canvas 1920×1080 world, cover-scaled; HUD in HTML). assets/*.webp = pictures.
