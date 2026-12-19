@@ -494,52 +494,76 @@
   "element": "พิษ",
   "kit": "effects/scorpion/KIT_FROM_EFFECT.md",
   "kit_original": false,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Hook Chain Whip",
     "file": "effects/scorpion/basic.html",
-    "duration_s": 2.15,
+    "duration_s": 1.65,
     "hit_times_s": [
-     0.85
+     0.5
     ]
    },
    {
     "slot": "skill",
     "name": "Venom Tail Sting",
     "file": "effects/scorpion/skill.html",
-    "duration_s": 3.98,
+    "duration_s": 3.57,
     "hit_times_s": [
-     1.03,
-     2.45,
-     2.45
+     0.77,
+     1.15,
+     1.53
     ]
    },
    {
     "slot": "ult",
     "name": "Scorpion King",
     "file": "effects/scorpion/ult.html",
-    "duration_s": 9.37,
+    "duration_s": 9.5,
     "hit_times_s": [
-     3.22,
-     3.22,
-     3.22,
-     6.28,
-     6.53,
-     6.72
+     2.55,
+     2.75,
+     2.95,
+     3.33,
+     3.33,
+     3.33,
+     6.4,
+     6.65,
+     6.83
     ]
    },
    {
     "slot": "talent",
     "name": "Venom Fang",
     "file": "effects/scorpion/talent.html",
-    "duration_s": 3.47,
+    "duration_s": 3.33,
     "hit_times_s": [
-     0.77,
-     0.85,
-     0.95
+     0.73,
+     0.82,
+     0.92
     ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/scorpion/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/scorpion/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/scorpion/buff.html",
+    "duration_s": 2.65,
+    "hit_times_s": []
    }
   ]
  },

@@ -503,7 +503,7 @@ function wtFrame(dt){const A=WA.A;if(!A)return -1;const c=A.clips[WA.clip];WA.t+
 let wtLast=0;
 // heroes drawn from still pose pictures (owner 2026-12-19: red tried his key pictures in place of video clips, then "ทำเป็นรูปดีกว่าสวยดี"):
 // assets/<id>/anim.json + NNN.avif — idle (breathing), hurt, death, buff here; their moves play in effects/<id>/ like everyone's
-const PA={};['red','bear_bass','phoenix','lace_lady','betta','tiger'].forEach(id=>{const S=PA[id]={A:null,imgs:[],ready:false,clip:'idle',t:0,hold:false,loop:true,last:0};
+const PA={};['red','bear_bass','phoenix','lace_lady','betta','tiger','scorpion'].forEach(id=>{const S=PA[id]={A:null,imgs:[],ready:false,clip:'idle',t:0,hold:false,loop:true,last:0};
   fetch(`assets/${id}/anim.json`).then(r=>r.json()).then(A=>{S.A=A;let left=A.frames.length;
     A.frames.forEach((f,i)=>{const im=new Image();im.onload=()=>{if(--left===0)S.ready=true;};im.src=`assets/${id}/${String(i).padStart(3,'0')}.avif`;S.imgs[i]=im;});}).catch(()=>{});});
 function paPlay(id,name,o={}){const S=PA[id];if(!S||!S.A||!S.A.clips[name])return 0;const c=S.A.clips[name];Object.assign(S,{clip:name,t:0,hold:!!o.hold,loop:o.loop??c.loop});return c.f.length/c.fps;}
