@@ -129,7 +129,7 @@
   <div id="toast" class="glass"></div>
 </div>
 <div class="bar">
-  <button id="bMap" style="display:none">🗺 ฉาก</button><!-- owner 2026-12-19: isometric boards / diorama not used; battle map only -->
+  <button id="bMap">🗺 ฉาก: ลานป่าราเงา</button>
   <button id="bUlt">⚡ ทดสอบกล้องอัลติ</button>
   <button id="bBoss">👑 ห้องบอส</button>
   <button id="bFx" class="on">✨ อนุภาค</button>
@@ -204,7 +204,7 @@ const save=()=>{try{localStorage.setItem('diorama1',JSON.stringify(scene));}catc
 
 let boss=false,fx=true,sel=null,SHAKE=false;
 // ---------- isometric board maps (3 lanes x 2 rows per side) ----------
-const MAPS=['clearing'];   // owner 2026-12-19: no isometric boards (land1/land2) or diorama (forest mode); their code stays unused
+const MAPS=['clearing','forest','land1','land2'];
 const MAPNAME={clearing:'ลานป่าราเงา',forest:'ไดโอรามาป่า',land1:'ลานหิมะ',land2:'ปราสาท'};
 let mapMode='clearing';
 // ---------- forest clearing map (one painted map + live overlays, hidden grid) ----------
