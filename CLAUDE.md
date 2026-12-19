@@ -12,9 +12,11 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - **DESIGN_TH.md is the source of truth.** Every decision, finished skill kit, element, rule or picture approval goes into
   DESIGN_TH.md in the same reply (and into the Claude Doc copy https://claude.ai/artifact/FpQPG1whrZkDM59YtkdzYn),
   then commit + push. Do not wait for "later".
-- Original hero kits: the chat that made the skill effects uploads them to `effects/<hero_id>/KIT.md`, copied word for word
-  (owner's request 2026-12-19, prompt sent). Those files ARE the kits — read them before any work on a hero, never rewrite
-  them; when one arrives, list it under the hero in DESIGN_TH.md (link, not a retyped copy).
+- Original hero kits arrived 2026-12-19 from the chat that made the skill effects: `effects/<hero_id>/KIT.md` = the owner's
+  prompt for that hero copied word for word (17 heroes). Those files ARE the kits — read them before any work on a hero,
+  never rewrite them. `KIT_FROM_EFFECT.md` (19 sets) = move names and timings read back from the effect code, NOT the
+  original kit (the effect chat had lost those prompts too). DESIGN_TH.md lists every hero with a link to its kit file and
+  the ways the 4 squad kits differ from the prototype.
 - Never ask the owner to copy or paste old chat text. If something is missing, say what you will do instead.
 - Do not invent new combos or mechanics for existing heroes. The original kits (the ones he already made effects for) win.
   The build-system doc (https://claude.ai/artifact/C9Vzqbrjg9vPzCuCxF91st) had new combos — all cancelled by the owner.
