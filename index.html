@@ -695,7 +695,8 @@ STAGES.garden_iso={dir:'maps/garden_iso/',iw:1672,ih:941,cellPx:1,
     {n:'corner_br',p:.97,r:[1672-470,941-400,420],anim:'sway',pv:[1672,941],amp:.012,sp:.9,ph:1}],
   sun:[40,20],rays:'255,226,160',motes:'255,236,170',glows:[[958,3,38,'255,200,110']],dew:[[1352,815],[1280,700],[835,765]],
   cells:isoMirror([880,515],{'0f':[500,545],'1f':[640,620],'2f':[780,695],'1b':[330,600]})};
-const ZONE_STAGE={'1-1':'garden','1-2':'forest',boss:'forest'};
+// owner 2026-12-19: every stage is isometric. Until each zone has its own iso map, the iso garden stands in.
+const ZONE_STAGE={'1-1':'garden_iso','1-2':'garden_iso',boss:'garden_iso'};
 const STAGE_PICK=['auto','garden_iso','garden','forest','land1','land2'],STAGE_NAME={auto:'ตามด่าน',garden_iso:'สวนบ้าน (ไอโซเมตริก 3D)',garden:'สวนบ้าน',forest:'ลานป่า',land1:'ลานหิมะ (ไอโซเมตริก)',land2:'ปราสาท (ไอโซเมตริก)'};
 let stagePick='auto';
 const MAPQ=new URLSearchParams(location.search).get('map');

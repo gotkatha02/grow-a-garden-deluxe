@@ -66,6 +66,13 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Animation (owner 2026-12-19 after the red test: "ทำเป็นรูปดีกว่าสวยดี"): still key-pose pictures snapped in code (flash, afterimage,
   squash), no more video clips; owl witch, white tiger and spider keep their clip frames. Per hero: start frame → one pose
   prompt per message → the owner's pictures → Claude fixes size and ground → effect page + battle pictures (PA in index.html).
+- **Every battle stage is ISOMETRIC (owner decided 2026-12-19 23:23).** One map per zone, generated as separate pieces
+  (ground + back strip + corners + front) and assembled like STAGES.garden_iso; enemy slots mirror the hero slots around the
+  clearing centre (isoMirror, owner: equal room on both sides). The side-view notes below are history; garden/forest side
+  views stay only as extra choices in ⚙ 🗺. Prompts: prompts/maps_island1_iso.md.
+- **The battle scene (index.html stages, slots, effects layer) belongs to the maps/battle chat (owner 2026-12-19: "ของคุณคือ
+  อันที่เอา").** Other chats (UI, animation) may add their parts but must not move units, slots or stages; when two versions
+  clash, that chat's version wins. Always `git pull --rebase` and keep the other chats' work.
 - Battle view (owner changed it 2026-12-19, reference shot): side view, heroes on the left, enemies mirrored on the right,
   open middle, zig-zag slots (SLOT_L in index.html), glow rings under the feet. Backgrounds: symmetric one-point 3D-looking
   stages made of moving LAYERS (owner 2026-12-19): he generates ONE full picture per map (prompts/maps_island1.md) and
@@ -80,7 +87,7 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   The isometric boards (land1 snow field, land2 castle) are playable battle stages too (owner 2026-12-19 "เอาไอโซเมตริกมาใช้"):
   isoStage() in STAGES, units stand on board cells (cells L/R/boss, cellC), placeUnits() sets every position each frame.
   ⚙ → 🗺 picks the stage (STAGE_PICK, saved as opt.stage; 'auto' = ZONE_STAGE). New iso 3D garden: STAGES.garden_iso
-  built from the owner's 6 separate pieces (assets/maps/garden_iso/, prompts/maps_island1_iso.md; cellPx = stand points in picture px; glows = lantern flicker). Not decided yet: iso for every stage or side view.
+  built from the owner's 6 separate pieces (assets/maps/garden_iso/, prompts/maps_island1_iso.md; cellPx = stand points in picture px; glows = lantern flicker). Decided: iso for every stage.
   Lots of motion (Seven Knights). **No screen shake.**
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
 

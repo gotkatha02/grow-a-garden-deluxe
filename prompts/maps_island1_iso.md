@@ -43,3 +43,36 @@ Isometric 3D game foreground prop cluster, square image 1:1 (1200x1200), no char
 ```
 Isometric 3D game foreground prop cluster, wide image 2:1 (1600x800), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, very close to the camera at tiny-insect scale. A low row of big bright clover leaves with dew drops, small purple clover flowers and two rounded mossy grey stones, all growing up from the bottom edge, the top half of the image empty. Warm golden late-afternoon sunlight from the upper left, the clover leaves glowing a little. Isolated on a solid flat pure magenta background #FF00FF, no ground, no cast shadow on the background, clean edges.
 ```
+
+## 1-2 ลานป่า แบบเจนแยกชิ้น (ทุกด่านเป็นไอโซเมตริก เจ้าของตัดสิน 2026-12-19)
+แสงจากซ้ายบนเหมือนสวนบ้าน · ฝั่งขวาเริ่มมีราสีม่วงลาม (เรื่องราเริ่มลาม)
+
+### 1. ground · ลานป่ากลาง (ภาพเต็ม ไม่ต้องตัด)
+```
+Isometric 3D game battle floor, wide 16:9, 1920x1080, no characters, no text, no UI, no plants or props standing up. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours). True isometric 2:1 camera from high above, about 30 degrees down. The whole image is one large flat open forest clearing seen at tiny-insect scale: soft dark earth with thick green moss patches, fallen brown leaves lying flat, a few flat round stepping stones, thin tree-root lines running flat across the ground; the clearing is a diamond shape whose long axis runs from the lower left to the upper right, and the ground continues softly to every edge of the image with moss getting thicker toward the edges. On the right third the moss turns faintly purple with a few tiny glowing violet mold spots, just beginning. Warm golden late-afternoon sunlight from the upper left, dappled leaf shadows across the ground. Colour palette: forest green, warm brown, honey light, small violet accents on the right.
+```
+
+### 2. back · แนวต้นไม้ยักษ์ด้านบน (พื้นชมพูม่วง)
+```
+Isometric 3D game background prop strip, very wide image 3:1 (2400x800), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, tiny-insect scale. A row standing along the back edge of a forest clearing: the thick mossy bases of giant tree trunks with big roots, a hollow fallen log in the middle, giant ferns and tall mushrooms, a small wooden signpost; on the right third the roots and mushrooms are covered with faintly glowing purple mold threads; behind them soft blurred deep forest and light shafts. Warm golden late-afternoon sunlight from the upper left. Isolated on a solid flat pure magenta background #FF00FF below and around the objects, no ground, no cast shadow on the background, clean edges.
+```
+
+### 3. corner_tl · มุมซ้ายบน ตอไม้กับดอกไม้ป่า (พื้นชมพูม่วง)
+```
+Isometric 3D game prop cluster, square image 1:1 (1200x1200), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, tiny-insect scale. A big mossy tree stump with a small round door-like hole, bracket mushrooms on its side, a curled fern, bluebell flowers, two smooth mossy stones and an acorn as big as a boulder, with a leafy branch reaching in from the upper left corner. Warm golden late-afternoon sunlight from the upper left. Isolated on a solid flat pure magenta background #FF00FF, no ground, no cast shadow on the background, clean edges.
+```
+
+### 4. corner_bl · มุมซ้ายล่าง ใบเฟิร์นกับเห็ดใกล้กล้อง (พื้นชมพูม่วง)
+```
+Isometric 3D game foreground prop cluster, square image 1:1 (1200x1200), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, very close to the camera at tiny-insect scale. Large fresh fern fronds and a cluster of three plump orange-capped forest mushrooms with white spots growing from the bottom-left corner, small white wildflowers and dew drops. The cluster fills the lower left and thins out toward the upper right. Warm golden late-afternoon sunlight from the upper left. Isolated on a solid flat pure magenta background #FF00FF, no ground, no cast shadow on the background, clean edges.
+```
+
+### 5. corner_br · มุมขวาล่าง เห็ดราสีม่วงเริ่มลาม (พื้นเขียว)
+```
+Isometric 3D game foreground prop cluster, square image 1:1 (1200x1200), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, very close to the camera at tiny-insect scale. A twisted tree root growing from the bottom-right corner with a cluster of tall pale mushrooms on it, their caps and the root covered in softly glowing purple mold, fine violet mold threads and a few floating violet spores, a mossy stone in front. The cluster fills the lower right and thins out toward the upper left. Warm golden late-afternoon sunlight from the upper left, the mold glowing gently. Isolated on a solid flat pure green background #00FF00, no ground, no cast shadow on the background, clean edges.
+```
+
+### 6. front · ใบไม้ร่วงกับเฟิร์นหน้าสุดตรงกลางล่าง (พื้นชมพูม่วง)
+```
+Isometric 3D game foreground prop cluster, wide image 2:1 (1600x800), no characters, no text. Polished 3D mobile gacha game diorama look (soft global illumination, ambient occlusion, painterly hand-painted textures, matte colours), true isometric 2:1 camera from high above, very close to the camera at tiny-insect scale. A low row of small fern sprouts, clover, fallen autumn leaves and two rounded mossy stones, all growing up from the bottom edge, the top half of the image empty. Warm golden late-afternoon sunlight from the upper left. Isolated on a solid flat pure magenta background #FF00FF, no ground, no cast shadow on the background, clean edges.
+```
