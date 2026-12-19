@@ -53,6 +53,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   long-press = details; buttons at least 44 px, main button bottom-right; a line's gauge shows only when the team uses it;
   say why something can't be done. The UI design canvas (12 screens) is the plan for the next UI work: link below,
   pictures in docs/ui/, source in design/ui_canvas/ (its pictures are canvas uploads, ids in blobs.json).
+  Seven Knights-style battle draft (owner asked 2026-12-19 "อยากได้คล้ายๆ seven knight", waiting for his OK, DESIGN_TH.md
+  section แบบ Seven Knights): 3 boards SK_* on the same canvas, docs/ui/12_sk_*–14_sk_*, made by design/ui_canvas/gen_sk.py.
+  Layout only (hero row with move icons, turn list left, wave track top, tags over heads, big numbers); rules unchanged.
 
 ## Art and prompts
 - Chibi 2D, about 2.5 heads; the SCORPION boy picture is the style / proportion / detail reference for everyone
