@@ -32,7 +32,7 @@ button.chip.on,.chip.on{background:var(--gold);border-color:var(--gold);color:#1
 .dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
 .hint{font-size:13px;color:var(--mute);margin:8px 0}.mute{color:var(--mute)}.bad{color:var(--bad)}.ok{color:var(--ok)}
 .sample{display:inline-block;font-size:12px;color:var(--gold2);border:1px dashed #ffd27a99;border-radius:8px;padding:0 8px;line-height:1.7;white-space:nowrap}
-.scr{position:fixed;inset:0;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 30% 0,#2a1b40 0,#140d20 60%,#120c1a 100%)}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:calc(56px + var(--st));background:radial-gradient(120% 90% at 30% 0,#2a1b40 0,#140d20 60%,#120c1a 100%)}
 .tb{flex:none;min-height:calc(var(--tb) + var(--st));padding:var(--st) calc(10px + var(--sr)) 0 calc(10px + var(--sl));display:flex;align-items:center;gap:10px;background:linear-gradient(#1f1532,#150e22);border-bottom:1px solid rgba(232,194,122,.25)}
 .tb h1{font-size:20px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb .stk{min-height:40px;padding:0 10px;border-radius:12px}
@@ -46,6 +46,7 @@ button.chip.on,.chip.on{background:var(--gold);border-color:var(--gold);color:#1
 #toast.on{opacity:1;transform:translateX(-50%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:480px){.tb h1{font-size:16px;white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+@media (max-width:620px){.skh .cps{display:none}.skh .ttl{font-size:18px}}
 @media (max-height:430px){:root{--tb:46px}.tb h1{font-size:18px}.cur span{font-size:13px}}
 </style>
 </head>
@@ -231,10 +232,95 @@ button.chip.on,.chip.on{background:var(--gold);border-color:var(--gold);color:#1
 #fx .fxt{display:flex;align-items:center;gap:10px;padding:calc(6px + var(--st)) calc(10px + var(--sr)) 6px calc(10px + var(--sl))}#fx .fxt b{flex:1}#fx iframe{flex:1;border:0;width:100%}
 </style>
 
+<style id="sk">
+/* ===== Seven Knights look (owner OK 2026-12-19 after 23:42 · boards SK_* in the design canvas, docs/ui/15_sk_*–21_sk_*) =====
+   diamond back/home buttons, currency pills with +, cream selected tabs, gold main button bottom-right, white pill second
+   buttons, heroes on glowing rings, magic circle backdrops. Pictures are ours. */
+:root{--gd:#ffd27a;--goldbtn:linear-gradient(#fff1bd 0%,#f6cf62 46%,#dc9f33 100%);--cream:linear-gradient(#fdf6e3,#ead6a6);
+  --purple:radial-gradient(ellipse 75% 62% at 50% 60%,#a789df 0%,#6b4ba8 30%,#3c2867 62%,#1d1233 100%);
+  --navy:radial-gradient(ellipse 80% 70% at 35% 25%,#2d3366 0%,#161b38 55%,#0b0e1d 100%)}
+.sk{position:fixed;inset:0;overflow:hidden;color:#fff;-webkit-user-select:none;user-select:none;background:#1d1233}
+.sk.pur{background:var(--purple)}.sk.navy{background:var(--navy)}
+.gl{display:block;flex:none}
+.dia{position:relative;width:48px;height:48px;flex:none;display:grid;place-items:center;color:#fff;transition:transform .08s}
+.dia::before{content:"";position:absolute;inset:7px;transform:rotate(45deg);border-radius:8px;background:linear-gradient(135deg,#46336e,#1c1331);border:2px solid var(--gd);box-shadow:0 0 0 2px var(--ink),0 3px 7px rgba(0,0,0,.55)}
+.dia.gold::before{background:linear-gradient(135deg,#ffe9a8,#c98a12)}
+.dia>*{position:relative}.dia:active{transform:scale(.92)}
+.dia.big{width:58px;height:58px}.dia.big::before{inset:8px;border-radius:10px}
+.lb{position:absolute!important;left:50%;top:100%;transform:translateX(-50%);margin-top:-2px;font-size:12px;line-height:1.1;white-space:nowrap;color:#fff;text-shadow:0 1px 2px #000,0 0 4px #000;pointer-events:none}
+.rdot{position:absolute!important;right:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#ff3b52;border:2px solid #fff;z-index:1}
+.rb{position:relative;width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 40% 30%,#4a3a72,#1c1331);border:2px solid var(--gd);box-shadow:0 0 0 2px var(--ink),0 3px 6px rgba(0,0,0,.5);transition:transform .08s}
+.rb.on{background:linear-gradient(#ffe9a8,#d9a032);color:var(--ink)}.rb:active{transform:scale(.92)}.rb.off{filter:grayscale(.7) brightness(.7)}
+.skh{position:absolute;left:0;right:0;top:0;z-index:6;height:calc(56px + var(--st));padding:calc(4px + var(--st)) calc(6px + var(--sr)) 0 calc(6px + var(--sl));display:flex;align-items:center;gap:10px;pointer-events:none}
+.skh>*{pointer-events:auto}
+.skh .ttl{font-size:21px;font-weight:600;line-height:1.1;text-shadow:0 2px 4px rgba(0,0,0,.6);white-space:nowrap}
+.skh .sub{font-size:14px;color:#e9dcff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-shadow:0 1px 3px #000}
+.skh .gap{flex:1;pointer-events:none}
+.help{position:relative;display:flex;align-items:center;gap:6px;height:32px;padding:0 13px 0 4px;border-radius:16px;background:rgba(14,10,24,.6);border:2px solid rgba(255,240,200,.7);font-size:14px;color:#fff;flex:none}
+.help::after,.cp::after{content:"";position:absolute;inset:-7px -2px}
+.help i{width:24px;height:24px;border-radius:50%;background:#ffd25a;color:var(--ink);font-weight:700;font-style:normal;display:grid;place-items:center;line-height:1}
+.cps{display:flex;gap:8px;flex:none}
+.cp{position:relative;display:flex;align-items:center;gap:6px;height:30px;padding:0 4px 0 6px;border-radius:15px;background:rgba(14,10,24,.78);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:500;color:#fff}
+.cp b{min-width:44px;text-align:right;font-weight:500}
+.cp .pl{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--ink);font-weight:700;display:grid;place-items:center;font-size:16px;line-height:1}
+.coin{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f2b931 60%,#b97a10);border:1.5px solid #8a5a08;flex:none;box-sizing:border-box}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;background:var(--goldbtn);border:2px solid #fff4cf;box-shadow:0 0 0 2px var(--ink),0 4px 0 2px var(--ink),0 8px 14px rgba(0,0,0,.4);color:#3b2400;font-weight:600;text-align:center;line-height:1.15;transition:transform .08s;min-height:44px;padding:0 14px}
+.gbtn:active{transform:translateY(3px);box-shadow:0 0 0 2px var(--ink),0 1px 0 2px var(--ink)}
+.gbtn small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.gbtn:disabled,.gbtn.off{filter:grayscale(.85) brightness(.7)}
+.wpill{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border-radius:22px;background:linear-gradient(#fff,#e4dff0);border:2px solid #fff;box-shadow:0 0 0 2px var(--ink),0 3px 0 2px var(--ink);color:#2b2340;font-size:15px;font-weight:500;white-space:nowrap;text-decoration:none;transition:transform .08s}
+.wpill:active{transform:translateY(2px)}.wpill:disabled{filter:grayscale(.6) brightness(.75)}
+.ctab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 10px;border-radius:11px;background:rgba(22,16,38,.8);color:#e9e0f5;border:1px solid rgba(232,194,122,.38);font-size:15px;font-weight:500;white-space:nowrap}
+.ctab.on{background:var(--cream);color:#3b2a14;border:2px solid #fffaf0;box-shadow:0 0 0 2px var(--ink),0 0 12px rgba(255,220,150,.5);font-weight:600}
+.eld{border-radius:50%;display:inline-grid;place-items:center;flex:none}
+.mc{position:absolute;pointer-events:none;aspect-ratio:1;transform:translate(-50%,-50%)}.mc svg{display:block;width:100%;height:100%}
+.hz{position:absolute;left:0;right:0;pointer-events:none;border-top:2px solid transparent;border-image:linear-gradient(90deg,rgba(255,220,255,0),rgba(255,230,255,.55),rgba(255,220,255,0)) 1;background:linear-gradient(rgba(255,255,255,.05),rgba(0,0,0,.18));bottom:0}
+.spk{position:absolute;pointer-events:none;animation:twk 2.8s ease-in-out infinite}
+@keyframes twk{50%{opacity:.2;transform:scale(.6)}}
+.ring{position:absolute;border-radius:50%;pointer-events:none;border:3px solid var(--rc,#7fc8ff);box-shadow:0 0 16px var(--rc,#7fc8ff),inset 0 0 12px var(--rc,#7fc8ff);background:radial-gradient(ellipse,rgba(255,255,255,.35),rgba(255,255,255,0) 70%);transform:translate(-50%,-50%)}
+#hlp{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:#07040cc8;padding:16px}#hlp[hidden]{display:none}
+#hlp .box{max-width:460px;width:100%;border-radius:18px;background:linear-gradient(#2d2147,#1a1229);border:2px solid var(--gd);box-shadow:0 0 0 2px var(--ink),0 10px 30px #000a;padding:16px 18px}
+#hlp h3{font-size:19px;color:var(--gd);margin-bottom:6px}#hlp ul{margin:0 0 12px;padding-left:20px}#hlp li{margin:3px 0}#hlp .gbtn{width:100%;font-size:17px}
+
+/* ---------- lobby: the iso garden made from the same pieces as the battle stage, team standing in it ---------- */
+.lob .world{position:absolute;left:0;top:0}
+.lob .world>img{position:absolute;pointer-events:none;-webkit-user-drag:none}
+.lob .base{left:0;top:0;width:100%;height:100%}
+.sway{animation:sway var(--sp,5s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes sway{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}
+.lh{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:1}
+.lh img{display:block;height:100%;width:auto;transform-origin:50% 100%;animation:breath 3.4s ease-in-out infinite;animation-delay:var(--dl,0s);pointer-events:none}
+@keyframes breath{50%{transform:translateY(-2.5%) scaleY(1.01)}}
+.lsh{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(60,30,0,.45),rgba(60,30,0,0) 70%);pointer-events:none}
+.place{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;padding-top:6px;z-index:3;animation:pfl 3.2s ease-in-out infinite}
+@keyframes pfl{50%{margin-top:-5px}}
+.place b{position:relative;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 6px;border-radius:8px;background:rgba(18,12,30,.84);border:1px solid rgba(255,232,180,.55);font-size:15px;font-weight:500;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.place .dm{width:22px;height:22px;transform:rotate(45deg);border-radius:5px;background:linear-gradient(135deg,#ffe9a8,#c98a12);display:grid;place-items:center}.place .dm .gl{transform:rotate(-45deg)}
+.place::after{content:"";border-left:7px solid transparent;border-right:7px solid transparent;border-top:8px solid rgba(255,232,180,.85)}
+.mote{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6c8;box-shadow:0 0 8px #ffe9a0;pointer-events:none;opacity:0;animation:mote var(--d,7s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes mote{10%{opacity:.9}80%{opacity:.6}100%{opacity:0;transform:translate(var(--dx,20px),-160px)}}
+.lob .me{position:absolute;left:calc(8px + var(--sl));top:calc(6px + var(--st));display:flex;align-items:center;gap:8px;z-index:4;padding:0;color:#fff}
+.lob .av{position:relative;width:52px;height:52px;flex:none;border-radius:50%;border:3px solid var(--gd);box-shadow:0 0 0 2px var(--ink);background-color:#2b1f3c}
+.lob .av .lv{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);min-width:36px;height:18px;padding:0 4px;border-radius:9px;background:var(--ink);color:var(--gd);font-size:12px;font-weight:600;text-align:center;line-height:16px;border:1px solid var(--gd)}
+.lob .me .nm{font-size:15px;font-weight:500;text-shadow:0 1px 3px #000,0 0 6px #000}
+.lob .tr{position:absolute;right:calc(10px + var(--sr));top:calc(11px + var(--st));z-index:4}
+.lob .rcol{position:absolute;right:calc(10px + var(--sr));top:calc(58px + var(--st));display:flex;flex-direction:column;gap:22px;z-index:4}
+.lob .dias{position:absolute;left:calc(6px + var(--sl));bottom:calc(18px + var(--sb));display:flex;gap:6px;z-index:4}
+.lob .goal{position:absolute;right:calc(10px + var(--sr));bottom:calc(106px + var(--sb));width:min(278px,40vw);height:34px;display:flex;align-items:center;gap:7px;padding:0 4px 0 9px;border-radius:8px;background:rgba(18,12,30,.82);color:#fff;font-size:13px;z-index:4;text-align:left}
+.lob .goal .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lob .goal em{font-style:normal;color:var(--gd)}
+.lob .goal b{font-weight:600}.lob .goal .gt{width:26px;height:24px;border-radius:6px;background:#3a2a5a;display:grid;place-items:center;flex:none}
+.lob .gogo{position:absolute;right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));width:min(278px,40vw);height:86px;font-size:26px;z-index:4}
+.lob .resume{position:absolute;right:calc(min(278px,40vw) + 22px + var(--sr));bottom:calc(14px + var(--sb));z-index:4}
+/* big screens: the same layout, 1.3× (like the battle HUD) */
+@media (min-height:600px) and (min-width:700px){.sk:not(.lob){zoom:1.3}.lob>:not(.world){zoom:1.3}}
+@media (orientation:portrait){.lob .dias{bottom:calc(160px + var(--sb))}.lob .goal{width:auto;left:calc(10px + var(--sl));bottom:calc(104px + var(--sb))}.lob .gogo{width:auto;left:calc(10px + var(--sl))}.lob .resume{right:calc(10px + var(--sr));bottom:calc(150px + var(--sb))}}
+</style>
+
 <div id="app"><section class="scr"><div class="body"><p class="mute">กำลังโหลด…</p></div></section></div>
 <div id="drawer" hidden><div class="dw-s" data-act="dclose"></div><div class="dw-p" role="dialog" aria-modal="true" aria-labelledby="dwT"><div class="dw-h"><h3 id="dwT"></h3><button class="stk dark" data-act="dclose" aria-label="ปิด">✕</button></div><div class="dw-b" id="dwB"></div></div></div>
 <div id="dlg" hidden><div class="card" role="alertdialog" aria-modal="true"><p id="dlgT"></p><div class="row"><button class="stk dark" data-act="dlgNo">ยกเลิก</button><button class="stk gold" data-act="dlgYes" id="dlgY">ตกลง</button></div></div></div>
 <div id="fx" hidden><div class="fxt"><b id="fxT"></b><button class="stk dark" data-act="fxClose" aria-label="ปิด">✕</button></div><iframe id="fxF" title="เอฟเฟกต์ท่า"></iframe></div>
+<div id="hlp" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="hlpT"><h3 id="hlpT">วิธีใช้หน้านี้</h3><ul id="hlpL"></ul><button class="gbtn" data-act="hlpClose">เข้าใจแล้ว</button></div></div>
 <div id="toast" role="status"></div>
 
 <script src="js/build_core.js"></script>
