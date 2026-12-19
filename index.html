@@ -601,15 +601,28 @@ const STAGES={garden:{dir:'maps/garden/',iw:1672,ih:941,back:[
     {n:'plants_r',p:.92,anim:'sway',pv:[1380,548],amp:.009,sp:1.15,ph:2}],
   front:[{n:'grass_l',p:1.06,anim:'sway',pv:[150,941],amp:.035,sp:1.6},{n:'grass_r',p:1.06,anim:'sway',pv:[1500,941],amp:.03,sp:1.5,ph:1}],
   sun:[480,265],rays:'255,226,160',motes:'255,238,180',seeds:[1568,282],dew:[[492,163],[560,207],[612,68],[833,122],[640,205]]}};
-const ZONE_STAGE={'1-1':'garden'};
+// forest = 1-2 ลานป่า built from separately generated PIECES (owner 2026-12-19, prompts/maps_island1_pieces_B.md):
+// r=[x,y,height] in base-picture px (width from the picture's aspect), fx = mirrored. Also the boss stage until the queen's map exists.
+STAGES.forest={dir:'maps/forest/',iw:1672,ih:941,back:[
+    {n:'base',p:.9},
+    {n:'hang',p:.93,r:[1262,40,560],anim:'swing',pv:[1334,40],amp:.05,sp:.8},
+    {n:'side_l',p:.94,r:[-50,-50,1000],anim:'sway',pv:[180,941],amp:.008,sp:.9},
+    {n:'side_r',p:.94,r:[1672-470,-50,1000],anim:'sway',pv:[1480,941],amp:.008,sp:1.05,ph:2}],
+  front:[{n:'front',p:1.06,r:[-30,941-320,340],anim:'sway',pv:[0,941],amp:.03,sp:1.5},
+    {n:'front',p:1.06,r:[1672+30-344,941-320,340],fx:1,anim:'sway',pv:[1672,941],amp:.028,sp:1.4,ph:1}],
+  sun:[836,430],rays:'255,224,170',motes:'255,236,170',spore:'205,150,255',dew:[]};
+const ZONE_STAGE={'1-1':'garden','1-2':'forest',boss:'forest'};
+const MAPQ=new URLSearchParams(location.search).get('map');
 Object.values(STAGES).forEach(S=>[...S.back,...S.front].forEach(L=>{const k=S.dir+L.n;if(!IMG[k]){const i=new Image();i.src='assets/'+k+'.webp';IMG[k]=i;}}));
-function stageOn(){const S=STAGES[ZONE_STAGE['1-1']];if(!S||boss)return null;const b=IMG[S.dir+'base'];return b&&b.naturalWidth?S:null;}
+function stageOn(){const S=STAGES[MAPQ&&STAGES[MAPQ]?MAPQ:ZONE_STAGE[boss?'boss':'1-1']];if(!S)return null;const b=IMG[S.dir+'base'];return b&&b.naturalWidth?S:null;}
 // picture px -> world (drawn like the clearing: (-60,-34) size (W+120,H+68))
 const spx=(S,x,y)=>[-60+x*(W+120)/S.iw,-34+y*(H+68)/S.ih];
 function drawLayer(S,L){const im=IMG[S.dir+L.n];if(!im||!im.naturalWidth)return;layerTransform(L.p);ctx.save();
   if(L.anim){const [px,py]=spx(S,L.pv[0],L.pv[1]),a=Math.sin(t*(L.sp||1)+(L.ph||0))*L.amp+Math.sin(t*(L.sp||1)*2.3+(L.ph||0))*L.amp*.3;
     ctx.translate(px,py);if(L.anim==='sway')ctx.transform(1,0,-a,1,0,0);else ctx.rotate(a);ctx.translate(-px,-py);}
-  ctx.drawImage(im,-60,-34,W+120,H+68);ctx.restore();}
+  if(L.r){const [x0,y0]=spx(S,L.r[0],L.r[1]),[x1,y1]=spx(S,L.r[0],L.r[1]+L.r[2]),hh=y1-y0,ww=hh*im.naturalWidth/im.naturalHeight;
+    if(L.fx){ctx.translate(x0+ww,y0);ctx.scale(-1,1);ctx.drawImage(im,0,0,ww,hh);}else ctx.drawImage(im,x0,y0,ww,hh);}
+  else ctx.drawImage(im,-60,-34,W+120,H+68);ctx.restore();}
 function drawStageBack(S){S.back.forEach(L=>drawLayer(S,L));
   const [sx,sy]=spx(S,S.sun[0],S.sun[1]);layerTransform(.9);ctx.save();ctx.globalCompositeOperation='lighter';
   for(let i=0;i<6;i++){const ang=.35+i*.17+Math.sin(t*.15+i)*.03,len=1300,wd=40+i%3*30,al=.035+.025*Math.sin(t*.4+i*1.7);   // sun shafts, breathing
@@ -625,16 +638,17 @@ function drawStageFront(S,dt){S.front.forEach(L=>drawLayer(S,L));
     ctx.beginPath();ctx.moveTo(wx-14*k,wy);ctx.lineTo(wx,wy+3);ctx.lineTo(wx+14*k,wy);ctx.lineTo(wx,wy-3);ctx.fill();});
   ctx.restore();
   if(!fx)return;
-  const [dx,dy]=spx(S,S.seeds[0],S.seeds[1]);
-  if(Math.random()<.025)STM.push({k:'seed',x:dx+(Math.random()-.5)*60,y:dy+(Math.random()-.5)*50,vx:-20-Math.random()*25,vy:-6-Math.random()*8,r:5,life:0,max:14,rot:Math.random()*6});
-  if(Math.random()<.45)STM.push({k:'mote',x:Math.random()*W,y:H*.15+Math.random()*H*.6,vx:4+Math.random()*10,vy:-4-Math.random()*6,r:1.5+Math.random()*2.5,life:0,max:7+Math.random()*5});
+  const [dx,dy]=S.seeds?spx(S,S.seeds[0],S.seeds[1]):[0,0];
+  if(S.seeds&&Math.random()<.025)STM.push({k:'seed',x:dx+(Math.random()-.5)*60,y:dy+(Math.random()-.5)*50,vx:-20-Math.random()*25,vy:-6-Math.random()*8,r:5,life:0,max:14,rot:Math.random()*6});
+  if(S.spore&&Math.random()<.2)STM.push({k:'mote',c:S.spore,x:W*.55+Math.random()*W*.45,y:H*.2+Math.random()*H*.6,vx:-3-Math.random()*6,vy:-3-Math.random()*5,r:1.5+Math.random()*3,life:0,max:7+Math.random()*5});
+  if(Math.random()<.45)STM.push({k:'mote',x:Math.random()*(S.spore?W*.6:W),y:H*.15+Math.random()*H*.6,vx:4+Math.random()*10,vy:-4-Math.random()*6,r:1.5+Math.random()*2.5,life:0,max:7+Math.random()*5});
   layerTransform(1.02);
   for(let i=STM.length-1;i>=0;i--){const q=STM[i];q.life+=dt;if(q.life>q.max||q.x<-80){STM.splice(i,1);continue;}
     q.x+=q.vx*dt+Math.sin(t*1.3+q.y*.02)*(q.k==='seed'?14:6)*dt;q.y+=q.vy*dt+Math.sin(t*.9+q.x*.01)*4*dt;const f=Math.min(1,q.life,(q.max-q.life)/2);
     if(q.k==='seed'){q.rot+=dt;ctx.save();ctx.globalAlpha=.85*f;ctx.translate(q.x,q.y);ctx.rotate(Math.sin(q.rot)*.4);ctx.strokeStyle='#fffaf0';ctx.lineWidth=1.2;   // dandelion seed
       for(let j=0;j<7;j++){const a=-Math.PI/2+(j-3)*.32;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*9,Math.sin(a)*9);ctx.stroke();}
       ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,10);ctx.stroke();ctx.restore();continue;}
-    ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*3);g.addColorStop(0,`rgba(${S.motes},${.7*f})`);g.addColorStop(1,`rgba(${S.motes},0)`);
+    ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*3);g.addColorStop(0,`rgba(${q.c||S.motes},${.7*f})`);g.addColorStop(1,`rgba(${q.c||S.motes},0)`);
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,q.r*3,0,7);ctx.fill();ctx.restore();}}
 function drawClearing(dt){
   const ST=stageOn();
