@@ -589,7 +589,48 @@ function drawLife(dt){
       ctx.beginPath();ctx.moveTo(bx-12,by-fl);ctx.quadraticCurveTo(bx-5,by-3,bx,by);ctx.quadraticCurveTo(bx+5,by-3,bx+12,by-fl);ctx.stroke();}
     ctx.restore();if(bird.x>W+200)bird=null;}
 }
+// ---------- layered stages (owner 2026-12-19: maps are layers that move, not one flat picture) ----------
+// each map = cut-out pictures in assets/maps/<map>/ (prompts/maps_island1.md); 'side' and 'front' pieces are drawn on the left
+// and mirrored on the right (symmetric stage). p = depth for parallax. Falls back to the forest clearing until the pictures exist.
+const STAGES={garden:{dir:'maps/garden/',back:[
+    {n:'back',p:.35,full:1},
+    {n:'clouds',p:.25,drift:12,y:20,h:340,a:.9},
+    {n:'floor',p:.9,full:1},
+    {n:'side',p:1,side:1,h:.95,x:-70,anim:'sway',amp:.010},
+    {n:'lantern',p:1,side:1,top:1,h:.42,x:250,anim:'swing',amp:.045}],
+  front:[{n:'front',p:1.15,side:1,bottom:1,h:.42,x:-90,anim:'sway',amp:.018}],rays:'255,236,170',motes:'255,240,190'}};
+const ZONE_STAGE={'1-1':'garden'};
+let STAGE=null;
+Object.values(STAGES).forEach(S=>[...S.back,...S.front].forEach(L=>{const k=S.dir+L.n;if(!IMG[k]){const i=new Image();i.src='assets/'+k+'.webp';IMG[k]=i;}}));
+function stageOn(){const S=STAGES[ZONE_STAGE['1-1']];if(!S||boss)return null;const im=n=>IMG[S.dir+n];
+  return im('back').naturalWidth&&im('floor').naturalWidth?S:null;}
+function drawLayer(S,L,ph){const im=IMG[S.dir+L.n];if(!im||!im.naturalWidth)return;layerTransform(L.p);
+  if(L.full){ctx.drawImage(im,-60,-34,W+120,H+68);return;}
+  if(L.drift){const h=L.h,w=h*im.naturalWidth/im.naturalHeight,o=(t*L.drift)%w;ctx.save();ctx.globalAlpha=L.a||1;for(let x=-o-120;x<W+120;x+=w)ctx.drawImage(im,x,L.y,w,h);ctx.restore();return;}
+  const h=H*L.h,w=h*im.naturalWidth/im.naturalHeight;
+  for(const side of (L.side?[-1,1]:[-1])){ctx.save();
+    const ax=side<0?L.x+w/2:W-L.x-w/2,ay=L.top?-10:H+(L.bottom?40:20);ctx.translate(ax,ay);if(side>0)ctx.scale(-1,1);
+    const a=Math.sin(t*1.1+ph+(side>0?1.7:0))*L.amp;
+    if(L.anim==='sway')ctx.transform(1,0,-a,1,0,0);      // wind bends the top, the base stays put
+    if(L.anim==='swing')ctx.rotate(a);                   // hangs from the top and swings
+    ctx.drawImage(im,-w/2,L.top?0:-h,w,h);ctx.restore();}
+}
+function drawStageBack(S){S.back.forEach((L,i)=>drawLayer(S,L,i));
+  if(S.rays){layerTransform(.6);ctx.save();ctx.globalCompositeOperation='lighter';   // light shafts from the back, slowly breathing
+    for(let i=0;i<5;i++){const x=W/2+(i-2)*210+Math.sin(t*.2+i)*30,a=.05+.03*Math.sin(t*.5+i*1.3),g=ctx.createLinearGradient(x,0,x+(i-2)*120,H*.8);
+      g.addColorStop(0,`rgba(${S.rays},${a})`);g.addColorStop(1,`rgba(${S.rays},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-30,-20);ctx.lineTo(x+30,-20);ctx.lineTo(x+(i-2)*120+140,H*.8);ctx.lineTo(x+(i-2)*120-140,H*.8);ctx.fill();}
+    ctx.restore();}}
+const STM=[];
+function drawStageFront(S,dt){S.front.forEach((L,i)=>drawLayer(S,L,i+3));
+  if(fx&&S.motes){if(Math.random()<.5)STM.push({x:Math.random()*W,y:H*.25+Math.random()*H*.6,vx:4+Math.random()*10,vy:-4-Math.random()*6,r:1.5+Math.random()*2.5,life:0,max:7+Math.random()*5});
+    layerTransform(1.05);ctx.save();ctx.globalCompositeOperation='lighter';
+    for(let i=STM.length-1;i>=0;i--){const q=STM[i];q.life+=dt;if(q.life>q.max){STM.splice(i,1);continue;}q.x+=q.vx*dt+Math.sin(t+q.y*.02)*6*dt;q.y+=q.vy*dt;
+      const f=Math.min(1,q.life,(q.max-q.life)/2),g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*3);g.addColorStop(0,`rgba(${S.motes},${.7*f})`);g.addColorStop(1,`rgba(${S.motes},0)`);
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,q.r*3,0,7);ctx.fill();}
+    ctx.restore();}}
 function drawClearing(dt){
+  const ST=stageOn();
+  if(ST)drawStageBack(ST);else{
   const bg=IMG.clearing;
   if(bg.naturalWidth&&!CLL)buildClearingLayers();
   // base painting, then cut-out layers on top at their own depth so the view opens up as the camera moves
@@ -640,6 +681,7 @@ function drawClearing(dt){
   for(let i=0;i<3;i++){const x=1500+Math.sin(t*.15+i*2)*160,y=300+i*230,g=ctx.createRadialGradient(x,y,0,x,y,330);
     g.addColorStop(0,`rgba(150,60,190,${boss?.16:.09})`);g.addColorStop(1,'rgba(150,60,190,0)');ctx.fillStyle=g;ctx.fillRect(x-330,y-330,660,660);}
   ctx.restore();
+  }
   // units and enemy slots, back to front
   layerTransform(.95);
   const list=CL_HEROES.map(([img,x,y],k)=>({y,d:()=>clUnit(img,x,y,k,heroRing(img))}));
@@ -647,6 +689,7 @@ function drawClearing(dt){
   else CL_FOES.forEach(([x,y],k)=>list.push({y,d:()=>clSlot(x,y,1,k)}));
   list.sort((a,b)=>a.y-b.y).forEach(u=>u.d());
   drawPops(dt);
+  if(ST){drawStageFront(ST,dt);return;}
   // particles: spores rise on the right, pollen drifts in the light, leaves fall on the left
   if(fx){
     if(Math.random()<(boss?.7:.4))clParts.push({k:'s',x:1000+Math.random()*1000,y:1100,vx:(Math.random()-.5)*14,vy:-(20+Math.random()*30),r:2+Math.random()*3.5,life:0,max:14});
