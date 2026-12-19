@@ -1,0 +1,655 @@
+// Game shell (home.html): lobby and every out-of-battle screen. The battle is index.html.
+// Build rules come from js/build_core.js (window.BC). Own state: localStorage bugsquad_home_v1.
+// Battle save (bugsquad_save_v1, written by index.html): we read rec/bt and set opt.team / opt.boss before a fight.
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const EXT = !/(github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname); // inside an artifact: battle and effects live on the game site
+const PAGES = 'https://gotkatha02.github.io/grow-a-garden-deluxe/';
+const KEY = 'bugsquad_home_v1', BKEY = 'bugsquad_save_v1';
+const fmt = n => Number(n || 0).toLocaleString('en-US');
+const sign = n => n > 0 ? '+' + n : n < 0 ? '−' + (-n) : '0';
+const toH = id => id.replace(/_/g, '-'), fromH = s => s.replace(/-/g, '_');
+const f1 = v => Math.round(v * 10) / 10;
+
+// ---------- fixed game data ----------
+const LINE_ORDER = ['ขบวนการ', 'แผล', 'ส่งไม้', 'ทุบเกราะ', 'มงกุฎ', 'รับแทน'];
+const GLINES = ['ทั่วไป', ...LINE_ORDER];
+const LK = { 'ทั่วไป': 'gen', 'แผล': 'wnd', 'ส่งไม้': 'rel', 'ทุบเกราะ': 'brk', 'มงกุฎ': 'crn', 'รับแทน': 'tnk', 'ขบวนการ': 'sqd' };
+const LC = { gen: '#d9d0ea', wnd: '#b98aff', rel: '#52cbff', brk: '#ff7d5e', crn: '#ffcc4f', tnk: '#dbb582', sqd: '#ff6b8a' };
+const EL = { 'ไฟ': '#ff6a4d', 'ลม': '#6fe0c8', 'พิษ': '#b98aff', 'ดิน': '#d9a66b', 'สายฟ้า': '#ffe066', 'น้ำแข็ง': '#9fdcff', 'น้ำ': '#4da6ff', 'แสง': '#fff0a8', 'มืด': '#9a7cff' };
+const TG = { 'เดี่ยว': 'เป้าเดี่ยว', 'ข้าง': 'เป้ากับตัวข้างๆ', 'ทุกตัว': 'ศัตรูทุกตัว', 'เด้ง': 'เด้งหลายเป้า', 'เพื่อน': 'เพื่อน 1 ตัว', 'ทีม': 'ทั้งทีม', 'ตัวเอง': 'ตัวเอง' };
+const LINE_INFO = {
+  'ขบวนการ': 'ทีมแมลง 5 สีจุดไฟของตัวเอง ไฟครบแล้วใช้ท่ารวมพลังหรือเรียกหุ่นยนต์',
+  'แผล': 'ฝังแผลให้ศัตรู แผลสุกขึ้นทุกรอบ แล้วให้ตัวหลักเก็บเกี่ยวแผลที่สุก',
+  'ส่งไม้': 'ส่ง "สัญญาณ" ให้เพื่อนที่สั่งไว้ถัดไป เพื่อนได้ตีตามทันที',
+  'ทุบเกราะ': 'ทุบเกราะศัตรูให้แตก ได้ "เศษเกราะ" ไปให้ตัวหลักใช้',
+  'มงกุฎ': 'ทั้งทีมดันตัวหลักคนเดียว พลอยมงกุฎครบ 5 เม็ดแล้วได้ลงมือเพิ่ม',
+  'รับแทน': 'แท็งก์รับดาเมจแทนเพื่อน สะสม "ความแค้น" แล้วส่งให้ตัวหลักระเบิด'
+};
+// island 1 (DESIGN_TH.md: แผนที่โลก · ศัตรูเกาะ 1). play: which battle the prototype can start
+const ZONES = [
+  { id: '1-1', name: 'สวนบ้าน', scene: 'สวนผักผลไม้ของขบวนการ · งานเก็บเกี่ยว', story: 'วันเก็บเกี่ยวที่สวนบ้าน แก๊งมดมาขโมยผลไม้ ขบวนการ 5 สีไล่จับ', heat: 'เบามาก สอนเล่น', meet: 'ขบวนการ 5 สี', foes: ['fruit_ant', 'scout_ant', 'cabbage_slug', 'aphid_trio'], elite: 'big_ant', play: 'normal', x: 12, y: 74 },
+  { id: '1-2', name: 'ลานป่า', scene: 'ลานป่า', story: 'ตามแก๊งมดเข้าป่า เจอด้วงอันธพาลหาเรื่อง แก๊งมดสารภาพว่าผลไม้ในป่าเหี่ยวหมด', heat: 'เบา', meet: '—', foes: ['pompadour_beetle', 'turf_wasp', 'speaker_cicada', 'train_millipede', 'scout_ant'], elite: 'brokenhorn_boss', x: 29, y: 46, },
+  { id: '1-3', name: 'ทุ่งเห็ด', scene: 'เห็ดยักษ์ เริ่มมีจุดม่วงเรืองแสง', story: 'สัตว์ป่าตาม่วงคลั่งเข้าทำร้าย แม่มดนกฮูกเตือนว่านี่ไม่ใช่โรคธรรมดา', heat: 'เริ่มแปลก', meet: 'แม่มดนกฮูก · นางฟ้าแมลงปอ', foes: ['spore_shroom', 'mushroom_toad', 'purple_ladybug', 'garden_snail', 'turf_wasp_mold'], elite: 'mushroom_king', x: 45, y: 70 },
+  { id: '1-4', name: 'ลำธารรากไม้', scene: 'ลำธารกลายเป็นสีม่วง', story: 'ชมพูแยกไปตามแสงม่วงคนเดียวแล้วหายไป ราเงาโผล่ให้เห็นจริง', heat: 'ราเงาโผล่จริง', meet: 'หมีเบส · ด้วงคีม (ตัวเดี่ยว)', foes: ['mold_minion', 'mold_grub', 'mold_strider', 'mold_leech', 'mushroom_toad_mold'], elite: 'giant_mold_worm', x: 61, y: 40 },
+  { id: '1-5', name: 'ถ้ำใยมืด', scene: 'ถ้ำใยเรืองแสง', story: 'ราเงาลามเข้าถ้ำ ศัตรูโหดขึ้นเรื่อยๆ', heat: 'หนัก', meet: 'แมงมุม · แมงป่อง · ค้างคาว', foes: ['spore_moth', 'mold_bat', 'ice_spider', 'dark_firefly', 'mold_grub'], elite: 'armored_centipede', x: 76, y: 66 },
+  { id: '1-6', name: 'ต้นไม้แม่', scene: 'ต้นไม้ยักษ์ถูกรากลืน', story: 'ชมพูถูกขังในดักแด้รา ต้องชนะราชินีราเงาเพื่อพาชมพูกลับมา', heat: 'บอสโหดตัวแรก', meet: 'ชมพูกลับมา', foes: ['mold_root_guard', 'mold_soldier', 'mold_butterfly', 'mold_bat'], elite: 'mold_queen', boss: true, play: 'boss', x: 90, y: 34 }
+];
+const ENAME = { fruit_ant: 'มดขนผลไม้', scout_ant: 'มดสอดแนม', cabbage_slug: 'ทากหมวกกะหล่ำ', aphid_trio: 'เพลี้ยสามพี่น้อง', big_ant: 'บิ๊กแอนท์',
+  pompadour_beetle: 'ด้วงอันธพาล', turf_wasp: 'ตัวต่อหวงถิ่น', speaker_cicada: 'จักจั่นลำโพง', train_millipede: 'กิ้งกือรถไฟ', brokenhorn_boss: 'หัวโจกเขาหัก',
+  spore_shroom: 'เห็ดระเบิดสปอร์', mushroom_toad: 'กบหมวกเห็ด', purple_ladybug: 'ด้วงเต่าจุดม่วง', garden_snail: 'หอยทากเปลือกเห็ด', turf_wasp_mold: 'ตัวต่อตาม่วง', mushroom_king: 'เห็ดราชาพองลม',
+  mold_minion: 'ลูกน้องราเงา', mold_grub: 'หนอนรา', mold_strider: 'จิงโจ้น้ำรา', mold_leech: 'ปลิงราเงา', mushroom_toad_mold: 'กบติดรา', giant_mold_worm: 'หนอนรายักษ์',
+  spore_moth: 'มอดสปอร์', mold_bat: 'ค้างคาวรา', ice_spider: 'แมงมุมผลึกน้ำแข็ง', dark_firefly: 'หิ่งห้อยไฟดับ', armored_centipede: 'ตะขาบเกราะรา',
+  mold_root_guard: 'รากราเงา', mold_soldier: 'ทหารราเงา', mold_butterfly: 'ผีเสื้อราม่วง', mold_queen: 'ราชินีราเงา' };
+const WEEKLY = ['ศัตรูเกราะหนา 2 เท่า → บิลด์ทุบเกราะได้เปรียบ', 'แผลไม่สุกเองตอนจบรอบ → ต้องพึ่งท่าเร่งสุก', 'ตีตามแรงลดครึ่ง → บิลด์ส่งไม้ต้องหันไปพึ่งปิดเกม',
+  'แต้มทีมเริ่มที่ 0 → อัลติมาช้า ทีมขบวนการได้เปรียบ', 'บอสตั้งท่าใหญ่ทุก 2 รอบ → ตัดท่า ตั้งหลัก และสถานะช้ามีค่าขึ้น'];
+const MAT = { dust: ['ผงเจม', 'อัปเลเวลเจม 1–5 (ขั้นละ +10% ของตัวเลขในเจม)'], exp1: ['หนังสือ EXP เล็ก', 'อัปเลเวลฮีโร่'], exp2: ['หนังสือ EXP กลาง', 'อัปเลเวลฮีโร่'],
+  exp3: ['หนังสือ EXP ใหญ่', 'อัปเลเวลฮีโร่'], stone: ['หินทะลวง', 'ทะลวงขั้น (ขั้น 2 และ 4 เปิดจุดหลักของผัง)'] };
+const SHOP = [{ id: 's1', t: 'ผงเจม ×100', d: 'อัปเลเวลเจม', p: { coin: 2000 }, g: { dust: 100 } }, { id: 's2', t: 'หนังสือ EXP กลาง ×5', d: 'อัปเลเวลฮีโร่', p: { coin: 1500 }, g: { exp2: 5 } },
+  { id: 's3', t: 'หินทะลวง ×3', d: 'ทะลวงขั้นฮีโร่', p: { coin: 3000 }, g: { stone: 3 } }, { id: 's4', t: 'ตั๋วซัมมอน ×1', d: 'ซัมมอนได้ 1 ครั้ง', p: { crystal: 160 }, g: { ticket: 1 } }];
+const MAIL = [
+  { id: 'm1', t: 'ยินดีต้อนรับสู่ภาค 1 ราเงากลืนป่า', body: 'ขอบคุณที่มาช่วยสวนบ้าน รับคริสตัลไว้ลองซัมมอนได้เลย (ของรางวัลเป็นตัวอย่าง)', r: { crystal: 1600 } },
+  { id: 'm2', t: 'อัปเดต: ผังพรสวรรค์แบบใย', body: 'ผังใย 126 จุด 6 เขต ฮีโร่ได้ 1 แต้มทุก 2 เลเวล (40 แต้มที่เลเวล 80) เริ่มที่จุดของบทบาทตัวเอง ลงจุดหลักได้ 2 อัน (ทะลวงขั้น 2 และ 4) เปิดที่หน้าฮีโร่ > ผังพรสวรรค์' },
+  { id: 'm3', t: 'อัปเดต: เจมปรับสกิลและไอเทมยูนีค', body: 'เจม 45 ชนิด ใส่ได้ 4 ช่อง (ตีธรรมดา 1 สกิล 2 อัลติ 1) และไอเทมยูนีค 18 ชิ้น ถือได้ตัวละ 1 ชิ้น เปิดที่หน้าฮีโร่ > สกิลและเจม' },
+  { id: 'm4', t: 'ข่าวเกาะพงไพร', body: 'ศัตรูเกาะ 1 ได้รูปครบทั้ง 6 โซนแล้ว ตอนนี้เล่นได้โซน 1-1 สวนบ้าน กับห้องบอสราชินีราเงา โซนอื่นกำลังทำ' }];
+const FEAT = 'white_tiger';
+const COL = { fang: '#ff7d5e', poison: '#b98aff', hunt: '#52cbff', ult: '#ffcc4f', aid: '#74e2a0', rock: '#dbb582' };
+const STATREG = [['ATK', 'fang'], ['ลดเกราะ', 'fang'], ['ดาเมจใส่ศัตรูที่เกราะแตก', 'fang'], ['ดาเมจใส่บอส', 'fang'], ['ดาเมจใส่ศัตรูที่เลือดต่ำ', 'fang'], ['ดาเมจตีธรรมดา', 'fang'],
+  ['ดาเมจแผล', 'poison'], ['แผลที่ตัวนี้', 'poison'], ['ดาเมจเก็บเกี่ยว', 'poison'], ['ดาเมจตีตาม', 'hunt'], ['ตีตามแต่ละครั้ง', 'hunt'], ['ดาเมจท่าเป้าเดี่ยว', 'hunt'],
+  ['อัลติแรง', 'ult'], ['ใช้อัลติแล้ว', 'ult'], ['พลังงานเริ่มด่าน', 'ult'], ['ตีธรรมดาได้พลังงาน', 'ult'], ['ฮีลและโล่', 'aid'], ['บัฟที่ให้เพื่อน', 'aid'], ['ท่าที่ใส่เพื่อน', 'aid'],
+  ['HP', 'rock'], ['ดาเมจที่ได้รับ', 'rock'], ['โล่ที่ได้รับ', 'rock'], ['ฮีลที่ได้รับ', 'rock']];
+const KICON = { fang: 'M5 4c4.2 2.3 9.8 2.3 14 0-1 6.6-3.5 12-7 17.2C8.5 16 6 10.6 5 4z', poison: 'M12 2.5c3.3 5 6.6 8.2 6.6 12.3a6.6 6.6 0 0 1-13.2 0C5.4 10.7 8.7 7.5 12 2.5z',
+  hunt: 'M4 5l7 7-7 7M12.5 5l7 7-7 7', ult: 'M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z', aid: 'M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z', rock: 'M1.5 20.5 9 7.5l4.2 6.3 3.1-4.3 6.2 11z' };
+const IC = {
+  back: '<path d="M15 4 7 12l8 8"/>', next: '<path d="m9 4 8 8-8 8"/>',
+  hero: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4.2 4.4-6.5 8-6.5s6.6 2.3 8 6.5"/>',
+  team: '<circle cx="8" cy="8.5" r="3"/><circle cx="16.5" cy="8.5" r="3"/><path d="M2.5 20c.8-3.6 2.9-5.6 5.5-5.6s4.7 2 5.5 5.6M12.2 15.6c1.1-.8 2.6-1.2 4.3-1.2 2.6 0 4.7 2 5.5 5.6"/>',
+  summon: '<path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3L2.9 9.4l6.4-.7z"/>',
+  bag: '<path d="M5 8h14l-1.3 12.5H6.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+  shop: '<path d="M3.5 9.5 5 4h14l1.5 5.5"/><path d="M4.5 9.5h15V20h-15z"/><path d="M10 20v-5.5h4V20"/>',
+  book: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/>',
+  mission: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.5 6 1.3 1.3L7.5 4.6M3.5 12l1.3 1.3 2.7-2.7M3.5 18l1.3 1.3 2.7-2.7"/>',
+  mail: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/>',
+  sword: '<path d="M14.5 3.5H20v5.5L9.5 19.5 4.5 14.5z"/><path d="m7 17-3 3M5 13l6 6"/>',
+  coin: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>', gem: '<path d="M12 3 20 9.5 12 21 4 9.5z"/><path d="M4 9.5h16M9 9.5 12 21l3-11.5"/>',
+  ticket: '<path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3h-17v-3a1.8 1.8 0 0 0 0-3.6z"/>', play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  tree: '<circle cx="12" cy="5" r="2.2"/><circle cx="5.5" cy="17.5" r="2.2"/><circle cx="18.5" cy="17.5" r="2.2"/><circle cx="12" cy="13" r="2.2"/><path d="M12 7.2v3.6M10.3 14.4l-3.3 1.6M13.7 14.4l3.3 1.6"/>',
+  zin: '<circle cx="11" cy="11" r="6.5"/><path d="M11 8v6M8 11h6M16 16l4.5 4.5"/>', zout: '<circle cx="11" cy="11" r="6.5"/><path d="M8 11h6M16 16l4.5 4.5"/>',
+  fit: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/>'
+};
+const icon = (k, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const heroSrc = id => id === 'owl_witch' ? 'assets/owl_witch.webp' : ['red', 'blue', 'green', 'yellow', 'pink'].includes(id) ? `assets/${id}.webp` : `assets/heroes/${id}.webp`;
+
+let D, FX = {}, ORDER = [], REGNAME = {}, S, ui = { heroLine: 'ทั้งหมด', heroTab: 'over', bagTab: 'gem', misTab: 'day', stTab: 'story', zone: '1-1', teamLine: 'ทั้งหมด' }, view = { name: 'home', arg: null }, post = null;
+
+// ---------- state ----------
+const defaults = () => ({ v: 1, player: { name: 'ผู้พิทักษ์ป่า', lv: 12, coin: 24800, crystal: 3200, ticket: 5 }, team: null, builds: {},
+  stats: { gemPut: 0, treePts: 0, pulls: 0 }, claimed: {}, mailRead: {}, mailGot: {}, pity: 0, mat: { dust: 1240, exp1: 40, exp2: 12, exp3: 3, stone: 15 } });
+function bsave() { try { const d = JSON.parse(localStorage.getItem(BKEY) || 'null'); return d && d.v === 1 ? d : null; } catch (e) { return null; } }
+function bwrite(d) { try { localStorage.setItem(BKEY, JSON.stringify(d)); } catch (e) {} }
+const emptySet = () => ({ gems: { basic: [null], skill: [null, null], ult: [null] }, unique: null, tree: [] });
+function recSet(hid) {
+  const r = D.builds[hid] || { gems: {} }, gems = {};
+  for (const s of BC.SLOTS) { const a = (r.gems[s] || []).slice(0, D.sockets[s]); while (a.length < D.sockets[s]) a.push(null); gems[s] = a; }
+  return { gems, unique: r.unique || null, tree: [...((r.tree || {}).nodes || [])] };
+}
+function cleanSet(hid, x) {
+  const e = emptySet(); if (!x || !x.gems) return e;
+  for (const s of BC.SLOTS) { const a = (x.gems[s] || []).slice(0, D.sockets[s]).map(n => BC.G[n] ? n : null); while (a.length < D.sockets[s]) a.push(null); e.gems[s] = a; }
+  e.unique = BC.U[x.unique] ? x.unique : null;
+  const ids = [...new Set((x.tree || []).filter(i => BC.N[i] && BC.N[i].kind !== 'start'))];
+  e.tree = BC.refund(BC.H[hid], ids, '').slice(0, BC.POINTS);
+  return e;
+}
+function sanitize(s) {
+  const d = defaults(); s = s && s.v === 1 ? s : {};
+  const o = Object.assign(d, s);
+  o.player = Object.assign(defaults().player, s.player || {}); o.stats = Object.assign(defaults().stats, s.stats || {}); o.mat = Object.assign(defaults().mat, s.mat || {});
+  for (const k of ['claimed', 'mailRead', 'mailGot']) o[k] = s[k] && typeof s[k] === 'object' ? s[k] : {};
+  const bt = bsave(), t = Array.isArray(s.team) ? s.team : bt && bt.opt && Array.isArray(bt.opt.team) ? bt.opt.team : ['owl_witch', 'white_tiger'];
+  o.team = t.filter((id, i, a) => BC.H[id] && a.indexOf(id) === i).slice(0, 4);
+  const B = {};
+  for (const [hid, b] of Object.entries(s.builds || {})) {
+    if (!BC.H[hid] || !b || !Array.isArray(b.sets)) continue;
+    const sets = b.sets.slice(0, 3).map(x => cleanSet(hid, x)); while (sets.length < 3) sets.push(emptySet());
+    B[hid] = { cur: Math.min(2, Math.max(0, b.cur | 0)), sets };
+  }
+  o.builds = B; o.pity = o.pity | 0;
+  return o;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const bk = hid => S.builds[hid] || (S.builds[hid] = { cur: 0, sets: [recSet(hid), emptySet(), emptySet()] });
+const cur = hid => bk(hid).sets[bk(hid).cur];
+const winCount = () => { const b = bsave(); return b && b.rec ? (b.rec.win | 0) + (b.rec.boss | 0) : 0; };
+const bossCount = () => { const b = bsave(); return b && b.rec ? b.rec.boss | 0 : 0; };
+const fullBuilds = () => Object.values(S.builds).filter(b => b.sets.some(x => BC.SLOTS.every(s => x.gems[s].every(Boolean)))).length;
+function pay(p) { for (const [k, v] of Object.entries(p)) if ((k === 'ticket' ? S.player.ticket : S.player[k]) < v) return false; for (const [k, v] of Object.entries(p)) S.player[k] -= v; return true; }
+function give(g) { for (const [k, v] of Object.entries(g)) { if (k in S.player) S.player[k] += v; else S.mat[k] = (S.mat[k] || 0) + v; } }
+const rewardTxt = r => Object.entries(r).map(([k, v]) => (k === 'coin' ? 'เหรียญ ' : k === 'crystal' ? 'คริสตัล ' : k === 'ticket' ? 'ตั๋ว ' : (MAT[k] || [k])[0] + ' ') + fmt(v)).join(' · ');
+
+// ---------- small pieces ----------
+function toast(t, ms = 1800) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), ms); }
+const curChips = () => `<div class="cur"><span>${icon('coin', 'ico c1')}${fmt(S.player.coin)}</span><span>${icon('gem', 'ico c2')}${fmt(S.player.crystal)}</span></div>`;
+function topbar(title, parent, extra = '', showCur = true) {
+  return `<header class="tb"><button class="stk dark" data-go="${parent[0]}"${parent[1] ? ` data-arg="${parent[1]}"` : ''} aria-label="กลับ">${icon('back')}</button><h1>${esc(title)}</h1>${extra}${showCur ? curChips() : ''}</header>`;
+}
+function gemDefs() {
+  const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = x => Math.round(Math.max(0, Math.min(255, x * k))); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; };
+  $('#gdefs').innerHTML = Object.entries(LC).map(([k, c]) => `<linearGradient id="g-${k}" x1="0" y1="0" x2="1" y2="1">${k === 'sqd'
+    ? ['#ff4d5e', '#4da3ff', '#ffd84d', '#6be07a', '#ff7ad1'].map((x, i) => `<stop offset="${i * 25}%" stop-color="${x}"/>`).join('')
+    : `<stop offset="0" stop-color="${shade(c, 1.25)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, .55)}"/>`}</linearGradient>`).join('');
+}
+function gemIcon(g, size) {
+  const k = LK[g.line] || 'gen', shape = g.kind === 'reshape' ? '<path d="M12 2.4 20.4 7.2v9.6L12 21.6 3.6 16.8V7.2z"/>' : g.kind === 'cond' ? '<path d="M12 2 21.6 12 12 22 2.4 12z"/>' : '<circle cx="12" cy="12" r="9"/>';
+  return `<svg class="gi" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><g fill="url(#g-${k})" stroke="#ffffffb0" stroke-width="1">${shape}</g><path d="M7.6 9.2c1.1-1.7 3-2.6 4.9-2.3" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
+}
+const headParts = g => { const p = g.head.split(' · '); return { cost: p[1] || '', fit: p.slice(2).filter(x => !x.startsWith('★')).join(' · '), star: (p.find(x => x.startsWith('★')) || '').replace(/^★\s*/, '') }; };
+const starOn = (g, h) => !!headParts(g).star && h.lines.includes(g.line);
+const fxOf = (hid, slot) => (FX[hid] && FX[hid].effects.find(m => m.slot === slot)) || null;
+function seeBtn(hid, slot) {
+  if (!fxOf(hid, slot)) return '';
+  return EXT ? `<a class="stk dark see" href="${PAGES}effects/${hid}/${slot}.html" target="_blank" rel="noopener">${icon('play')}ดูท่า</a>` : `<button class="stk dark see" data-act="fx" data-v="${hid}|${slot}">${icon('play')}ดูท่า</button>`;
+}
+const issues = v => { const sock = Object.values(v.sock), all = [...sock, ...v.list]; return all.length ? all.map(x => `<p class="bad">✗ ${esc(x)}</p>`).join('') : '<p class="ok">✓ ใส่ได้ตามกติกาทุกช่อง</p>'; };
+
+// ---------- router ----------
+const ROUTES = { home: vHome, heroes: vHeroes, hero: vHero, tree: vTree, team: vTeam, stages: vStages, summon: vSummon, bag: vBag, missions: vMissions, shop: vShop, mail: vMail, options: vOptions, guide: vGuide };
+function parse() {
+  const m = decodeURIComponent(location.hash.slice(1)).match(/^([a-z]+)(?:-(.+))?$/);
+  let name = m && ROUTES[m[1]] ? m[1] : 'home', arg = m && m[2] ? fromH(m[2]) : null;
+  if ((name === 'hero' || name === 'tree') && !BC.H[arg]) name = 'heroes';
+  return { name, arg };
+}
+function go(name, arg) { const h = '#' + name + (arg ? '-' + toH(arg) : ''); if (location.hash === h) render(); else location.hash = h; }
+function render(keep) {
+  const nv = parse(), same = nv.name === view.name && nv.arg === view.arg, ks = {};
+  if (same || keep) document.querySelectorAll('[data-ks]').forEach(e => (ks[e.dataset.ks] = e.scrollTop));
+  view = nv; post = null; closeDw(); $('#app').innerHTML = ROUTES[view.name](view.arg);
+  document.querySelectorAll('[data-ks]').forEach(e => { if (ks[e.dataset.ks]) e.scrollTop = ks[e.dataset.ks]; });
+  if (post) post(); save();
+}
+
+// ---------- lobby ----------
+function vHome() {
+  const lead = S.team[0] || 'owl_witch', h = BC.H[lead], bt = !EXT && bsave(), resume = bt && bt.bt;
+  const claim = MIS.day.concat(MIS.week).some(m => !S.claimed[m.id] && m.prog() >= m.goal), mail = MAIL.some(m => !S.mailRead[m.id]);
+  const tiles = [['heroes', 'hero', 'ฮีโร่'], ['team', 'team', 'จัดทีม'], ['summon', 'summon', 'ซัมมอน'], ['bag', 'bag', 'กระเป๋า'], ['shop', 'shop', 'ร้านค้า'], ['guide', 'book', 'คู่มือ']];
+  return `<section class="lobby">
+  <img class="bg" src="assets/clearing.webp" alt="">
+  <div class="shade"></div>
+  <img class="lead" src="${heroSrc(lead)}" alt="${esc(h.name)}" data-go="hero" data-arg="${lead}">
+  <div class="pl glass"><img src="${heroSrc(lead)}" alt=""><div><b>${esc(S.player.name)}</b><small>เลเวล ${S.player.lv} · ภาค 1 ราเงากลืนป่า</small></div></div>
+  <div class="tr">${curChips()}<button class="stk dark ib" data-go="missions" aria-label="ภารกิจ">${icon('mission')}${claim ? '<i class="bd"></i>' : ''}</button><button class="stk dark ib" data-go="mail" aria-label="จดหมาย">${icon('mail')}${mail ? '<i class="bd"></i>' : ''}</button><button class="stk dark ib" data-go="options" aria-label="ตั้งค่า">${icon('gear')}</button></div>
+  <nav class="menu" aria-label="เมนู">${tiles.map(([g, i, t]) => `<button class="stk tile" data-go="${g}">${icon(i)}<span>${t}</span></button>`).join('')}</nav>
+  <div class="gobox">${resume ? `<a class="stk vio cont" href="index.html">${icon('play')}สู้ต่อจากเซฟ</a>` : ''}<button class="stk gold go" data-go="stages">${icon('sword')}<b>ออกรบ</b><small>เกาะ 1 · เกาะพงไพร</small></button></div>
+  <div class="teamrow">${S.team.map(id => `<img src="${heroSrc(id)}" alt="${esc(BC.H[id].name)}">`).join('')}<button class="tlink" data-go="team">${S.team.length ? 'เปลี่ยนทีม' : 'จัดทีม'}</button></div>
+</section>`;
+}
+
+// ---------- heroes ----------
+function heroCard(id, act) {
+  const h = BC.H[id], fx = FX[id] || {}, inT = S.team.includes(id);
+  return `<button class="hc${act && inT ? ' on' : ''}" ${act ? `data-act="${act}" data-v="${id}"` : `data-go="hero" data-arg="${id}"`} style="--el:${EL[fx.element] || '#e8c27a'};--ln:${LC[LK[h.lines[0]]]}">
+    <span class="pic"><img src="${heroSrc(id)}" alt="" loading="lazy"></span><b>${esc(h.name)}</b><small>${fx.element ? 'ธาตุ' + esc(fx.element) + ' · ' : ''}สาย${esc(h.lines[0])}</small>${inT ? '<i class="intm">ในทีม</i>' : ''}</button>`;
+}
+const lineChips = (cur, act) => `<div class="chips scroll" role="group">${['ทั้งหมด', ...LINE_ORDER].map(l => `<button class="chip${cur === l ? ' on' : ''}" data-act="${act}" data-v="${l}" aria-pressed="${cur === l}">${l === 'ทั้งหมด' ? 'ทั้งหมด' : 'สาย' + l}</button>`).join('')}</div>`;
+function vHeroes() {
+  const f = ui.heroLine, list = ORDER.filter(id => f === 'ทั้งหมด' || BC.H[id].lines.includes(f));
+  return `<section class="scr">${topbar('ฮีโร่', ['home'])}<div class="body" data-ks="heroes">${lineChips(f, 'heroLine')}
+    <p class="hint">แตะฮีโร่เพื่อดูสกิล ใส่เจม และลงแต้มผังพรสวรรค์ · ${list.length} ตัว</p><div class="grid">${list.map(id => heroCard(id)).join('')}</div></div></section>`;
+}
+function vHero(id) {
+  const h = BC.H[id], fx = FX[id] || {}, b = bk(id), i = ORDER.indexOf(id), prev = ORDER[(i + ORDER.length - 1) % ORDER.length], next = ORDER[(i + 1) % ORDER.length], tab = ui.heroTab;
+  const nav = `<button class="stk dark" data-go="hero" data-arg="${prev}" aria-label="ตัวก่อนหน้า">${icon('back')}</button><button class="stk dark" data-go="hero" data-arg="${next}" aria-label="ตัวถัดไป">${icon('next')}</button>`;
+  const left = `<div class="hd-art" style="--el:${EL[fx.element] || '#e8c27a'}"><img src="${heroSrc(id)}" alt="${esc(h.name)}">
+    <div class="hd-info"><h2>${esc(h.name)}</h2><div class="chips sm">${fx.element ? `<span class="chip" style="color:${EL[fx.element]}"><i class="dot"></i><span style="color:var(--txt)">ธาตุ${esc(fx.element)}</span></span>` : ''}${h.lines.map(l => `<span class="chip" style="border-color:${LC[LK[l]]}">สาย${esc(l)}</span>`).join('')}<span class="chip">${esc(h.role)}</span></div>
+    <p class="lvl">เลเวล 80 · ทะลวง ★★★★★★ <small>(ทดลอง: ปลดครบ)</small></p>
+    <div class="sets"><span>ชุดบิลด์</span>${[0, 1, 2].map(k => `<button class="chip${b.cur === k ? ' on' : ''}" data-act="setPick" data-v="${id}|${k}" aria-pressed="${b.cur === k}">${k + 1}</button>`).join('')}</div></div></div>`;
+  const tabs = [['over', 'ภาพรวม'], ['gems', 'สกิลและเจม'], ['tree', 'ผังพรสวรรค์']];
+  const body = tab === 'gems' ? heroGems(id) : tab === 'tree' ? heroTree(id) : heroOver(id);
+  return `<section class="scr">${topbar(h.name, ['heroes'], nav, false)}<div class="hd">${left}<div class="hd-main"><div class="tabs" role="tablist">${tabs.map(([k, t]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-act="heroTab" data-v="${k}">${t}</button>`).join('')}</div>
+    <div class="hd-body" data-ks="hero-${tab}">${body}</div></div></div></section>`;
+}
+function moveCost(slot, k) {
+  if (slot === 'basic') return k.gain === 20 ? 'ตีแล้วได้พลังงาน <b>+20</b>' : `ตีแล้วได้พลังงาน <s>+20</s><b>+${k.gain}</b>`;
+  if (slot === 'skill') return k.skill === 30 ? 'ใช้พลังงาน <b>30</b>' : `ใช้พลังงาน <s>30</s><b>${k.skill}</b>`;
+  if (slot === 'ult') return (k.tp === 3 ? 'ใช้แต้มทีม <b>3</b>' : `ใช้แต้มทีม <s>3</s><b>${k.tp}</b>`) + (k.ue ? ` · จ่ายพลังงาน <b>${k.ue}</b>` : '');
+  return 'ทำงานเองตามเงื่อนไขในชุดสกิล';
+}
+function moveHead(id, slot) {
+  const h = BC.H[id], mv = h.moves[slot], m = fxOf(id, slot), tags = mv ? [...mv.types, ...mv.targets.map(x => TG[x] || x), ...mv.flags] : [];
+  return `<div class="mh"><span class="sl${slot === 'ult' ? ' u' : slot === 'talent' ? ' t' : ''}">${BC.SLOT_TH[slot]}</span><b class="mn">${esc(m ? m.name : BC.SLOT_TH[slot])}</b>${seeBtn(id, slot)}</div>${tags.length ? `<div class="tags">${tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}`;
+}
+function heroOver(id) {
+  const h = BC.H[id], r = D.builds[id] || {}, c = cur(id), v = BC.validate(h, c, c.tree, r.skill_rare), inT = S.team.includes(id);
+  const keys = BC.keysOf(c.tree).map(k => BC.N[k].name), gems = BC.SLOTS.reduce((n, s) => n + BC.gemsOf(c, s).length, 0);
+  return `<div class="card"><h3>ชุดสกิล</h3>${['basic', 'skill', 'ult', 'talent'].map(s => `<div class="mv">${moveHead(id, s)}<p class="cost">${moveCost(s, v.c)}</p></div>`).join('')}</div>
+  <div class="card"><h3>สาย${esc(h.lines.join(' + '))}</h3>${h.lines.map(l => `<p>${esc(LINE_INFO[l])}</p>`).join('')}</div>
+  ${r.play ? `<div class="card"><h3>วิธีเล่นที่แนะนำ</h3><p>${esc(r.play)}</p></div>` : ''}
+  <div class="card"><h3>บิลด์ชุดที่ ${bk(id).cur + 1}</h3><p>เจม ${gems}/4 ช่อง · ไอเทม ${esc(c.unique || 'ไม่ถือ')} · ผัง ${c.tree.length}/${BC.POINTS} แต้ม · จุดหลัก ${esc(keys.join(' + ') || 'ยังไม่ลง')}</p>
+    <div class="row"><button class="stk vio" data-act="heroTab" data-v="gems">ใส่เจม</button><button class="stk vio" data-go="tree" data-arg="${id}">${icon('tree')}ลงแต้มผัง</button><button class="stk ${inT ? 'dark' : 'gold'}" data-act="teamToggle" data-v="${id}">${inT ? 'เอาออกจากทีม' : 'ใส่ในทีม'}</button></div></div>`;
+}
+function heroGems(id) {
+  const h = BC.H[id], r = D.builds[id] || {}, c = cur(id), v = BC.validate(h, c, c.tree, r.skill_rare), k = v.c, it = c.unique && BC.U[c.unique];
+  const card = slot => {
+    let socks = '', errs = [];
+    if (slot !== 'talent') socks = '<div class="socks">' + c.gems[slot].map((n, i) => {
+      const bad = v.sock[slot + ':' + i]; if (bad) errs.push(`${n}: ${bad}`);
+      if (!n) return `<button class="sock e" data-act="gemPick" data-v="${id}|${slot}|${i}">＋ ใส่เจม</button>`;
+      const g = BC.G[n];
+      return `<button class="sock${bad ? ' bad' : ''}" data-act="gemPick" data-v="${id}|${slot}|${i}">${gemIcon(g, 32)}<span><b>${esc(n)}${starOn(g, h) ? '<i class="star">★</i>' : ''}</b><small>${BC.KIND_TH[g.kind]} · ${esc(headParts(g).cost)}</small></span></button>`;
+    }).join('') + '</div>';
+    return `<div class="mv">${moveHead(id, slot)}<p class="cost">${moveCost(slot, k)}</p>${socks}${slot === 'talent' ? '<p class="hint" style="margin:4px 0 0">พรสวรรค์ไม่มีช่องเจม</p>' : ''}${errs.map(x => `<p class="err">${esc(x)}</p>`).join('')}</div>`;
+  };
+  const rounds = k.basics + 1, n = Math.min(rounds, 8);
+  return `<div class="row" style="margin-top:0"><button class="stk vio" data-act="gemRec" data-v="${id}">ใส่ตามชุดแนะนำ</button><button class="stk dark" data-act="gemClear" data-v="${id}">ถอดทั้งหมด</button></div>
+  <p class="hint">แตะช่องเพื่อเลือกเจม · ★ = ตรงสาย ได้ผลเพิ่ม</p>${['basic', 'skill', 'ult', 'talent'].map(card).join('')}
+  <div class="mv"><div class="mh"><span class="sl i">ไอเทมยูนีค</span><b class="mn">${it ? esc(it.name) : 'ยังไม่ถือ'}</b></div><div class="socks"><button class="sock${it ? '' : ' e'}" data-act="itemPick" data-v="${id}">${it ? 'เปลี่ยนไอเทม' : '＋ เลือกไอเทม'}</button></div>${it ? `<p class="cost">กฎใหม่: ${esc(it.rule)}</p><p class="cost mute">ราคา: ${esc(it.cost)}</p>` : ''}</div>
+  <div class="card" style="margin-top:8px"><h3>พลังงานหลังใส่เจม${c.tree.length ? ' (รวมผัง)' : ''}</h3><div class="en"><div><span>สกิลใช้</span><b>${k.skill}</b></div><div><span>ตีธรรมดาได้</span><b>+${k.gain}</b></div><div><span>อัลติใช้แต้มทีม</span><b>${k.tp}</b>${k.ue ? `<small>จ่ายพลังงาน ${k.ue}</small>` : ''}</div></div>
+    <div class="rh">${Array.from({ length: n }, (_, j) => `<i class="${j === n - 1 ? 's' : ''}"></i>`).join('')}</div><p class="hint">ใช้สกิลได้ทุก ${rounds} รอบ: ตีธรรมดา ${k.basics} ครั้ง (ได้ครั้งละ ${k.gain} บวกโดนตีราว ${BC.HIT_ENERGY}) แล้วใช้สกิล</p><div class="chk">${issues(v)}</div></div>`;
+}
+function heroTree(id) {
+  const h = BC.H[id], c = cur(id), keys = BC.keysOf(c.tree), nots = c.tree.filter(i => BC.N[i].kind === 'notable').map(i => BC.N[i].name);
+  return `<p class="hint">แตะผังเพื่อเปิดเต็มจอ แล้วแตะจุดที่อยากได้ กดลงแต้ม ระบบเดินทางที่สั้นที่สุดให้</p>
+  <svg class="mini" viewBox="-650 -650 1300 1300" data-go="tree" data-arg="${id}" role="button" aria-label="เปิดผังพรสวรรค์">${treeSVG(h, c.tree, null, [])}</svg>
+  <div class="row" style="justify-content:center"><button class="stk gold" data-go="tree" data-arg="${id}" style="min-height:52px;font-size:18px">${icon('tree')}เปิดผังพรสวรรค์</button></div>
+  <div class="card" style="margin-top:10px"><h3>ใช้ ${c.tree.length}/${BC.POINTS} แต้ม · จุดหลัก ${keys.length}/${BC.MAX_KEYS}</h3>
+  ${keys.map(k => { const n = BC.N[k]; return `<p><b style="color:${COL[n.region]}">${esc(n.name)}</b> ${esc(n.effect)} · ราคา: ${esc(n.cost)}</p>`; }).join('') || '<p class="mute">ยังไม่ลงจุดหลัก</p>'}
+  <p class="hint">จุดเด่น ${nots.length} อัน: ${esc(nots.join(' · ') || '—')}</p></div>`;
+}
+
+// ---------- talent tree ----------
+const statReg = st => { for (const [p, r] of STATREG) if (st.startsWith(p)) return r; return 'fang'; };
+const colOf = n => n.kind === 'start' ? '#e8c27a' : n.kind === 'key' ? COL[n.region] : COL[statReg(n.stats[0])];
+const col2 = n => n.kind === 'notable' && n.stats[1] ? COL[statReg(n.stats[1])] : colOf(n);
+const hexPts = (x, y, r) => [0, 1, 2, 3, 4, 5].map(j => { const a = (-90 + 60 * j) * Math.PI / 180; return f1(x + r * Math.cos(a)) + ',' + f1(y + r * Math.sin(a)); }).join(' ');
+function treeSVG(h, ids, sel, preview) {
+  const T = D.talent_tree, st = BC.startOf(h), A = new Set(ids), on = i => i === st || A.has(i), pv = new Set(preview);
+  if (preview.length) pv.add(sel);
+  let s = T.regions.map(r => { const a = r.angle * Math.PI / 180; return `<text class="rg" x="${f1(610 * Math.cos(a))}" y="${f1(610 * Math.sin(a))}" fill="${COL[r.id]}">${esc(r.name)}</text>`; }).join('');
+  let lit = '', dim = '', pl = '';
+  for (const [a, b] of T.edges) {
+    const P = BC.N[a], Q = BC.N[b], l = `<line x1="${P.x}" y1="${P.y}" x2="${Q.x}" y2="${Q.y}"/>`;
+    if (on(a) && on(b)) lit += l; else if ((pv.has(a) && (pv.has(b) || on(b))) || (pv.has(b) && on(a))) pl += l; else dim += l;
+  }
+  s += `<g stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round">${dim}</g><g stroke="#e8c27a" stroke-width="6" stroke-linecap="round">${lit}</g><g stroke="#e8c27a" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round">${pl}</g>`;
+  const c0 = cur(h.id);
+  for (const n of T.nodes) {
+    const c = colOf(n), o = on(n.id), x = n.x, y = n.y, isSel = n.id === sel;
+    if (n.kind === 'small') {
+      if (o) s += `<circle cx="${x}" cy="${y}" r="20" fill="${c}" opacity=".22"/>`;
+      s += `<circle cx="${x}" cy="${y}" r="12" fill="${o ? c : '#2b1f3c'}" stroke="${c}" stroke-opacity="${o ? 1 : .6}" stroke-width="3"/>`;
+      if (isSel) s += `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#fff" stroke-width="4"/>`;
+    } else if (n.kind === 'notable') {
+      const k2 = col2(n);
+      if (o) s += `<circle cx="${x}" cy="${y}" r="30" fill="${c}" opacity=".22"/>`;
+      s += `<circle cx="${x}" cy="${y}" r="20" fill="${o ? c : '#2b1f3c'}" stroke="${c}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="9" fill="${o ? '#170f22' : k2}" stroke="${k2}" stroke-width="3"/>`;
+      if (isSel) s += `<circle cx="${x}" cy="${y}" r="29" fill="none" stroke="#fff" stroke-width="4"/>`;
+      s += `<text class="nm" x="${x}" y="${y + 38}">${esc(n.name)}</text>`;
+    } else if (n.kind === 'key') {
+      const why = BC.keyWhy(n.needs, h, c0);
+      if (o) s += `<polygon points="${hexPts(x, y, 42)}" fill="${c}" opacity=".25"/>`;
+      s += `<polygon points="${hexPts(x, y, 28)}" fill="${o ? c : '#2b1f3c'}" stroke="${c}" stroke-width="3"${why ? ' stroke-dasharray="6 5" stroke-opacity=".5"' : ''}/>`;
+      s += `<path transform="translate(${f1(x - 12.6)} ${f1(y - 12.6)}) scale(1.05)" d="${KICON[n.region]}" fill="${n.region === 'hunt' ? 'none' : o ? '#170f22' : c}" stroke="${o ? '#170f22' : c}" stroke-width="${n.region === 'hunt' ? 2.6 : 0}" opacity="${why ? .4 : 1}"/>`;
+      if (isSel) s += `<polygon points="${hexPts(x, y, 38)}" fill="none" stroke="#fff" stroke-width="4"/>`;
+      s += `<text class="kn" x="${x}" y="${y + 50}" fill="${c}">${esc(n.name)}</text>`;
+    } else {
+      const mine = n.id === st;
+      s += `<circle cx="${x}" cy="${y}" r="22" fill="${mine ? '#e8c27a' : '#2b1f3c'}" stroke="#e8c27a" stroke-width="3" stroke-opacity="${mine ? 1 : .45}"/>`;
+      if (!mine) s += `<path d="M${x - 8} ${y - 8}L${x + 8} ${y + 8}M${x + 8} ${y - 8}L${x - 8} ${y + 8}" stroke="#e8c27a" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>`;
+      if (isSel) s += `<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#fff" stroke-width="4"/>`;
+    }
+  }
+  return s + `<text class="cn" x="0" y="-12">${esc(h.start)}</text><text class="cs" x="0" y="20">${ids.length}/${BC.POINTS}</text>`;
+}
+function vTree(id) {
+  const h = BC.H[id];
+  if (!ui.tree || ui.tree.id !== id) ui.tree = { id, sel: null, vb: null };
+  post = () => { bindTree(); drawTree(); if (!ui.tree.vb) fitTree(); else tSetVB(); };
+  return `<section class="scr">${topbar('ผังพรสวรรค์ · ' + h.name, ['hero', id], '<span class="pts" id="tpts"></span>', false)}
+  <div class="tw"><div class="tmap"><svg id="tmap" role="img" aria-label="ผังพรสวรรค์"></svg>
+  <div class="zbtn"><button class="stk dark" data-act="tz" data-v="in" aria-label="ซูมเข้า">${icon('zin')}</button><button class="stk dark" data-act="tz" data-v="out" aria-label="ซูมออก">${icon('zout')}</button><button class="stk dark" data-act="tz" data-v="fit" aria-label="ดูทั้งผัง">${icon('fit')}</button></div></div>
+  <aside class="tpanel" id="tpanel" data-ks="tpanel"></aside></div></section>`;
+}
+function drawTree() {
+  const t = ui.tree, h = BC.H[t.id], c = cur(t.id), svg = $('#tmap'); if (!svg) return;
+  let pre = [];
+  if (t.sel && !c.tree.includes(t.sel) && t.sel !== BC.startOf(h)) { const p = BC.planNode(h, c, c.tree, t.sel); if (p.path) pre = p.path.filter(i => i !== t.sel); }
+  svg.innerHTML = treeSVG(h, c.tree, t.sel, pre);
+  const keys = BC.keysOf(c.tree).length;
+  $('#tpts').innerHTML = `ใช้ <b>${c.tree.length}</b>/${BC.POINTS} · จุดหลัก <b>${keys}</b>/${BC.MAX_KEYS}`;
+  const T = D.talent_tree, n = t.sel && BC.N[t.sel];
+  let card = '<div class="card"><p>แตะจุดบนผังเพื่อดูว่าได้อะไร แล้วกดปุ่มลงแต้ม ระบบเดินทางที่สั้นที่สุดจากทางที่ลงไว้ให้</p><p class="hint">ลากเพื่อเลื่อน · ถ่างสองนิ้วหรือปุ่มแว่นขยายเพื่อซูม</p></div>';
+  if (n) {
+    const place = n.region ? 'เขต' + REGNAME[n.region] : n.between ? 'ทางเชื่อม ' + n.between.map(r => REGNAME[r]).join('–') : 'วงใน';
+    const kind = { small: 'จุดเล็ก', notable: 'จุดเด่น', key: 'จุดหลัก', start: 'จุดเริ่ม' }[n.kind];
+    const title = n.name || (n.stats || []).join(' · ');
+    let info = '';
+    if (n.kind === 'key') info = `<p><b>ได้:</b> ${esc(n.effect)}</p><p><b>ราคา:</b> ${esc(n.cost)}</p><p class="hint">${esc(n.play)}</p><p class="hint">ใช้ได้กับ: ${esc(T.needs_th[n.needs])}</p>`;
+    else if (n.stats) info = `<ul>${n.stats.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    else info = `<p>${n.id === BC.startOf(h) ? 'จุดเริ่มของ' + esc(h.name) + ' (บทบาท' + esc(h.start) + ')' : 'จุดเริ่มของบทบาท' + esc(n.role) + ' เดินผ่านไม่ได้'}</p>`;
+    let btn = '';
+    if (c.tree.includes(n.id)) { const back = c.tree.length - BC.refund(h, c.tree, n.id).length; btn = `<button class="stk dark act" data-act="tBack">เอาแต้มคืน ${back} แต้ม</button>${back > 1 ? '<p class="hint">รวมจุดที่ต่อจากจุดนี้</p>' : ''}`; }
+    else if (n.kind !== 'start') { const p = BC.planNode(h, c, c.tree, n.id); btn = p.why ? `<button class="stk act" disabled>ลงแต้มไม่ได้</button><p class="bad" style="margin-top:6px;font-size:14px">${esc(p.why)}</p>` : `<button class="stk gold act" data-act="tTake">ลงแต้ม ${p.path.length} แต้ม</button>`; }
+    card = `<div class="card nd"><h3 style="color:${colOf(n)}">${esc(title)}</h3><p class="kind">${kind} · ${esc(place)}</p>${info}${btn}</div>`;
+  }
+  const iss = BC.validate(h, c, c.tree, (D.builds[t.id] || {}).skill_rare).list.filter(x => x.startsWith('จุดหลัก'));
+  $('#tpanel').innerHTML = `<div class="row" style="margin-top:0"><button class="stk vio" data-act="tRec">ทางแนะนำ</button><button class="stk dark" data-act="tClear">ล้างแต้ม</button></div>
+    <p class="hint">ชุดบิลด์ ${bk(t.id).cur + 1} · เริ่มที่จุด${esc(h.start)}</p>${card}${iss.map(x => `<p class="bad" style="font-size:14px;margin-top:6px">✗ ${esc(x)}</p>`).join('')}
+    <div class="legend">${T.regions.map(r => `<span><i class="dot" style="color:${COL[r.id]}"></i>${esc(r.name)}</span>`).join('')}</div>`;
+}
+function tSetVB() {
+  const svg = $('#tmap'); if (!svg || !ui.tree.vb) return;
+  const r = svg.getBoundingClientRect(), v = ui.tree.vb, ar = r.height / Math.max(1, r.width), cy = v[1] + v[3] / 2;
+  v[3] = v[2] * ar; v[1] = cy - v[3] / 2;
+  svg.setAttribute('viewBox', v.map(f1).join(' ')); svg.classList.toggle('z', r.width / v[2] > .62);
+}
+function fitTree(all) {
+  const h = BC.H[ui.tree.id], c = cur(ui.tree.id), ids = all || !c.tree.length ? null : [BC.startOf(h), ...c.tree];
+  const svg = $('#tmap'), r = svg.getBoundingClientRect(), ar = r.height / Math.max(1, r.width);
+  let x0 = -650, y0 = -650, x1 = 650, y1 = 650;
+  if (ids) { x0 = y0 = 1e9; x1 = y1 = -1e9; for (const i of ids) { const n = BC.N[i]; x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x); y1 = Math.max(y1, n.y); } x0 -= 90; x1 += 90; y0 -= 90; y1 += 90; }
+  const w = Math.min(1500, Math.max(480, x1 - x0, (y1 - y0) / ar));
+  ui.tree.vb = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - w * ar / 2, w, w * ar]; tSetVB();
+}
+function zoomAt(f, cx, cy) { const v = ui.tree.vb, w = Math.min(1600, Math.max(220, v[2] * f)), k = w / v[2]; ui.tree.vb = [cx - (cx - v[0]) * k, cy - (cy - v[1]) * k, w, v[3] * k]; tSetVB(); }
+function bindTree() {
+  const svg = $('#tmap'), pts = new Map(); let moved = 0, t0 = 0, pinch = null;
+  const world = e => { const r = svg.getBoundingClientRect(), v = ui.tree.vb; return [v[0] + (e.clientX - r.left) / r.width * v[2], v[1] + (e.clientY - r.top) / r.height * v[3]]; };
+  const nearest = e => {
+    const [x, y] = world(e), tol = 30 * ui.tree.vb[2] / svg.getBoundingClientRect().width; let best = null, bd = tol;
+    for (const n of D.talent_tree.nodes) { const rr = n.kind === 'key' ? 28 : n.kind === 'notable' ? 20 : n.kind === 'start' ? 22 : 12, d = Math.hypot(n.x - x, n.y - y) - rr; if (d < bd) { bd = d; best = n.id; } }
+    return best;
+  };
+  svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) { moved = 0; t0 = Date.now(); } pinch = null; });
+  svg.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; const p = pts.get(e.pointerId), r = svg.getBoundingClientRect(), v = ui.tree.vb;
+    if (pts.size === 1) { const dx = e.clientX - p[0], dy = e.clientY - p[1]; moved += Math.abs(dx) + Math.abs(dy); v[0] -= dx / r.width * v[2]; v[1] -= dy / r.height * v[3]; tSetVB(); }
+    else if (pts.size === 2) {
+      pts.set(e.pointerId, [e.clientX, e.clientY]); const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinch) { const [wx, wy] = world({ clientX: (a[0] + b[0]) / 2, clientY: (a[1] + b[1]) / 2 }); zoomAt(pinch / d, wx, wy); } pinch = d; moved = 99; return;
+    }
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+  });
+  const up = e => { if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (!pts.size && moved < 8 && Date.now() - t0 < 600) { const id = nearest(e); if (id) { ui.tree.sel = id; drawTree(); } } if (pts.size < 2) pinch = null; };
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', e => { pts.delete(e.pointerId); pinch = null; });
+  svg.addEventListener('wheel', e => { e.preventDefault(); const [wx, wy] = world(e); zoomAt(e.deltaY > 0 ? 1.15 : 1 / 1.15, wx, wy); }, { passive: false });
+  if (bindTree.ro) bindTree.ro.disconnect(); bindTree.ro = new ResizeObserver(() => tSetVB()); bindTree.ro.observe(svg);
+}
+
+// ---------- team ----------
+function vTeam() {
+  if (ui.teamSel == null || ui.teamSel > S.team.length || ui.teamSel > 3) ui.teamSel = Math.min(S.team.length, 3);
+  const f = ui.teamLine, list = ORDER.filter(id => f === 'ทั้งหมด' || BC.H[id].lines.includes(f));
+  const slots = [0, 1, 2, 3].map(i => {
+    const id = S.team[i], sel = ui.teamSel === i;
+    if (!id) return `<button class="slot${sel ? ' sel' : ''}" data-act="slot" data-v="${i}"><span class="no">${i + 1}</span><span class="ph">＋ ว่าง</span></button>`;
+    const fx = FX[id] || {};
+    return `<div class="slot f${sel ? ' sel' : ''}" role="button" tabindex="0" aria-label="ช่อง ${i + 1} ${esc(BC.H[id].name)}" data-act="slot" data-v="${i}" style="--el:${EL[fx.element] || '#e8c27a'}"><img src="${heroSrc(id)}" alt=""><span class="no">${i + 1}${i === 0 ? ' · หัวหน้า' : ''}</span><button class="rm" data-act="slotRm" data-v="${i}" aria-label="เอาออก">${icon('x')}</button><b style="position:relative">${esc(BC.H[id].name)}</b></div>`;
+  }).join('');
+  const cnt = {}; S.team.forEach(id => BC.H[id].lines.forEach(l => (cnt[l] = (cnt[l] || 0) + 1)));
+  const syn = Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([l, n]) => `<p><b>สาย${esc(l)} ${n} ตัว</b> · ${esc(LINE_INFO[l])}</p>`).join('');
+  const squad = ['red', 'blue', 'green', 'yellow'].every(id => S.team.includes(id));
+  return `<section class="scr">${topbar('จัดทีม', ['home'])}<div class="team"><div class="left" data-ks="team">
+    <p class="hint" style="margin-top:0">แตะช่องแล้วแตะฮีโร่ด้านล่างเพื่อใส่ · ช่อง 1 เป็นหัวหน้า (ยืนหน้าหลัก) · สูงสุด 4 ตัว</p><div class="slots">${slots}</div>
+    <div style="margin-top:12px">${lineChips(f, 'teamLine')}</div><div class="grid">${list.map(id => heroCard(id, 'pick')).join('')}</div></div>
+    <aside class="right"><div class="card syn"><h3>สายในทีม</h3>${syn || '<p class="mute">ยังไม่มีฮีโร่ในทีม</p>'}${squad ? '<p class="ok">ขบวนการครบ 4 สี จุดไฟครบแล้วใช้ท่ารวมพลังได้</p>' : ''}</div>
+    <p class="hint">ฮีโร่ที่มีชุดสกิลเต็มในฉากต่อสู้ตอนนี้: แม่มดนกฮูก เสือขาว · ขบวนการ 4 สีใช้ชุดต้นแบบ · ตัวอื่นใช้ชุดทั่วไปไปก่อน</p>
+    <button class="stk gold go2" data-go="stages"${S.team.length ? '' : ' disabled'}>${icon('sword')}ไปเลือกด่าน</button></aside></div></section>`;
+}
+
+// ---------- stages ----------
+function battleURL(boss) { return (EXT ? PAGES : '') + `index.html?team=${S.team.join(',')}&boss=${boss ? 1 : 0}&new=1`; }
+function vStages() {
+  const tab = ui.stTab, tabs = `<div class="tabs" role="tablist">${[['story', 'เนื้อเรื่อง'], ['daily', 'ประจำวัน'], ['weekly', 'ท้าทาย']].map(([k, t]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-act="stTab" data-v="${k}">${t}</button>`).join('')}</div>`;
+  let main = '', side = '';
+  if (tab === 'story') {
+    const path = ZONES.map((z, i) => (i ? 'L' : 'M') + z.x + ' ' + z.y).join(' ');
+    main = `<img src="assets/clearing.webp" alt=""><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" fill="none" stroke="#e8c27a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".8"/></svg>
+      ${ZONES.map(z => `<button class="zn${z.play ? ' open' : ' lock'}${z.boss ? ' boss' : ''}${ui.zone === z.id ? ' sel' : ''}" style="left:${z.x}%;top:${z.y}%" data-act="zone" data-v="${z.id}"><span class="b">${z.play ? z.id : icon('lock')}</span><span>${esc(z.name)}</span></button>`).join('')}`;
+    const z = ZONES.find(q => q.id === ui.zone) || ZONES[0];
+    const foe = (id, el) => `<div class="foe${el ? ' el' : ''}"><img src="assets/enemies/${id}.webp" alt="" loading="lazy">${esc(ENAME[id] || id)}${el ? '<br><b style="color:#ff9b7a">' + (z.boss ? 'บอส' : 'หัวหน้า') + '</b>' : ''}</div>`;
+    const start = !z.play ? `<button class="stk go2" disabled>${icon('lock')}ยังไม่เปิด</button><p class="hint">ฉากและศัตรูโซนนี้ยังไม่ได้ใส่ในฉากต่อสู้ รูปศัตรูได้ครบแล้ว</p>`
+      : !S.team.length ? `<button class="stk gold go2" data-go="team">จัดทีมก่อน</button>`
+      : EXT ? `<a class="stk gold go2" href="${battleURL(z.boss)}" target="_blank" rel="noopener">${icon('sword')}เริ่มสู้</a><p class="hint">เปิดฉากต่อสู้บนเว็บเกม</p>`
+      : `<button class="stk gold go2" data-act="fight" data-v="${z.id}">${icon('sword')}เริ่มสู้</button>`;
+    side = `<p class="sub">เกาะ 1 · เกาะพงไพร · โซน ${z.id}</p><h2>${esc(z.name)}</h2><p class="sub">${esc(z.scene)} · ความเข้ม ${esc(z.heat)}</p>
+      <p style="margin-top:8px">${esc(z.story)} <span class="sample">เรื่องร่าง</span></p>
+      <div class="foes">${z.foes.map(id => foe(id)).join('')}${foe(z.elite, 1)}</div>
+      <p class="hint">พบฮีโร่: ${esc(z.meet)} · ⭐ ชนะภายใน 12 รอบ</p>
+      <div class="teamrow" style="position:static;margin-top:8px;display:inline-flex">${S.team.map(id => `<img src="${heroSrc(id)}" alt="">`).join('')}<button class="tlink" data-go="team">เปลี่ยนทีม</button></div><div class="sgo">${start}</div>`;
+  } else if (tab === 'daily') {
+    main = `<div class="dl">${[['ป่าผงเจม', 'ได้ผงเจมไว้อัปเลเวลเจม 1–5'], ['ลานฝึกฮีโร่', 'ได้หนังสือ EXP ไว้อัปเลเวลฮีโร่'], ['เหมืองหินทะลวง', 'ได้หินทะลวงไว้ทะลวงขั้น']].map(([t, d]) => `<div class="li"><span>${icon('map')}</span><div class="tx"><b>${t}</b><small>${d}</small></div><button class="stk" disabled>${icon('lock')}ยังไม่เปิด</button></div>`).join('')}</div>`;
+    side = `<h2>ด่านประจำวัน</h2><p style="margin-top:6px">ด่านเก็บของสำหรับอัปเลเวลเจม ฮีโร่ และทะลวงขั้น เล่นได้ทุกวัน</p><p class="hint"><span class="sample">ตัวอย่าง</span> ยังไม่มีในฉากต่อสู้ จำนวนรอบต่อวันและของรางวัลยังไม่ได้ตัดสิน</p>`;
+  } else {
+    const wk = Math.floor((Date.now() / 864e5 + 3) / 7) % WEEKLY.length;
+    main = `<div class="dl">${WEEKLY.map((r, i) => `<div class="li${i === wk ? ' unread' : ''}"><span>${icon(i === wk ? 'summon' : 'map')}</span><div class="tx"><b>${i === wk ? 'สัปดาห์นี้' : 'กฎหมุนเวียน'}</b><small>${esc(r)}</small></div></div>`).join('')}</div>`;
+    side = `<h2>ด่านท้าทายรายสัปดาห์</h2><p style="margin-top:6px">กฎหมุนทุกสัปดาห์ ผ่านพร้อมกฎได้รางวัลเพิ่ม ทำให้ไม่มีบิลด์เดียวที่ใช้ได้ตลอด</p><p style="margin-top:6px"><b>รางวัล:</b> เลือกไอเทมยูนีคเองสัปดาห์ละ 1 ชิ้น</p><div class="sgo"><button class="stk go2" disabled>${icon('lock')}ยังไม่เปิด</button></div>`;
+  }
+  return `<section class="scr">${topbar('ออกรบ', ['home'])}<div class="stg"><div class="smap"><div class="stabs">${tabs}</div>${main}</div><aside class="spanel" data-ks="stage">${side}</aside></div></section>`;
+}
+
+// ---------- summon (sample system) ----------
+function vSummon() {
+  const f = BC.H[FEAT];
+  return `<section class="scr">${topbar('ซัมมอน', ['home'], `<div class="cur"><span>${icon('ticket', 'ico c1')}${fmt(S.player.ticket)}</span></div>`)}<div class="banner">
+    <img class="sum-bg" src="assets/sky.webp" alt=""><img class="feat" src="${heroSrc(FEAT)}" alt="${esc(f.name)}">
+    <div class="info"><span class="sample" style="align-self:flex-start">ตัวอย่างระบบ · อัตราและราคายังไม่ได้ตัดสิน</span><h2>แบนเนอร์ ${esc(f.name)}</h2>
+    <p>เพิ่มโอกาสได้${esc(f.name)} · ได้ฮีโร่ตัวอื่นได้ทุกตัว · ซัมมอน 10 ครั้งได้ฮีโร่อย่างน้อย 1 ตัว</p>
+    <p class="hint" style="margin:0">นับการันตี ${S.pity}/90 ครั้ง (ครบแล้วได้${esc(f.name)})</p>
+    <div class="pull"><button class="stk vio" data-act="pull" data-v="1">ซัมมอน 1 ครั้ง<small>ตั๋ว 1 หรือคริสตัล 160</small></button><button class="stk gold" data-act="pull" data-v="10">ซัมมอน 10 ครั้ง<small>ตั๋ว 10 หรือคริสตัล 1,600</small></button></div></div></div></section>`;
+}
+function pull(n) {
+  const useT = S.player.ticket >= n;
+  if (!useT && S.player.crystal < 160 * n) return toast('คริสตัลไม่พอ ลองรับจากจดหมายหรือภารกิจ');
+  if (useT) S.player.ticket -= n; else S.player.crystal -= 160 * n;
+  const out = []; let hero = false;
+  for (let i = 0; i < n; i++) {
+    S.pity++;
+    if (S.pity >= 90 || Math.random() < .03) { out.push({ h: FEAT, feat: true }); S.pity = 0; hero = true; }
+    else if (Math.random() < .06) { out.push({ h: ORDER[Math.floor(Math.random() * ORDER.length)] }); hero = true; }
+    else { const m = [['dust', 20], ['exp1', 3], ['coin', 1000]][Math.floor(Math.random() * 3)]; out.push({ m }); }
+  }
+  if (n >= 10 && !hero) out[n - 1] = { h: ORDER[Math.floor(Math.random() * ORDER.length)] };
+  out.forEach(o => o.m && give({ [o.m[0]]: o.m[1] }));
+  S.stats.pulls += n; save();
+  const card = o => o.h ? `<div class="rc hero${o.feat ? ' feat' : ''}"><img src="${heroSrc(o.h)}" alt="">${esc(BC.H[o.h].name)}${o.feat ? '<b style="color:#ff9ad6">แบนเนอร์</b>' : ''}</div>` : `<div class="rc">${icon(o.m[0] === 'coin' ? 'coin' : 'bag', 'ico')}<span>${esc(rewardTxt({ [o.m[0]]: o.m[1] }))}</span></div>`;
+  const d = document.createElement('div'); d.className = 'res';
+  d.innerHTML = `<h2>ได้รับ</h2><div class="cards">${out.map(card).join('')}</div><span class="sample">ตัวอย่าง: ฮีโร่ทุกตัวมีอยู่แล้วในต้นแบบ ได้ซ้ำนับเป็นดาวซ้ำ</span><button class="stk gold" data-act="resClose" style="min-width:160px">ตกลง</button>`;
+  document.body.appendChild(d); render(true);
+}
+
+// ---------- bag ----------
+function vBag() {
+  const tab = ui.bagTab, tabs = `<div class="tabs" role="tablist">${[['gem', 'เจม 45'], ['item', 'ไอเทมยูนีค 18'], ['mat', 'วัตถุดิบ']].map(([k, t]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-act="bagTab" data-v="${k}">${t}</button>`).join('')}</div>`;
+  const users = test => Object.keys(D.builds).filter(test).map(id => BC.H[id].name);
+  let left = '', right = '';
+  if (tab === 'gem') {
+    const sel = BC.G[ui.bagSel] || D.gems[0];
+    left = `<div class="ggrid">${D.gems.map(g => `<button class="gc${g === sel ? ' on' : ''}" data-act="bagSel" data-v="${esc(g.name)}">${gemIcon(g, 40)}<span>${esc(g.name)}</span><small>สาย${esc(g.line)}</small></button>`).join('')}</div>`;
+    const hp = headParts(sel), u = users(id => BC.SLOTS.some(s => (D.builds[id].gems[s] || []).includes(sel.name)));
+    right = `<div style="display:flex;gap:10px;align-items:center">${gemIcon(sel, 56)}<div><h2 style="font-size:22px">${esc(sel.name)}</h2><p class="hint" style="margin:0">${BC.KIND_TH[sel.kind]} · ราคา ${esc(hp.cost)} · สาย${esc(sel.line)}</p></div></div>
+      <p style="margin-top:8px">${esc(sel.effect)}</p>${sel.play ? `<p class="hint">เปลี่ยนการเล่น: ${esc(sel.play)}</p>` : ''}${sel.worth ? `<p class="hint">คุ้มเมื่อ: ${esc(sel.worth)}</p>` : ''}
+      <p class="hint">ใส่ได้: ${esc(hp.fit || 'ท่าใดก็ได้')}</p>${hp.star ? `<p class="hint">★ ตรงสาย${esc(sel.line)}: ${esc(hp.star)}</p>` : ''}
+      <p class="hint">ใช้ในชุดแนะนำ: ${esc(u.join(' · ') || '—')}</p><p class="hint">เลเวล 1/5 <span class="sample">ตัวอย่าง</span> อัปด้วยผงเจม ขั้นละ +10% ของตัวเลข</p>`;
+  } else if (tab === 'item') {
+    const sel = BC.U[ui.bagItem] || D.uniques[0];
+    left = D.uniques.map(u => `<button class="li${u === sel ? ' unread' : ''}" style="width:100%;text-align:left" data-act="bagItem" data-v="${esc(u.name)}"><span>${icon('bag')}</span><span class="tx"><b>${esc(u.name)}</b><small>${esc(u.rule)}</small></span></button>`).join('');
+    const u = users(id => D.builds[id].unique === sel.name);
+    right = `<h2 style="font-size:22px">${esc(sel.name)}</h2>${sel.team ? '<p class="hint">ทั้งทีมใส่ได้ทีมละ 1 ชิ้น</p>' : ''}<p style="margin-top:8px"><b>กฎใหม่:</b> ${esc(sel.rule)}</p><p style="margin-top:6px"><b>ราคา:</b> ${esc(sel.cost)}</p><p class="hint">เข้ากับ: ${esc(sel.fits)}</p><p class="hint">ใช้ในชุดแนะนำ: ${esc(u.join(' · ') || '—')}</p><p class="hint">ได้จากด่านท้าทายรายสัปดาห์ เลือกเองสัปดาห์ละ 1 ชิ้น · อัปเลเวลไม่ได้</p>`;
+  } else {
+    left = Object.entries(MAT).map(([k, [t, d]]) => `<div class="li"><span>${icon('bag')}</span><div class="tx"><b>${t}</b><small>${d}</small></div><b>${fmt(S.mat[k])}</b></div>`).join('') + `<div class="li"><span>${icon('ticket')}</span><div class="tx"><b>ตั๋วซัมมอน</b><small>ซัมมอนได้ 1 ครั้งต่อใบ</small></div><b>${fmt(S.player.ticket)}</b></div>`;
+    right = `<h2 style="font-size:22px">วัตถุดิบ</h2><p class="hint"><span class="sample">ตัวอย่าง</span> จำนวนและที่มาของวัตถุดิบยังไม่ได้ตัดสิน ได้จากด่านประจำวัน ร้านค้า และภารกิจ</p>`;
+  }
+  return `<section class="scr">${topbar('กระเป๋า', ['home'])}<div class="two"><div class="l" data-ks="bag-${tab}">${tabs}<div style="margin-top:10px">${left}</div></div><aside class="r">${right}</aside></div></section>`;
+}
+
+// ---------- missions ----------
+const MIS = {
+  day: [{ id: 'd-team', t: 'จัดทีมให้ครบ 4 ตัว', goal: 1, prog: () => S.team.length >= 4 ? 1 : 0, r: { crystal: 60 }, go: 'team' },
+    { id: 'd-gem', t: 'ใส่เจมให้ฮีโร่ 1 ครั้ง', goal: 1, prog: () => Math.min(1, S.stats.gemPut), r: { coin: 2000 }, go: 'heroes' },
+    { id: 'd-tree', t: 'ลงแต้มผังพรสวรรค์ 5 แต้ม', goal: 5, prog: () => Math.min(5, S.stats.treePts), r: { coin: 2000 }, go: 'heroes' },
+    { id: 'd-pull', t: 'ซัมมอน 1 ครั้ง', goal: 1, prog: () => Math.min(1, S.stats.pulls), r: { coin: 1000 }, go: 'summon' },
+    { id: 'd-win', t: 'ชนะด่านในฉากต่อสู้ 1 ครั้ง', goal: 1, prog: () => Math.min(1, winCount()), r: { crystal: 60 }, go: 'stages' }],
+  week: [{ id: 'w-win', t: 'ชนะด่าน 10 ครั้ง', goal: 10, prog: () => Math.min(10, winCount()), r: { crystal: 300 }, go: 'stages' },
+    { id: 'w-boss', t: 'ชนะบอสราชินีราเงา 1 ครั้ง', goal: 1, prog: () => Math.min(1, bossCount()), r: { crystal: 300 }, go: 'stages' },
+    { id: 'w-build', t: 'ใส่เจมครบ 4 ช่องให้ฮีโร่ 3 ตัว', goal: 3, prog: () => Math.min(3, fullBuilds()), r: { coin: 10000 }, go: 'heroes' }]
+};
+function vMissions() {
+  const tab = ui.misTab, list = MIS[tab];
+  return `<section class="scr">${topbar('ภารกิจ', ['home'])}<div class="body" data-ks="mis"><div class="tabs" role="tablist" style="max-width:420px">${[['day', 'รายวัน'], ['week', 'รายสัปดาห์']].map(([k, t]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-act="misTab" data-v="${k}">${t}</button>`).join('')}</div>
+  <p class="hint"><span class="sample">ตัวอย่าง</span> ความคืบหน้านับจากสิ่งที่ทำจริงในหน้านี้และฉากต่อสู้ ยังไม่รีเซ็ตตามวัน ของรางวัลเป็นตัวอย่าง</p>
+  ${list.map(m => { const p = m.prog(), done = p >= m.goal, got = S.claimed[m.id];
+    return `<div class="li"><div class="tx"><b>${esc(m.t)}</b><small>${p}/${m.goal} · รางวัล ${esc(rewardTxt(m.r))}</small><div class="bar"><i style="width:${Math.round(p / m.goal * 100)}%"></i></div></div>${got ? `<span class="ok">${icon('next')}รับแล้ว</span>` : done ? `<button class="stk gold" data-act="claim" data-v="${m.id}">รับ</button>` : `<button class="stk dark" data-go="${m.go}">ไปทำ</button>`}</div>`; }).join('')}</div></section>`;
+}
+
+// ---------- shop ----------
+function vShop() {
+  return `<section class="scr">${topbar('ร้านค้า', ['home'], `<div class="cur"><span>${icon('ticket', 'ico c1')}${fmt(S.player.ticket)}</span></div>`)}<div class="body"><p class="hint" style="margin-top:0"><span class="sample">ตัวอย่าง</span> ราคายังไม่ได้ตัดสิน · ไม่มีเติมเงินจริงในต้นแบบ และเกมไม่ขายเจมหรือไอเทมยูนีคด้วยเงินจริง</p>
+  ${SHOP.map(s => `<div class="li"><span>${icon(s.g.ticket ? 'ticket' : 'bag')}</span><div class="tx"><b>${esc(s.t)}</b><small>${esc(s.d)}</small></div><button class="stk gold" data-act="buy" data-v="${s.id}">${icon(s.p.coin ? 'coin' : 'gem')}${fmt(s.p.coin || s.p.crystal)}</button></div>`).join('')}</div></section>`;
+}
+
+// ---------- mail ----------
+function vMail() {
+  const sel = MAIL.find(m => m.id === ui.mail) || MAIL[0];
+  if (!S.mailRead[sel.id]) { S.mailRead[sel.id] = 1; }
+  return `<section class="scr">${topbar('จดหมาย', ['home'])}<div class="two"><div class="l">${MAIL.map(m => `<button class="li${S.mailRead[m.id] ? '' : ' unread'}" style="width:100%;text-align:left" data-act="mail" data-v="${m.id}"><span>${icon('mail')}</span><span class="tx"><b>${esc(m.t)}</b><small>${m.r ? (S.mailGot[m.id] ? 'รับของแล้ว' : 'มีของแนบ') : 'ข่าว'} · 19 ธ.ค. 2569</small></span></button>`).join('')}</div>
+  <aside class="r"><h2 style="font-size:21px">${esc(sel.t)}</h2><p style="margin-top:8px">${esc(sel.body)}</p>${sel.r ? (S.mailGot[sel.id] ? `<p class="ok" style="margin-top:10px">รับแล้ว: ${esc(rewardTxt(sel.r))}</p>` : `<button class="stk gold" style="margin-top:12px" data-act="mailGet" data-v="${sel.id}">รับ ${esc(rewardTxt(sel.r))}</button>`) : ''}</aside></div></section>`;
+}
+
+// ---------- options ----------
+function vOptions() {
+  const bt = bsave(), o = (bt && bt.opt) || {}, fx = o.fx !== false, fast = o.spd === 2;
+  const tg = (act, on, dis) => `<button class="tg" data-act="${act}" aria-pressed="${on}"${dis ? ' disabled' : ''} aria-label="สลับ"></button>`;
+  return `<section class="scr">${topbar('ตั้งค่า', ['home'], '', false)}<div class="body" style="max-width:720px">
+  <div class="opt"><div class="tx">ชื่อผู้เล่น<small>แสดงที่หน้าหลัก</small></div><input id="pname" maxlength="16" value="${esc(S.player.name)}" aria-label="ชื่อผู้เล่น"></div>
+  <div class="opt"><div class="tx">เอฟเฟกต์อนุภาคในฉากต่อสู้<small>ปิดถ้าเครื่องร้อนหรือกระตุก${EXT ? ' · ตั้งได้ในเกมบนเว็บ' : ''}</small></div>${tg('optFx', fx, EXT)}</div>
+  <div class="opt"><div class="tx">ความเร็วการต่อสู้ x2<small>ท่าและศัตรูเล่นเร็วขึ้น${EXT ? ' · ตั้งได้ในเกมบนเว็บ' : ''}</small></div>${tg('optSpd', fast, EXT)}</div>
+  <div class="opt"><div class="tx">จอสั่น<small>ปิดถาวรตามที่เจ้าของเกมสั่ง</small></div>${tg('', false, true)}</div>
+  <div class="opt"><div class="tx">หน้าดูข้อมูลแยก<small>ผังพรสวรรค์และหน้าปรับแต่งสกิลแบบหน้าเว็บ</small></div><a class="stk dark" href="${EXT ? PAGES : ''}tree.html" ${EXT ? 'target="_blank" rel="noopener"' : ''}>ผัง</a><a class="stk dark" href="${EXT ? PAGES : ''}skills.html" ${EXT ? 'target="_blank" rel="noopener"' : ''}>เจม</a></div>
+  <div class="opt"><div class="tx">เริ่มหน้าหลักใหม่<small>ล้างบิลด์ ทีม ภารกิจ และของตัวอย่างในหน้านี้</small></div><button class="stk dark" data-act="resetHome">ล้าง</button></div>
+  ${EXT ? '' : `<div class="opt"><div class="tx">ลบเซฟการต่อสู้<small>ล้างด่านที่เล่นค้างและสถิติชนะแพ้</small></div><button class="stk dark" data-act="resetBattle">ลบ</button></div>`}
+  <p class="hint">ต้นแบบ 2026-12-19 · ภาค 1 ราเงากลืนป่า</p></div></section>`;
+}
+
+// ---------- guide ----------
+function vGuide() {
+  const cyc = ['ไฟ', 'ลม', 'พิษ', 'ดิน', 'สายฟ้า', 'น้ำแข็ง', 'น้ำ', 'ไฟ'];
+  return `<section class="scr">${topbar('คู่มือ', ['home'], '', false)}<div class="body gd" style="max-width:880px">
+  <h3 style="margin-top:0">การต่อสู้ 1 รอบ</h3><ul><li>วางแผน: สั่งฮีโร่ทีละตัว ตีธรรมดา สกิล อัลติ หรือตั้งรับ</li><li>กด ACTION: ฮีโร่ลงมือตามลำดับที่สั่ง ลำดับจึงสำคัญมาก</li><li>ช่วงศัตรู แล้วจบรอบ · บอสประกาศท่าใหญ่ล่วงหน้า</li><li>ตัวที่ไม่ได้สั่งจะตั้งรับเอง ตั้งรับรับดาเมจครึ่งเดียว</li></ul>
+  <h3>พลังงานและแต้มทีม</h3><ul><li>ตีธรรมดาได้พลังงาน 20 · สกิลใช้พลังงานของตัวเอง 30</li><li>ความเร็วให้พลังงานตอนเริ่มด่าน</li><li>อัลติใช้แต้มทีม 3 แต้ม แต้มทีมเริ่ม 3 ได้ +1 ทุกรอบ เก็บได้สูงสุด 5</li></ul>
+  <h3>ธาตุ</h3><div class="cyc">${cyc.map((e, i) => `<span style="border-color:${EL[e]};color:${EL[e]}">${e}</span>${i < cyc.length - 1 ? '→' : ''}`).join('')}</div><p class="hint">ลูกศรชี้ไปตัวที่แพ้ · แสง ⇄ มืด ชนะกันและกัน · ได้เปรียบ ×1.25 เสียเปรียบ ×0.8 · ไม่มีปฏิกิริยาธาตุ</p>
+  <h3>สายคอมโบ 6 สาย</h3><ul>${LINE_ORDER.map(l => `<li><b style="color:${LC[LK[l]]}">สาย${l}</b> ${esc(LINE_INFO[l])}</li>`).join('')}</ul>
+  <h3>ทำให้ฮีโร่เก่งขึ้น</h3><ul><li><b>เจมปรับสกิล</b> 4 ช่อง (ตีธรรมดา 1 · สกิล 2 · อัลติ 1) เปลี่ยนวิธีทำงานของท่า ทุกเม็ดมีราคา</li><li><b>ไอเทมยูนีค</b> ตัวละ 1 ชิ้น แหกกติกาให้ 1 ข้อแลกกับราคาที่เห็นชัด</li><li><b>ผังพรสวรรค์</b> ผังใย 126 จุด ฮีโร่ได้ 40 แต้ม ลงจุดหลักได้ 2 อัน</li><li>บันทึกบิลด์ได้ 3 ชุดต่อฮีโร่ เปลี่ยนได้ฟรีนอกด่าน</li></ul></div></section>`;
+}
+
+// ---------- drawer: gems and items ----------
+function openDw(w) { ui.dw = w; $('#drawer').hidden = false; drawDw(); }
+function closeDw() { ui.dw = null; $('#drawer').hidden = true; }
+function drawDw() {
+  const w = ui.dw; if (!w) return; const h = BC.H[w.id], c = cur(w.id), body = $('#dwB');
+  if (w.kind === 'item') {
+    $('#dwT').textContent = 'เลือกไอเทมยูนีค';
+    const rec = (D.builds[w.id] || {}).unique;
+    body.innerHTML = `<div class="lst"><button class="stk dark" data-act="iPut" data-v="">ไม่ถือไอเทม</button>${D.uniques.map(u => { const on = c.unique === u.name, open = w.open === u.name;
+      return `<div class="gr${on ? ' now' : ''}${open ? ' open' : ''}"><button class="gh" data-act="dwOpen" data-v="${esc(u.name)}" aria-expanded="${open}"><span></span><span><b>${esc(u.name)}</b>${u.name === rec ? '<span class="rec">แนะนำ</span>' : ''}${u.team ? ' <small>· ทั้งทีมใส่ได้ 1 ชิ้น</small>' : ''}</span><span></span><span class="gx">${esc(u.rule)}</span></button>
+      <div class="gdet"><p><b>กฎใหม่:</b> ${esc(u.rule)}</p><p><b>ราคา:</b> ${esc(u.cost)}</p><p><i>เข้ากับ:</i> ${esc(u.fits)}</p><button class="stk gold" data-act="iPut" data-v="${esc(u.name)}"${on ? ' disabled' : ''}>${on ? 'ถืออยู่' : 'ถือไอเทมนี้'}</button></div></div>`; }).join('')}</div>`;
+    return;
+  }
+  const { slot, i } = w, curN = c.gems[slot][i], recG = ((D.builds[w.id] || {}).gems || {})[slot] || [];
+  $('#dwT').textContent = `เจมสำหรับ${BC.SLOT_TH[slot]} ช่อง ${i + 1}`;
+  const rows = D.gems.map((g, k) => ({ g, k, why: BC.pickWhy(g, h, c, slot, i, c.tree), star: starOn(g, h) }));
+  rows.sort((a, z) => (a.g.name === curN ? -1 : z.g.name === curN ? 1 : 0) || (!!a.why - !!z.why) || (z.star - a.star) || (GLINES.indexOf(a.g.line) - GLINES.indexOf(z.g.line)) || (a.k - z.k));
+  const okN = rows.filter(r => !r.why).length, fl = ['ใส่ได้', 'ทั้งหมด', ...GLINES];
+  const shown = rows.filter(r => w.line === 'ใส่ได้' ? !r.why || r.g.name === curN : w.line === 'ทั้งหมด' || r.g.line === w.line);
+  body.innerHTML = `<div class="chips scroll fl" role="group">${fl.map(x => `<button class="chip${w.line === x ? ' on' : ''}" data-act="dwLine" data-v="${x}" aria-pressed="${w.line === x}">${x === 'ใส่ได้' ? `ใส่ได้ (${okN})` : x}</button>`).join('')}</div>
+  <div class="lst">${curN ? `<button class="stk dark" data-act="gTake">ถอด ${esc(curN)} ออก</button>` : ''}${shown.map(({ g, why, star }) => { const hp = headParts(g), open = w.open === g.name, isCur = g.name === curN;
+    return `<div class="gr${why && !isCur ? ' no' : ''}${isCur ? ' now' : ''}${open ? ' open' : ''}"><button class="gh" data-act="dwOpen" data-v="${esc(g.name)}" aria-expanded="${open}">${gemIcon(g, 36)}<span><b>${esc(g.name)}</b>${star ? '<i class="star">★</i>' : ''}${recG.includes(g.name) ? '<span class="rec">แนะนำ</span>' : ''}</span><small>${BC.KIND_TH[g.kind]} · ${esc(hp.cost)} · สาย${esc(g.line)}</small>${why && !isCur ? `<span class="why">${esc(why)}</span>` : `<span class="gx">${esc(g.effect)}</span>`}</button>
+    <div class="gdet"><p>${esc(g.effect)}</p>${g.play ? `<p><i>เปลี่ยนการเล่น:</i> ${esc(g.play)}</p>` : ''}${g.worth ? `<p><i>คุ้มเมื่อ:</i> ${esc(g.worth)}</p>` : ''}<p><i>ใส่ได้:</i> ${esc(hp.fit || 'ท่าใดก็ได้')}</p>${hp.star ? `<p><i>★ ตรงสาย${esc(g.line)}:</i> ${esc(hp.star)}${star ? ' (ตัวนี้ได้)' : ' (ตัวนี้ไม่ได้)'}</p>` : ''}
+    ${isCur ? '<p class="mute">ใส่อยู่ช่องนี้</p>' : why ? `<p class="bad">${esc(why)}</p>` : `<button class="stk gold" data-act="gPut" data-v="${esc(g.name)}">ใส่ช่องนี้</button>`}</div></div>`; }).join('') || '<p class="mute">ไม่มีเจมในกลุ่มนี้</p>'}</div>`;
+}
+
+// ---------- confirm dialog and effect viewer ----------
+let dlgYes = null;
+function confirmDo(text, yes, ok = 'ตกลง') { $('#dlgT').textContent = text; $('#dlgY').textContent = ok; dlgYes = yes; $('#dlg').hidden = false; $('#dlgY').focus(); }
+function openFx(hid, slot) { const m = fxOf(hid, slot); if (!m) return; $('#fxT').textContent = `${BC.H[hid].name} · ${BC.SLOT_TH[slot]} · ${m.name}`; $('#fxF').src = `effects/${hid}/${slot}.html`; $('#fx').hidden = false; }
+function closeFx() { $('#fx').hidden = true; $('#fxF').src = 'about:blank'; }
+
+// ---------- actions ----------
+const ACT = {
+  heroLine: v => { ui.heroLine = v; render(); }, teamLine: v => { ui.teamLine = v; render(true); }, heroTab: v => { ui.heroTab = v; render(); },
+  setPick: v => { const [id, k] = v.split('|'); bk(id).cur = +k; ui.tree = null; render(true); toast(`ใช้ชุดบิลด์ ${+k + 1}`); },
+  teamToggle: v => { const i = S.team.indexOf(v); if (i >= 0) S.team.splice(i, 1); else if (S.team.length >= 4) return toast('ทีมเต็มแล้ว (4 ตัว) ไปที่จัดทีมเพื่อสลับ'); else S.team.push(v); render(true); toast(i >= 0 ? 'เอาออกจากทีมแล้ว' : 'ใส่ในทีมแล้ว'); },
+  gemPick: v => { const [id, slot, i] = v.split('|'); openDw({ kind: 'gem', id, slot, i: +i, line: 'ใส่ได้', open: cur(id).gems[slot][+i] }); },
+  itemPick: v => openDw({ kind: 'item', id: v, open: cur(v).unique }),
+  dwLine: v => { ui.dw.line = v; drawDw(); }, dwOpen: v => { ui.dw.open = ui.dw.open === v ? null : v; drawDw(); },
+  gPut: v => { const w = ui.dw; cur(w.id).gems[w.slot][w.i] = v; S.stats.gemPut++; render(true); toast('ใส่ ' + v + ' แล้ว'); },
+  gTake: () => { const w = ui.dw; cur(w.id).gems[w.slot][w.i] = null; render(true); },
+  iPut: v => { cur(ui.dw.id).unique = v || null; render(true); },
+  dclose: () => closeDw(),
+  gemRec: v => { const r = recSet(v), c = cur(v); c.gems = r.gems; c.unique = r.unique; render(true); toast('ใส่เจมตามชุดแนะนำแล้ว'); },
+  gemClear: v => { const c = cur(v); c.gems = emptySet().gems; c.unique = null; render(true); },
+  fx: v => { const [id, slot] = v.split('|'); openFx(id, slot); }, fxClose: () => closeFx(),
+  tz: v => { const t = ui.tree.vb; if (v === 'fit') fitTree(true); else zoomAt(v === 'in' ? 1 / 1.4 : 1.4, t[0] + t[2] / 2, t[1] + t[3] / 2); },
+  tTake: () => { const t = ui.tree, h = BC.H[t.id], c = cur(t.id), p = BC.planNode(h, c, c.tree, t.sel); if (p.why || !p.path) return toast(p.why || 'ไปไม่ถึง'); c.tree.push(...p.path); S.stats.treePts += p.path.length; save(); drawTree(); },
+  tBack: () => { const t = ui.tree, c = cur(t.id); c.tree = BC.refund(BC.H[t.id], c.tree, t.sel); save(); drawTree(); },
+  tRec: () => { cur(ui.tree.id).tree = recSet(ui.tree.id).tree; ui.tree.sel = null; save(); drawTree(); fitTree(); toast('ลงแต้มตามทางแนะนำแล้ว'); },
+  tClear: () => confirmDo('ล้างแต้มผังพรสวรรค์ของชุดนี้ทั้งหมด?', () => { cur(ui.tree.id).tree = []; ui.tree.sel = null; save(); drawTree(); fitTree(); }, 'ล้างแต้ม'),
+  slot: v => { ui.teamSel = Math.min(+v, S.team.length); render(true); },
+  slotRm: v => { S.team.splice(+v, 1); ui.teamSel = Math.min(S.team.length, 3); render(true); },
+  pick: v => {
+    let sel = ui.teamSel == null ? S.team.length : ui.teamSel; const j = S.team.indexOf(v);
+    if (j >= 0) { if (sel < S.team.length && sel !== j) [S.team[sel], S.team[j]] = [S.team[j], S.team[sel]]; else return toast('อยู่ในทีมแล้ว'); }
+    else if (sel < S.team.length) S.team[sel] = v; else if (S.team.length < 4) S.team.push(v); else return toast('ทีมเต็มแล้ว แตะช่องที่อยากเปลี่ยนก่อน');
+    ui.teamSel = S.team.length < 4 ? S.team.length : sel; render(true);
+  },
+  stTab: v => { ui.stTab = v; render(); }, zone: v => { ui.zone = v; render(true); },
+  fight: v => {
+    const z = ZONES.find(q => q.id === v); if (!z || !z.play || !S.team.length) return;
+    const d = bsave() || { v: 1 }; d.opt = Object.assign({}, d.opt || {}, { team: S.team.slice(), boss: !!z.boss }); delete d.bt; bwrite(d); save();
+    location.href = battleURL(z.boss);
+  },
+  pull: v => pull(+v), resClose: () => { const r = document.querySelector('.res'); if (r) r.remove(); },
+  bagTab: v => { ui.bagTab = v; render(); }, bagSel: v => { ui.bagSel = v; render(true); }, bagItem: v => { ui.bagItem = v; render(true); },
+  misTab: v => { ui.misTab = v; render(); },
+  claim: v => { const m = MIS.day.concat(MIS.week).find(q => q.id === v); if (!m || S.claimed[v] || m.prog() < m.goal) return; S.claimed[v] = 1; give(m.r); render(true); toast('ได้รับ ' + rewardTxt(m.r)); },
+  buy: v => { const s = SHOP.find(q => q.id === v); if (!pay(s.p)) return toast(s.p.coin ? 'เหรียญไม่พอ' : 'คริสตัลไม่พอ'); give(s.g); render(true); toast('ซื้อ ' + s.t + ' แล้ว'); },
+  mail: v => { ui.mail = v; render(true); },
+  mailGet: v => { const m = MAIL.find(q => q.id === v); if (!m || !m.r || S.mailGot[v]) return; S.mailGot[v] = 1; give(m.r); render(true); toast('ได้รับ ' + rewardTxt(m.r)); },
+  optFx: () => { const d = bsave() || { v: 1, opt: {} }; d.opt = d.opt || {}; d.opt.fx = d.opt.fx === false; bwrite(d); render(true); },
+  optSpd: () => { const d = bsave() || { v: 1, opt: {} }; d.opt = d.opt || {}; d.opt.spd = d.opt.spd === 2 ? 1 : 2; bwrite(d); render(true); },
+  resetHome: () => confirmDo('ล้างบิลด์ ทีม ภารกิจ และของตัวอย่างทั้งหมดในหน้าหลัก?', () => { S = sanitize(null); render(); toast('เริ่มใหม่แล้ว'); }, 'ล้าง'),
+  resetBattle: () => confirmDo('ลบเซฟการต่อสู้ (ด่านที่เล่นค้างและสถิติ)?', () => { try { localStorage.removeItem(BKEY); } catch (e) {} render(); toast('ลบแล้ว'); }, 'ลบ'),
+  dlgNo: () => { $('#dlg').hidden = true; dlgYes = null; }, dlgYes: () => { $('#dlg').hidden = true; const f = dlgYes; dlgYes = null; if (f) f(); }
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-act]'); if (!t || t.disabled) return;
+  if (t.dataset.go) { e.preventDefault(); go(t.dataset.go, t.dataset.arg || null); return; }
+  const f = ACT[t.dataset.act]; if (f) { e.preventDefault(); f(t.dataset.v ?? ''); }
+});
+document.addEventListener('change', e => { if (e.target.id === 'pname') { S.player.name = e.target.value.trim().slice(0, 16) || 'ผู้พิทักษ์ป่า'; save(); toast('บันทึกชื่อแล้ว'); } });
+addEventListener('keydown', e => { const rb = e.target.closest && e.target.closest('[role=button][data-act]'); if (rb && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); rb.click(); return; } if (e.key !== 'Escape') return; if (!$('#fx').hidden) closeFx(); else if (!$('#dlg').hidden) ACT.dlgNo(); else if (document.querySelector('.res')) ACT.resClose(); else if (ui.dw) closeDw(); });
+addEventListener('hashchange', () => render());
+window.__home = () => ({ view: view.name, arg: view.arg, team: S.team.slice(), player: Object.assign({}, S.player), builds: Object.keys(S.builds).length, tree: ui.tree && cur(ui.tree.id).tree.length });
+
+// ---------- start ----------
+function start(saved) {
+  let st = saved && saved.v === 1 ? saved : null;
+  if (!st) try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  S = sanitize(st);
+  const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => S);
+  render();
+}
+Promise.all([fetch('data/build_th.json').then(r => r.json()), fetch('effects/effects.json').then(r => r.json()).catch(() => [])]).then(([d, fx]) => {
+  D = d; window.__D = d; BC.init(D); fx.forEach(e => (FX[e.id] = e));
+  ORDER = LINE_ORDER.flatMap(l => D.heroes.filter(h => h.lines[0] === l).map(h => h.id)); D.heroes.forEach(h => { if (!ORDER.includes(h.id)) ORDER.push(h.id); });
+  D.talent_tree.regions.forEach(r => (REGNAME[r.id] = r.name));
+  gemDefs();
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || null);
+}).catch(err => { $('#app').innerHTML = '<section class="scr"><div class="body"><p class="bad">โหลดข้อมูลเกมไม่ได้</p></div></section>'; console.error(err); });
+})();

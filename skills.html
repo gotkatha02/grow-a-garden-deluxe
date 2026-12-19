@@ -172,6 +172,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--gold);o
   <iframe id="fxF" title="เอฟเฟกต์ท่า"></iframe>
 </div>
 
+<script src="js/build_core.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -188,12 +189,6 @@ const LK={'ทั่วไป':'gen','แผล':'wnd','ส่งไม้':'rel
 const LC={gen:'#d9d0ea',wnd:'#b98aff',rel:'#52cbff',brk:'#ff7d5e',crn:'#ffcc4f',tnk:'#dbb582',sqd:'#ff6b8a'};
 const EL={'ไฟ':'#ff6a4d','ลม':'#6fe0c8','พิษ':'#b98aff','ดิน':'#d9a66b','สายฟ้า':'#ffe066','น้ำแข็ง':'#9fdcff','น้ำ':'#4da6ff','แสง':'#fff0a8','มืด':'#9a7cff'};
 const TG={'เดี่ยว':'เป้าเดี่ยว','ข้าง':'เป้ากับตัวข้างๆ','ทุกตัว':'ศัตรูทุกตัว','เด้ง':'เด้งหลายเป้า','เพื่อน':'เพื่อน 1 ตัว','ทีม':'ทั้งทีม','ตัวเอง':'ตัวเอง'};
-const NEED_TH={'ตี':'ใส่ได้เฉพาะท่าตี','เป้าเดี่ยวหรือข้าง':'ต้องเป็นท่าตีเป้าเดี่ยวหรือเป้ากับตัวข้างๆ','เป้าข้างหรือทุกตัว':'ต้องเป็นท่าตีเป้ากับตัวข้างๆ หรือทุกตัว',
- 'เป้าเดี่ยว':'ต้องเป็นท่าเป้าเดี่ยว','ช่วยเพื่อน':'ต้องเป็นท่าฮีล โล่ หรือบัฟ','เป้าเพื่อน':'ต้องเป็นท่าที่ใส่เพื่อน 1 ตัว','ฮีล':'ต้องเป็นท่าฮีล','โล่':'ต้องเป็นท่าโล่',
- 'โล่หรือฮีล':'ต้องเป็นท่าโล่หรือฮีล','โล่หรือยั่ว':'ต้องเป็นท่าโล่หรือยั่ว (หรือมีเจมล่อเป้าในท่าเดียวกัน)','ฝังแผล':'ท่านี้ต้องฝังแผล (หรือมีเจมฝังแผลในท่าเดียวกัน)',
- 'เก็บเกี่ยว':'ท่านี้ต้องเก็บเกี่ยว (หรือมีเจมเก็บเกี่ยวในท่าเดียวกัน)','สกิล':'ใส่ได้เฉพาะสกิล','อัลติ':'ใส่ได้เฉพาะอัลติ','ตีธรรมดา':'ใส่ได้เฉพาะตีธรรมดา',
- 'สกิลหรืออัลติ':'ใส่ได้เฉพาะสกิลหรืออัลติ','มีเกจความแค้น':'เฉพาะฮีโร่ที่มีเกจความแค้น','สมาชิกขบวนการ':'เฉพาะสมาชิกขบวนการ'};
-const ITEM_SKILL={'เงาตามติด':20},ITEM_BASIC_CAP={'กลองสัญญาณ':10},HIT_ENERGY=10;
 const heroSrc=id=>id==='owl_witch'?'assets/owl_witch.webp':['red','blue','green','yellow','pink'].includes(id)?`assets/${id}.webp`:`assets/heroes/${id}.webp`;
 const sign=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
 const toHash=id=>id.replace(/_/g,'-'),fromHash=()=>{const h=location.hash.slice(1).replace(/-/g,'_');return H[h]?h:null};
@@ -201,93 +196,11 @@ const toHash=id=>id.replace(/_/g,'-'),fromHash=()=>{const h=location.hash.slice(
 let D,H={},G={},U={},FX={},NODE={},ORDER=[];
 let S={hero:null,builds:{},tree:true},sheet=null;
 
-// ---- rules: these copy need_ok(), costs(), tree_energy() and key_ok() in tools/check_build.py ----
-const has=(a,xs)=>xs.some(x=>a.includes(x));
-function needOk(need,h,slot,mv,sg){
-  const t=mv.types,tg=mv.targets,fl=mv.flags;
-  switch(need){
-    case'ตี':return t.includes('ตี');
-    case'เป้าเดี่ยวหรือข้าง':return has(tg,['เดี่ยว','ข้าง'])&&!has(tg,['ทุกตัว','เด้ง']);
-    case'เป้าข้างหรือทุกตัว':return has(tg,['ข้าง','ทุกตัว']);
-    case'เป้าเดี่ยว':return tg.includes('เดี่ยว')&&!has(tg,['ข้าง','ทุกตัว','เด้ง']);
-    case'ช่วยเพื่อน':return has(t,['ฮีล','โล่','บัฟ']);
-    case'เป้าเพื่อน':return tg.includes('เพื่อน');
-    case'ฮีล':return t.includes('ฮีล');
-    case'โล่':return t.includes('โล่');
-    case'โล่หรือฮีล':return has(t,['โล่','ฮีล']);
-    case'โล่หรือยั่ว':return has(t,['โล่','ยั่ว'])||sg.includes('ล่อเป้า');
-    case'ฝังแผล':return fl.includes('ฝังแผล')||sg.includes('ฝังแผล');
-    case'เก็บเกี่ยว':return fl.includes('เก็บเกี่ยว')||sg.includes('เก็บเกี่ยว');
-    case'สกิล':return slot==='skill';
-    case'อัลติ':return slot==='ult';
-    case'ตีธรรมดา':return slot==='basic';
-    case'สกิลหรืออัลติ':return slot==='skill'||slot==='ult';
-    case'มีเกจความแค้น':return!!h.grudge;
-    case'สมาชิกขบวนการ':return!!h.squad;
-  }
-  return false;
-}
-function statSum(ids,label){
-  let tot=0;
-  for(const i of ids)for(const st of(NODE[i]&&NODE[i].stats)||[])if(st.startsWith(label+' ')){
-    const v=st.slice(label.length+1).replace(/%$/,'');tot+=parseInt(v.slice(1),10)*(/^[−-]/.test(v)?-1:1);
-  }
-  return tot;
-}
-function treeEnergy(h){
-  const t=(D.builds[h.id]&&D.builds[h.id].tree)||{},ids=t.nodes||[],names=(t.keys||[]).map(k=>NODE[k].name);
-  let skill=names.includes('ตามไม่ลดละ')?10:0;
-  if(has(h.moves.skill.targets,['เพื่อน','ทีม']))skill+=statSum(ids,'ท่าที่ใส่เพื่อนใช้พลังงาน');
-  return{skill,gain:statSum(ids,'ตีธรรมดาได้พลังงาน')+(names.includes('เก็บแรง')?15:0),keys:t.keys||[]};
-}
-const gemsOf=(b,slot)=>b.gems[slot].filter(Boolean);
-function costs(h,b){
-  const e=ns=>ns.reduce((s,n)=>s+(typeof G[n].load==='number'?G[n].load:0),0);
-  const tp=ns=>ns.reduce((s,n)=>s+(typeof G[n].load==='string'?parseInt(G[n].load.slice(2),10):0),0);
-  const te=S.tree?treeEnergy(h):{skill:0,gain:0,keys:[]};
-  const gB=e(gemsOf(b,'basic')),gS=e(gemsOf(b,'skill')),iS=ITEM_SKILL[b.unique]||0;
-  let gain=Math.max(0,20-gB)+te.gain,capped=false;
-  if(b.unique in ITEM_BASIC_CAP&&gain>ITEM_BASIC_CAP[b.unique]){gain=ITEM_BASIC_CAP[b.unique];capped=true}
-  const skill=Math.max(10,30+gS+iS+te.skill);
-  return{gain,skill,tp:3+tp(gemsOf(b,'ult')),ue:e(gemsOf(b,'ult')),gB,gS,iS,te,capped,basics:Math.ceil(skill/(gain+HIT_ENERGY))};
-}
-function keyWhy(needs,h,b){
-  if(needs==='none')return'';
-  const mv=Object.values(h.moves),gm=SLOTS.flatMap(s=>gemsOf(b,s)),it=b.unique;
-  const ally=mv.some(m=>has(m.types,['ฮีล','โล่','บัฟ'])&&has(m.targets,['เพื่อน','ทีม']));
-  switch(needs){
-    case'hit':return mv.some(m=>m.types.includes('ตี'))?'':'ไม่มีท่าที่ทำดาเมจ';
-    case'wound':if(!(mv.some(m=>m.flags.includes('ฝังแผล'))||gm.includes('ฝังแผล')))return'ไม่มีท่าหรือเจมที่ฝังแผล';
-      return it==='แผลไม่ปิด'?'ถือแผลไม่ปิด แผลของตัวนี้ไม่กัดเอง':'';
-    case'follow':return h.followup||gm.includes('รับไม้')||gm.includes('ตีรัว')||it==='เงาตามติด'?'':'ไม่มีการตีตาม ทั้งในชุดสกิล เจมรับไม้หรือตีรัว และไอเทมเงาตามติด';
-    case'single':return mv.some(m=>m.types.includes('ตี')&&m.targets.includes('เดี่ยว'))?'':'ไม่มีท่าโจมตีเป้าเดี่ยว';
-    case'ult':return has(h.moves.ult.types,['ตี','ฮีล','โล่','บัฟ'])?'':'อัลติไม่มีดาเมจ ฮีล โล่ หรือบัฟให้แรงขึ้น';
-    case'basic_hit':if(!h.moves.basic.types.includes('ตี'))return'ตีธรรมดาไม่ทำดาเมจ';
-      return it==='กลองสัญญาณ'?'ถือกลองสัญญาณ ตีธรรมดาได้พลังงานไม่เกิน 10 อยู่แล้ว':'';
-    case'ally':if(!ally)return'ไม่มีท่าที่ฮีล โล่ หรือบัฟให้เพื่อน';
-      return it==='นาฬิกาเดินกลับ'?'ถือนาฬิกาเดินกลับ ลงมือหลังศัตรูเสมอ จึงกันให้เพื่อนในรอบนั้นไม่ทัน':'';
-    case'ally_any':return ally?'':'ไม่มีท่าที่ฮีล โล่ หรือบัฟให้เพื่อน';
-    case'no_taunt_item':return it==='ตราล่อเป้า'?'ถือตราล่อเป้า ซึ่งตั้งรับไม่ได้ จุดนี้จึงไม่ทำงาน':'';
-  }
-  return'';
-}
-function validate(h,b){
-  const sock={},list=[],seen={};
-  for(const slot of SLOTS){
-    const sg=gemsOf(b,slot);let reshape=0;
-    b.gems[slot].forEach((n,i)=>{
-      if(!n)return;const g=G[n],bad=[];
-      if(g.kind==='reshape'&&++reshape>1)bad.push('ท่านี้มีเจมเปลี่ยนรูปแล้ว ใส่ได้ท่าละ 1 เม็ด');
-      if(seen[n])bad.push(`ใส่ที่${SLOT_TH[seen[n]]}แล้ว ห้ามซ้ำในตัวเดียว`);else seen[n]=slot;
-      for(const need of g.needs)if(!needOk(need,h,slot,h.moves[slot],sg))bad.push(NEED_TH[need]);
-      if(bad.length)sock[slot+':'+i]=bad.join(' · ');
-    });
-  }
-  const c=costs(h,b),rec=D.builds[h.id]||{};
-  if(c.basics>3&&!rec.skill_rare)list.push(`พลังงานไม่พอ: ต้องตีธรรมดา ${c.basics} ครั้งต่อสกิล 1 ครั้ง (ไม่ควรเกิน 3)`);
-  if(S.tree)for(const k of c.te.keys){const why=keyWhy(NODE[k].needs,h,b);if(why)list.push(`จุดหลัก ${NODE[k].name} ในผังแนะนำไม่ทำงาน: ${why}`)}
-  return{sock,list,c};
-}
+// ---- rules live in js/build_core.js (window.BC), a copy of tools/check_build.py ----
+const recIds=h=>((D.builds[h.id]||{}).tree||{}).nodes||[];
+const gemsOf=BC.gemsOf,treeEnergy=h=>BC.treeEnergy(h,recIds(h));
+const costs=(h,b)=>BC.costs(h,b,S.tree?recIds(h):null);
+const validate=(h,b)=>BC.validate(h,b,S.tree?recIds(h):null,(D.builds[h.id]||{}).skill_rare);
 
 // ---- state ----
 const fresh=hid=>{
@@ -369,7 +282,7 @@ function render(){
   $('#fUltW').textContent='แต้มทีม · '+(c.ue?`จ่ายพลังงานของตัวเอง ${c.ue} ด้วย`:'เริ่ม 3 ได้ +1 ทุกรอบ');
   const rounds=c.basics+1;
   $('#rh').innerHTML=Array.from({length:Math.min(rounds,8)},(_,i)=>`<i class="${i===Math.min(rounds,8)-1?'s':''}"></i>`).join('');
-  $('#rt').textContent=`ใช้สกิลได้ทุก ${rounds} รอบ: ตีธรรมดา ${c.basics} ครั้ง (ได้ครั้งละ ${c.gain} บวกโดนตีราว ${HIT_ENERGY}) แล้วใช้สกิล`+(rec.skill_rare?' · ตัวนี้ตั้งใจใช้สกิลนานๆ ครั้ง':'');
+  $('#rt').textContent=`ใช้สกิลได้ทุก ${rounds} รอบ: ตีธรรมดา ${c.basics} ครั้ง (ได้ครั้งละ ${c.gain} บวกโดนตีราว ${BC.HIT_ENERGY}) แล้วใช้สกิล`+(rec.skill_rare?' · ตัวนี้ตั้งใจใช้สกิลนานๆ ครั้ง':'');
   const keys=((rec.tree||{}).keys||[]).map(k=>NODE[k].name);
   const tt=treeEnergy(h),tparts=[keys.length?`จุดหลัก ${keys.join(' + ')}`:'ไม่ลงจุดหลัก',tt.skill?`สกิล ${sign(tt.skill)}`:'',tt.gain?`ตีธรรมดา ${sign(tt.gain)}`:''].filter(Boolean);
   $('#useTree').checked=S.tree;
@@ -487,7 +400,7 @@ function start(saved){
   render();
 }
 Promise.all([fetch('data/build_th.json').then(r=>r.json()),fetch('effects/effects.json').then(r=>r.json()).catch(()=>[])]).then(([d,fxl])=>{
-  D=d;for(const h of D.heroes)H[h.id]=h;for(const g of D.gems)G[g.name]=g;for(const u of D.uniques)U[u.name]=u;
+  D=d;BC.init(D);for(const h of D.heroes)H[h.id]=h;for(const g of D.gems)G[g.name]=g;for(const u of D.uniques)U[u.name]=u;
   for(const n of D.talent_tree.nodes)NODE[n.id]=n;for(const e of fxl)FX[e.id]=e;
   ORDER=LINE_ORDER.flatMap(l=>D.heroes.filter(h=>h.lines[0]===l).map(h=>h.id));
   for(const h of D.heroes)if(!ORDER.includes(h.id))ORDER.push(h.id);

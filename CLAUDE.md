@@ -67,8 +67,8 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
 
 ## Files
-- index.html = the whole game page (canvas 1920×1080 world, cover-scaled; HUD in HTML). assets/*.webp = pictures.
-- manifest.webmanifest + assets/icon-*.png = "add to home screen" (fullscreen, landscape).
+- index.html = the battle page; home.html is the lobby (canvas 1920×1080 world, cover-scaled; HUD in HTML). assets/*.webp = pictures.
+- manifest.webmanifest + assets/icon-*.png = "add to home screen" (fullscreen, landscape); start_url is home.html.
 - Save (localStorage `bugsquad_save_v1`, `v:1`): settings + records always; the battle only in the planning phase.
   `saveGame()` / `loadBattle()` / `boot()` near the end of index.html. If you change the battle state shape, keep loading
   old saves or bump `v` (an unknown version starts a fresh fight). The map is not restored on purpose (only the battle map
@@ -94,11 +94,26 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   with publish_files (as index.html from tree.html, as data/build_th.json from the JSON).
 - skills.html = skill customization screen (pick a hero, tap a socket to put a gem or the unique item; live energy and
   rule checks, warns when a keystone of the recommended tree stops working; ▶ plays the move's effect). It fetches
-  data/build_th.json and effects/effects.json; its needOk() / costs() / treeEnergy() / keyWhy() copy need_ok(), costs(),
-  tree_energy() and key_ok() in tools/check_build.py: change them together and run `python3 tools/test_skills_page.py`
-  (must say 0 mismatches). Its artifact copy (slug 53777d5b-f0e4-4d27-b7f1-94193503eae9) holds its own copies of the two
-  JSON files and the hero pictures (assets/heroes/*.webp and assets/<squad id>.webp, assets/owl_witch.webp): after a
-  change, republish with publish_files (as index.html from skills.html, plus any changed file at its own path).
+  data/build_th.json and effects/effects.json; its rules come from js/build_core.js (window.BC), a copy of need_ok(),
+  costs(), tree_energy() and key_ok() in tools/check_build.py: change them together and run
+  `python3 tools/test_skills_page.py` (must say 0 mismatches). Its artifact copy (slug 53777d5b-f0e4-4d27-b7f1-94193503eae9)
+  holds its own copies of js/build_core.js, the two JSON files and the hero pictures (assets/heroes/*.webp and
+  assets/<squad id>.webp, assets/owl_witch.webp): after a change, republish with publish_files (as index.html from
+  skills.html, plus any changed file at its own path).
+- home.html + js/home.js = the game's entry and every out-of-battle screen (made 2026-12-19: the owner asked for in-game UI
+  for the tree and the gem page, "easy to tap, easy to understand", plus every UI a game needs). Hash routes #home #heroes
+  #hero-<id> #tree-<id> #team #stages #summon #bag #missions #shop #mail #options #guide (ids with hyphens). Real: heroes,
+  moves, effects, gems, items, tree (tap a node → "ลงแต้ม N" takes the shortest path; tap a taken node to refund), 3 build
+  sets per hero, team, island 1 enemies; stage 1-1 and the boss room start the battle. Sample, marked "ตัวอย่าง" on the
+  page and not designed yet: summon, shop, missions, currencies, materials, daily stages, hero level / ascension, gem levels.
+  Own save: localStorage `bugsquad_home_v1`. A stage start writes opt.team / opt.boss into `bugsquad_save_v1`, drops bt,
+  then opens `index.html?team=a,b&boss=0|1&new=1`. Inside an artifact (not github.io / localhost) battle and effect links
+  open the game site. Test: `python3 tools/test_home.py` (must say 0 problems).
+- js/build_core.js = window.BC: build rules (needOk, costs, treeEnergy, keyWhy, validate, pickWhy) copied from
+  tools/check_build.py, and tree tools (startOf, pathTo, refund, planNode). Used by skills.html and home.html; tree.html
+  still has its own keyWhy().
+- index.html hooks for home.html (2026-12-19): 🏠 button #bHome → home.html; ?boss=1 picks the boss room; ?new=1 skips the
+  saved fight; the link options are removed from the address after boot (a reload resumes from the save).
 
 ## Testing and publishing
 - Serve: `python3 -m http.server 8765` in the repo; Playwright with `/usr/bin/google-chrome --no-sandbox`.

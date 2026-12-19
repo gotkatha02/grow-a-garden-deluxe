@@ -1,7 +1,7 @@
 {
   "name": "ต้นแบบเกมเทิร์นเบส ภาค 1 ราเงากลืนป่า",
   "short_name": "ราเงากลืนป่า",
-  "start_url": "./index.html",
+  "start_url": "./home.html",
   "display": "fullscreen",
   "orientation": "landscape",
   "background_color": "#120c1a",
