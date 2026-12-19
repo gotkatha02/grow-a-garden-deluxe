@@ -783,7 +783,7 @@ STAGES.mush_iso={dir:'maps/mush_iso/',iw:1672,ih:941,cellPx:1,
   cells:isoMirror([880,515],{'0f':[500,545],'1f':[640,620],'2f':[780,695],'1b':[330,600]})};
 // 1-4 root stream, iso, from the owner's 5 pieces (2026-12-20; no bottom-left piece, the ground has roots there): dusk,
 // water glints twinkle on the stream, the right side of the stream glows violet
-STAGES.stream_iso={dir:'maps/stream_iso/',iw:1672,ih:941,cellPx:1,
+STAGES.stream_iso={dir:'maps/stream_iso/',iw:1672,ih:941,cellPx:1,water:'water_mask',fall:{mask:'fall_mask',on:'back',box:[424,25,283,402]},
   back:[{n:'base',p:.95},
     {n:'back',p:.95,r:[200,-150,420],anim:'sway',pv:[830,250],amp:.003,sp:.6},
     {n:'corner_tl',p:.95,r:[-70,-90,420],anim:'sway',pv:[100,330],amp:.01,sp:.8,ph:1}],
@@ -813,7 +813,47 @@ function drawLayer(S,L){const im=IMG[S.dir+L.n];if(!im||!im.naturalWidth)return;
   if(L.r){const [x0,y0]=spx(S,L.r[0],L.r[1]),[x1,y1]=spx(S,L.r[0],L.r[1]+L.r[2]),hh=y1-y0,ww=hh*im.naturalWidth/im.naturalHeight;
     if(L.fx){ctx.translate(x0+ww,y0);ctx.scale(-1,1);ctx.drawImage(im,0,0,ww,hh);}else ctx.drawImage(im,x0,y0,ww,hh);}
   else ctx.drawImage(im,-60,-34,W+120,H+68);ctx.restore();}
-function drawStageBack(S){S.back.forEach(L=>drawLayer(S,L));if(!S.sun)return;
+// living water (owner 2026-12-20 "โซนน้ำทำให้สมจริง"): the stream part of the ground picture (water_mask.png) is redrawn each
+// frame in thin wobbling strips (refraction), with two caustic light nets drifting with the flow and ripple rings; the
+// waterfall in the back piece (fall_mask.png) gets falling streaks. Masks are made from the pictures once (see DESIGN_TH).
+const WV={};
+function waterInit(S){if(WV[S.dir])return WV[S.dir];const o={c:document.createElement('canvas'),f:document.createElement('canvas'),pts:[],rip:[]};
+  o.x=o.c.getContext('2d');o.fx=o.f.getContext('2d');
+  o.m=new Image();o.m.onload=()=>{const k=document.createElement('canvas');k.width=o.m.naturalWidth;k.height=o.m.naturalHeight;const kx=k.getContext('2d');kx.drawImage(o.m,0,0);
+    try{const d=kx.getImageData(0,0,k.width,k.height).data;o.rows=[];for(let y=0;y<k.height;y+=6){let a=1e9,b=-1;for(let yy=y;yy<Math.min(k.height,y+6);yy++)for(let xx=0;xx<k.width;xx+=4)if(d[(yy*k.width+xx)*4+3]>8){if(xx<a)a=xx;if(xx>b)b=xx;}if(b>=0)o.rows.push([y,Math.max(0,a-6),Math.min(k.width,b+10)]);}for(let i=0;i<400;i++){const x=Math.random()*k.width|0,y=Math.random()*k.height|0;if(d[(y*k.width+x)*4+3]>220)o.pts.push([x*2,y*2]);}}catch(e){}};
+  o.m.src='assets/'+S.dir+S.water+'.png';
+  if(S.fall){o.fm=new Image();o.fm.src='assets/'+S.dir+S.fall.mask+'.png';}
+  const tile=(n,f)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');let sd=n;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;f(x,R);return c;};
+  o.tile=tile(3,(x,R)=>{x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=1.3;for(let i=0;i<28;i++){const cx=R()*128,cy=R()*128,r=5+R()*13;x.beginPath();x.ellipse(cx,cy,r,r*.45,R()*3,0,Math.PI*(1+R()));x.stroke();}});
+  o.streak=tile(5,(x,R)=>{for(let i=0;i<22;i++){const cx=R()*128,cy=R()*128,l=18+R()*40;const g=x.createLinearGradient(0,cy,0,cy+l);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(cx,cy,1.5+R()*2,l);x.fillRect(cx,cy-128,1.5+R()*2,l);}});
+  WV[S.dir]=o;return o;}
+function drawWater(S,dt){const o=waterInit(S),base=IMG[S.dir+S.back[0].n];if(!o.m.naturalWidth||!base.naturalWidth)return;
+  const w=o.m.naturalWidth,h=o.m.naturalHeight,c=o.c,x=o.x,sy=base.naturalHeight/h;
+  if(c.width!==w){c.width=w;c.height=h;o.pat=x.createPattern(o.tile,'repeat');o.sb=document.createElement('canvas');o.sb.width=w;o.sb.height=h;o.sb.getContext('2d').drawImage(base,0,0,w,h);}
+  if(!o.rows)return;
+  o.k=(o.k||0)+1;if(o.k%(QDPR>1.2?2:4)===0||!o.done){o.done=1;   // the water picture is rebuilt every 2nd frame (every 4th on slow phones)
+  x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,w,h);
+  for(const [y,a,b] of o.rows)for(let yy=y;yy<y+6;yy+=3){const dx=Math.sin(yy*.11+t*2.3)*1.4+Math.sin(yy*.037-t*1.1)*1.1;x.drawImage(o.sb,a,yy,b-a,3,a+dx,yy,b-a,3);}
+  x.save();x.globalCompositeOperation='lighter';x.fillStyle=o.pat;
+  x.globalAlpha=.15;x.translate((t*16)%128,(t*5)%128);x.fillRect(-128,-128,w+256,h+256);
+  x.globalAlpha=.09;x.translate(-((t*27)%128)*2,(t*9)%128);x.fillRect(-256,-256,w+512,h+512);x.restore();
+  x.globalCompositeOperation='destination-in';x.drawImage(o.m,0,0);x.globalCompositeOperation='source-over';}
+  layerTransform(.95);ctx.drawImage(c,-60,-34,W+120,H+68);
+  // ripple rings
+  if(fx&&o.pts.length&&o.rip.length<8&&Math.random()<dt*2.5){const p=o.pts[Math.random()*o.pts.length|0];o.rip.push({p,a:0});}
+  ctx.save();ctx.lineWidth=1.6;
+  for(let i=o.rip.length-1;i>=0;i--){const r=o.rip[i];r.a+=dt/1.8;if(r.a>=1){o.rip.splice(i,1);continue;}const [wx,wy]=spx(S,r.p[0],r.p[1]),rr=6+r.a*34;
+    ctx.strokeStyle=`rgba(235,245,255,${.5*(1-r.a)})`;ctx.beginPath();ctx.ellipse(wx,wy,rr,rr*.42,0,0,7);ctx.stroke();
+    if(r.a<.6){ctx.strokeStyle=`rgba(235,245,255,${.35*(1-r.a/.6)})`;ctx.beginPath();ctx.ellipse(wx,wy,rr*.55,rr*.23,0,0,7);ctx.stroke();}}
+  ctx.restore();}
+function drawFall(S,L){const o=WV[S.dir];if(!o||!o.fm||!o.fm.naturalWidth)return;const im=IMG[S.dir+L.n];if(!im||!im.naturalWidth)return;
+  const [bx,by,bw,bh]=S.fall.box,f=o.f,x=o.fx;if(f.width!==bw){f.width=bw;f.height=bh;o.spat=x.createPattern(o.streak,'repeat');}
+  x.globalCompositeOperation='source-over';x.clearRect(0,0,bw,bh);x.save();x.fillStyle=o.spat;x.globalAlpha=.55;x.translate(0,(t*160)%128);x.fillRect(0,-128,bw,bh+256);
+  x.globalAlpha=.35;x.translate(40,(t*110)%128);x.fillRect(-40,-256,bw+80,bh+512);x.restore();
+  x.globalCompositeOperation='destination-in';x.drawImage(o.fm,bx,by,bw,bh,0,0,bw,bh);x.globalCompositeOperation='source-over';
+  const k=L.r[2]/im.naturalHeight,[x0,y0]=spx(S,L.r[0]+bx*k,L.r[1]+by*k),[x1,y1]=spx(S,L.r[0]+(bx+bw)*k,L.r[1]+(by+bh)*k);
+  layerTransform(L.p);ctx.save();ctx.globalCompositeOperation='lighter';ctx.drawImage(f,x0,y0,x1-x0,y1-y0);ctx.restore();}
+function drawStageBack(S,dt){S.back.forEach((L,i)=>{drawLayer(S,L);if(i===0&&S.water)drawWater(S,dt||0);if(S.fall&&L.n===S.fall.on)drawFall(S,L);});if(!S.sun)return;
   const [sx,sy]=spx(S,S.sun[0],S.sun[1]);layerTransform(.9);ctx.save();ctx.globalCompositeOperation='lighter';
   for(let i=0;i<6;i++){const ang=.35+i*.17+Math.sin(t*.15+i)*.03,len=1300,wd=40+i%3*30,al=.035+.025*Math.sin(t*.4+i*1.7);   // sun shafts, breathing
     ctx.save();ctx.translate(sx,sy);ctx.rotate(ang);const g=ctx.createLinearGradient(0,0,len,0);g.addColorStop(0,`rgba(${S.rays},${al*2})`);g.addColorStop(1,`rgba(${S.rays},0)`);
@@ -845,7 +885,7 @@ function drawStageFront(S,dt){S.front.forEach(L=>drawLayer(S,L));
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,q.r*3,0,7);ctx.fill();ctx.restore();}}
 function drawClearing(dt){
   const ST=stageOn();placeUnits(ST);
-  if(ST)drawStageBack(ST);else{
+  if(ST)drawStageBack(ST,dt);else{
   const bg=IMG.clearing;
   if(bg.naturalWidth&&!CLL)buildClearingLayers();
   // base painting, then cut-out layers on top at their own depth so the view opens up as the camera moves
