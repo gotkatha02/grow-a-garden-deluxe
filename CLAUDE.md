@@ -97,7 +97,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
 - Gem and unique-item icons (owner asked 2026-12-20): 7 sheets of 3×3 from tools/make_gem_item_prompts.py → prompts/gem_item_icons.md
   and docs/gem_item_prompts.html (copy page). Gem cut = kind (hexagon reshape, diamond condition, round add), colour = line.
-  When the owner sends the sheets: cut to assets/icons/gems/NN.webp and assets/icons/items/NN.webp (NN = order in data/build_th.json).
+  DONE 2026-12-20: the owner's 7 sheets are cut (tools/cut_icon_sheets.py <card>=<picture>) to assets/icons/gems/01–45.webp and
+  assets/icons/items/01–18.webp (NN = order in data/build_th.json, from 1; sheets kept in assets/icons/sheets/); gemIcon() / itemIcon()
+  in js/home.js and skills.html return them (img.pi, rounded, line-colour ring).
 
 ## Files
 - index.html = the battle page; home.html is the lobby (canvas 1920×1080 world, cover-scaled; HUD in HTML). assets/*.webp = pictures.

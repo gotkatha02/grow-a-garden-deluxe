@@ -108,6 +108,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--gold);o
   .sock .gn{display:block;font-weight:500}.sock small{display:block;font-size:13px;color:var(--mute)}
   .star{color:#ffd76a;font-style:normal;margin-left:3px}
   .gi{flex:none;filter:drop-shadow(0 2px 4px #0007)}
+  img.pi{display:block;border-radius:24%;box-shadow:0 0 0 2px #e8c27a;background:#241a3e;filter:none}
   .err{margin-top:8px;font-size:14px;color:var(--bad);line-height:1.45}
   .nos{margin-top:8px;font-size:15px;color:var(--mute)}
   .ib{margin-top:10px;font-size:15px;line-height:1.5}.ib p+p{margin-top:4px}
@@ -224,7 +225,13 @@ function gemDefs(){
   }
   $('#gdefs').innerHTML=s;
 }
+// painted icons (owner's sheets 2026-12-20): NN = order in data/build_th.json, from 1
+const ICO={};
+const icoN=(list,key,name)=>{if(!ICO[key])ICO[key]=Object.fromEntries(list.map((x,i)=>[x.name,String(i+1).padStart(2,'0')]));return ICO[key][name]};
+function itemIcon(u,size){const n=u&&u.name&&icoN(D.uniques,'u',u.name);return n?`<img class="gi pi" src="assets/icons/items/${n}.webp" width="${size}" height="${size}" alt="" decoding="async">`:'<span></span>'}
 function gemIcon(g,size){
+  const n=g&&g.name&&icoN(D.gems,'g',g.name);
+  if(n)return`<img class="gi pi" src="assets/icons/gems/${n}.webp" width="${size}" height="${size}" alt="" decoding="async">`;
   const k=LK[g.line]||'gen',shape=g.kind==='reshape'?'<path d="M12 2.4 20.4 7.2v9.6L12 21.6 3.6 16.8V7.2z"/>':g.kind==='cond'?'<path d="M12 2 21.6 12 12 22 2.4 12z"/>':'<circle cx="12" cy="12" r="9"/>';
   return`<svg class="gi" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><g fill="url(#g-${k})" stroke="#ffffffb0" stroke-width="1">${shape}</g><path d="M7.6 9.2c1.1-1.7 3-2.6 4.9-2.3" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
 }
@@ -269,7 +276,7 @@ function render(){
   };
   const it=b.unique&&U[b.unique];
   const item=`<article class="mv"><div class="mh"><span class="sl i">ไอเทมยูนีค</span><b class="mn">${it?esc(it.name):'ยังไม่ถือ'}</b></div>
-    <div class="socks"><button class="sock${it?'':' e'}" id="itemBtn">${it?'เปลี่ยนไอเทม':'＋ เลือกไอเทม'}</button></div>
+    <div class="socks"><button class="sock${it?'':' e'}" id="itemBtn">${it?itemIcon(it,34)+'<span>เปลี่ยนไอเทม</span>':'＋ เลือกไอเทม'}</button></div>
     ${it?`<div class="ib"><p><b>กฎใหม่:</b> ${esc(it.rule)}</p><p><b>ราคา:</b> ${esc(it.cost)}</p>${it.team?'<p class="mute">ทั้งทีมใส่ได้ทีมละ 1 ชิ้น</p>':''}</div>`:'<p class="nos">ไอเทมแหกกติกาให้ผู้ถือ 1 ข้อ แลกกับราคาที่เห็นชัด</p>'}</article>`;
   $('#moves').innerHTML=$('#moves').querySelector('style').outerHTML+['basic','skill','ult','talent'].map(moveCard).join('')+item;
   // summary
@@ -321,7 +328,7 @@ function drawSheet(){
     body.innerHTML='<div class="lst" style="padding-top:10px">'+[{name:null},...D.uniques].map(u=>{
       const on=b.unique===u.name,open=sheet.open===(u.name||'-');
       if(!u.name)return`<div class="gr${on?' cur':''}"><button class="gh" data-item="-"><span></span><span><b>ไม่ถือไอเทม</b></span></button></div>`;
-      return`<div class="gr${on?' cur':''}${open?' open':''}"><button class="gh" data-open="${esc(u.name)}"><span></span><span><b>${esc(u.name)}</b>${u.name===recI?'<span class="rec">แนะนำ</span>':''}${u.team?' <small>· ทั้งทีมใส่ได้ทีมละ 1</small>':''}</span><span></span><span class="gx">${esc(u.rule)}</span></button>
+      return`<div class="gr${on?' cur':''}${open?' open':''}"><button class="gh" data-open="${esc(u.name)}">${itemIcon(u,40)}<span><b>${esc(u.name)}</b>${u.name===recI?'<span class="rec">แนะนำ</span>':''}${u.team?' <small>· ทั้งทีมใส่ได้ทีมละ 1</small>':''}</span><span></span><span class="gx">${esc(u.rule)}</span></button>
         <div class="gd"><p><b>กฎใหม่:</b> ${esc(u.rule)}</p><p><b>ราคา:</b> ${esc(u.cost)}</p><p><i>เข้ากับ:</i> ${esc(u.fits)}</p><button class="btn pri" data-item="${esc(u.name)}"${on?' disabled':''}>${on?'ถืออยู่':'ถือไอเทมนี้'}</button></div></div>`;
     }).join('')+'</div>';
     return;

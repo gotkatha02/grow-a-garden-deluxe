@@ -180,7 +180,16 @@ function gemDefs() {
     ? ['#ff4d5e', '#4da3ff', '#ffd84d', '#6be07a', '#ff7ad1'].map((x, i) => `<stop offset="${i * 25}%" stop-color="${x}"/>`).join('')
     : `<stop offset="0" stop-color="${shade(c, 1.25)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, .55)}"/>`}</linearGradient>`).join('');
 }
+// painted icons (owner's sheets 2026-12-20, cut by tools/cut_icon_sheets.py): NN = order in data/build_th.json, from 1
+const ICO = {};
+const icoN = (list, key, name) => { if (!ICO[key]) ICO[key] = Object.fromEntries(list.map((x, i) => [x.name, String(i + 1).padStart(2, '0')])); return ICO[key][name]; };
+function itemIcon(u, size) {
+  const n = u && icoN(D.uniques, 'u', u.name);
+  return n ? `<img class="gi pi" src="assets/icons/items/${n}.webp" width="${size}" height="${size}" alt="" decoding="async">` : gl('trophy', size, '#ffd27a');
+}
 function gemIcon(g, size) {
+  const n = g && g.name && icoN(D.gems, 'g', g.name);
+  if (n) return `<img class="gi pi" src="assets/icons/gems/${n}.webp" width="${size}" height="${size}" alt="" decoding="async" style="--lc:${LC[LK[g.line]] || '#e8c27a'}">`;
   const k = LK[g.line] || 'gen', shape = g.kind === 'reshape' ? '<path d="M12 2.4 20.4 7.2v9.6L12 21.6 3.6 16.8V7.2z"/>' : g.kind === 'cond' ? '<path d="M12 2 21.6 12 12 22 2.4 12z"/>' : '<circle cx="12" cy="12" r="9"/>';
   return `<svg class="gi" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><g fill="url(#g-${k})" stroke="#ffffffb0" stroke-width="1">${shape}</g><path d="M7.6 9.2c1.1-1.7 3-2.6 4.9-2.3" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
 }
@@ -326,10 +335,10 @@ function heroGems(id, v) {
   const row = slot => `<div class="gsl">${mvTile(id, slot, 24)}<div class="ss">${c.gems[slot].map((n, i) => {
       const bad = v.sock[slot + ':' + i]; if (bad && n) errs.push(`${n}: ${bad}`);
       if (!n) return `<button class="sk2 e" data-act="gemPick" data-v="${id}|${slot}|${i}" aria-label="ใส่เจม${BC.SLOT_TH[slot]} ช่อง ${i + 1}">＋ เจม</button>`;
-      const g = BC.G[n]; return `<button class="sk2${bad ? ' bad' : ''}" data-act="gemPick" data-v="${id}|${slot}|${i}">${gemIcon(g, 26)}<span>${esc(n)}${starOn(g, h) ? '<i class="star">★</i>' : ''}</span></button>`; }).join('')}</div></div>`;
+      const g = BC.G[n]; return `<button class="sk2${bad ? ' bad' : ''}" data-act="gemPick" data-v="${id}|${slot}|${i}">${gemIcon(g, 32)}<span>${esc(n)}${starOn(g, h) ? '<i class="star">★</i>' : ''}</span></button>`; }).join('')}</div></div>`;
   const rows = BC.SLOTS.map(row).join(''), all = [...errs, ...v.list];
   return `<div class="gtop"><button class="wpill" data-act="gemRec" data-v="${id}">ชุดแนะนำ</button><button class="wpill" data-act="gemClear" data-v="${id}">ถอดหมด</button><span class="chkl ${all.length ? 'bad' : 'ok'}">${all.length ? '✗ ผิดกติกา ' + all.length + ' ข้อ' : '✓ ใส่ได้ตามกติกา'}</span></div>${rows}
-  <div class="gsl"><span class="mtile" style="--tb:linear-gradient(150deg,#c9a7ff,#5a3a8a)">${gl('trophy', 22)}</span><div class="ss"><button class="sk2${it ? '' : ' e'}" data-act="itemPick" data-v="${id}">${it ? `<span>${esc(it.name)}</span>` : '＋ ไอเทมยูนีค'}</button></div></div>
+  <div class="gsl"><span class="mtile" style="--tb:linear-gradient(150deg,#c9a7ff,#5a3a8a)">${gl('trophy', 22)}</span><div class="ss"><button class="sk2${it ? '' : ' e'}" data-act="itemPick" data-v="${id}">${it ? `${itemIcon(it, 32)}<span>${esc(it.name)}</span>` : '＋ ไอเทมยูนีค'}</button></div></div>
   <div class="enl"><span>สกิลใช้ <b>${k.skill}</b></span><span>ตีได้ <b>+${k.gain}</b></span><span>อัลติ <b>${k.tp}</b>${k.ue ? ` +พลังงาน ${k.ue}` : ''}</span><span>สกิลทุก <b>${k.basics + 1}</b> รอบ</span></div>
   ${all.length ? `<div class="errs">${all.map(x => `<p>✗ ${esc(x)}</p>`).join('')}</div>` : ''}`;
 }
@@ -578,15 +587,15 @@ function vBag() {
   let grid = '', det = '', btn = '';
   if (tab === 'gem') {
     const sel = BC.G[ui.bagSel] || D.gems[0], hp = headParts(sel), u = usersOf(c => BC.SLOTS.some(s => (c.gems[s] || []).includes(sel.name)));
-    grid = D.gems.map(g => `<button class="ft${g === sel ? ' on' : ''}" data-act="bagSel" data-v="${esc(g.name)}" style="--lc:${LC[LK[g.line]]}">${gemIcon(g, 34)}<span>${esc(g.name)}</span><i class="ln"></i></button>`).join('');
-    det = `<div class="dh"><span class="dico">${gemIcon(sel, 46)}</span><div><h2>${esc(sel.name)}</h2><div class="chips3"><span style="background:${LC[LK[sel.line]]};color:#1b1226">สาย${esc(sel.line)}</span><span>${BC.KIND_TH[sel.kind]}</span><span>ราคา ${esc(hp.cost)}</span></div></div></div>
+    grid = D.gems.map(g => `<button class="ft${g === sel ? ' on' : ''}" data-act="bagSel" data-v="${esc(g.name)}" style="--lc:${LC[LK[g.line]]}">${gemIcon(g, 44)}<span>${esc(g.name)}</span><i class="ln"></i></button>`).join('');
+    det = `<div class="dh"><span class="dico">${gemIcon(sel, 60)}</span><div><h2>${esc(sel.name)}</h2><div class="chips3"><span style="background:${LC[LK[sel.line]]};color:#1b1226">สาย${esc(sel.line)}</span><span>${BC.KIND_TH[sel.kind]}</span><span>ราคา ${esc(hp.cost)}</span></div></div></div>
       <p>${esc(sel.effect)}</p>${sel.play ? `<p class="m">เปลี่ยนการเล่น: ${esc(sel.play)}</p>` : ''}<p class="m">ใส่ได้: ${esc(hp.fit || 'ท่าใดก็ได้')}</p>${hp.star ? `<p class="m">★ ตรงสาย${esc(sel.line)}: ${esc(hp.star)}</p>` : ''}
       <p class="m">ใส่อยู่ที่ (${u.length} ตัว)</p>${faceRow(u)}<p class="m">เลเวลเจม 1/5 · อัปด้วยผงเจม (ตัวอย่าง)</p>`;
     btn = `<button class="gbtn fgo" data-act="bagUse">ใส่ให้ฮีโร่${ch}</button>`;
   } else if (tab === 'item') {
     const sel = BC.U[ui.bagItem] || D.uniques[0], u = usersOf(c => c.unique === sel.name);
-    grid = D.uniques.map(x => `<button class="ft${x === sel ? ' on' : ''}" data-act="bagItem" data-v="${esc(x.name)}">${gl('trophy', 30, '#ffd27a')}<span>${esc(x.name)}</span></button>`).join('');
-    det = `<div class="dh"><span class="dico">${gl('trophy', 40, '#ffd27a')}</span><div><h2>${esc(sel.name)}</h2><div class="chips3"><span>${sel.team ? 'ทั้งทีมใส่ได้ 1 ชิ้น' : 'ถือได้ตัวละ 1 ชิ้น'}</span><span>อัปเลเวลไม่ได้</span></div></div></div>
+    grid = D.uniques.map(x => `<button class="ft${x === sel ? ' on' : ''}" data-act="bagItem" data-v="${esc(x.name)}">${itemIcon(x, 44)}<span>${esc(x.name)}</span></button>`).join('');
+    det = `<div class="dh"><span class="dico">${itemIcon(sel, 60)}</span><div><h2>${esc(sel.name)}</h2><div class="chips3"><span>${sel.team ? 'ทั้งทีมใส่ได้ 1 ชิ้น' : 'ถือได้ตัวละ 1 ชิ้น'}</span><span>อัปเลเวลไม่ได้</span></div></div></div>
       <p><b>กฎใหม่:</b> ${esc(sel.rule)}</p><p><b>ราคา:</b> ${esc(sel.cost)}</p><p class="m">เข้ากับ: ${esc(sel.fits)}</p><p class="m">ถืออยู่ (${u.length} ตัว)</p>${faceRow(u)}<p class="m">ได้จากด่านท้าทายรายสัปดาห์ เลือกเองสัปดาห์ละ 1 ชิ้น</p>`;
     btn = `<button class="gbtn fgo" data-act="bagUse">ให้ฮีโร่ถือ${ch}</button>`;
   } else {
@@ -668,7 +677,7 @@ function drawDw() {
     $('#dwT').textContent = 'เลือกไอเทมยูนีค';
     const rec = (D.builds[w.id] || {}).unique;
     body.innerHTML = `<div class="lst"><button class="stk dark" data-act="iPut" data-v="">ไม่ถือไอเทม</button>${D.uniques.map(u => { const on = c.unique === u.name, open = w.open === u.name;
-      return `<div class="gr${on ? ' now' : ''}${open ? ' open' : ''}"><button class="gh" data-act="dwOpen" data-v="${esc(u.name)}" aria-expanded="${open}"><span></span><span><b>${esc(u.name)}</b>${u.name === rec ? '<span class="rec">แนะนำ</span>' : ''}${u.team ? ' <small>· ทั้งทีมใส่ได้ 1 ชิ้น</small>' : ''}</span><span></span><span class="gx">${esc(u.rule)}</span></button>
+      return `<div class="gr${on ? ' now' : ''}${open ? ' open' : ''}"><button class="gh" data-act="dwOpen" data-v="${esc(u.name)}" aria-expanded="${open}">${itemIcon(u, 44)}<span><b>${esc(u.name)}</b>${u.name === rec ? '<span class="rec">แนะนำ</span>' : ''}${u.team ? ' <small>· ทั้งทีมใส่ได้ 1 ชิ้น</small>' : ''}</span><span></span><span class="gx">${esc(u.rule)}</span></button>
       <div class="gdet"><p><b>กฎใหม่:</b> ${esc(u.rule)}</p><p><b>ราคา:</b> ${esc(u.cost)}</p><p><i>เข้ากับ:</i> ${esc(u.fits)}</p><button class="stk gold" data-act="iPut" data-v="${esc(u.name)}"${on ? ' disabled' : ''}>${on ? 'ถืออยู่' : 'ถือไอเทมนี้'}</button></div></div>`; }).join('')}</div>`;
     return;
   }
@@ -680,7 +689,7 @@ function drawDw() {
   const shown = rows.filter(r => w.line === 'ใส่ได้' ? !r.why || r.g.name === curN : w.line === 'ทั้งหมด' || r.g.line === w.line);
   body.innerHTML = `<div class="chips scroll fl" role="group">${fl.map(x => `<button class="chip${w.line === x ? ' on' : ''}" data-act="dwLine" data-v="${x}" aria-pressed="${w.line === x}">${x === 'ใส่ได้' ? `ใส่ได้ (${okN})` : x}</button>`).join('')}</div>
   <div class="lst">${curN ? `<button class="stk dark" data-act="gTake">ถอด ${esc(curN)} ออก</button>` : ''}${shown.map(({ g, why, star }) => { const hp = headParts(g), open = w.open === g.name, isCur = g.name === curN;
-    return `<div class="gr${why && !isCur ? ' no' : ''}${isCur ? ' now' : ''}${open ? ' open' : ''}"><button class="gh" data-act="dwOpen" data-v="${esc(g.name)}" aria-expanded="${open}">${gemIcon(g, 36)}<span><b>${esc(g.name)}</b>${star ? '<i class="star">★</i>' : ''}${recG.includes(g.name) ? '<span class="rec">แนะนำ</span>' : ''}</span><small>${BC.KIND_TH[g.kind]} · ${esc(hp.cost)} · สาย${esc(g.line)}</small>${why && !isCur ? `<span class="why">${esc(why)}</span>` : `<span class="gx">${esc(g.effect)}</span>`}</button>
+    return `<div class="gr${why && !isCur ? ' no' : ''}${isCur ? ' now' : ''}${open ? ' open' : ''}"><button class="gh" data-act="dwOpen" data-v="${esc(g.name)}" aria-expanded="${open}">${gemIcon(g, 44)}<span><b>${esc(g.name)}</b>${star ? '<i class="star">★</i>' : ''}${recG.includes(g.name) ? '<span class="rec">แนะนำ</span>' : ''}</span><small>${BC.KIND_TH[g.kind]} · ${esc(hp.cost)} · สาย${esc(g.line)}</small>${why && !isCur ? `<span class="why">${esc(why)}</span>` : `<span class="gx">${esc(g.effect)}</span>`}</button>
     <div class="gdet"><p>${esc(g.effect)}</p>${g.play ? `<p><i>เปลี่ยนการเล่น:</i> ${esc(g.play)}</p>` : ''}${g.worth ? `<p><i>คุ้มเมื่อ:</i> ${esc(g.worth)}</p>` : ''}<p><i>ใส่ได้:</i> ${esc(hp.fit || 'ท่าใดก็ได้')}</p>${hp.star ? `<p><i>★ ตรงสาย${esc(g.line)}:</i> ${esc(hp.star)}${star ? ' (ตัวนี้ได้)' : ' (ตัวนี้ไม่ได้)'}</p>` : ''}
     ${isCur ? '<p class="mute">ใส่อยู่ช่องนี้</p>' : why ? `<p class="bad">${esc(why)}</p>` : `<button class="stk gold" data-act="gPut" data-v="${esc(g.name)}">ใส่ช่องนี้</button>`}</div></div>`; }).join('') || '<p class="mute">ไม่มีเจมในกลุ่มนี้</p>'}</div>`;
 }
