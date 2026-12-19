@@ -58,9 +58,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   Layout only (hero row with move icons, turn list left, wave track top, tags over heads, big numbers); rules unchanged.
   Owner 22:57 "หน้าเมนูอื่นๆด้วยสิ" = go ahead with the battle screen + menus in the same style: 7 more boards (lobby on the
   iso garden, hero, team, map, summon, victory, bag frame) docs/ui/15_sk_*–21_sk_*, design/ui_canvas/gen_sk_menus.py.
-  Owner OK 2026-12-19 (after 23:42, picked from 4 next-step choices): build the 7 menu boards in home.html (the victory screen
-  is a UI layer in index.html; never move units, slots or stages there). Other choices left for later: real kits for every
-  hero, gems/items/tree affecting battle, zones 1-2 to 1-6.
+  Owner OK 2026-12-19 (after 23:42, picked from 4 next-step choices) → BUILT 2026-12-20: every home.html screen and the battle
+  result screen in this style (see home.html and "Result screen" under Files). Other choices left for later: real kits for
+  every hero, gems/items/tree affecting battle, zones 1-2 to 1-6.
 
 ## Art and prompts
 - Chibi 2D, about 2.5 heads; the SCORPION boy picture is the style / proportion / detail reference for everyone
@@ -139,6 +139,13 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   moves, effects, gems, items, tree (tap a node → "ลงแต้ม N" takes the shortest path; tap a taken node to refund), 3 build
   sets per hero, team, island 1 enemies; stage 1-1 and the boss room start the battle. Sample, marked "ตัวอย่าง" on the
   page and not designed yet: summon, shop, missions, currencies, materials, daily stages, hero level / ascension, gem levels.
+  Look (Seven Knights style, 2026-12-20): every screen is a `<section class="sk …">` with topbar() = diamond back · title · sub ·
+  "? ช่วย" (HELP texts, modal() box #hlp) · currency pills (+ → shop) · diamond home; glyphs gl() are the boards' filled set
+  (GLY), eld() element dots, faceBg() face crops (HSIZE/FACEP, same numbers as the battle), mcirc() magic circle. Lobby =
+  the iso garden built live from assets/maps/garden_iso (GPIECE, sway) with the team standing (LSPOT) and labelled places
+  (PLACES); fitWorld() covers the screen. Hero page = .hp-main grid + heroStrip(); team = .slot2 stands + .sheet picker;
+  map = .parch + MAPXY + .zsheet; summon = .sum2 (banner feat/norm); bag/missions/shop/mail = .frame (vtabs, .fgrid,
+  .fdet, .fgo). Big screens: zoom 1.3. Avoid old class names that still have styles (.tile .go .rc .bar .slot).
   Own save: localStorage `bugsquad_home_v1`. A stage start writes opt.team / opt.boss into `bugsquad_save_v1`, drops bt,
   then opens `index.html?team=a,b&boss=0|1&new=1`. Inside an artifact (not github.io / localhost) battle and effect links
   open the game site. Test: `python3 tools/test_home.py` (must say 0 problems). Its artifact copy
@@ -163,6 +170,11 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   ACTION when all lamps are lit; #mvName = mvBanner() move banner; big slanted numbers in drawPops(). effects/cine.html
   hides its own #hud (move name + phase chips) because the battle has mvBanner(). Tests click
   `#cards .hm:nth-child(N) [data-k="..."]`. Keep all of this when changing battle UI.
+- Result screen (board SK_Result, 2026-12-20): checkWave() awaits showResult('win'|'boss'|'lose') → #resv (wings, stars by the
+  stage rule: ≤12 rounds 3, slower 2, big ant escaped 1; crown for the boss; records instead of rewards; DMG = each hero's
+  damage this fight, counted in hitFoe() for CUR and in the wound tick for the wound's owner f.wd.o; BT.t0 = fight start).
+  It waits for the player: #rvAgain restarts, the other buttons open home.html#stages / #team. Auto is saved as opt.auto
+  (home.html's team screen can set it). tools/test_save.py taps #rvAgain; tools/test_home.py looks for `.slot2 .mrib`.
 
 ## Testing and publishing
 - Serve: `python3 -m http.server 8765` in the repo; Playwright with `/usr/bin/google-chrome --no-sandbox`.
