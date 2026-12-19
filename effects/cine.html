@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>แม่มดนกฮูก · cine (ใช้ในฉากสู้)</title>
+<title>เอฟเฟกต์ฮีโร่ · เล่นสดในฉากสู้ (index.html)</title>
 <style>
 :root{--a:#ff3050;--b:#ffe36b;--ui:rgba(12,8,16,.84)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -61,7 +61,7 @@ html,body,#stage{background:transparent!important}
     <button class="btn" id="panelBtn">⚙<small>Tune</small></button>
   </div>
   <aside id="panel">
-    <div class="top"><b>แม่มดนกฮูก (Owl Witch) · Tuning</b><button class="btn sm" id="closePanel">✕</button></div>
+    <div class="top"><b>Tuning</b><button class="btn sm" id="closePanel">✕</button></div>
     <div id="controls"></div>
     <div class="tools">
       <button class="btn sm" id="resetBtn">Reset values</button>
@@ -80,7 +80,12 @@ html,body,#stage{background:transparent!important}
  window.requestAnimationFrame=cb=>{if(window.__run)return raf(cb);pend.push(cb);return 0;};
  window.__pause=()=>{window.__run=false;};window.__resume=()=>{window.__run=true;const p=pend;pend=[];p.forEach(cb=>raf(cb));};})();
 </script>
-<script src="hero.js"></script>
+<script>
+// effects/cine.html?id=<hero_id>&spr=<battle sprite url> : loads that hero's effect engine
+const CINE_ID=(new URLSearchParams(location.search).get('id')||'owl_witch').replace(/[^a-z_]/g,'');
+const CINE_SPR=new URLSearchParams(location.search).get('spr')||'';
+document.write('<script src="'+CINE_ID+'/hero.js"><\/script>');
+</script>
 <script>
 (function(){
   const IM={};const img=src=>{if(!IM[src]){const i=new Image();i.src=src;IM[src]=i;}return IM[src];};
@@ -99,7 +104,7 @@ html,body,#stage{background:transparent!important}
     c.restore();CHAR.drawEnemyExtra&&CHAR.drawEnemyExtra(c,e);
   };
   // the stage is the battle's forest clearing, so a move looks like the camera moving in, not a new place
-  const BG=new Image();BG.onload=()=>{bgDirty=true;};BG.src='../../assets/clearing.webp';
+  const BG=new Image();BG.onload=()=>{bgDirty=true;};BG.src='../assets/clearing.webp';
   const baseBG=CHAR.drawBG;
   CHAR.drawBG=(c,v)=>{if(!BG.naturalWidth)return baseBG(c,v);const {s,ox,oy,cw,ch}=v;
     c.setTransform(1,0,0,1,0,0);c.fillStyle='#0d0a12';c.fillRect(0,0,cw,ch);
@@ -111,7 +116,13 @@ html,body,#stage{background:transparent!important}
   // the practice dummies' huge hp bars are not the real enemies' bars
   window.drawEnemyUI=function(){};
   // live mode: the engine draws on a transparent layer over the battle, at the battle's own positions
-  let LIVE=false,hitSent=false;const HOME={x:HERO0.x,y:HERO0.y,sc:HERO0.sc},SHK=P.shake;
+  let LIVE=false,hitSent=false;const HOME={x:HERO0.x,y:HERO0.y,sc:HERO0.sc},SHK=P.shake,HERO0size=HERO0.size;
+  const allyFn=window.drawAlly;window.drawAlly=function(){if(!LIVE)return allyFn.apply(this,arguments);};
+  // the engine's own ally hp bars / team-point widgets would sit on top of the battle HUD
+  ['drawAllyUI','drawTeamSP'].forEach(n=>{const f=window[n];if(typeof f==='function')window[n]=function(){if(!LIVE)return f.apply(this,arguments);};});
+  // the hero is drawn with the battle's own picture, so both look the same
+  if(CINE_SPR&&!CHAR.anim){const im=new Image();im.onload=()=>{const t=setInterval(()=>{if(!sprite.ready)return;clearInterval(t);
+    sprite.img=im;sprite.w=im.width;sprite.h=im.height;CHAR.sprite.ow=im.width;CHAR.sprite.oh=im.height;rebuildSprite();},60);};im.src=CINE_SPR;}
   const bgFn=CHAR.drawBG;CHAR.drawBG=(c,v)=>{if(LIVE){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,v.cw,v.ch);return;}bgFn(c,v);};
   const skyFn=CHAR.drawSkyScreen;CHAR.drawSkyScreen=(c,v)=>{if(LIVE){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,v.cw,v.ch);}skyFn&&skyFn(c,v);};
   const camFn=window.camTo,punchFn=window.punch;
@@ -132,9 +143,13 @@ html,body,#stage{background:transparent!important}
       const W2=(x,y)=>[(x*view.dpr-view.ox)/view.s,(y*view.dpr-view.oy)/view.s],S2=h=>h*view.dpr/view.s;
       (m.foes||[]).forEach((f,i)=>{const e=enemies[i];if(!e)return;e.img=f?f.img:'none';e.ih=f?(m.live?S2(f.h):f.h):240;e.wound=f&&f.w?f.w:0;e.useWound=!!(f&&f.w);
         if(m.live&&f){const [x,y]=W2(f.x,f.y);e.x=x;e.y=y;} else if(!m.live){e.x=[870,1015,1160][i];e.y=560;}});
-      if(m.live&&m.hero&&CHAR.anim){const A=CHAR.anim,kk=S2(m.hero.h)/354,[bx,by]=W2(m.hero.x,m.hero.y);
-        const sc=kk*A.size0/(A.k*HERO0.size);const pos={x:bx,y:by-(433-A.cy)*kk,sc};Object.assign(HERO0,pos);Object.assign(HERO,pos);}
+      if(m.live&&m.hero){const [bx,by]=W2(m.hero.x,m.hero.y);let pos;
+        if(CHAR.anim){const A=CHAR.anim,kk=S2(m.hero.h)/354;pos={x:bx,y:by-(433-A.cy)*kk,sc:kk*A.size0/(A.k*HERO0size)};}
+        else{const hw=S2(m.hero.h);pos={x:bx,y:by-hw/2,sc:hw/HERO0size};}
+        Object.assign(HERO0,pos);Object.assign(HERO,pos);}
       else Object.assign(HERO0,HOME),Object.assign(HERO,HOME);
+      // the engine's practice allies stand where the real team mates stand (the battle draws the mates)
+      if(m.live)allies.forEach((al,i)=>{const t=(m.allies||[])[i]||m.hero;if(!t)return;const [x,y]=W2(t.x,t.y);al.x=x;al.y=y;al.sc=Math.max(.4,S2(t.h)/300);});
       P.shake=LIVE?0:SHK;hitSent=false;
       VFX.P.timeScale=m.speed||1;const tok={};cur=tok;
       await VFX.play(m.slot);
@@ -143,7 +158,7 @@ html,body,#stage{background:transparent!important}
     if(m.cmd==='stop'){cur=null;VFX.stopAll();window.__pause();post({cineDone:'stop'});}
   });
   document.addEventListener('pointerdown',()=>{if(cur)post({cineSkip:1});},true);
-  const wr=()=>{if(ready()){window.__pause();post({cineReady:1});}else setTimeout(wr,100);};wr();
+  const wr=()=>{if(ready()){window.__pause();post({cineReady:1,n:enemies.length,moves:Object.keys(CHAR.moves)});}else setTimeout(wr,100);};wr();
 })();
 </script>
 
