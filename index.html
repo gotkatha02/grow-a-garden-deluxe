@@ -107,7 +107,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<iframe id="cine" src="effects/owl_witch/cine.html" title="เอฟเฟกต์สกิล" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s;background:#07050a"></iframe>
+<iframe id="cine" src="effects/owl_witch/cine.html" title="เอฟเฟกต์สกิล" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;opacity:0;pointer-events:none;background:transparent" allowtransparency="true"></iframe>
 <div id="title">ภาค 1 · ลานป่าราเงา · ช่องยืนซ่อนอยู่ ใช้วงแสงใต้เท้าแทน</div>
 <div id="hud">
   <div id="info" class="glass"><div class="rd" id="rd">รอบ 1</div><div class="pts" id="pts"></div><div class="star">⭐ ชนะภายใน 12 รอบ</div></div>
@@ -408,7 +408,7 @@ function owlPlay(name,o={}){if(!OA.A||!OA.A.clips[name])return 0;const c=OA.A.cl
 function owlFrame(dt){const A=OA.A;if(!A)return -1;const c=A.clips[OA.clip];OA.t+=dt;let k=Math.floor(OA.t*c.fps);
   if(OA.loop)k%=c.f.length;else if(k>=c.f.length){k=c.f.length-1;if(!OA.hold){owlPlay('idle');OA.t=(A.idleStart||0)/A.clips.idle.fps;return owlFrame(0);}}
   return c.f[k];}
-let owlLast=0;
+let owlLast=0,OWLBOX=null;
 function clUnit(img,x,y,ph,ring){
   const H=HERO.find(q=>q.id===img),dead=H&&H.hp<=0;
   let im=IMG[img],owlF=-1;
@@ -428,7 +428,8 @@ function clUnit(img,x,y,ph,ring){
   if(warn&&!dead){ctx.save();ctx.strokeStyle=strong?'#ff3b3b':'#ffa63b';ctx.lineWidth=strong?4:3;ctx.setLineDash([10,7]);ctx.lineDashOffset=-t*30;
     ctx.globalAlpha=.75+.25*Math.sin(t*6);ctx.beginPath();ctx.ellipse(x,y,w*.5,w*.18,0,0,7);ctx.stroke();ctx.restore();}
   ctx.save();ctx.globalAlpha=.45;ctx.fillStyle='#1d1020';ctx.beginPath();ctx.ellipse(x,y,w*.33,w*.1,0,0,7);ctx.fill();ctx.restore();
-  if(owlF>=0){const A=OA.A,f=A.frames[owlF],sc=h/354;ctx.save();ctx.translate(x,y-14);ctx.drawImage(im,(f[1]-A.cx)*sc,(f[2]-433)*sc,f[3]*sc,f[4]*sc);ctx.restore();}
+  if(owlF>=0&&BT.live)OWLBOX={x,y:y-14,h};
+  else if(owlF>=0){const A=OA.A,f=A.frames[owlF],sc=h/354;OWLBOX={x,y:y-14,h};ctx.save();ctx.translate(x,y-14);ctx.drawImage(im,(f[1]-A.cx)*sc,(f[2]-433)*sc,f[3]*sc,f[4]*sc);ctx.restore();}
   else{ctx.save();if(dead)ctx.globalAlpha=.3;ctx.translate(x,y);ctx.scale(1/sq,sq);ctx.drawImage(im,-w/2,-h+b-3,w,h);ctx.restore();}
   // order number above the head while planning
   const c=H&&BT.cmds.find(q=>q.h===H);
@@ -449,10 +450,11 @@ function clSlot(x,y,s,i){
   const D=foeDef(F),im=IMG['enemies/'+D.img];
   if(im&&im.naturalWidth){
     const sh=172*k*D.h*(boss?1.8:1),sw=sh*im.naturalWidth/im.naturalHeight,since=performance.now()-(F.hitT||0);
+    F._r={x0:x-sw/2,x1:x+sw/2,y0:y-sh+b-4,y1:y,fx:x,fy:y,sh};
     const jx=since<220?Math.sin(since/18)*6*(1-since/220):0,sq=1+Math.sin(t*2.2+i)*.015;
-    ctx.save();ctx.translate(x+jx,y);ctx.scale(1/sq,sq);ctx.drawImage(im,-sw/2,-sh+b-4,sw,sh);
+    if(!(BT.live&&F.inCine)){ctx.save();ctx.translate(x+jx,y);ctx.scale(1/sq,sq);ctx.drawImage(im,-sw/2,-sh+b-4,sw,sh);
     if(since<220){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.55*(1-since/220);ctx.drawImage(im,-sw/2,-sh+b-4,sw,sh);}
-    ctx.restore();h=sh*.92;
+    ctx.restore();}h=sh*.92;
   }
   const ELI={'ดิน':'🪨','ลม':'🌪','น้ำ':'💧','ไฟ':'🔥','พิษ':'☠','สายฟ้า':'⚡','น้ำแข็ง':'❄','แสง':'✨','มืด':'🌑'}[D.el]||'';
   ctx.save();ctx.font=`600 ${Math.round(16*Math.max(1,s*.7))}px Mitr,system-ui`;ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#1c0d14';
@@ -929,8 +931,8 @@ function hitFoe(i,base,guard,color='#fff',big=false){
   const crit=Math.random()<.15,mult=(crit?1.5:1)*(f.lock>0?1.2:1)*(f.g<=0?1.3:1);
   const d=base*mult/f.tgh,D=foeDef(f);
   f.hp=Math.max(0,f.hp-d);f.g=Math.max(0,f.g-guard*(f.gs||1));f.hitT=performance.now();
-  const [x,y]=foePos(i);pop(x,y-170,(crit?'คริ! ':'')+Math.round(d*800*f.tgh).toLocaleString(),crit?'#ffd27a':color,big||crit);
-  if(f.g<=0&&!f.broke){f.broke=true;pop(x,y-230,'เกราะแตก!','#9fe8ff',true);
+  const [x,y]=foeMid(i);pop(x,y,(crit?'คริ! ':'')+Math.round(d*800*f.tgh).toLocaleString(),crit?'#ffd27a':color,big||crit);
+  if(f.g<=0&&!f.broke){f.broke=true;pop(x,y-60,'เกราะแตก!','#9fe8ff',true);
     if(f.flee>0){f.flee=0;f.fled=true;f.stun=true;pop(x,y-290,'รถคว่ำ! ไม่ได้หนี','#ffe680',true);toast('🛒 รถเข็นคว่ำ! บิ๊กแอนท์มึน 1 รอบ',1200);}}
   if(D.slime&&CUR&&!CUR.slimed){CUR.slimed=true;CUR.en=Math.max(0,CUR.en-5);const [hx,hy]=heroPos(CUR.id);pop(hx,hy-250,'เมือก! พลังงาน −5','#c8e27a');}
   if(f.hp<=0){f.alive=false;f.fade=1;const ft=setInterval(()=>{f.fade-=.08;if(f.fade<=0)clearInterval(ft);},40);
@@ -952,23 +954,32 @@ updateUlt=function(dt){
 };
 // one hero action; extra=true for a bonus action granted by green
 let CUR=null;
+function foeMid(i){const f=foesNow()[i],r=f&&f._r;if(r)return [r.fx,r.y0+(r.y1-r.y0)*.4];const [x,y]=foePos(i);return [x,y-120];}
 // ---- skill effects: the finished effect pages (effects/owl_witch) play full screen over the battle ----
-const CINE={el:document.getElementById('cine'),ready:false,res:null};
+const CINE={el:document.getElementById('cine'),ready:false,res:null,onHit:null};
 addEventListener('message',e=>{const m=e.data||{};if(!CINE.el||e.source!==CINE.el.contentWindow)return;
   if(m.cineReady)CINE.ready=true;
   if(m.cineDone&&CINE.res){const r=CINE.res;CINE.res=null;r();}
+  if(m.cineHit&&CINE.onHit)CINE.onHit();
   if(m.cineSkip&&CINE.res)CINE.el.contentWindow.postMessage({cmd:'stop'},'*');});
 function nbrs(T){const f=foesNow()[T];if(!f)return [];return aliveIdx().filter(j=>j!==T&&foesNow()[j].row===f.row&&Math.abs(foesNow()[j].lane-f.lane)===1);}
-function cine(slot,T){return new Promise(res=>{
-  if(!CINE.ready){res();return;}
-  const F=foesNow(),pick=i=>{const f=i==null?null:F[i];if(!f||!f.alive)return null;const D=foeDef(f);
-    return {img:'../../assets/enemies/'+D.img+'.webp',h:Math.round(165*D.h*(D.elite?1.1:1)),w:f.wd?f.wd.r:0};};
+// battle world (layer .95) -> css px of the page
+function w2css(x,y,p=.95){const dpr=cv.width/innerWidth,z=1+(cam.z-1)*p;
+  return [(((x-W/2-cam.x*p)*z+W/2)*scale+offX)/dpr,(((y-H/2-cam.y*p)*z+H/2)*scale+offY)/dpr,z*scale/dpr];}
+function cine(slot,T,onHit){return new Promise(res=>{
+  let hitDone=false;const hit=()=>{if(hitDone)return;hitDone=true;onHit&&onHit();renderHUD();};
+  if(!CINE.ready){hit();res();return;}
+  const F=foesNow(),pick=i=>{const f=i==null?null:F[i];if(!f||!f.alive)return null;const D=foeDef(f),r=f._r;f.inCine=true;
+    const o={img:'../../assets/enemies/'+D.img+'.webp',h:Math.round(165*D.h*(D.elite?1.1:1)),w:f.wd?f.wd.r:0};
+    if(r){const [x,y,k]=w2css(r.fx,r.fy);Object.assign(o,{x,y,h:r.sh*k});}return o;};
   let list;
   if(slot==='ult'){const a=aliveIdx();list=[pick(a[1]),pick(a[0]),pick(a[2])];}
   else{const n=nbrs(T),f=F[T];const L=n.find(j=>F[j].lane<f.lane),R=n.find(j=>F[j].lane>f.lane);list=[pick(L),pick(T),pick(R)];}
-  let done=false;const fin=()=>{if(done)return;done=true;CINE.res=null;CINE.el.style.opacity=0;CINE.el.style.pointerEvents='none';setTimeout(res,260);};
-  CINE.res=fin;CINE.el.style.opacity=1;CINE.el.style.pointerEvents='auto';
-  CINE.el.contentWindow.postMessage({cmd:'play',slot,foes:list,speed:BT.spd},'*');
+  let hero=null;if(OWLBOX){const [x,y,k]=w2css(OWLBOX.x,OWLBOX.y);hero={x,y,h:OWLBOX.h*k};}
+  let done=false;const fin=()=>{if(done)return;done=true;hit();CINE.res=null;CINE.onHit=null;CINE.el.style.opacity=0;CINE.el.style.pointerEvents='none';
+    BT.live=false;foesNow().forEach(f=>f.inCine=false);setTimeout(res,120);};
+  CINE.res=fin;CINE.onHit=hit;BT.live=true;CINE.el.style.opacity=1;CINE.el.style.pointerEvents='auto';
+  CINE.el.contentWindow.postMessage({cmd:'play',slot,foes:list,speed:BT.spd,live:true,hero},'*');
   setTimeout(fin,24000);});}
 function woundOn(i){const f=foesNow()[i];if(!f||!f.alive)return;f.wd=f.wd?{r:Math.max(1,f.wd.r),left:3}:{r:1,left:3};const [x,y]=foePos(i);pop(x,y-240,'❄ ติดแผลน้ำแข็ง','#bfe8ff');}
 function ripen(i,n){const f=foesNow()[i];if(!f||!f.alive||!f.wd)return;f.wd.r=Math.min(3,f.wd.r+n);const [x,y]=foePos(i);pop(x,y-270,`❄ แผลสุก +${n}`,'#9fdcff',true);}
@@ -979,10 +990,10 @@ async function doMove(h,k,T,extra){
   renderHUD(h);toast(`${h.name} · ${mvName(h,k)}${extra?' (ตีเพิ่ม)':''}`,800);await wait(380);
   if(k==='d'){h.defend=true;renderHUD(h);await wait(250);return;}
   if(h.owl){ // KITS_TH frame × build gems: basic −20% (ฝังแผล) · skill −20% (ประหยัดแรง) −25% (เร่งสุก) · ult ทำให้ชา
-    if(k==='b'){await cine('basic',T);gainEn(h,hitFoe(T,.12*.8,.15,'#bfe8ff'));woundOn(T);}
-    if(k==='s1'){h.en-=skCost(h,'s1');renderHUD(h);await cine('skill',T);const n=nbrs(T);hitFoe(T,.12*1.08,.25,'#bfe8ff',true);n.forEach(j=>hitFoe(j,.12*.42,.1,'#bfe8ff'));ripen(T,2);}
-    if(k==='u'){BT.pts-=3;renderHUD(h);await cine('ult',T);
-      aliveIdx().forEach(i=>{hitFoe(i,.12*2,.4,'#bfe8ff',true);ripen(i,1);const f=foesNow()[i];if(f&&f.alive)f.numb=2;});
+    if(k==='b'){await cine('basic',T,()=>{gainEn(h,hitFoe(T,.12*.8,.15,'#bfe8ff'));woundOn(T);});}
+    if(k==='s1'){h.en-=skCost(h,'s1');renderHUD(h);const n=nbrs(T);await cine('skill',T,()=>{hitFoe(T,.12*1.08,.25,'#bfe8ff',true);n.forEach(j=>hitFoe(j,.12*.42,.1,'#bfe8ff'));ripen(T,2);});}
+    if(k==='u'){BT.pts-=3;renderHUD(h);await cine('ult',T,()=>
+      aliveIdx().forEach(i=>{hitFoe(i,.12*2,.4,'#bfe8ff',true);ripen(i,1);const f=foesNow()[i];if(f&&f.alive)f.numb=2;}));
       BT.harvest=2;owlPlay('buff');const [x,y]=heroPos(h.id);pop(x,y-300,'ทีมได้บัฟ +30% เก็บเกี่ยว','#ffe27a',true);}
     renderHUD(h);await wait(380);return;}
   if(k==='b'){gainEn(h,hitFoe(T,.12,.15));if(h.guide){lightLamp(h);h.guide=false;}}
@@ -1123,7 +1134,11 @@ $('bDev').onclick=()=>document.querySelector('.bar').classList.toggle('open');
 cv.addEventListener('pointerdown',e=>{
   if(mapMode!=='clearing'||panelOpen)return;
   const w=toWorld(e.clientX,e.clientY,.95);
-  aliveIdx().forEach(i=>{const [x,y]=foePos(i);if(Math.hypot(w.x-x,w.y-(y-80))<(boss?140:80)){BT.target=i;renderHUD();}});
+  let best=-1,by=-1e9;
+  aliveIdx().forEach(i=>{const r=foesNow()[i]._r;let hitB;if(r)hitB=w.x>=r.x0&&w.x<=r.x1&&w.y>=r.y0&&w.y<=r.y1+20;
+    else{const [x,y]=foePos(i);hitB=Math.hypot(w.x-x,w.y-(y-80))<(boss?140:80);}
+    if(hitB&&(r?r.fy:0)>by){by=r?r.fy:0;best=i;}});
+  if(best>=0){BT.target=best;renderHUD();}
 });
 function restart(){BT.escaped=false;BT.round=1;BT.pts=3;BT.wave=1;BT.cmds=[];BT.phase='plan';resetHeroes();newFoes();fixTarget();planIntents();selectNext();renderHUD();if(BT.auto)setTimeout(autoPlan,500/BT.spd);}
 // the battle keeps going while other maps are shown; coming back only redraws the HUD

@@ -48,7 +48,7 @@ canvas{display:block;width:100%;height:100%}
 #panel .top{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:inherit;padding:4px 0 6px;z-index:2}
 #panel .top b{font-size:15px}
 #bar,#panel,#fps,body>a,#stage>a{display:none!important}
-html,body{background:#07050a}
+html,body,#stage{background:transparent!important}
 </style>
 </head>
 <body>
@@ -110,6 +110,15 @@ html,body{background:#07050a}
   window.dmgText=function(){};
   // the practice dummies' huge hp bars are not the real enemies' bars
   window.drawEnemyUI=function(){};
+  // live mode: the engine draws on a transparent layer over the battle, at the battle's own positions
+  let LIVE=false,hitSent=false;const HOME={x:HERO0.x,y:HERO0.y,sc:HERO0.sc},SHK=P.shake;
+  const bgFn=CHAR.drawBG;CHAR.drawBG=(c,v)=>{if(LIVE){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,v.cw,v.ch);return;}bgFn(c,v);};
+  const skyFn=CHAR.drawSkyScreen;CHAR.drawSkyScreen=(c,v)=>{if(LIVE){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,v.cw,v.ch);}skyFn&&skyFn(c,v);};
+  const camFn=window.camTo,punchFn=window.punch;
+  window.camTo=function(){if(!LIVE)return camFn.apply(this,arguments);};
+  window.punch=function(){if(!LIVE)return punchFn.apply(this,arguments);};
+  // tell the battle when the first hit lands, so its damage numbers come with the impact
+  const hitFn=window.hit;window.hit=function(){if(!hitSent){hitSent=true;post({cineHit:1});}return hitFn.apply(this,arguments);};
   const ready=()=>sprite.ready&&(!CHAR.anim||HA.ready);
   const post=m=>{try{parent.postMessage(m,'*');}catch(_){}};
   let cur=null;
@@ -118,7 +127,15 @@ html,body{background:#07050a}
     if(m.cmd==='play'){
       window.__resume();
       const t0=performance.now();while(!ready()&&performance.now()-t0<8000)await new Promise(r=>setTimeout(r,60));
-      (m.foes||[]).forEach((f,i)=>{const e=enemies[i];if(!e)return;e.img=f?f.img:'none';e.ih=f?f.h:240;e.wound=f&&f.w?f.w:0;e.useWound=!!(f&&f.w);});
+      LIVE=!!m.live;bgDirty=true;
+      // screen (css px) -> engine world
+      const W2=(x,y)=>[(x*view.dpr-view.ox)/view.s,(y*view.dpr-view.oy)/view.s],S2=h=>h*view.dpr/view.s;
+      (m.foes||[]).forEach((f,i)=>{const e=enemies[i];if(!e)return;e.img=f?f.img:'none';e.ih=f?(m.live?S2(f.h):f.h):240;e.wound=f&&f.w?f.w:0;e.useWound=!!(f&&f.w);
+        if(m.live&&f){const [x,y]=W2(f.x,f.y);e.x=x;e.y=y;} else if(!m.live){e.x=[870,1015,1160][i];e.y=560;}});
+      if(m.live&&m.hero&&CHAR.anim){const A=CHAR.anim,kk=S2(m.hero.h)/354,[bx,by]=W2(m.hero.x,m.hero.y);
+        const sc=kk*A.size0/(A.k*HERO0.size);const pos={x:bx,y:by-(433-A.cy)*kk,sc};Object.assign(HERO0,pos);Object.assign(HERO,pos);}
+      else Object.assign(HERO0,HOME),Object.assign(HERO,HOME);
+      P.shake=LIVE?0:SHK;hitSent=false;
       VFX.P.timeScale=m.speed||1;const tok={};cur=tok;
       await VFX.play(m.slot);
       if(cur===tok){cur=null;window.__pause();post({cineDone:m.slot});}
