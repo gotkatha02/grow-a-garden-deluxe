@@ -1121,29 +1121,29 @@
   "element": "มืด",
   "kit": "effects/lace_lady/KIT_FROM_EFFECT.md",
   "kit_original": false,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Parasol Tip",
     "file": "effects/lace_lady/basic.html",
-    "duration_s": 1.9,
+    "duration_s": 1.72,
     "hit_times_s": [
-     0.62
+     0.63
     ]
    },
    {
     "slot": "skill",
     "name": "Invest",
     "file": "effects/lace_lady/skill.html",
-    "duration_s": 3.8,
+    "duration_s": 3.78,
     "hit_times_s": []
    },
    {
     "slot": "ult",
     "name": "Family Parasol",
     "file": "effects/lace_lady/ult.html",
-    "duration_s": 8,
+    "duration_s": 8.05,
     "hit_times_s": []
    },
    {
@@ -1151,6 +1151,27 @@
     "name": "Dividend",
     "file": "effects/lace_lady/talent.html",
     "duration_s": 3.15,
+    "hit_times_s": []
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/lace_lady/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/lace_lady/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/lace_lady/buff.html",
+    "duration_s": 2.65,
     "hit_times_s": []
    }
   ]
