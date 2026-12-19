@@ -70,6 +70,10 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   Hero ids: red blue green yellow pink squad_finisher owl_witch bear_bass scorpion phoenix wolf betta tiger dragonfly_fairy
   giraffe hyena octopus_captain swan lace_lady bull stag_beetle pearl crane_samurai crow_tengu owl_sage kitsune ox_samurai
   bat jellyfish drill_ram sniper_f sniper_m swordsman peacock rhino armadillo spider lion white_tiger shark.
+- tree.html = talent tree viewer (tap nodes, each hero's recommended tree, try your own points). It fetches
+  data/build_th.json; its heartWhy() copies heart_ok() in tools/check_build.py, so change both together. Its artifact copy
+  (slug 0c7f46c4-15a8-407b-807d-ff103b05aec1) holds its own data/build_th.json: after a JSON or page change, republish
+  with publish_files (as index.html from tree.html, as data/build_th.json from the JSON).
 
 ## Testing and publishing
 - Serve: `python3 -m http.server 8765` in the repo; Playwright with `/usr/bin/google-chrome --no-sandbox`.
@@ -83,3 +87,4 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Design record (Claude Doc): https://claude.ai/artifact/FpQPG1whrZkDM59YtkdzYn
 - Prototype artifact: https://claude.ai/artifact/LSQSCE7bpRdnhdseyirHvy
 - Owl witch motion plan: https://claude.ai/artifact/QoNUKXyWN9ZnnrTv5pZGeh
+- Talent tree viewer: https://claude.ai/artifact/2YWLfw7G9mmjvXQEd9iLXa · https://gotkatha02.github.io/grow-a-garden-deluxe/tree.html

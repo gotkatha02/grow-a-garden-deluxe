@@ -63,6 +63,7 @@ def ally_support(h):
 def applies_wounds(h, b):
     return any('ฝังแผล' in m['flags'] for m in h['moves'].values()) or any('ฝังแผล' in g for g in b['gems'].values())
 
+# tree.html copies these rules in heartWhy() for the tree viewer: change both together.
 def heart_ok(heart, h, b):
     gems_all = {n for g in b['gems'].values() for n in g}
     item = b.get('unique')

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผังพรสวรรค์</title>
+<meta name="claude:search" content="ผังพรสวรรค์ (talent tree) ของเกมเทิร์นเบสทีมแมลง เป็นผังรูปดาว 6 กิ่งบนพื้นสีม่วงเข้ม แต่ละกิ่งมีจุดเรืองแสง 4 จุดและหัวใจหกเหลี่ยมที่ปลายกิ่ง เลือกฮีโร่เพื่อดูแต้มในชุดแนะนำ แตะจุดเพื่ออ่านผล และลองลงแต้มเองได้ 10 แต้ม คล้ายหน้า skill tree หรือ passive tree ในเกม RPG">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#170f22;--p:#211830;--p2:#2b1f3c;--line:#ffffff1f;--ink:#f3eefc;--mute:#b6aacb;--gold:#e8c27a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Mitr,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:500;line-height:1.15}b{font-weight:500}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+.mute{color:var(--mute)}.note{margin-top:8px;font-size:15px}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--p2);cursor:pointer;line-height:1.3}
+.btn:disabled{opacity:.45;cursor:default}.pri{background:var(--gold);border-color:var(--gold);color:#1b1426;font-weight:500}
+.chip{min-height:44px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--p2);font-size:15px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="w top">
+<style>.top{padding-block:26px 4px}.top h1{font-size:clamp(34px,7vw,50px);line-height:1.05}.top p{margin-top:8px;max-width:60ch}.tag{display:inline-block;margin-top:12px;padding:3px 12px;border-radius:99px;border:1px solid #e8c27a66;color:var(--gold);font-size:14px}</style>
+<h1>ผังพรสวรรค์</h1>
+<p class="mute">ผังเดียวใช้ร่วมกันทุกตัว มี 6 กิ่ง กิ่งละ 4 โหนดเพิ่มค่า ปลายกิ่งเป็นหัวใจที่เปลี่ยนวิธีเล่น ฮีโร่แต่ละตัวมี 10 แต้มให้เลือกลง</p>
+<span class="tag">ร่าง 2026-12-19 · รอเจ้าของดู</span>
+</header>
+
+<main class="w tool" id="tool">
+<style>
+.tool{display:grid;gap:16px 36px;grid-template-columns:minmax(0,1fr);padding-block:16px 36px}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}.side{position:sticky;top:16px}}
+.lab{font-size:14px}
+.pick{display:flex;gap:8px;margin-top:4px}
+.pick select{flex:1;height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--p);font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.bar .btn{padding:0 12px}
+.pts{font-size:15px}.sp{flex:1}
+#tree{display:block;width:100%;max-width:560px;margin:6px auto 0;aspect-ratio:400/440;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#tree text{font-family:Mitr,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#tree .lb{font-size:15px;font-weight:500}#tree .hn{font-size:24px;font-weight:500;fill:var(--gold)}#tree .hs{font-size:13px;fill:var(--mute)}
+#tree .nd{cursor:pointer;outline:none}#tree .nd:focus-visible .m{stroke:#fff;stroke-width:3;stroke-opacity:1}
+#tree .gl{animation:pu 2.6s ease-in-out infinite}@keyframes pu{50%{opacity:.05}}
+.hint{font-size:14px;text-align:center;margin-top:8px}
+.peek{max-width:560px;margin:6px auto 0;padding:10px 14px;border-radius:14px;background:var(--p);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.peek p{flex:1 1 220px;font-size:15px;line-height:1.45}.peek .why{color:#ffab95}@media(min-width:900px){.peek{display:none}}
+.no{margin:6px 0 0;padding-left:20px;font-size:15px}
+.side{display:grid;gap:14px}
+.card{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{font-size:20px}.card .btn{margin-top:12px}
+.bh{display:flex;gap:10px;align-items:center;font-size:15px}.bh svg{width:26px;height:26px;flex:none}
+.big{font-size:19px;margin:10px 0 2px;line-height:1.35;font-weight:400}
+.path{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.path li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mute)}
+.path li i{flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;font:400 13px/1 Mitr,sans-serif;color:var(--ink)}
+.path li.hx i{border-radius:6px}.path li.on i{background:var(--c);color:#170f22}.path li.cur{color:var(--ink)}.path li.cur span{font-weight:400}
+.ok{margin-top:10px;font-size:15px;color:#9fe6b8}.ok.no{color:#ffab95}
+.badge{display:inline-block;font-size:13px;font-weight:300;padding:1px 10px;border-radius:99px;background:var(--p2);color:var(--mute);margin-left:6px;vertical-align:middle}
+.sum ul{margin:10px 0 0;padding-left:20px;display:grid;gap:2px}.sum li b{color:var(--gold)}
+.hl{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--p2);font-size:15px}.hl b{color:var(--c)}
+</style>
+<section>
+  <label class="lab mute" for="hero">ดูชุดแนะนำของ</label>
+  <div class="pick"><button class="btn" id="prev" aria-label="ตัวก่อนหน้า">‹</button><select id="hero"></select><button class="btn" id="next" aria-label="ตัวถัดไป">›</button></div>
+  <div class="bar"><span class="pts" id="pts"></span><span class="sp"></span><button class="btn" id="reco">ชุดแนะนำ</button><button class="btn" id="clear">ล้างแต้ม</button></div>
+  <svg id="tree" viewBox="0 0 400 440" role="group" aria-label="ผังพรสวรรค์ 6 กิ่ง"></svg>
+  <div class="peek" id="peek" aria-live="polite"></div>
+  <p class="hint mute">แตะจุดเพื่อดูว่าทำอะไร แล้วลงแต้มหรือเอาแต้มคืนได้ · จุดสว่างคือลงแต้มแล้ว · หกเหลี่ยมคือหัวใจ · ขอบประคือตัวนี้เปิดไม่ได้</p>
+</section>
+<aside class="side">
+  <div class="card" id="det"><p class="mute">กำลังโหลดผัง…</p></div>
+  <div class="card sum" id="sum"></div>
+  <div class="card" id="who"></div>
+</aside>
+</main>
+
+<section class="ref">
+<style>.ref{background:#1d1429;padding-block:36px}.ref h2,.use h2,.rule h2{font-size:clamp(26px,4.5vw,34px)}.ref .w>p,.use .w>p{margin-top:6px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:18px}
+.bc{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.bc .bh svg{width:32px;height:32px}.bc h3{font-size:22px}.bc .th{font-size:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}.steps li{display:flex;gap:10px;font-size:15px}
+.steps i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#170f22;display:grid;place-items:center;font:500 13px/1 Mitr,sans-serif;margin-top:1px}
+.hb{border-top:1px solid var(--line);padding-top:10px;font-size:15px;flex:1}.lk{align-self:flex-start}</style>
+<div class="w"><h2>ทั้ง 6 กิ่ง</h2><p class="mute">โหนดในกิ่งเปิดตามลำดับ 1 ถึง 4 · หัวใจต้องมีโหนดครบ 4 · เปิดหัวใจได้ตัวละ 1 อัน</p><div class="grid" id="ref"></div></div>
+</section>
+
+<section class="use">
+<style>.use{padding-block:36px}.ur{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.ur{grid-template-columns:220px minmax(0,1fr);column-gap:20px}.ur .uc{grid-column:2}}
+.ub{display:flex;align-items:center;gap:10px}.tk{flex:1;height:12px;border-radius:6px;background:var(--p2)}.tk i{display:block;height:100%;border-radius:6px}.ub span{font-size:15px;white-space:nowrap}.uc{display:flex;flex-wrap:wrap;gap:6px}</style>
+<div class="w"><h2>หัวใจไหนมีคนใช้</h2><p class="mute">นับจากชุดแนะนำของทั้ง <span id="nh"></span> ตัว แตะชื่อเพื่อดูผังของตัวนั้น</p><div id="use"></div></div>
+</section>
+
+<section class="rule">
+<style>.rule{background:#1d1429;padding-block:36px}.rule ol{margin:14px 0 0;padding-left:22px;display:grid;gap:8px;max-width:75ch}</style>
+<div class="w"><h2>กติกาของผัง</h2><ol id="rules"></ol></div>
+</section>
+
+<footer class="w foot"><style>.foot{padding-block:22px 32px;font-size:14px}</style>
+<p class="mute">อ่านข้อมูลจาก data/build_th.json ไฟล์เดียวกับที่ tools/check_build.py ตรวจ · เกมเทิร์นเบสทีมแมลง ภาค 1 ราเงากลืนป่า</p>
+</footer>
+
+<script>
+{
+const COL={'เขี้ยว':'#ff7d5e','พิษ':'#b98aff','ไล่ล่า':'#52cbff','ไม้ตาย':'#ffcc4f','ผู้ช่วย':'#74e2a0','ภูผา':'#dbb582'};
+const ICON={
+  'เขี้ยว':['M5 4c4.2 2.3 9.8 2.3 14 0-1 6.6-3.5 12-7 17.2C8.5 16 6 10.6 5 4z',1],
+  'พิษ':['M12 2.5c3.3 5 6.6 8.2 6.6 12.3a6.6 6.6 0 0 1-13.2 0C5.4 10.7 8.7 7.5 12 2.5z',1],
+  'ไล่ล่า':['M4 5l7 7-7 7M12.5 5l7 7-7 7',0],
+  'ไม้ตาย':['M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z',1],
+  'ผู้ช่วย':['M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z',1],
+  'ภูผา':['M1.5 20.5 9 7.5l4.2 6.3 3.1-4.3 6.2 11z',1]
+};
+const SLOT={basic:'ตีธรรมดา',skill:'สกิล',ult:'อัลติ',talent:'พรสวรรค์'};
+const LINES=['ขบวนการ','แผล','ส่งไม้','ทุบเกราะ','มงกุฎ','รับแทน'];
+const CX=200,CY=220,RN=[58,86,114,142],RH=170;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let D,T,BR=[],H={},ORDER=[];
+const S={hero:'',n:{},heart:null,sel:null};
+
+const bix=nm=>BR.findIndex(b=>b.name===nm);
+const used=()=>Object.values(S.n).reduce((a,v)=>a+v,0)*T.node_cost+(S.heart?T.heart_cost:0);
+const left=()=>T.points-used();
+const at=(i,r)=>{const a=(-90+60*i)*Math.PI/180;return[CX+r*Math.cos(a),CY+r*Math.sin(a)]};
+const f1=v=>v.toFixed(1);
+const hex=(x,y,r)=>[0,1,2,3,4,5].map(j=>{const a=(-90+60*j)*Math.PI/180;return f1(x+r*Math.cos(a))+','+f1(y+r*Math.sin(a))}).join(' ');
+const ico=(nm,x,y,s,c,o=1)=>{const[d,fill]=ICON[nm];return`<path transform="translate(${f1(x-12*s)} ${f1(y-12*s)}) scale(${s})" d="${d}" opacity="${o}" `+(fill?`fill="${c}"/>`:`fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`)};
+const icoSvg=nm=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ico(nm,12,12,1,COL[nm])}</svg>`;
+const hname=id=>H[id]?H[id].name:'';
+
+// Same rules as heart_ok() in tools/check_build.py: change both together.
+function heartWhy(nm,hid=S.hero){
+  if(!hid)return'';
+  const h=H[hid],bd=D.builds[hid],mv=Object.values(h.moves),gm=Object.values(bd.gems).flat(),it=bd.unique;
+  const any=(list,want)=>want.some(x=>list.includes(x));
+  switch(nm){
+    case'เขี้ยว':return mv.some(m=>m.types.includes('ตี'))?'':'ไม่มีท่าที่ทำดาเมจ';
+    case'พิษ':if(!(mv.some(m=>m.flags.includes('ฝังแผล'))||gm.includes('ฝังแผล')))return'ไม่มีท่าหรือเจมที่ฝังแผล';
+      return it==='แผลไม่ปิด'?'ถือแผลไม่ปิด แผลของตัวนี้ไม่กัดเอง หัวใจนี้จึงไม่มีผล':'';
+    case'ไล่ล่า':return h.followup||gm.includes('รับไม้')||gm.includes('ตีรัว')||it==='เงาตามติด'?'':'ไม่มีการตีตาม ทั้งในชุดสกิล เจมรับไม้หรือตีรัว และไอเทมเงาตามติด';
+    case'ไม้ตาย':return any(h.moves.ult.types,['ตี','ฮีล','โล่','บัฟ'])?'':'อัลติไม่มีดาเมจ ฮีล โล่ หรือบัฟให้แรงขึ้น';
+    case'ผู้ช่วย':if(!mv.some(m=>any(m.types,['ฮีล','โล่','บัฟ'])&&any(m.targets,['เพื่อน','ทีม'])))return'ไม่มีท่าที่ฮีล โล่ หรือบัฟให้เพื่อน';
+      return it==='นาฬิกาเดินกลับ'?'ถือนาฬิกาเดินกลับ ลงมือหลังศัตรูเสมอ จึงกันให้เพื่อนในรอบนั้นไม่ทัน':'';
+    case'ภูผา':return it==='ตราล่อเป้า'?'ถือตราล่อเป้า ซึ่งตั้งรับไม่ได้ หัวใจนี้จึงไม่ทำงาน':'';
+  }
+  return'';
+}
+
+function reco(){const t=S.hero&&D.builds[S.hero].tree;S.n=t?{...t.nodes}:{};S.heart=t&&t.heart||null}
+function isReco(){if(!S.hero)return false;const t=D.builds[S.hero].tree;return(t.heart||null)===S.heart&&BR.every(b=>(t.nodes[b.name]||0)===(S.n[b.name]||0))}
+function autoSel(){
+  if(S.heart){S.sel={b:bix(S.heart),k:4};return}
+  let bi=-1,bn=0;BR.forEach((b,i)=>{const n=S.n[b.name]||0;if(n>bn){bn=n;bi=i}});
+  S.sel=bi<0?{b:0,k:0}:{b:bi,k:bn-1};
+}
+function setHero(id){S.hero=H[id]?id:'';$('hero').value=S.hero;reco();autoSel();draw()}
+function step(d){const i=ORDER.indexOf(S.hero),j=i<0?(d>0?0:ORDER.length-1):(i+d+ORDER.length)%ORDER.length;setHero(ORDER[j])}
+
+function drawTree(){
+  let s=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#3d2a5a" stop-opacity=".95"/><stop offset="1" stop-color="#170f22" stop-opacity="0"/></radialGradient></defs>`
+    +`<circle cx="${CX}" cy="${CY}" r="${RH+36}" fill="url(#glow)"/>`
+    +RN.map(r=>`<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".05"/>`).join('')
+    +`<polygon points="${BR.map((b,i)=>at(i,RH).map(f1).join(',')).join(' ')}" fill="none" stroke="#fff" stroke-opacity=".09" stroke-dasharray="3 5"/>`;
+  const R=[30,...RN,RH];
+  BR.forEach((b,i)=>{
+    const c=COL[b.name],n=S.n[b.name]||0,on=S.heart===b.name,why=heartWhy(b.name);
+    const[x0,y0]=at(i,30),[xh,yh]=at(i,RH-20);
+    s+=`<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(xh)}" y2="${f1(yh)}" stroke="#fff" stroke-opacity=".13" stroke-width="3" stroke-linecap="round"/>`;
+    for(let k=0;k<5;k++){if(k<4?n>k:on){const[a,b2]=at(i,R[k]),[x,y]=at(i,k<4?R[k+1]:RH-20);s+=`<line x1="${f1(a)}" y1="${f1(b2)}" x2="${f1(x)}" y2="${f1(y)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`}}
+    RN.forEach((r,k)=>{
+      const[x,y]=at(i,r),t=n>k,sel=S.sel&&S.sel.b===i&&S.sel.k===k;
+      s+=`<g class="nd" data-b="${i}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(`${b.name} ขั้น ${k+1}: ${b.nodes[k]}${t?' (ลงแต้มแล้ว)':''}`)}">`
+        +(t?`<circle cx="${f1(x)}" cy="${f1(y)}" r="17" fill="${c}" opacity=".22"/>`:'')
+        +`<circle class="m" cx="${f1(x)}" cy="${f1(y)}" r="11" fill="${t?c:'#2b1f3c'}" stroke="${c}" stroke-opacity="${t?1:.6}" stroke-width="2"/>`
+        +(sel?`<circle cx="${f1(x)}" cy="${f1(y)}" r="16" fill="none" stroke="#fff" stroke-width="2"/>`:'')+'</g>';
+    });
+    const[x,y]=at(i,RH),sel=S.sel&&S.sel.b===i&&S.sel.k===4;
+    s+=`<g class="nd" data-b="${i}" data-k="4" tabindex="0" role="button" aria-label="${esc(`หัวใจ ${b.heart.name} กิ่ง${b.name}${on?' (เปิดแล้ว)':why?' (ตัวนี้เปิดไม่ได้)':''}`)}">`
+      +(on?`<polygon class="gl" points="${hex(x,y,30)}" fill="${c}" opacity=".25"/>`:'')
+      +`<polygon class="m" points="${hex(x,y,20)}" fill="${on?c:'#2b1f3c'}" stroke="${c}" stroke-width="2"${why?' stroke-dasharray="4 3" stroke-opacity=".5"':''}/>`
+      +ico(b.name,x,y,.72,on?'#170f22':c,why?.4:1)
+      +(sel?`<polygon points="${hex(x,y,26)}" fill="none" stroke="#fff" stroke-width="2"/>`:'')+'</g>';
+    s+=`<text class="lb" x="${f1(x)}" y="${f1(y+(y<CY?-36:36))}" fill="${c}">${esc(b.name)}</text>`;
+  });
+  s+=`<circle cx="${CX}" cy="${CY}" r="30" fill="#211830" stroke="#e8c27a" stroke-width="2"/><text class="hn" x="${CX}" y="${CY-4}">${used()}</text><text class="hs" x="${CX}" y="${CY+15}">จาก ${T.points}</text>`;
+  $('tree').innerHTML=s;
+}
+
+function drawBar(){
+  const u=used();
+  $('pts').textContent=`ใช้ ${u}/${T.points} แต้ม`+(u<T.points?` · เหลือ ${T.points-u}`:'');
+  $('reco').disabled=!S.hero||isReco();$('clear').disabled=!u;
+}
+
+function actBtn(){
+  const{b,k}=S.sel,nm=BR[b].name,n=S.n[nm]||0,on=S.heart===nm;
+  if(k<4){
+    if(n>k)return`<button class="btn" data-act="back">เอาแต้มคืน ${(n-k)*T.node_cost+(on?T.heart_cost:0)} แต้ม${on?' (หัวใจปิดด้วย)':''}</button>`;
+    const need=(k+1-n)*T.node_cost;
+    return need<=left()?`<button class="btn pri" data-act="take">ลงแต้มถึงขั้นนี้ (${need} แต้ม)</button>`:`<button class="btn" disabled>แต้มไม่พอ: ต้องใช้ ${need} เหลือ ${left()}</button>`;
+  }
+  if(on)return`<button class="btn" data-act="close">ปิดหัวใจ (คืน ${T.heart_cost} แต้ม)</button>`;
+  if(heartWhy(nm))return'<button class="btn" disabled>เปิดไม่ได้</button>';
+  const need=(4-n)*T.node_cost+T.heart_cost,free=left()+(S.heart?T.heart_cost:0),swap=S.heart?` แทนหัวใจ${esc(BR[bix(S.heart)].heart.name)}`:'';
+  return need<=free?`<button class="btn pri" data-act="open">${n<4?`ลงโหนดที่ขาด ${4-n} โหนดแล้วเปิดหัวใจ (${need} แต้ม)`:`เปิดหัวใจ (${T.heart_cost} แต้ม)`}${swap}</button>`:`<button class="btn" disabled>แต้มไม่พอ: ต้องใช้ ${need} เหลือ ${free}</button>`;
+}
+
+function drawPeek(){
+  const el=$('peek');if(!S.sel){el.innerHTML='';return}
+  const{b,k}=S.sel,br=BR[b],nm=br.name,c=COL[nm],why=k===4&&heartWhy(nm);
+  el.innerHTML=`<p>${k<4?`<b style="color:${c}">${esc(nm)} ขั้น ${k+1}</b> ${esc(br.nodes[k])}${S.n[nm]>k?' · ลงแล้ว':''}`
+    :`<b style="color:${c}">หัวใจ ${esc(br.heart.name)}</b> ${esc(br.heart.effect)} · ราคา: ${esc(br.heart.cost)}`}${why?`<br><span class="why">✕ เปิดไม่ได้: ${esc(why)}</span>`:''}</p>${actBtn()}`;
+}
+
+function drawDet(){
+  const el=$('det');
+  if(!S.sel){el.innerHTML='<p class="mute">แตะจุดในผังเพื่อดูว่าทำอะไร</p>';return}
+  const{b,k}=S.sel,br=BR[b],nm=br.name,c=COL[nm],n=S.n[nm]||0,on=S.heart===nm;
+  let h=`<div class="bh" style="color:${c}">${icoSvg(nm)}<b>กิ่ง${esc(nm)}</b><span class="mute">· ${esc(br.theme)}</span></div>`;
+  const path='<ol class="path">'+br.nodes.map((t,i)=>`<li class="${n>i?'on':''} ${i===k?'cur':''}" style="--c:${c}"><i>${i+1}</i><span>${esc(t)}</span></li>`).join('')
+    +`<li class="hx ${on?'on':''} ${k===4?'cur':''}" style="--c:${c}"><i></i><span>หัวใจ ${esc(br.heart.name)}</span></li></ol>`;
+  if(k<4){
+    const took=n>k;
+    h+=`<p class="big">ขั้น ${k+1}: ${esc(br.nodes[k])}</p><p class="mute">${took?'ลงแต้มแล้ว':'ยังไม่ได้ลง'} · โหนดละ ${T.node_cost} แต้ม</p>`+path;
+    h+=actBtn()+(!took&&k>n&&(k+1-n)*T.node_cost<=left()?`<p class="note mute">ต้องเปิดขั้น ${n+1}${k>n+1?'–'+k:''} ก่อน จึงลงให้พร้อมกัน</p>`:'');
+  }else{
+    const hr=br.heart,why=heartWhy(nm),users=ORDER.filter(id=>D.builds[id].tree.heart===nm);
+    h+=`<p class="big">หัวใจ ${esc(hr.name)} <span class="mute">· ${T.heart_cost} แต้ม</span></p>`
+      +`<p class="note"><b>ได้</b> ${esc(hr.effect)}</p><p class="note"><b>ราคา</b> ${esc(hr.cost)}</p>`
+      +`<p class="note mute">${esc(hr.play)}</p><p class="note mute">คุ้มเมื่อ: ${esc(hr.worth)}</p>`;
+    if(S.hero)h+=`<p class="ok${why?' no':''}">${why?`✕ ${esc(hname(S.hero))} เปิดไม่ได้: ${esc(why)}`:`✓ ${esc(hname(S.hero))} เปิดได้`}</p>`;
+    h+=actBtn();
+    h+=`<p class="note mute">ชุดแนะนำที่เปิดหัวใจนี้ ${users.length} ตัว</p><div class="chips">${users.map(id=>`<button class="chip" data-hero="${esc(id)}">${esc(hname(id))}</button>`).join('')}</div>`;
+  }
+  el.innerHTML=h;
+}
+
+function drawSum(){
+  const acc=new Map(),plain=[];
+  BR.forEach(b=>{for(let i=0;i<(S.n[b.name]||0);i++){
+    const t=b.nodes[i],m=t.match(/^([^(]+?) ([+\u2212-])(\d+)(%?)(.*)$/);
+    if(m){const key=m[1]+'|'+m[4]+'|'+m[5],e=acc.get(key)||{l:m[1],u:m[4],r:m[5],v:0};e.v+=(m[2]==='+'?1:-1)*+m[3];acc.set(key,e)}else plain.push(t);
+  }});
+  const li=[...acc.values()].map(e=>`<li>${esc(e.l)} <b>${e.v<0?'\u2212':'+'}${Math.abs(e.v)}${e.u}</b>${esc(e.r)}</li>`).concat(plain.map(t=>`<li>${esc(t)}</li>`));
+  const hb=S.heart&&BR[bix(S.heart)],tag=S.hero?(isReco()?'ชุดแนะนำ':'แก้จากชุดแนะนำ'):'จัดเอง';
+  $('sum').innerHTML=`<h3>ผลรวมของผังนี้<span class="badge">${tag}</span></h3>`
+    +(li.length?`<ul>${li.join('')}</ul>`:'<p class="note mute">ยังไม่ได้ลงแต้ม</p>')
+    +(hb?`<p class="hl" style="--c:${COL[hb.name]}"><b>หัวใจ ${esc(hb.heart.name)}</b> ${esc(hb.heart.effect)} · ราคา: ${esc(hb.heart.cost)}</p>`:used()?'<p class="note mute">ไม่ได้เปิดหัวใจ แต้มทั้งหมดอยู่ที่โหนดเล็ก</p>':'');
+}
+
+function drawWho(){
+  const el=$('who');
+  if(!S.hero){el.innerHTML='<h3>ลองจัดเอง</h3><p class="note mute">ไม่ได้เลือกตัว จึงเปิดหัวใจได้ทุกอัน เลือกตัวละครด้านบนเพื่อดูชุดแนะนำ และดูว่าตัวนั้นเปิดหัวใจไหนได้</p>';return}
+  const h=H[S.hero],bd=D.builds[S.hero];
+  const gear=Object.entries(bd.gems).filter(([,g])=>g.length).map(([s,g])=>`${SLOT[s]||esc(s)} ${g.map(esc).join(' + ')}`).join(' · ')+(bd.unique?` · ไอเทม ${esc(bd.unique)}`:'');
+  const no=BR.map(b=>[b,heartWhy(b.name)]).filter(([,w])=>w);
+  el.innerHTML=`<h3>${esc(h.name)}</h3><p class="mute">${esc(h.role)} · สาย${h.lines.map(esc).join(' + สาย')}</p>`
+    +`<p class="note"><b>เจมและไอเทมของชุดแนะนำ</b> ${gear}</p><p class="note">${esc(bd.play)}</p>`
+    +`<p class="note"><b>เปิดหัวใจได้ ${BR.length-no.length} จาก ${BR.length}</b>${no.length?' ที่เปิดไม่ได้:':''}</p>`
+    +(no.length?`<ul class="no">${no.map(([b,w])=>`<li><b style="color:${COL[b.name]}">${esc(b.heart.name)}</b> ${esc(w)}</li>`).join('')}</ul>`:'');
+}
+
+function draw(){drawTree();drawBar();drawPeek();drawDet();drawSum();drawWho()}
+
+function drawRef(){
+  $('ref').innerHTML=BR.map((b,i)=>{const c=COL[b.name];return`<article class="bc" style="--c:${c}"><div class="bh">${icoSvg(b.name)}<div><h3 style="color:${c}">${esc(b.name)}</h3><p class="mute th">${esc(b.theme)}</p></div></div>`
+    +`<ol class="steps">${b.nodes.map((t,k)=>`<li><i>${k+1}</i><span>${esc(t)}</span></li>`).join('')}</ol>`
+    +`<div class="hb"><p><b style="color:${c}">หัวใจ ${esc(b.heart.name)}</b> <span class="mute">· ${T.heart_cost} แต้ม</span></p><p>${esc(b.heart.effect)}</p><p class="mute">ราคา: ${esc(b.heart.cost)}</p></div>`
+    +`<button class="btn lk" data-focus="${i}">ดูในผัง</button></article>`}).join('');
+}
+
+function drawUse(){
+  const g={};BR.forEach(b=>g[b.name]=[]);const none=[];
+  ORDER.forEach(id=>{const t=D.builds[id].tree;(t.heart&&g[t.heart]?g[t.heart]:none).push(id)});
+  const rows=BR.map(b=>[b.heart.name,'กิ่ง'+b.name,COL[b.name],g[b.name]]).concat([['ไม่เปิดหัวใจ','กระจายแต้ม 10 โหนด','#8e82a6',none]]);
+  const mx=Math.max(1,...rows.map(r=>r[3].length));
+  $('use').innerHTML=rows.map(([n,s,c,ids])=>`<div class="ur"><div><b style="color:${c}">${esc(n)}</b> <span class="mute">· ${esc(s)}</span></div>`
+    +`<div class="ub"><div class="tk"><i style="width:${(ids.length/mx*100).toFixed(1)}%;background:${c}"></i></div><span>${ids.length} ตัว</span></div>`
+    +`<div class="uc">${ids.map(id=>`<button class="chip" data-hero="${esc(id)}">${esc(hname(id))}</button>`).join('')}</div></div>`).join('');
+  $('nh').textContent=ORDER.length;
+}
+
+function act(a){
+  const{b,k}=S.sel,nm=BR[b].name,n=S.n[nm]||0;
+  if(a==='take'&&(k+1-n)*T.node_cost<=left())S.n[nm]=k+1;
+  if(a==='back'){if(k)S.n[nm]=k;else delete S.n[nm];if(S.heart===nm)S.heart=null}
+  if(a==='open'&&!heartWhy(nm)){const need=(4-n)*T.node_cost+T.heart_cost,free=left()+(S.heart?T.heart_cost:0);if(need<=free){S.heart=nm;S.n[nm]=4}}
+  if(a==='close')S.heart=null;
+  draw();
+}
+
+function toTool(){$('tool').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})}
+function pick(b,k,kb){
+  S.sel={b,k};draw();
+  if(kb)$('tree').querySelector(`.nd[data-b="${b}"][data-k="${k}"]`)?.focus();
+  const r=$('peek').getBoundingClientRect();
+  if(innerWidth<900&&r.bottom>innerHeight)scrollBy({top:r.bottom-innerHeight+12,behavior:calm?'auto':'smooth'});
+}
+const fromHash=()=>{const id=decodeURIComponent(location.hash.slice(1)).replace(/-/g,'_');return H[id]?id:''};
+
+function bind(){
+  $('hero').addEventListener('change',e=>setHero(e.target.value));
+  $('prev').addEventListener('click',()=>step(-1));
+  $('next').addEventListener('click',()=>step(1));
+  $('reco').addEventListener('click',()=>{reco();autoSel();draw()});
+  $('clear').addEventListener('click',()=>{S.n={};S.heart=null;draw()});
+  const tr=$('tree');
+  tr.addEventListener('click',e=>{
+    const m=tr.getScreenCTM();if(!m)return;
+    const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+    let best=null,bd=24;
+    BR.forEach((b,i)=>[...RN,RH].forEach((r,k)=>{const[x,y]=at(i,r),d=Math.hypot(x-q.x,y-q.y);if(d<bd){bd=d;best=[i,k]}}));
+    if(best)pick(best[0],best[1]);
+  });
+  tr.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.b,+g.dataset.k,true)}});
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('[data-act]');if(a){if(!a.disabled)act(a.dataset.act);return}
+    const h=e.target.closest('[data-hero]');if(h){setHero(h.dataset.hero);toTool();return}
+    const f=e.target.closest('[data-focus]');if(f){S.sel={b:+f.dataset.focus,k:4};draw();toTool()}
+  });
+  addEventListener('hashchange',()=>{const id=fromHash();if(id)setHero(id)});
+}
+
+function init(d,saved){
+  D=d;T=d.talent_tree;BR=T.branches;d.heroes.forEach(h=>H[h.id]=h);
+  const grp={};
+  d.heroes.forEach(h=>{if(d.builds[h.id]&&d.builds[h.id].tree)(grp[h.lines[0]]=grp[h.lines[0]]||[]).push(h)});
+  let o='<option value="">ลองจัดเอง (ไม่เลือกตัว)</option>';
+  [...LINES,...Object.keys(grp).filter(l=>!LINES.includes(l))].forEach(l=>{if(!grp[l])return;
+    o+=`<optgroup label="สาย${esc(l)}">`+grp[l].map(h=>{ORDER.push(h.id);return`<option value="${esc(h.id)}">${esc(h.name)} · ${esc(h.role)}</option>`}).join('')+'</optgroup>'});
+  $('hero').innerHTML=o;
+  $('rules').innerHTML=T.rules.map(r=>`<li>${esc(r)}</li>`).join('');
+  drawRef();drawUse();bind();
+  const ok=saved&&typeof saved.hero==='string'&&(saved.hero===''||H[saved.hero])&&saved.n&&Object.keys(saved.n).every(k=>bix(k)>=0);
+  if(ok){S.hero=saved.hero;S.n=saved.n;S.heart=bix(saved.heart)>=0?saved.heart:null;S.sel=saved.sel&&BR[saved.sel.b]?saved.sel:null;$('hero').value=S.hero;if(!S.sel)autoSel();draw()}
+  else setHero(fromHash()||(H.scorpion?'scorpion':ORDER[0]));
+  window.__tree={heartWhy,S,used};
+}
+
+const hot=window.claude&&window.claude.hot;
+hot&&hot.snapshot&&hot.snapshot(()=>({hero:S.hero,n:S.n,heart:S.heart,sel:S.sel}));
+const start=saved=>fetch('data/build_th.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>init(d,saved))
+  .catch(e=>{$('det').innerHTML=`<p>โหลดข้อมูลผังไม่ได้ (${esc(e.message)})</p>`});
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{});
+}
+</script>
+</body>
+</html>

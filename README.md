@@ -24,6 +24,7 @@
 - `KITS_TH.md` ชุดสกิลที่ใช้จริงของทุกตัว ตัวเลขกลาง กติกาของแต่ละสาย และสายของทุกตัว
 - `BUILD_TH.md` ระบบเสริม เจมปรับสกิลและไอเทมยูนีค (ร่าง)
 - `data/build_th.json` ข้อมูลเจม ไอเทม และชุดแนะนำของทุกตัว · `tools/check_build.py` ตรวจว่าชุดแนะนำใส่ได้จริง
+- `tree.html` ผังพรสวรรค์แบบแตะดูได้ อ่านจาก data/build_th.json · https://gotkatha02.github.io/grow-a-garden-deluxe/tree.html
 - `CLAUDE.md` กติกาสำหรับ Claude ในแชทต่อๆ ไป
 - `tools/test_save.py` สคริปต์ทดสอบเซฟ
 
