@@ -26,7 +26,7 @@
 
 ## 6 สายคอมโบ
 
-6 สายนี้ตกลงกันตั้งแต่แรก คล้าย HSR แต่มีรสชาติของเกมเราเอง รายละเอียดและตัวเลขของแต่ละตัวอยู่ในชุดสกิลเดิม
+6 สายนี้ตกลงกันตั้งแต่แรก คล้าย HSR แต่มีรสชาติของเกมเราเอง กติกากลางของแต่ละสาย (แผล สัญญาณ เกราะ มงกุฎ ความแค้น) ตัวเลขมาตรฐาน และรายชื่อตัวในแต่ละสาย อยู่ใน [KITS_TH.md](KITS_TH.md)
 
 1. **สายแผล** แผลค่อยๆ สุก แล้วตัวหลักมาเก็บเกี่ยว
 2. **สายส่งไม้** ตีตามเมื่อมี "สัญญาณ"
@@ -68,7 +68,7 @@
 
 ## รายชื่อตัวละครที่ออกแบบแล้ว
 
-ชุดสกิลของทุกตัวอยู่ในแชทเดิม ยังไม่ได้บันทึกที่นี่ ชื่อด้านล่างเป็นชื่อเรียกชั่วคราว ได้ชุดสกิลของตัวไหนกลับมา จะเพิ่มหัวข้อของตัวนั้นไว้ใต้หัวข้อนี้
+ชื่อด้านล่างเป็นชื่อเรียกชั่วคราว ชุดสกิลของแต่ละตัวดูได้จากตารางด้านล่าง และ [KITS_TH.md](KITS_TH.md)
 
 - **ขบวนการ 5 สี** แดง ด้วงกว่าง · น้ำเงิน ด้วงคีม · เขียว ตั๊กแตน · เหลือง หิ่งห้อย · ชมพู ผีเสื้อ และท่าหุ่นยนต์รวมพลัง
 - **ชุดแรกและชุดต่อมา** แม่มดนกฮูก · หมีเบส · แมงป่อง · ฟีนิกซ์ · หมาป่า · ปลากัด · เสือ · นางฟ้าแมลงปอ · ยีราฟ · ไฮยีน่า · กัปตันปลาหมึก · หงส์ · สาวลูกไม้ · กระทิง · ด้วงคีม (ตัวเดี่ยว ไม่ใช่ขบวนการ) · ไข่มุก · ซามูไรนกกระเรียน · เทนงุอีกา · นักปราชญ์นกฮูก · คิตสึเนะ · ซามูไรวัว · ค้างคาว · แมงกะพรุน · แกะสว่าน
@@ -77,34 +77,34 @@
 
 ### ชุดสกิลและเอฟเฟกต์ของแต่ละตัว
 
-เอฟเฟกต์อยู่ในโฟลเดอร์ effects/ ดูบนเว็บได้ที่ https://gotkatha02.github.io/grow-a-garden-deluxe/effects/ ชุดสกิลคำต่อคำกลับมา 17 ตัว อีก 19 ชุดเหลือแค่ชื่อท่าและจังหวะที่อ่านจากโค้ด
+เอฟเฟกต์อยู่ในโฟลเดอร์ effects/ ดูบนเว็บได้ที่ https://gotkatha02.github.io/grow-a-garden-deluxe/effects/ ชุดสกิลคำต่อคำกลับมา 17 ตัว อีก 19 ชุดคิดใหม่จากเอฟเฟกต์แล้วใน [KITS_TH.md](KITS_TH.md) (ไฟล์ KIT_FROM_EFFECT.md คือชื่อท่าและจังหวะที่อ่านจากโค้ด ใช้อ้างอิง)
 
-| ตัวละคร | ชุดสกิล | ต้นฉบับ | ธาตุ | สาย (แชทเอฟเฟกต์เดา ยังไม่ยืนยัน) |
+| ตัวละคร | ชุดสกิล | ต้นฉบับ | ธาตุ | สาย (จัดแล้ว 2026-12-19) |
 |---|---|---|---|---|
 | แดง ด้วงกว่าง | [KIT.md](effects/red/KIT.md) | คำต่อคำ | ไฟ | สายขบวนการ |
 | น้ำเงิน ด้วงคีม | [KIT.md](effects/blue/KIT.md) | คำต่อคำ | สายฟ้า | สายขบวนการ |
 | เขียว ตั๊กแตน | [KIT.md](effects/green/KIT.md) | คำต่อคำ | ลม | สายขบวนการ |
 | เหลือง หิ่งห้อย | [KIT.md](effects/yellow/KIT.md) | คำต่อคำ | แสง | สายขบวนการ |
-| ท่ารวมพลัง / หุ่นยนต์ขบวนการ | [KIT_FROM_EFFECT.md](effects/squad_finisher/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | — | สายขบวนการ |
+| ท่ารวมพลัง / หุ่นยนต์ขบวนการ | [KIT_FROM_EFFECT.md](effects/squad_finisher/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | — | สายขบวนการ |
 | แม่มดนกฮูก | [KIT.md](effects/owl_witch/KIT.md) | คำต่อคำ | น้ำแข็ง | สายแผล |
-| หมีเบส | [KIT_FROM_EFFECT.md](effects/bear_bass/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | สายฟ้า | สายส่งไม้ |
-| แมงป่อง | [KIT_FROM_EFFECT.md](effects/scorpion/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | พิษ | สายแผล |
-| ฟีนิกซ์ | [KIT_FROM_EFFECT.md](effects/phoenix/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | ไฟ | สายมงกุฎ |
-| หมาป่า | [KIT_FROM_EFFECT.md](effects/wolf/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | น้ำแข็ง | สายมงกุฎ |
-| ปลากัด | [KIT_FROM_EFFECT.md](effects/betta/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | น้ำ | สายรับแทน |
-| เสือ | [KIT_FROM_EFFECT.md](effects/tiger/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | ดิน | สายทุบเกราะ |
-| นางฟ้าแมลงปอ | [KIT_FROM_EFFECT.md](effects/dragonfly_fairy/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | ลม | สายแผล |
-| ยีราฟ | [KIT_FROM_EFFECT.md](effects/giraffe/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | แสง | สายทุบเกราะ |
-| ไฮยีน่า | [KIT_FROM_EFFECT.md](effects/hyena/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | พิษ | สายแผล |
-| กัปตันปลาหมึก | [KIT_FROM_EFFECT.md](effects/octopus_captain/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | น้ำ | สายส่งไม้ |
-| หงส์ | [KIT_FROM_EFFECT.md](effects/swan/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | ลม | สายส่งไม้ |
-| สาวลูกไม้ | [KIT_FROM_EFFECT.md](effects/lace_lady/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | มืด | สายมงกุฎ |
-| กระทิง | [KIT_FROM_EFFECT.md](effects/bull/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | ไฟ | สายรับแทน |
-| ด้วงคีม (ตัวเดี่ยว) | [KIT_FROM_EFFECT.md](effects/stag_beetle/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | มืด | สายทุบเกราะ |
-| ไข่มุก | [KIT_FROM_EFFECT.md](effects/pearl/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | น้ำ | สายรับแทน |
-| ซามูไรนกกระเรียน | [KIT.md](effects/crane_samurai/KIT.md) | คำต่อคำ | แสง | — |
-| เทนงุอีกา | [KIT_FROM_EFFECT.md](effects/crow_tengu/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | ลม | สายทุบเกราะ |
-| นักปราชญ์นกฮูก | [KIT_FROM_EFFECT.md](effects/owl_sage/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | มืด | สายทุบเกราะ + สายแผล |
+| หมีเบส | [KIT_FROM_EFFECT.md](effects/bear_bass/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | สายฟ้า | สายส่งไม้ |
+| แมงป่อง | [KIT_FROM_EFFECT.md](effects/scorpion/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | พิษ | สายแผล |
+| ฟีนิกซ์ | [KIT_FROM_EFFECT.md](effects/phoenix/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | ไฟ | สายมงกุฎ |
+| หมาป่า | [KIT_FROM_EFFECT.md](effects/wolf/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | น้ำแข็ง | สายมงกุฎ |
+| ปลากัด | [KIT_FROM_EFFECT.md](effects/betta/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | น้ำ | สายรับแทน |
+| เสือ | [KIT_FROM_EFFECT.md](effects/tiger/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | ดิน | สายทุบเกราะ |
+| นางฟ้าแมลงปอ | [KIT_FROM_EFFECT.md](effects/dragonfly_fairy/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | ลม | สายแผล |
+| ยีราฟ | [KIT_FROM_EFFECT.md](effects/giraffe/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | แสง | สายทุบเกราะ |
+| ไฮยีน่า | [KIT_FROM_EFFECT.md](effects/hyena/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | พิษ | สายแผล |
+| กัปตันปลาหมึก | [KIT_FROM_EFFECT.md](effects/octopus_captain/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | น้ำ | สายส่งไม้ |
+| หงส์ | [KIT_FROM_EFFECT.md](effects/swan/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | ลม | สายส่งไม้ |
+| สาวลูกไม้ | [KIT_FROM_EFFECT.md](effects/lace_lady/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | มืด | สายมงกุฎ |
+| กระทิง | [KIT_FROM_EFFECT.md](effects/bull/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | ไฟ | สายรับแทน |
+| ด้วงคีม (ตัวเดี่ยว) | [KIT_FROM_EFFECT.md](effects/stag_beetle/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | มืด | สายทุบเกราะ |
+| ไข่มุก | [KIT_FROM_EFFECT.md](effects/pearl/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | น้ำ | สายรับแทน |
+| ซามูไรนกกระเรียน | [KIT.md](effects/crane_samurai/KIT.md) | คำต่อคำ | แสง | สายส่งไม้ |
+| เทนงุอีกา | [KIT_FROM_EFFECT.md](effects/crow_tengu/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | ลม | สายทุบเกราะ |
+| นักปราชญ์นกฮูก | [KIT_FROM_EFFECT.md](effects/owl_sage/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | มืด | สายทุบเกราะ + สายแผล |
 | คิตสึเนะ | [KIT.md](effects/kitsune/KIT.md) | คำต่อคำ | ไฟ | สายมงกุฎ |
 | ซามูไรวัว | [KIT.md](effects/ox_samurai/KIT.md) | คำต่อคำ | ดิน | สายรับแทน |
 | ค้างคาว | [KIT.md](effects/bat/KIT.md) | คำต่อคำ | มืด | สายแผล |
@@ -114,7 +114,7 @@
 | แรด | [KIT.md](effects/rhino/KIT.md) | คำต่อคำ | ไฟ | สายทุบเกราะ |
 | ตัวนิ่ม | [KIT.md](effects/armadillo/KIT.md) | คำต่อคำ | ดิน | สายรับแทน |
 | แมงมุม | [KIT.md](effects/spider/KIT.md) | คำต่อคำ | พิษ | สายแผล |
-| สิงโต | [KIT_FROM_EFFECT.md](effects/lion/KIT_FROM_EFFECT.md) | ไม่ใช่ (ชื่อท่าจากโค้ด) | แสง | สายมงกุฎ |
+| สิงโต | [KIT_FROM_EFFECT.md](effects/lion/KIT_FROM_EFFECT.md) | คิดใหม่ใน [KITS_TH.md](KITS_TH.md) | แสง | สายมงกุฎ |
 | เสือขาว | [KIT.md](effects/white_tiger/KIT.md) | คำต่อคำ | ลม | สายรับแทน |
 | ฉลาม | [KIT.md](effects/shark/KIT.md) | คำต่อคำ | น้ำ | สายแผล + สายส่งไม้ |
 
@@ -129,6 +129,8 @@
 - กลไกแถบลำดับตาแบบ HSR (ดึงตา เลื่อนตา ลดความเร็ว ได้ตาเพิ่ม) แปลงให้เข้าระบบรอบของเรา ไม่เปลี่ยนระบบต่อสู้
 - ใส่ตัวเลขครบแบบ HSR: ดาเมจเป็น % ของ ATK พลังงาน จำนวนรอบ จำนวนเป้า
 - จัดสายคอมโบใหม่ตามเอฟเฟกต์ ทุกสายต้องมีอย่างน้อย 3 ตัว
+- ทำแล้ว 2026-12-19: [KITS_TH.md](KITS_TH.md) มีกรอบตัวเลขกลาง กติกาของแต่ละสาย สถานะกลาง (ช้า ยั่ว ชา ลงมือเพิ่ม) ตารางแปลงกลไกแถบลำดับตา สายของทุกตัว และชุดสกิลใหม่ 19 ชุด รอเจ้าของดูและสั่งแก้
+- เพิ่มกติกา "ตัวหลัก" = ฮีโร่ 1 ตัวที่ผู้เล่นติดดาวไว้ก่อนเข้าด่าน ของที่ชุดสกิลบอกว่าไปที่ตัวหลักไปที่ตัวนี้
 
 ## ศิลป์ ฉาก และการทำภาพ
 
@@ -248,7 +250,7 @@ Claude ร่างด้านล่าง รอเจ้าของแก้
 
 | งาน | สถานะ |
 |---|---|
-| ชุดสกิลเดิมของทุกตัว | รอดึงกลับมาจากแชทเดิม แล้วบันทึกลงไฟล์นี้ |
+| ชุดสกิลของทุกตัว | ต้นฉบับ 17 ตัว + คิดใหม่จากเอฟเฟกต์ 19 ชุด (KITS_TH.md) ยังขาด ชมพู สไนเปอร์หญิง สไนเปอร์ชาย นักดาบชาย |
 | เอฟเฟคสกิล | อัปแล้ว 2026-12-19: 36 ชุด 146 หน้าใน effects/ เปิดได้ทุกหน้า ไม่มี error ยังใช้รูปตัวละครชุดเก่า (มีปีก) และยังไม่ได้ต่อเข้าฉากต่อสู้ |
 | ต้นแบบฉากต่อสู้ ภาค 1 ราเงากลืนป่า (index.html ใน repo นี้) | ใช้งานได้ มีเซฟอัตโนมัติ ต้องตัดสกิลที่สองออก |
 | ลิงก์เล่นบนเว็บ | https://gotkatha02.github.io/grow-a-garden-deluxe/ (ขึ้นเมื่อ 2026-12-19 แทนที่ Totem Legend) |
@@ -258,7 +260,7 @@ Claude ร่างด้านล่าง รอเจ้าของแก้
 | ระบบบิลด์ฮีโร่ (https://claude.ai/artifact/C9Vzqbrjg9vPzCuCxF91st) | ยกเลิกคอมโบที่ Claude คิดใหม่ทั้งหมด รอทำใหม่จากคอมโบเดิม |
 | ผังของชมพู | รอชุดสกิลเดิมของชมพู |
 
-ชุดสกิลเดิม: กลับมาแล้ว 17 ตัวแบบคำต่อคำ (`effects/<id>/KIT.md`) ไฟล์นั้นคือชุดสกิลจริงของตัวนั้น อีก 19 ตัวมีแค่ `KIT_FROM_EFFECT.md` ที่อ่านจากโค้ด ใช้อ้างอิงชื่อท่าและจังหวะได้ แต่ไม่ใช่ต้นฉบับ
+ชุดสกิลเดิม: กลับมาแล้ว 17 ตัวแบบคำต่อคำ (`effects/<id>/KIT.md`) ไฟล์นั้นคือชุดสกิลจริงของตัวนั้น อีก 19 ชุดคิดใหม่จากเอฟเฟกต์ใน `KITS_TH.md` (`KIT_FROM_EFFECT.md` คือชื่อท่าและจังหวะที่อ่านจากโค้ด ไม่ใช่ต้นฉบับ)
 
 ## ระบบเซฟของต้นแบบ (2026-12-19)
 

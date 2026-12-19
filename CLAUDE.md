@@ -17,6 +17,10 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   never rewrite them. `KIT_FROM_EFFECT.md` (19 sets) = move names and timings read back from the effect code, NOT the
   original kit (the effect chat had lost those prompts too). DESIGN_TH.md lists every hero with a link to its kit file and
   the ways the 4 squad kits differ from the prototype.
+- `KITS_TH.md` = the kits in use (made 2026-12-19 on the owner's choice): shared numbers (basic 100% +20 energy, skill 30
+  energy, ult 3 team points), the rules of each combo line, shared statuses, the table that converts HSR turn-bar mechanics
+  (pull turn, SPEED −30%, extra turn) into our round system, the line of every hero, and the 19 new kits designed from the
+  effect pages. The original KIT.md files still win for the 17 originals. Change KITS_TH.md only on the owner's word.
 - Never ask the owner to copy or paste old chat text. If something is missing, say what you will do instead.
 - Do not invent new combos or mechanics for existing heroes. The original kits (the ones he already made effects for) win.
   The build-system doc (https://claude.ai/artifact/C9Vzqbrjg9vPzCuCxF91st) had new combos — all cancelled by the owner.
