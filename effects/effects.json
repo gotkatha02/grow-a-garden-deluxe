@@ -688,36 +688,57 @@
   "element": "น้ำ",
   "kit": "effects/betta/KIT_FROM_EFFECT.md",
   "kit_original": false,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Water Ribbon Whip",
     "file": "effects/betta/basic.html",
-    "duration_s": 2.33,
+    "duration_s": 2.3,
     "hit_times_s": [
-     1.05
+     1.02
     ]
    },
    {
     "slot": "skill",
     "name": "Water Dance",
     "file": "effects/betta/skill.html",
-    "duration_s": 3.83,
+    "duration_s": 3.88,
     "hit_times_s": []
    },
    {
     "slot": "ult",
     "name": "Battle Fins",
     "file": "effects/betta/ult.html",
-    "duration_s": 7.3,
+    "duration_s": 7.82,
     "hit_times_s": []
    },
    {
     "slot": "talent",
     "name": "Bubble Nest",
     "file": "effects/betta/talent.html",
-    "duration_s": 3,
+    "duration_s": 3.13,
+    "hit_times_s": []
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/betta/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/betta/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/betta/buff.html",
+    "duration_s": 2.65,
     "hit_times_s": []
    }
   ]
