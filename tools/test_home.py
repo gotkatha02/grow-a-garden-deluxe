@@ -68,7 +68,7 @@ def main():
         pg.evaluate("location.hash='#team'"); pg.wait_for_timeout(200)
         main = pg.eval_on_selector('[data-act=setMain]', 'e => e.dataset.v')
         pg.click(f'[data-act=setMain][data-v="{main}"]'); pg.wait_for_timeout(150)
-        if not pg.query_selector('.slot .mrib'):
+        if not pg.query_selector('.slot2 .mrib'):
             fails.append('no main-hero ribbon after tapping the star')
         # start stage 1-1 with a 2-hero team
         pg.evaluate("location.hash='#stages'"); pg.wait_for_timeout(200)
