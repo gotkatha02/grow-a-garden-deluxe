@@ -859,8 +859,8 @@ function haDrawAt(c,x,y,scale,fi,tint){ const k=haScale()*scale, [rx,ry,rw,rh]=h
    NEW DESIGN (owner 2026-12-19): the owner's still key pictures snap in place of clips —
    idle (calm, arms a little open) · whip (a lunge, arm flung at the enemy) · up (arms raised overhead) ·
    cup (hands cupped, offering water) · fins (arms and fins spread wide) · hurt · death · buff (a curtsy and a wink).
-   The water ribbon is drawn in code from the hand of the picture on screen. No spin picture came: her dancer's
-   spin is the picture flipping left-right with a squash and afterimages.
+   The water ribbon is drawn in code from the hand of the picture on screen. Her dancer's spin snaps between the
+   arms-out and arms-up pictures, flipping left-right (owner 2026-12-20 sent those two for the spin).
    moves: skillBasic / skillSkill / skillUlt / skillBubble (talent) + hurt / death / buff tests   */
 /* ---------- STILL-POSE HEROES (shared, 2026-12-19): the owner's still key pictures snap in place of video clips ----------
    Each pose is one picture in CHAR.anim (key space 960x540, feet at pts.feet). Anchors are named <pose>_<point>
@@ -991,8 +991,10 @@ const tank=()=>LIVE()?HEALEES()[0]:allies[TANK];
 function heal(a,val,o={}){ if(a.self){ a.flash=1; FX.rise(a.x,a.y,10,30*S(),C.healA); return; } healAlly(a,val,o); }
 function waterHit(T,dmg,o={}){ const es=ESC(T); return hit(T,dmg,Object.assign({dy:LIVE()?-(T.ih||240)*.45:-150},o,{force:(o.force??380)*es})); }
 CHAR.drawHero=(c,g)=>{ poseDrawHero(c,g); };
-// her dancer's spin: the picture flips left-right with a squash; afterimages swirl
-function spinFx(turns=2,dur=.5){ const n=turns*2, dt=dur/n; for(let i=0;i<n;i++) later(i*dt,()=>pose(PS.pose,{face:-PS.face,sq:i%2?.35:-.35,flash:.12,ga:.5})); later(dur,()=>{ if(PS.face<0) pose(PS.pose,{face:1,flash:.1}); }); }
+// her dancer's spin from her own pictures (owner 2026-12-20 sent the arms-out and arms-up pictures for it): arms out → arms up turned away →
+// arms out the other way → arms up facing front, snapped with a squash and afterimages
+const SPIN=[["fins",1],["up",-1],["fins",-1],["up",1]];
+function spinFx(turns=2,dur=.5){ const n=turns*2, dt=dur/n; for(let i=0;i<n;i++) later(i*dt,()=>{ const [p,f]=SPIN[i%4]; pose(p,{face:f,sq:i%2?.35:-.35,flash:.12,ga:.5}); }); later(dur,()=>{ if(PS.face<0) pose(PS.pose,{face:1,flash:.1}); }); }
 
 /* ---------- water ribbon (tapered translucent polygon) from the hand of the picture on screen ---------- */
 function ribbonPath(pts,w0,w1){ const L=[],R=[];

@@ -858,8 +858,9 @@ function haDrawAt(c,x,y,scale,fi,tint){ const k=haScale()*scale, [rx,ry,rw,rh]=h
 /* STONE AGE TIGER GIRL · Earth · armor-breaking hunter (support) · สายทุบเกราะ
    NEW DESIGN (owner 2026-12-19): the owner's still key pictures snap in place of the old cut-up sprite —
    idle (the start picture: spear over her shoulder) · crouch (spear held level) · thrust (the lunge) ·
-   windup (spear drawn back to throw, other fist up) · thrown (hands empty: the flying spear is drawn in code) ·
-   roar (spear planted, claw hand up) · hurt · death. No buff picture (flexing) yet: the buff test shows the wind-up (fist up).
+   windup (the spear on her shoulder, other fist up: this is pose 8, the flex/buff picture — the owner sent it again 2026-12-20
+   when told the buff was missing; no picture of pose 3 "spear drawn back to throw" yet, so the flex stands in for the wind-up) ·
+   thrown (hands empty: the flying spear is drawn in code) · roar (spear planted, claw hand up) · hurt · death. The buff test shows the flex.
    moves: skillBasic / skillSkill / skillUlt / skillShare (talent) + hurt / death / buff tests   */
 /* ---------- STILL-POSE HEROES (shared, 2026-12-19): the owner's still key pictures snap in place of video clips ----------
    Each pose is one picture in CHAR.anim (key space 960x540, feet at pts.feet). Anchors are named <pose>_<point>
