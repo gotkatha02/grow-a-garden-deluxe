@@ -76,7 +76,7 @@
 
 ### ท่ารวมพลัง / หุ่นยนต์ขบวนการ · สายขบวนการ
 
-เอฟเฟกต์ `effects/squad_finisher/` (จุดไฟ · ท่ารวมพลัง · หุ่นยนต์รวมร่าง)
+เอฟเฟกต์: [จุดไฟ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/squad_finisher/lamps.html) · [ท่ารวมพลัง](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/squad_finisher/finisher.html) · [หุ่นยนต์รวมร่าง](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/squad_finisher/mecha.html)
 
 - **จุดไฟ** เกจขบวนการมีไฟ 5 ดวงตามสีของ 5 ตัว ไฟของตัวที่ไม่ได้ลงสนามจุดได้จาก RALLY ในอัลติของแดง
 - **ท่ารวมพลัง** ไฟของ 4 ตัวในสนามติดครบ: กดได้ฟรีตอนวางแผน ไม่ใช้แต้มทีม ไม่ใช้ตาใคร · เป้า 500% ศัตรูตัวอื่น 300% คิดจาก ATK เฉลี่ยของ 4 ตัว แล้วไฟดับหมด
@@ -84,7 +84,7 @@
 
 ### แมงป่อง · พิษ · สายแผล · ตัวหลักเก็บเกี่ยว
 
-เอฟเฟกต์ `effects/scorpion/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/scorpion/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/scorpion/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/scorpion/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/scorpion/talent.html)
 
 - **ตีธรรมดา Hook Chain Whip** เป้า 100%
 - **สกิล Venom Tail Sting** (30) เป้า 210% (3 ฮิต) แผลทุกชนิดบนเป้าสุก +1 · หมอกพิษลามไปตัวข้างๆ ติดแผล "พิษหาง" ความสุก 1
@@ -93,7 +93,7 @@
 
 ### ไฮยีน่า · พิษ · สายแผล · ซัพพอร์ตกระจายแผล
 
-เอฟเฟกต์ `effects/hyena/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/hyena/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/hyena/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/hyena/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/hyena/talent.html)
 
 - **ตีธรรมดา Spray** พ่นสีเป็นกรวย เป้า 3 × 35% ตัวข้างๆ 30% เป้าติดแผล "Paint Bite" ความสุก 1
 - **สกิล City Tag** (30) วิ่งพ่นข้ามทั้งแถว ศัตรูทุกตัว 90% (8 ฮิต) ทุกตัวติด Paint Bite
@@ -102,7 +102,7 @@
 
 ### นางฟ้าแมลงปอ · ลม · สายแผล · ฮีลเลอร์
 
-เอฟเฟกต์ `effects/dragonfly_fairy/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/dragonfly_fairy/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/dragonfly_fairy/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/dragonfly_fairy/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/dragonfly_fairy/talent.html)
 
 - **ตีธรรมดา Pollen Pierce** เป้า 100%
 - **สกิล Thread of Life** (30) ฮีลเพื่อน 1 ตัว 25% แล้วด้ายพุ่งไปเย็บแผล 1 แผลบนศัตรูที่แผลเยอะที่สุด (STITCHED: สุก +1 และศัตรูล้างแผลนั้นไม่ได้)
@@ -111,7 +111,7 @@
 
 ### หมีเบส · สายฟ้า · สายส่งไม้ · ตัวส่งสัญญาณ
 
-เอฟเฟกต์ `effects/bear_bass/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/bear_bass/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/bear_bass/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/bear_bass/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/bear_bass/talent.html)
 
 - **ตีธรรมดา Axe Bass Slam** เป้า 100%
 - **สกิล Stage-Opening Riff** (30) ปิ๊กสายฟ้าลงเป้า 160% ไฟฟ้าวิ่งต่อศัตรูตัวอื่นทุกตัว 70% · ส่งสัญญาณให้เพื่อน 1 ตัว (ตีตามทันที) เพื่อนคนนั้นแรงขึ้น 20% นาน 2 รอบ
@@ -120,7 +120,7 @@
 
 ### กัปตันปลาหมึก · น้ำ · สายส่งไม้ · ตัวหลักรับตีตาม
 
-เอฟเฟกต์ `effects/octopus_captain/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/octopus_captain/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/octopus_captain/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/octopus_captain/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/octopus_captain/talent.html)
 
 - **ตีธรรมดา Anchor Swing** เป้า 120%
 - **สกิล Drop Anchor** (30) สมอตกใส่เป้า 260% (3 ฮิต) เป้าติด ANCHORED 2 รอบ: ทุกครั้งที่เพื่อนตีเป้านี้ หนวด 1 เส้นโผล่จากพื้นฟาดตาม 60%
@@ -129,7 +129,7 @@
 
 ### หงส์ · ลม · สายส่งไม้ · ซับ DPS ส่งต่อ
 
-เอฟเฟกต์ `effects/swan/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/swan/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/swan/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/swan/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/swan/talent.html)
 
 - **ตีธรรมดา Lunge** แทง 2 ครั้ง 2 × 55%
 - **สกิล Pas de Deux** (30) แทง 3 จังหวะ 3 × 65% แล้วเลือกเพื่อน 1 ตัวเป็น PARTNER 2 รอบ: partner โจมตีเมื่อไร เธอตีตามเป้าเดียวกัน 60%
@@ -138,7 +138,7 @@
 
 ### ด้วงคีม (ตัวเดี่ยว) · มืด · สายทุบเกราะ · ตัวหลัก
 
-เอฟเฟกต์ `effects/stag_beetle/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/stag_beetle/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/stag_beetle/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/stag_beetle/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/stag_beetle/talent.html)
 
 - **ตีธรรมดา Snip** เป้า 100% เกราะ −12
 - **สกิล Twin Pincers** (30) หนีบแรงใส่เป้า 200% เกราะ −27 · ถ้าเกราะเป้าแตกอยู่แล้ว หนีบซ้ำอีกครั้ง 300% (+50%)
@@ -147,7 +147,7 @@
 
 ### ยีราฟ · แสง · สายทุบเกราะ · ซับ DPS จักรเด้ง
 
-เอฟเฟกต์ `effects/giraffe/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/giraffe/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/giraffe/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/giraffe/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/giraffe/talent.html)
 
 - **ตีธรรมดา Twin Chakram** เป้า 60% แล้วเด้งไปอีก 1 ตัว 60% เกราะ −10 ทั้งสองตัว
 - **สกิล Ring Dance** (30) จักร 2 วงเด้งรวม 6 ครั้ง ไปหาตัวที่เกราะน้อยก่อน ครั้งละ 45% เกราะ −12 แล้วสองวงไขว้กันที่เป้าหลัก 80%
@@ -156,7 +156,7 @@
 
 ### เสือ · ดิน · สายทุบเกราะ · ซัพพอร์ตนักล่า
 
-เอฟเฟกต์ `effects/tiger/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/tiger/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/tiger/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/tiger/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/tiger/talent.html)
 
 - **ตีธรรมดา Stone Spear Thrust** เป้า 100% เกราะ −15
 - **สกิล Declare the Hunt** (30) ปาหอกใส่เป้า 140% เกราะ −8 ติด PREY 2 รอบ: เกราะของเหยื่อโดนลดเพิ่ม 50% จากทุกคน และเหยื่อรับดาเมจ +10%
@@ -165,7 +165,7 @@
 
 ### เทนงุอีกา · ลม · สายทุบเกราะ · แท็งก์
 
-เอฟเฟกต์ `effects/crow_tengu/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/crow_tengu/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/crow_tengu/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/crow_tengu/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/crow_tengu/talent.html)
 
 - **ตีธรรมดา Feather Slash** เป้า 100% เกราะ −15
 - **สกิล Crow Wing Guard** (30) กางปีก ยั่วศัตรูทุกตัว 2 รอบ เพื่อนทุกตัวได้โดมแสงสีฟ้าเป็นโล่ 15%
@@ -174,7 +174,7 @@
 
 ### นักปราชญ์นกฮูก · มืด · สายทุบเกราะ + สายแผล · ซัพพอร์ต
 
-เอฟเฟกต์ `effects/owl_sage/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/owl_sage/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/owl_sage/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/owl_sage/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/owl_sage/talent.html)
 
 - **ตีธรรมดา Pointer Star** เป้า 100% เกราะ −10
 - **สกิล Weakness Analysis** (30) สแกนจุดอ่อน เป้า 120% เกราะ −25% ของเกราะเต็ม ติด TOME MARK: แผลบนเป้าสุก +1 (ถ้ายังไม่มีแผล ติดแผล Tome Mark ความสุก 1)
@@ -183,7 +183,7 @@
 
 ### หมาป่า · น้ำแข็ง · สายมงกุฎ · ตัวหลัก
 
-เอฟเฟกต์ `effects/wolf/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/wolf/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/wolf/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/wolf/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/wolf/talent.html)
 
 - **ตีธรรมดา Snow Slash** เป้า 110%
 - **สกิล Ice Fang** (30) กัดกากบาทใส่เป้า 240% (5 ฮิต) เศษน้ำแข็งกระเด็นใส่ตัวข้างๆ 80% · ถ้าสวมมงกุฎ แรงขึ้น 10% ต่อพลอยที่ติด
@@ -192,7 +192,7 @@
 
 ### สาวลูกไม้ · มืด · สายมงกุฎ · ซัพพอร์ตบัฟ
 
-เอฟเฟกต์ `effects/lace_lady/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/lace_lady/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/lace_lady/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/lace_lady/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/lace_lady/talent.html)
 
 - **ตีธรรมดา Parasol Tip** เป้า 100%
 - **สกิล Invest** (30) ดีดเหรียญเป็นการ์ดหุ้นทองให้คนสวมมงกุฎ ATK +30% และพลอย +1 · การ์ดอยู่ 2 รอบ ตอนเริ่มรอบถัดไปได้ดอกเบี้ย พลอย +1 (INTEREST)
@@ -201,7 +201,7 @@
 
 ### สิงโต · แสง · สายมงกุฎ · ซัพพอร์ตมอบมงกุฎ
 
-เอฟเฟกต์ `effects/lion/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/lion/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/lion/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/lion/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/lion/talent.html)
 
 - **ตีธรรมดา Lion Slash** เป้า 100%
 - **สกิล Knighting** (30) แต่งตั้งเพื่อน 1 ตัว มงกุฎย้ายไปอยู่กับเพื่อนคนนั้นพร้อมพลอยที่ติด เพื่อนคนนั้น ATK +25% นาน 2 รอบ และพลอย +1
@@ -210,7 +210,7 @@
 
 ### ฟีนิกซ์ · ไฟ · สายมงกุฎ · ฮีลเลอร์
 
-เอฟเฟกต์ `effects/phoenix/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/phoenix/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/phoenix/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/phoenix/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/phoenix/talent.html)
 
 - **ตีธรรมดา Falling Star** เป้า 100%
 - **สกิล Star Path** (30) เสาแสงดาวฮีลเพื่อน 1 ตัว 30% เพื่อนตัวอื่น 12%
@@ -219,7 +219,7 @@
 
 ### กระทิง · ไฟ · สายรับแทน · แท็งก์
 
-เอฟเฟกต์ `effects/bull/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/bull/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/bull/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/bull/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/bull/talent.html)
 
 - **ตีธรรมดา Shoulder Charge** เป้า 100%
 - **สกิล Line Block** (30) ทุบพื้นสร้างกำแพงไฟหน้าทีม 2 รอบ การโจมตีเดี่ยวที่เล็งเพื่อนเลี้ยวมาโดนเขาแทน (BLOCK) เขารับดาเมจนั้นลดลง 30% และได้ความแค้น +20 ต่อครั้ง
@@ -228,7 +228,7 @@
 
 ### ไข่มุก · น้ำ · สายรับแทน · ซัพพอร์ตโล่
 
-เอฟเฟกต์ `effects/pearl/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/pearl/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/pearl/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/pearl/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/pearl/talent.html)
 
 - **ตีธรรมดา Pearl Bubble** เป้า 100%
 - **สกิล Shell Wrap** (30) โล่มุกให้เพื่อนทุกตัว 18% อยู่ 2 รอบ
@@ -237,7 +237,7 @@
 
 ### ปลากัด · น้ำ · สายรับแทน · ฮีลเลอร์
 
-เอฟเฟกต์ `effects/betta/`
+เอฟเฟกต์: [ตีธรรมดา](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/betta/basic.html) · [สกิล](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/betta/skill.html) · [อัลติ](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/betta/ult.html) · [พรสวรรค์](https://gotkatha02.github.io/grow-a-garden-deluxe/effects/betta/talent.html)
 
 - **ตีธรรมดา Water Ribbon Whip** เป้า 100%
 - **สกิล Water Dance** (30) ฮีลเพื่อน 1 ตัว 30% ส่วนที่เกินเลือดเต็มกลายเป็นโล่ (OVERFLOW สูงสุด 15%) และรังได้ฟอง +1
