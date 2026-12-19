@@ -38,3 +38,16 @@ Redraw the queen from the attached image as the SAME character, same face, crown
 ```
 2D chibi game object, single large cocoon centered, idle. Match the art style of the attached reference images exactly: thin clean outline, flat cel shading, matte colours, medium detail, cute chibi proportions about 2.5 heads tall. Subject: a big glowing prison cocoon woven from thick dark purple mold silk, hanging from a gnarled root branch, glowing violet veins wrapped around it like chains, through a semi-transparent window in the middle of the cocoon a soft PINK glowing silhouette of a small chibi hero curled up asleep is visible, only a silhouette with no details, small cracks on the shell leaking pink light, purple tendrils feeding from the cocoon up into the branch. Sad and precious, a prisoner to rescue. Solid pure green background #00FF00, flat, no gradient, no shadow on the background, no ground, no text, no border. Whole character visible with margin around it.
 ```
+
+## แก้ 2026-12-19: ดักแด้ทั้งสองตัวต้องตั้งอยู่บนพื้น (เจ้าของ: กิ่งไม้ลอยโต้งๆ ใช้ไม่ได้)
+แนบรูปดักแด้ตัวเดิมเป็นรูปหลัก ให้หน้าตาเหมือนเดิม
+
+### ดักแด้ทหาร (บนพื้น)
+```
+Redraw the cocoon from the attached image as the SAME cocoon, same size, colours, glowing veins, soldier silhouette inside and peeking eye, same art style: thin clean outline, flat cel shading, matte colours, medium detail. Change only how it is held: NO branch and nothing above it. The cocoon now stands upright on the ground, its base sunk into a low mound of fuzzy purple mold and short twisted roots that wrap up around its lower half like a cradle, a few small glowing mushrooms on the mound. Everything sits on the ground line, nothing floating. Solid pure green background #00FF00, flat, no gradient, no shadow on the background, no ground plane beyond the mound, no text, no border. Whole object visible with margin around it.
+```
+
+### ดักแด้ชมพู (บนพื้น)
+```
+Redraw the prison cocoon from the attached image as the SAME cocoon, same colours, glowing vein chains, mushrooms and the soft pink glowing silhouette of the curled-up child inside, same art style: thin clean outline, flat cel shading, matte colours, medium detail. Change only how it is held: NO branch and nothing above it. The cocoon stands upright on the ground, gripped by thick dark roots that rise from a mound of purple mold and coil around it like a cage, the roots pulsing with violet light as if feeding on it, small purple drips pooling on the mound. Everything sits on the ground line, nothing floating. Solid pure green background #00FF00, flat, no gradient, no shadow on the background, no ground plane beyond the mound, no text, no border. Whole object visible with margin around it.
+```
