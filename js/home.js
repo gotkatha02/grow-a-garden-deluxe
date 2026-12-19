@@ -497,90 +497,106 @@ function vTeam() {
   ${fightBtn(z, 'tgo', 'เริ่มสู้')}${sheet}</section>`;
 }
 
-// ---------- stages ----------
+// ---------- stages: world map (board SK_Map) — parchment on a desk, zone pictures, a sheet with the zone and the start button ----------
 function battleURL(boss) { return (EXT ? PAGES : '') + `index.html?team=${S.team.join(',')}&main=${mainOf() || ''}&boss=${boss ? 1 : 0}&new=1`; }
+const MAPXY = { '1-1': [15.3, 62], '1-2': [33.2, 31], '1-3': [51.2, 63], '1-4': [67.1, 30], '1-5': [81.4, 63], '1-6': [90.1, 27] };
+const PIN = '<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 4 10a8 8 0 1 1 16 0z" fill="#ffcf4a" stroke="#2b160e" stroke-width="1.6"/><circle cx="12" cy="9.5" r="3.2" fill="#2b160e"/></svg>';
 function vStages() {
-  const tab = ui.stTab, tabs = `<div class="tabs" role="tablist">${[['story', 'เนื้อเรื่อง'], ['daily', 'ประจำวัน'], ['weekly', 'ท้าทาย']].map(([k, t]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-act="stTab" data-v="${k}">${t}</button>`).join('')}</div>`;
-  let main = '', side = '';
-  if (tab === 'story') {
-    const path = ZONES.map((z, i) => (i ? 'L' : 'M') + z.x + ' ' + z.y).join(' ');
-    main = `<img src="assets/clearing.webp" alt=""><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" fill="none" stroke="#e8c27a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".8"/></svg>
-      ${ZONES.map(z => `<button class="zn${z.play ? ' open' : ' lock'}${z.boss ? ' boss' : ''}${ui.zone === z.id ? ' sel' : ''}" style="left:${z.x}%;top:${z.y}%" data-act="zone" data-v="${z.id}"><span class="b">${z.play ? z.id : icon('lock')}</span><span>${esc(z.name)}</span></button>`).join('')}`;
-    const z = ZONES.find(q => q.id === ui.zone) || ZONES[0];
-    const foe = (id, el) => `<div class="foe${el ? ' el' : ''}"><img src="assets/enemies/${id}.webp" alt="" loading="lazy">${esc(ENAME[id] || id)}${el ? '<br><b style="color:#ff9b7a">' + (z.boss ? 'บอส' : 'หัวหน้า') + '</b>' : ''}</div>`;
-    const start = !z.play ? `<button class="stk go2" disabled>${icon('lock')}ยังไม่เปิด</button><p class="hint">ฉากและศัตรูโซนนี้ยังไม่ได้ใส่ในฉากต่อสู้ รูปศัตรูได้ครบแล้ว</p>`
-      : !S.team.length ? `<button class="stk gold go2" data-go="team">จัดทีมก่อน</button>`
-      : EXT ? `<a class="stk gold go2" href="${battleURL(z.boss)}" target="_blank" rel="noopener">${icon('sword')}เริ่มสู้</a><p class="hint">เปิดฉากต่อสู้บนเว็บเกม</p>`
-      : `<button class="stk gold go2" data-act="fight" data-v="${z.id}">${icon('sword')}เริ่มสู้</button>`;
-    side = `<p class="sub">เกาะ 1 · เกาะพงไพร · โซน ${z.id}</p><h2>${esc(z.name)}</h2><p class="sub">${esc(z.scene)} · ความเข้ม ${esc(z.heat)}</p>
-      <p style="margin-top:8px">${esc(z.story)} <span class="sample">เรื่องร่าง</span></p>
-      <div class="foes">${z.foes.map(id => foe(id)).join('')}${foe(z.elite, 1)}</div>
-      <p class="hint">พบฮีโร่: ${esc(z.meet)} · ⭐ ชนะภายใน 12 รอบ</p>
-      <div class="teamrow" style="position:static;margin-top:8px;display:inline-flex">${S.team.map(id => `<img src="${heroSrc(id)}" alt="">`).join('')}<button class="tlink" data-go="team">เปลี่ยนทีม</button></div><div class="sgo">${start}</div>`;
-  } else if (tab === 'daily') {
-    main = `<div class="dl">${[['ป่าผงเจม', 'ได้ผงเจมไว้อัปเลเวลเจม 1–5'], ['ลานฝึกฮีโร่', 'ได้หนังสือ EXP ไว้อัปเลเวลฮีโร่'], ['เหมืองหินทะลวง', 'ได้หินทะลวงไว้ทะลวงขั้น']].map(([t, d]) => `<div class="li"><span>${icon('map')}</span><div class="tx"><b>${t}</b><small>${d}</small></div><button class="stk" disabled>${icon('lock')}ยังไม่เปิด</button></div>`).join('')}</div>`;
-    side = `<h2>ด่านประจำวัน</h2><p style="margin-top:6px">ด่านเก็บของสำหรับอัปเลเวลเจม ฮีโร่ และทะลวงขั้น เล่นได้ทุกวัน</p><p class="hint"><span class="sample">ตัวอย่าง</span> ยังไม่มีในฉากต่อสู้ จำนวนรอบต่อวันและของรางวัลยังไม่ได้ตัดสิน</p>`;
-  } else {
-    const wk = Math.floor((Date.now() / 864e5 + 3) / 7) % WEEKLY.length;
-    main = `<div class="dl">${WEEKLY.map((r, i) => `<div class="li${i === wk ? ' unread' : ''}"><span>${icon(i === wk ? 'summon' : 'map')}</span><div class="tx"><b>${i === wk ? 'สัปดาห์นี้' : 'กฎหมุนเวียน'}</b><small>${esc(r)}</small></div></div>`).join('')}</div>`;
-    side = `<h2>ด่านท้าทายรายสัปดาห์</h2><p style="margin-top:6px">กฎหมุนทุกสัปดาห์ ผ่านพร้อมกฎได้รางวัลเพิ่ม ทำให้ไม่มีบิลด์เดียวที่ใช้ได้ตลอด</p><p style="margin-top:6px"><b>รางวัล:</b> เลือกไอเทมยูนีคเองสัปดาห์ละ 1 ชิ้น</p><div class="sgo"><button class="stk go2" disabled>${icon('lock')}ยังไม่เปิด</button></div>`;
-  }
-  return `<section class="scr">${topbar('ออกรบ', ['home'])}<div class="stg"><div class="smap"><div class="stabs">${tabs}</div>${main}</div><aside class="spanel" data-ks="stage">${side}</aside></div></section>`;
+  const rec = (bsave() || {}).rec || {}, side = ui.mapSide, z = ZONES.find(q => q.id === ui.zone) || ZONES[0];
+  const path = ZONES.map((q, i) => (i ? 'L' : 'M') + MAPXY[q.id][0] + ' ' + MAPXY[q.id][1]).join(' ');
+  const zones = ZONES.map(q => {
+    const [x, y] = MAPXY[q.id], open = !!q.play, sel = q.id === ui.zone;
+    const pic = !open ? '' : q.boss ? `background-image:url(assets/enemies/${q.elite}.webp)` : 'background-image:url(assets/maps/garden_iso/base.webp);background-size:300%;background-position:62% 4%';
+    const r = q.boss ? (rec.boss ? `ชนะ ${rec.boss}` : '') : q.id === '1-1' && rec.win ? `ชนะ ${rec.win}${rec.best ? ' · ดีสุด ' + rec.best + ' รอบ' : ''}` : '';
+    return `<button class="zn2${open ? '' : ' lock'}${q.boss ? ' boss' : ''}${sel ? ' sel' : ''}" data-act="zone" data-v="${q.id}" style="left:${x}%;top:${y}%" aria-label="โซน ${q.id} ${esc(q.name)}${open ? '' : ' ยังไม่เปิด'}"><span class="ov" style="${pic}">${open ? '' : `<span>${gl('lock', 18, '#f1ece4')}</span>`}</span><span class="nm">${q.id} ${esc(q.name)}</span><span class="zrc">${r ? gl('trophy', 12, '#a8741a') + esc(r) : ''}</span></button>`;
+  }).join('');
+  const [px, py] = MAPXY[z.id], nz = rec.win || rec.boss ? ZONES.find(q => !q.play) || ZONES[1] : ZONES[0];
+  const close = `<button class="dia" data-act="mapSide" data-v="" aria-label="ปิด">${icon('x')}</button>`;
+  let panel = '';
+  if (side === 'zone') panel = `<aside class="zsheet" data-ks="zs"><div class="zh"><b>${z.id} ${esc(z.name)}</b>${close}</div>
+    <p class="sub">เกาะ 1 · เกาะพงไพร · ${esc(z.scene)} · ความเข้ม ${esc(z.heat)}</p><p>${esc(z.story)} <span class="sample2">เรื่องร่าง</span></p>
+    <div class="zfoes">${foeFaces(z)}</div><p class="sub">หัวหน้า: ${esc(ENAME[z.elite] || '')} · พบฮีโร่: ${esc(z.meet)}</p>
+    <div class="zteam">${S.team.map(id => `<span class="fc" style="${faceBg(id, 36)}" title="${esc(BC.H[id].name)}"></span>`).join('') || '<span class="sub">ยังไม่มีทีม</span>'}<button class="wpill" data-go="team">${gl('swap', 16, '#2b2340')}จัดทีม</button></div>
+    ${fightBtn(z, 'zgo', 'เริ่มสู้')}</aside>`;
+  else if (side === 'daily') panel = `<aside class="zsheet"><div class="zh"><b>ด่านประจำวัน</b>${close}</div><p class="sub"><span class="sample2">ตัวอย่าง</span> ยังไม่มีในฉากต่อสู้ จำนวนรอบต่อวันและของรางวัลยังไม่ได้ตัดสิน</p>
+    <div class="dlist">${[['ป่าผงเจม', 'ได้ผงเจมไว้อัปเลเวลเจม 1–5'], ['ลานฝึกฮีโร่', 'ได้หนังสือ EXP ไว้อัปเลเวลฮีโร่'], ['เหมืองหินทะลวง', 'ได้หินทะลวงไว้ทะลวงขั้น']].map(([t, d]) => `<div class="li2">${gl('lock', 18, '#d9cdee')}<div class="tx">${t}<small>${d}</small></div></div>`).join('')}</div></aside>`;
+  else if (side === 'weekly') { const wk = Math.floor((Date.now() / 864e5 + 3) / 7) % WEEKLY.length;
+    panel = `<aside class="zsheet"><div class="zh"><b>ด่านท้าทายรายสัปดาห์</b>${close}</div><p>กฎหมุนทุกสัปดาห์ ผ่านแล้วเลือกไอเทมยูนีคเองสัปดาห์ละ 1 ชิ้น</p><p class="sub"><span class="sample2">ยังไม่เปิด</span></p>
+    <div class="dlist">${WEEKLY.map((r, i) => `<div class="li2${i === wk ? ' now' : ''}">${gl(i === wk ? 'star' : 'calendar', 18, i === wk ? '#ffd27a' : '#d9cdee')}<div class="tx">${i === wk ? 'สัปดาห์นี้' : 'กฎหมุนเวียน'}<small>${esc(r)}</small></div></div>`).join('')}</div></aside>`; }
+  return `<section class="sk wood mapg">${topbar('แผนที่', ['home'], '', true, '', 'stages')}
+  <div class="parch" data-act="mapSide" data-v=""><svg class="pth" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" fill="none" stroke="#8a5a2a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M2 90 C 18 82, 26 96, 42 88 S 66 80, 76 90 S 92 95, 98 88" stroke="#6aa6c8" stroke-width="5" fill="none" opacity=".45" vector-effect="non-scaling-stroke"/></svg>${zones}<span class="pin" style="left:${px}%;top:calc(${py}% - 46px)">${PIN}</span></div>
+  <button class="story" data-act="zone" data-v="${nz.id}">${gl('chev2', 16, '#3b2a14')}<em>เนื้อเรื่อง</em>ไป ${nz.id}</button>
+  <div class="mapl"><button class="rb on" data-act="whyToast" data-v="เกาะ 1 · เกาะพงไพร" aria-label="เกาะ 1">${gl('map', 21, INK)}<span class="lb">เกาะ 1</span></button><button class="rb off" data-act="whyToast" data-v="เกาะ 2 ยังไม่เปิด" aria-label="เกาะ 2 ยังไม่เปิด">${gl('lock', 20)}<span class="lb">เกาะ 2</span></button></div>
+  <div class="mapr"><button class="rb${side === 'daily' ? ' on' : ''}" data-act="mapSide" data-v="daily" aria-label="ด่านประจำวัน">${gl('calendar', 21, side === 'daily' ? INK : '#fff')}<span class="lb">ประจำวัน</span></button><button class="rb${side === 'weekly' ? ' on' : ''}" data-act="mapSide" data-v="weekly" aria-label="ด่านท้าทาย">${gl('trophy', 21, side === 'weekly' ? INK : '#fff')}<span class="lb">ท้าทาย</span></button></div>
+  ${panel}</section>`;
 }
 
-// ---------- summon (sample system) ----------
+// ---------- summon (board SK_Summon; still a sample system: rates and prices not decided) ----------
 function vSummon() {
-  const f = BC.H[FEAT];
-  return `<section class="scr">${topbar('ซัมมอน', ['home'], `<div class="cur"><span>${icon('ticket', 'ico c1')}${fmt(S.player.ticket)}</span></div>`)}<div class="banner">
-    <img class="sum-bg" src="assets/sky.webp" alt=""><img class="feat" src="${heroSrc(FEAT)}" alt="${esc(f.name)}">
-    <div class="info"><span class="sample" style="align-self:flex-start">ตัวอย่างระบบ · อัตราและราคายังไม่ได้ตัดสิน</span><h2>แบนเนอร์ ${esc(f.name)}</h2>
-    <p>เพิ่มโอกาสได้${esc(f.name)} · ได้ฮีโร่ตัวอื่นได้ทุกตัว · ซัมมอน 10 ครั้งได้ฮีโร่อย่างน้อย 1 ตัว</p>
-    <p class="hint" style="margin:0">นับการันตี ${S.pity}/90 ครั้ง (ครบแล้วได้${esc(f.name)})</p>
-    <div class="pull"><button class="stk vio" data-act="pull" data-v="1">ซัมมอน 1 ครั้ง<small>ตั๋ว 1 หรือคริสตัล 160</small></button><button class="stk gold" data-act="pull" data-v="10">ซัมมอน 10 ครั้ง<small>ตั๋ว 10 หรือคริสตัล 1,600</small></button></div></div></div></section>`;
+  const f = BC.H[FEAT], bn = ui.banner || 'feat', others = ['spider', 'dragonfly_fairy', 'wolf'].filter(x => x !== FEAT && BC.H[x]);
+  const art = bn === 'feat'
+    ? `<span class="rib">เพิ่มเรท</span><img src="${heroSrc(others[0])}" alt="" style="left:3%;height:84%;opacity:.92"><img src="${heroSrc(others[1])}" alt="" style="right:22%;height:62%;bottom:24%;opacity:.85"><img src="${heroSrc(others[2])}" alt="" style="right:2%;height:86%;opacity:.92"><img class="f0" src="${heroSrc(FEAT)}" alt="${esc(f.name)}"><span class="tag">${eld((FX[FEAT] || {}).element, 20)}${esc(f.name)}</span>`
+    : `${ORDER.slice(0, 5).map((x, i) => `<img src="${heroSrc(x)}" alt="" style="left:${2 + i * 19}%;height:${78 + (i % 2) * 14}%">`).join('')}<span class="tag">ฮีโร่ทุกตัว</span>`;
+  const cost = n => S.player.ticket >= n ? TICK(16) + n : CRYS(16) + fmt(160 * n);
+  return `<section class="sk sum2"><img class="bgp" src="assets/clearing.webp" alt=""><div class="bgs"></div>${mcirc('calc(150px + var(--sl))', '86%', 'min(60vh,270px)', .45, '#d6b8ff')}
+  <div class="keeper"><img src="${heroSrc('owl_witch')}" alt="แม่มดนกฮูก ผู้เฝ้าซัมมอน"></div>
+  ${topbar('ซัมมอน', ['home'], '', true, 'ตัวอย่าง', 'summon', ['ticket', 'crystal'])}
+  <div class="stabs2"><button class="ctab on">${gl('heroes', 18, INK)}ฮีโร่</button><button class="ctab" data-act="whyToast" data-v="ซัมมอนเจมยังไม่เปิด">${gl('gem', 18, '#e9e0f5')}เจม${gl('lock', 14, '#bdb3cf')}</button></div>
+  <div class="bnl"><button class="bnb${bn === 'feat' ? ' on' : ''}" data-act="banner" data-v="feat"><span class="fc" style="${faceBg(FEAT, 34)}"></span>เพิ่มเรท · ${esc(f.name)}</button><button class="bnb${bn === 'norm' ? ' on' : ''}" data-act="banner" data-v="norm" style="justify-content:center">ซัมมอนปกติ</button></div>
+  <div class="pity">${bn === 'feat' ? `การันตี${esc(f.name)} อีก <b>${90 - S.pity}</b> ครั้ง` : 'ซัมมอนปกติไม่นับการันตี'}<div class="bar3"><i style="width:${bn === 'feat' ? Math.round(S.pity / 90 * 100) : 0}%"></i></div></div>
+  <div class="bcard">${art}</div>
+  <div class="binfo"><ul>${bn === 'feat' ? `<li>ครั้งที่ 90 ได้${esc(f.name)}แน่นอน</li><li>${esc(f.name)}ออกบ่อยขึ้นในแบนเนอร์นี้</li>` : '<li>ได้ฮีโร่ทุกตัวเท่ากัน</li><li>10 ครั้งได้ฮีโร่อย่างน้อย 1 ตัว</li>'}</ul><button class="wpill" data-act="rates">อัตรา</button></div>
+  <div class="pullb"><button class="wpill" data-act="pull" data-v="1"><small>${cost(1)}</small>x1</button><button class="gbtn" data-act="pull" data-v="10"><small>${cost(10)}</small>x10</button></div></section>`;
 }
 function pull(n) {
-  const useT = S.player.ticket >= n;
+  const useT = S.player.ticket >= n, bn = ui.banner || 'feat';
   if (!useT && S.player.crystal < 160 * n) return toast('คริสตัลไม่พอ ลองรับจากจดหมายหรือภารกิจ');
   if (useT) S.player.ticket -= n; else S.player.crystal -= 160 * n;
   const out = []; let hero = false;
   for (let i = 0; i < n; i++) {
-    S.pity++;
-    if (S.pity >= 90 || Math.random() < .03) { out.push({ h: FEAT, feat: true }); S.pity = 0; hero = true; }
-    else if (Math.random() < .06) { out.push({ h: ORDER[Math.floor(Math.random() * ORDER.length)] }); hero = true; }
+    if (bn === 'feat') S.pity++;
+    if (bn === 'feat' && (S.pity >= 90 || Math.random() < .03)) { out.push({ h: FEAT, feat: true }); S.pity = 0; hero = true; }
+    else if (Math.random() < (bn === 'feat' ? .06 : .09)) { out.push({ h: ORDER[Math.floor(Math.random() * ORDER.length)] }); hero = true; }
     else { const m = [['dust', 20], ['exp1', 3], ['coin', 1000]][Math.floor(Math.random() * 3)]; out.push({ m }); }
   }
   if (n >= 10 && !hero) out[n - 1] = { h: ORDER[Math.floor(Math.random() * ORDER.length)] };
   out.forEach(o => o.m && give({ [o.m[0]]: o.m[1] }));
   S.stats.pulls += n; save();
-  const card = o => o.h ? `<div class="rc hero${o.feat ? ' feat' : ''}"><img src="${heroSrc(o.h)}" alt="">${esc(BC.H[o.h].name)}${o.feat ? '<b style="color:#ff9ad6">แบนเนอร์</b>' : ''}</div>` : `<div class="rc">${icon(o.m[0] === 'coin' ? 'coin' : 'bag', 'ico')}<span>${esc(rewardTxt({ [o.m[0]]: o.m[1] }))}</span></div>`;
+  const card = o => o.h ? `<div class="rc hero${o.feat ? ' feat' : ''}"><img src="${heroSrc(o.h)}" alt="">${esc(BC.H[o.h].name)}${o.feat ? '<b style="color:#ff9ad6">เพิ่มเรท</b>' : ''}</div>` : `<div class="rc">${o.m[0] === 'coin' ? '<span class="coin" style="width:30px;height:30px"></span>' : gl(o.m[0] === 'dust' ? 'gem' : 'book', 30, o.m[0] === 'dust' ? '#c79cff' : '#ffd27a')}<span>${esc(rewardTxt({ [o.m[0]]: o.m[1] }))}</span></div>`;
   const d = document.createElement('div'); d.className = 'res';
-  d.innerHTML = `<h2>ได้รับ</h2><div class="cards">${out.map(card).join('')}</div><span class="sample">ตัวอย่าง: ฮีโร่ทุกตัวมีอยู่แล้วในต้นแบบ ได้ซ้ำนับเป็นดาวซ้ำ</span><button class="stk gold" data-act="resClose" style="min-width:160px">ตกลง</button>`;
+  d.innerHTML = `<h2>ได้รับ</h2><div class="cards">${out.map(card).join('')}</div><span class="sample">ตัวอย่าง: ฮีโร่ทุกตัวมีอยู่แล้วในต้นแบบ ได้ซ้ำนับเป็นดาวซ้ำ</span><button class="gbtn" data-act="resClose" style="min-width:180px;font-size:18px">ตกลง</button>`;
   document.body.appendChild(d); render(true);
 }
 
-// ---------- bag ----------
+// ---------- bag (board SK_Bag: cream tabs left, grid, light detail card, gold button bottom-right) ----------
+const usersOf = test => ORDER.filter(id => test(S.builds[id] ? cur(id) : recSet(id)));
+const faceRow = u => `<div class="faces">${u.slice(0, 10).map(id => `<span class="fc" style="${faceBg(id, 36)}" title="${esc(BC.H[id].name)}"></span>`).join('')}${u.length > 10 ? `<span class="m">+${u.length - 10}</span>` : ''}</div>`;
+const vtabs = (cur0, act, items, extra = '') => `<nav class="vtabs">${items.map(([k, g, t, dot]) => `<button class="ctab${cur0 === k ? ' on' : ''}" data-act="${act}" data-v="${k}" aria-pressed="${cur0 === k}" style="position:relative">${gl(g, 18, cur0 === k ? INK : '#e9e0f5')}${t}${dot ? '<i class="rdot"></i>' : ''}</button>`).join('')}${extra}</nav>`;
+const MATG = { dust: ['gem', '#c79cff'], exp1: ['book', '#9fdcff'], exp2: ['book', '#7fc8ff'], exp3: ['book', '#ffd27a'], stone: ['shield', '#ffb36b'] };
 function vBag() {
-  const tab = ui.bagTab, tabs = `<div class="tabs" role="tablist">${[['gem', 'เจม 45'], ['item', 'ไอเทมยูนีค 18'], ['mat', 'วัตถุดิบ']].map(([k, t]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-act="bagTab" data-v="${k}">${t}</button>`).join('')}</div>`;
-  const users = test => Object.keys(D.builds).filter(test).map(id => BC.H[id].name);
-  let left = '', right = '';
+  const tab = ui.bagTab, vt = vtabs(tab, 'bagTab', [['gem', 'gem', 'เจม'], ['item', 'trophy', 'ไอเทม'], ['mat', 'bag', 'วัตถุดิบ']]), ch = gl('chev2', 20, '#6b4300');
+  let grid = '', det = '', btn = '';
   if (tab === 'gem') {
-    const sel = BC.G[ui.bagSel] || D.gems[0];
-    left = `<div class="ggrid">${D.gems.map(g => `<button class="gc${g === sel ? ' on' : ''}" data-act="bagSel" data-v="${esc(g.name)}">${gemIcon(g, 40)}<span>${esc(g.name)}</span><small>สาย${esc(g.line)}</small></button>`).join('')}</div>`;
-    const hp = headParts(sel), u = users(id => BC.SLOTS.some(s => (D.builds[id].gems[s] || []).includes(sel.name)));
-    right = `<div style="display:flex;gap:10px;align-items:center">${gemIcon(sel, 56)}<div><h2 style="font-size:22px">${esc(sel.name)}</h2><p class="hint" style="margin:0">${BC.KIND_TH[sel.kind]} · ราคา ${esc(hp.cost)} · สาย${esc(sel.line)}</p></div></div>
-      <p style="margin-top:8px">${esc(sel.effect)}</p>${sel.play ? `<p class="hint">เปลี่ยนการเล่น: ${esc(sel.play)}</p>` : ''}${sel.worth ? `<p class="hint">คุ้มเมื่อ: ${esc(sel.worth)}</p>` : ''}
-      <p class="hint">ใส่ได้: ${esc(hp.fit || 'ท่าใดก็ได้')}</p>${hp.star ? `<p class="hint">★ ตรงสาย${esc(sel.line)}: ${esc(hp.star)}</p>` : ''}
-      <p class="hint">ใช้ในชุดแนะนำ: ${esc(u.join(' · ') || '—')}</p><p class="hint">เลเวล 1/5 <span class="sample">ตัวอย่าง</span> อัปด้วยผงเจม ขั้นละ +10% ของตัวเลข</p>`;
+    const sel = BC.G[ui.bagSel] || D.gems[0], hp = headParts(sel), u = usersOf(c => BC.SLOTS.some(s => (c.gems[s] || []).includes(sel.name)));
+    grid = D.gems.map(g => `<button class="ft${g === sel ? ' on' : ''}" data-act="bagSel" data-v="${esc(g.name)}" style="--lc:${LC[LK[g.line]]}">${gemIcon(g, 34)}<span>${esc(g.name)}</span><i class="ln"></i></button>`).join('');
+    det = `<div class="dh"><span class="dico">${gemIcon(sel, 46)}</span><div><h2>${esc(sel.name)}</h2><div class="chips3"><span style="background:${LC[LK[sel.line]]};color:#1b1226">สาย${esc(sel.line)}</span><span>${BC.KIND_TH[sel.kind]}</span><span>ราคา ${esc(hp.cost)}</span></div></div></div>
+      <p>${esc(sel.effect)}</p>${sel.play ? `<p class="m">เปลี่ยนการเล่น: ${esc(sel.play)}</p>` : ''}<p class="m">ใส่ได้: ${esc(hp.fit || 'ท่าใดก็ได้')}</p>${hp.star ? `<p class="m">★ ตรงสาย${esc(sel.line)}: ${esc(hp.star)}</p>` : ''}
+      <p class="m">ใส่อยู่ที่ (${u.length} ตัว)</p>${faceRow(u)}<p class="m">เลเวลเจม 1/5 · อัปด้วยผงเจม (ตัวอย่าง)</p>`;
+    btn = `<button class="gbtn fgo" data-act="bagUse">ใส่ให้ฮีโร่${ch}</button>`;
   } else if (tab === 'item') {
-    const sel = BC.U[ui.bagItem] || D.uniques[0];
-    left = D.uniques.map(u => `<button class="li${u === sel ? ' unread' : ''}" style="width:100%;text-align:left" data-act="bagItem" data-v="${esc(u.name)}"><span>${icon('bag')}</span><span class="tx"><b>${esc(u.name)}</b><small>${esc(u.rule)}</small></span></button>`).join('');
-    const u = users(id => D.builds[id].unique === sel.name);
-    right = `<h2 style="font-size:22px">${esc(sel.name)}</h2>${sel.team ? '<p class="hint">ทั้งทีมใส่ได้ทีมละ 1 ชิ้น</p>' : ''}<p style="margin-top:8px"><b>กฎใหม่:</b> ${esc(sel.rule)}</p><p style="margin-top:6px"><b>ราคา:</b> ${esc(sel.cost)}</p><p class="hint">เข้ากับ: ${esc(sel.fits)}</p><p class="hint">ใช้ในชุดแนะนำ: ${esc(u.join(' · ') || '—')}</p><p class="hint">ได้จากด่านท้าทายรายสัปดาห์ เลือกเองสัปดาห์ละ 1 ชิ้น · อัปเลเวลไม่ได้</p>`;
+    const sel = BC.U[ui.bagItem] || D.uniques[0], u = usersOf(c => c.unique === sel.name);
+    grid = D.uniques.map(x => `<button class="ft${x === sel ? ' on' : ''}" data-act="bagItem" data-v="${esc(x.name)}">${gl('trophy', 30, '#ffd27a')}<span>${esc(x.name)}</span></button>`).join('');
+    det = `<div class="dh"><span class="dico">${gl('trophy', 40, '#ffd27a')}</span><div><h2>${esc(sel.name)}</h2><div class="chips3"><span>${sel.team ? 'ทั้งทีมใส่ได้ 1 ชิ้น' : 'ถือได้ตัวละ 1 ชิ้น'}</span><span>อัปเลเวลไม่ได้</span></div></div></div>
+      <p><b>กฎใหม่:</b> ${esc(sel.rule)}</p><p><b>ราคา:</b> ${esc(sel.cost)}</p><p class="m">เข้ากับ: ${esc(sel.fits)}</p><p class="m">ถืออยู่ (${u.length} ตัว)</p>${faceRow(u)}<p class="m">ได้จากด่านท้าทายรายสัปดาห์ เลือกเองสัปดาห์ละ 1 ชิ้น</p>`;
+    btn = `<button class="gbtn fgo" data-act="bagUse">ให้ฮีโร่ถือ${ch}</button>`;
   } else {
-    left = Object.entries(MAT).map(([k, [t, d]]) => `<div class="li"><span>${icon('bag')}</span><div class="tx"><b>${t}</b><small>${d}</small></div><b>${fmt(S.mat[k])}</b></div>`).join('') + `<div class="li"><span>${icon('ticket')}</span><div class="tx"><b>ตั๋วซัมมอน</b><small>ซัมมอนได้ 1 ครั้งต่อใบ</small></div><b>${fmt(S.player.ticket)}</b></div>`;
-    right = `<h2 style="font-size:22px">วัตถุดิบ</h2><p class="hint"><span class="sample">ตัวอย่าง</span> จำนวนและที่มาของวัตถุดิบยังไม่ได้ตัดสิน ได้จากด่านประจำวัน ร้านค้า และภารกิจ</p>`;
+    const mats = [...Object.entries(MAT).map(([k, [t, d]]) => [k, t, d, S.mat[k]]), ['ticket', 'ตั๋วซัมมอน', 'ซัมมอนได้ 1 ครั้งต่อใบ', S.player.ticket]];
+    const sel = mats.find(m => m[0] === ui.bagMat) || mats[0], mi = k => k === 'ticket' ? TICK(30) : gl(MATG[k][0], 30, MATG[k][1]);
+    grid = mats.map(([k, t, d, n]) => `<button class="ft${k === sel[0] ? ' on' : ''}" data-act="bagMat" data-v="${k}">${mi(k)}<span>${esc(t)}</span><span class="cnt">×${fmt(n)}</span></button>`).join('');
+    det = `<div class="dh"><span class="dico">${mi(sel[0])}</span><div><h2>${esc(sel[1])}</h2><div class="chips3"><span>มี ${fmt(sel[3])}</span></div></div></div><p>${esc(sel[2])}</p><p class="m"><span class="sample2" style="color:#7a4a00;border-color:#7a4a0099">ตัวอย่าง</span> จำนวนและที่มายังไม่ได้ตัดสิน · ได้จากด่านประจำวัน ร้านค้า ภารกิจ</p>`;
+    btn = `<button class="gbtn fgo" data-go="${sel[0] === 'ticket' ? 'summon' : 'shop'}">${sel[0] === 'ticket' ? 'ไปซัมมอน' : 'ไปร้านค้า'}${ch}</button>`;
   }
-  return `<section class="scr">${topbar('กระเป๋า', ['home'])}<div class="two"><div class="l" data-ks="bag-${tab}">${tabs}<div style="margin-top:10px">${left}</div></div><aside class="r">${right}</aside></div></section>`;
+  return `<section class="sk navy bagg">${topbar('กระเป๋า', ['home'], '', true, '', 'bag')}<div class="frame">${vt}<div class="fl2" data-ks="bag-${tab}"><div class="fgrid">${grid}</div></div><div class="fdet">${det}</div></div>${btn}</section>`;
 }
 
 // ---------- missions ----------
@@ -595,32 +611,33 @@ const MIS = {
     { id: 'w-build', t: 'ใส่เจมครบ 4 ช่องให้ฮีโร่ 3 ตัว', goal: 3, prog: () => Math.min(3, fullBuilds()), r: { coin: 10000 }, go: 'heroes' }]
 };
 function vMissions() {
-  const tab = ui.misTab, list = MIS[tab];
-  return `<section class="scr">${topbar('ภารกิจ', ['home'])}<div class="body" data-ks="mis"><div class="tabs" role="tablist" style="max-width:420px">${[['day', 'รายวัน'], ['week', 'รายสัปดาห์']].map(([k, t]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-act="misTab" data-v="${k}">${t}</button>`).join('')}</div>
-  <p class="hint"><span class="sample">ตัวอย่าง</span> ความคืบหน้านับจากสิ่งที่ทำจริงในหน้านี้และฉากต่อสู้ ยังไม่รีเซ็ตตามวัน ของรางวัลเป็นตัวอย่าง</p>
-  ${list.map(m => { const p = m.prog(), done = p >= m.goal, got = S.claimed[m.id];
-    return `<div class="li"><div class="tx"><b>${esc(m.t)}</b><small>${p}/${m.goal} · รางวัล ${esc(rewardTxt(m.r))}</small><div class="bar"><i style="width:${Math.round(p / m.goal * 100)}%"></i></div></div>${got ? `<span class="ok">${icon('next')}รับแล้ว</span>` : done ? `<button class="stk gold" data-act="claim" data-v="${m.id}">รับ</button>` : `<button class="stk dark" data-go="${m.go}">ไปทำ</button>`}</div>`; }).join('')}</div></section>`;
+  const tab = ui.misTab, list = MIS[tab], hot = k => MIS[k].some(m => !S.claimed[m.id] && m.prog() >= m.goal);
+  const vt = vtabs(tab, 'misTab', [['day', 'calendar', 'รายวัน', hot('day')], ['week', 'trophy', 'รายสัปดาห์', hot('week')]], '<p style="font-size:12px;color:#d9cdee;margin-top:4px"><span class="sample2">ตัวอย่าง</span> ยังไม่รีเซ็ตตามวัน ของรางวัลเป็นตัวอย่าง</p>');
+  const rows = list.map(m => { const p = Math.min(m.prog(), m.goal), done = p >= m.goal, got = S.claimed[m.id];
+    return `<div class="mrow"><div class="tx"><b>${esc(m.t)}</b><small>รางวัล ${esc(rewardTxt(m.r))}</small><div class="bar2"><i style="width:${Math.round(p / m.goal * 100)}%"></i></div></div><span class="pg">${p}/${m.goal}</span>${got ? '<span class="okk">✓ รับแล้ว</span>' : done ? `<button class="gbtn" data-act="claim" data-v="${m.id}">รับ</button>` : `<button class="wpill" data-go="${m.go}">ไปทำ</button>`}</div>`; }).join('');
+  return `<section class="sk navy">${topbar('ภารกิจ', ['home'])}<div class="frame two">${vt}<div class="fl2" data-ks="mis">${rows}</div></div></section>`;
 }
-
 // ---------- shop ----------
 function vShop() {
-  return `<section class="scr">${topbar('ร้านค้า', ['home'], `<div class="cur"><span>${icon('ticket', 'ico c1')}${fmt(S.player.ticket)}</span></div>`)}<div class="body"><p class="hint" style="margin-top:0"><span class="sample">ตัวอย่าง</span> ราคายังไม่ได้ตัดสิน · ไม่มีเติมเงินจริงในต้นแบบ และเกมไม่ขายเจมหรือไอเทมยูนีคด้วยเงินจริง</p>
-  ${SHOP.map(s => `<div class="li"><span>${icon(s.g.ticket ? 'ticket' : 'bag')}</span><div class="tx"><b>${esc(s.t)}</b><small>${esc(s.d)}</small></div><button class="stk gold" data-act="buy" data-v="${s.id}">${icon(s.p.coin ? 'coin' : 'gem')}${fmt(s.p.coin || s.p.crystal)}</button></div>`).join('')}</div></section>`;
+  const sel = SHOP.find(s => s.id === ui.shopSel) || SHOP[0], ic = s => s.g.ticket ? TICK(30) : gl(MATG[Object.keys(s.g)[0]][0], 30, MATG[Object.keys(s.g)[0]][1]);
+  const price = s => `${s.p.coin ? '<span class="coin" style="width:15px;height:15px"></span>' : CRYS(15)}${fmt(s.p.coin || s.p.crystal)}`;
+  const grid = SHOP.map(s => `<button class="ft${s === sel ? ' on' : ''}" data-act="shopSel" data-v="${s.id}">${ic(s)}<span>${esc(s.t)}</span><span style="display:flex;gap:3px;align-items:center;font-size:12px;font-weight:600">${price(s)}</span></button>`).join('');
+  const det = `<div class="dh"><span class="dico">${ic(sel)}</span><div><h2>${esc(sel.t)}</h2><div class="chips3"><span>${esc(sel.d)}</span></div></div></div><p style="display:flex;gap:4px;align-items:center">ราคา ${price(sel)}</p><p class="m"><span class="sample2" style="color:#7a4a00;border-color:#7a4a0099">ตัวอย่าง</span> ราคายังไม่ได้ตัดสิน · ไม่มีเติมเงินจริงในต้นแบบ · เกมไม่ขายเจมหรือไอเทมยูนีคด้วยเงินจริง</p>`;
+  return `<section class="sk navy">${topbar('ร้านค้า', ['home'], '', true, 'ตัวอย่าง', '', ['ticket', 'coin', 'crystal'])}<div class="frame lr"><div class="fl2"><div class="fgrid" style="grid-template-columns:repeat(auto-fill,minmax(112px,1fr))">${grid}</div></div><div class="fdet">${det}</div></div><button class="gbtn fgo" data-act="buy" data-v="${sel.id}">ซื้อ${gl('chev2', 20, '#6b4300')}</button></section>`;
 }
-
 // ---------- mail ----------
 function vMail() {
   const sel = MAIL.find(m => m.id === ui.mail) || MAIL[0];
   if (!S.mailRead[sel.id]) { S.mailRead[sel.id] = 1; }
-  return `<section class="scr">${topbar('จดหมาย', ['home'])}<div class="two"><div class="l">${MAIL.map(m => `<button class="li${S.mailRead[m.id] ? '' : ' unread'}" style="width:100%;text-align:left" data-act="mail" data-v="${m.id}"><span>${icon('mail')}</span><span class="tx"><b>${esc(m.t)}</b><small>${m.r ? (S.mailGot[m.id] ? 'รับของแล้ว' : 'มีของแนบ') : 'ข่าว'} · 19 ธ.ค. 2569</small></span></button>`).join('')}</div>
-  <aside class="r"><h2 style="font-size:21px">${esc(sel.t)}</h2><p style="margin-top:8px">${esc(sel.body)}</p>${sel.r ? (S.mailGot[sel.id] ? `<p class="ok" style="margin-top:10px">รับแล้ว: ${esc(rewardTxt(sel.r))}</p>` : `<button class="stk gold" style="margin-top:12px" data-act="mailGet" data-v="${sel.id}">รับ ${esc(rewardTxt(sel.r))}</button>`) : ''}</aside></div></section>`;
+  const rows = MAIL.map(m => `<button class="mrow${m === sel ? ' unread' : ''}" data-act="mail" data-v="${m.id}" style="width:100%;text-align:left;color:#fff">${gl('mail', 22, S.mailRead[m.id] ? '#9a8fb5' : '#ffd27a')}<span class="tx"><b>${esc(m.t)}</b><small>${m.r ? (S.mailGot[m.id] ? 'รับของแล้ว' : 'มีของแนบ') : 'ข่าว'} · 19 ธ.ค. 2569</small></span>${S.mailRead[m.id] ? '' : '<i class="rdot"></i>'}</button>`).join('');
+  const got = S.mailGot[sel.id], det = `<h2>${esc(sel.t)}</h2><p>${esc(sel.body)}</p>${sel.r ? `<p class="m">${got ? 'รับแล้ว' : 'ของแนบ'}: ${esc(rewardTxt(sel.r))}</p>` : ''}`;
+  return `<section class="sk navy">${topbar('จดหมาย', ['home'])}<div class="frame lr"><div class="fl2">${rows}</div><div class="fdet">${det}</div></div>${sel.r && !got ? `<button class="gbtn fgo" data-act="mailGet" data-v="${sel.id}">รับของ${gl('chev2', 20, '#6b4300')}</button>` : ''}</section>`;
 }
-
 // ---------- options ----------
 function vOptions() {
   const bt = bsave(), o = (bt && bt.opt) || {}, fx = o.fx !== false, fast = o.spd === 2;
   const tg = (act, on, dis) => `<button class="tg" data-act="${act}" aria-pressed="${on}"${dis ? ' disabled' : ''} aria-label="สลับ"></button>`;
-  return `<section class="scr">${topbar('ตั้งค่า', ['home'], '', false)}<div class="body" style="max-width:720px">
+  return `<section class="sk navy">${topbar('ตั้งค่า', ['home'], '', false)}<div class="pbody">
   <div class="opt"><div class="tx">ชื่อผู้เล่น<small>แสดงที่หน้าหลัก</small></div><input id="pname" maxlength="16" value="${esc(S.player.name)}" aria-label="ชื่อผู้เล่น"></div>
   <div class="opt"><div class="tx">เอฟเฟกต์อนุภาคในฉากต่อสู้<small>ปิดถ้าเครื่องร้อนหรือกระตุก${EXT ? ' · ตั้งได้ในเกมบนเว็บ' : ''}</small></div>${tg('optFx', fx, EXT)}</div>
   <div class="opt"><div class="tx">ความเร็วการต่อสู้ x2<small>ท่าและศัตรูเล่นเร็วขึ้น${EXT ? ' · ตั้งได้ในเกมบนเว็บ' : ''}</small></div>${tg('optSpd', fast, EXT)}</div>
@@ -634,7 +651,7 @@ function vOptions() {
 // ---------- guide ----------
 function vGuide() {
   const cyc = ['ไฟ', 'ลม', 'พิษ', 'ดิน', 'สายฟ้า', 'น้ำแข็ง', 'น้ำ', 'ไฟ'];
-  return `<section class="scr">${topbar('คู่มือ', ['home'], '', false)}<div class="body gd" style="max-width:880px">
+  return `<section class="sk navy">${topbar('คู่มือ', ['home'], '', false)}<div class="pbody gd">
   <h3 style="margin-top:0">การต่อสู้ 1 รอบ</h3><ul><li>วางแผน: สั่งฮีโร่ทีละตัว ตีธรรมดา สกิล อัลติ หรือตั้งรับ</li><li>กด ACTION: ฮีโร่ลงมือตามลำดับที่สั่ง ลำดับจึงสำคัญมาก</li><li>ช่วงศัตรู แล้วจบรอบ · บอสประกาศท่าใหญ่ล่วงหน้า</li><li>ตัวที่ไม่ได้สั่งจะตั้งรับเอง ตั้งรับรับดาเมจครึ่งเดียว</li></ul>
   <h3>พลังงานและแต้มทีม</h3><ul><li>ตีธรรมดาได้พลังงาน 20 · สกิลใช้พลังงานของตัวเอง 30</li><li>ความเร็วให้พลังงานตอนเริ่มด่าน</li><li>อัลติใช้แต้มทีม 3 แต้ม แต้มทีมเริ่ม 3 ได้ +1 ทุกรอบ เก็บได้สูงสุด 5</li></ul>
   <h3>ธาตุ</h3><div class="cyc">${cyc.map((e, i) => `<span style="border-color:${EL[e]};color:${EL[e]}">${e}</span>${i < cyc.length - 1 ? '→' : ''}`).join('')}</div><p class="hint">ลูกศรชี้ไปตัวที่แพ้ · แสง ⇄ มืด ชนะกันและกัน · ได้เปรียบ ×1.25 เสียเปรียบ ×0.8 · ไม่มีปฏิกิริยาธาตุ</p>
@@ -705,13 +722,17 @@ const ACT = {
     else if (sel < S.team.length) S.team[sel] = v; else if (S.team.length < 4) S.team.push(v); else return toast('ทีมเต็มแล้ว แตะช่องที่อยากเปลี่ยนก่อน');
     ui.teamSel = S.team.length < 4 ? S.team.length : sel; render(true);
   },
-  stTab: v => { ui.stTab = v; render(); }, zone: v => { ui.zone = v; render(true); },
+  stTab: v => { ui.stTab = v; render(); }, zone: v => { ui.zone = v; ui.mapSide = 'zone'; render(true); }, mapSide: v => { ui.mapSide = v && ui.mapSide !== v ? v : null; render(true); },
   fight: v => {
     const z = ZONES.find(q => q.id === v); if (!z || !z.play || !S.team.length) return;
     const d = bsave() || { v: 1 }; d.opt = Object.assign({}, d.opt || {}, { team: S.team.slice(), main: mainOf(), boss: !!z.boss }); delete d.bt; bwrite(d); save();
     location.href = battleURL(z.boss);
   },
-  pull: v => pull(+v), resClose: () => { const r = document.querySelector('.res'); if (r) r.remove(); },
+  pull: v => pull(+v), banner: v => { ui.banner = v; render(true); },
+  rates: () => modal(`<h3>อัตรา (ตัวอย่าง)</h3><ul><li>แบนเนอร์เพิ่มเรท: ตัวเพิ่มเรท 3% · ฮีโร่ตัวอื่น 6% · ของอื่น 91% (ผงเจม หนังสือ EXP เหรียญ)</li><li>ครั้งที่ 90 ของแบนเนอร์เพิ่มเรทได้ตัวเพิ่มเรทแน่นอน</li><li>ซัมมอนปกติ: ฮีโร่ 9% ไม่นับการันตี</li><li>10 ครั้งได้ฮีโร่อย่างน้อย 1 ตัว</li></ul><p style="font-size:13px;color:#d9cdee;margin-bottom:10px">อัตราและราคายังไม่ได้ตัดสิน</p><button class="gbtn" data-act="hlpClose">ปิด</button>`),
+  bagMat: v => { ui.bagMat = v; render(true); }, shopSel: v => { ui.shopSel = v; render(true); },
+  bagUse: () => modal(`<h3>เลือกฮีโร่</h3><div class="faces" style="gap:10px;margin:8px 0 12px">${S.team.map(id => hcard(id, false, `data-act="bagGo" data-v="${id}"`)).join('')}</div><div class="row"><button class="wpill" data-act="bagGo" data-v="">ฮีโร่ทั้งหมด</button><button class="wpill" data-act="hlpClose">ปิด</button></div>`),
+  bagGo: v => { $('#hlp').hidden = true; ui.heroTab = 'gems'; if (v) go('hero', v); else go('heroes'); }, resClose: () => { const r = document.querySelector('.res'); if (r) r.remove(); },
   bagTab: v => { ui.bagTab = v; render(); }, bagSel: v => { ui.bagSel = v; render(true); }, bagItem: v => { ui.bagItem = v; render(true); },
   misTab: v => { ui.misTab = v; render(); },
   claim: v => { const m = MIS.day.concat(MIS.week).find(q => q.id === v); if (!m || S.claimed[v] || m.prog() < m.goal) return; S.claimed[v] = 1; give(m.r); render(true); toast('ได้รับ ' + rewardTxt(m.r)); },
