@@ -1,2 +1,0 @@
-const FENRIR_META={"clips": {"idle": {"w": 341, "h": 234, "cols": 6, "n": 21, "ms": 125, "px": 174, "py": 229}, "run": {"w": 348, "h": 222, "cols": 6, "n": 11, "ms": 55, "px": 174, "py": 220}, "summon": {"w": 334, "h": 237, "cols": 6, "n": 23, "ms": 70, "px": 167, "py": 232}}, "scale": 0.5};
-const FENRIR_IMG={"idle": "assets/inl/assets_fenrir/000_275a6c.webp", "run": "assets/inl/assets_fenrir/001_bf4507.webp", "summon": "assets/inl/assets_fenrir/002_cfc6e8.webp"};

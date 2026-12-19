@@ -1,14 +1,13 @@
 {
-  "name": "Totem Legend",
-  "short_name": "Totem Legend",
+  "name": "ต้นแบบเกมเทิร์นเบส ภาค 1 ราเงากลืนป่า",
+  "short_name": "ราเงากลืนป่า",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#1a1208",
-  "theme_color": "#1a1208",
+  "background_color": "#120c1a",
+  "theme_color": "#120c1a",
   "icons": [
-    {"src": "assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
   ]
 }
