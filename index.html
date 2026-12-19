@@ -450,18 +450,30 @@ function wtFrame(dt){const A=WA.A;if(!A)return -1;const c=A.clips[WA.clip];WA.t+
     wtPlay('idle');WA.t=(A.idleStart||0)/A.clips.idle.fps;return wtFrame(0);}}
   return c.f[k];}
 let wtLast=0;
+// heroes drawn from still pose pictures (owner 2026-12-19: red tries his key pictures in place of video clips):
+// assets/<id>/anim.json + NNN.avif — idle (breathing), hurt, death, buff here; his moves play in effects/<id>/ like everyone's
+const PA={};['red'].forEach(id=>{const S=PA[id]={A:null,imgs:[],ready:false,clip:'idle',t:0,hold:false,loop:true,last:0};
+  fetch(`assets/${id}/anim.json`).then(r=>r.json()).then(A=>{S.A=A;let left=A.frames.length;
+    A.frames.forEach((f,i)=>{const im=new Image();im.onload=()=>{if(--left===0)S.ready=true;};im.src=`assets/${id}/${String(i).padStart(3,'0')}.avif`;S.imgs[i]=im;});}).catch(()=>{});});
+function paPlay(id,name,o={}){const S=PA[id];if(!S||!S.A||!S.A.clips[name])return 0;const c=S.A.clips[name];Object.assign(S,{clip:name,t:0,hold:!!o.hold,loop:o.loop??c.loop});return c.f.length/c.fps;}
+function paFrame(S,dt){const c=S.A.clips[S.clip];S.t+=dt;let k=Math.floor(S.t*c.fps);
+  if(S.loop)k%=c.f.length;else if(k>=c.f.length){k=c.f.length-1;if(!S.hold){Object.assign(S,{clip:'idle',t:0,loop:true});return paFrame(S,0);}}
+  return c.f[k];}
 let owlLast=0;const HBOX={};
 const heroSrc=id=>id==='owl_witch'?'assets/owl_witch.webp':['red','blue','green','yellow','pink'].includes(id)?`assets/${id}.webp`:`assets/heroes/${id}.webp`;
 function heroImg(id){if(!IMG['h_'+id]){const i=new Image();i.src=heroSrc(id);IMG['h_'+id]=i;}return IMG['h_'+id];}
 function clUnit(img,x,y,ph,ring){
   const H=HERO.find(q=>q.id===img),dead=H&&H.hp<=0;
-  let im=heroImg(img),owlF=-1,wtF=-1;
+  let im=heroImg(img),owlF=-1,wtF=-1,paF=-1;const PS=PA[img];
   if(img==='owl_witch'){const now=performance.now()/1000,dt=Math.min(.1,now-(owlLast||now));owlLast=now;owlF=OA.ready?owlFrame(dt*BT.spd):-1;im=owlF>=0?OA.imgs[owlF]:IMG.owl_witch_still;}
   if(img==='white_tiger'){const now=performance.now()/1000,dt=Math.min(.1,now-(wtLast||now));wtLast=now;wtF=WA.ready?wtFrame(dt*BT.spd):-1;if(wtF>=0)im=WA.imgs[wtF];}
+  if(PS&&PS.ready){if(dead&&PS.clip!=='death')paPlay(img,'death',{hold:true});else if(!dead&&PS.clip==='death')paPlay(img,'idle');
+    const now=performance.now()/1000,dt=Math.min(.1,now-(PS.last||now));PS.last=now;paF=paFrame(PS,dt*BT.spd);im=PS.imgs[paF];}
   if(!im||!im.naturalWidth)return;
   const k=.78+(y-450)/900;let h=218*k,w=h*im.naturalWidth/im.naturalHeight;
   if(img==='owl_witch'){h=190*k;w=h*.95;}
   if(img==='white_tiger'){h=190*k;w=h*.8;} // same height as the owl witch (owner 2026-12-19)
+  if(paF>=0){h=218*k;w=h*.75;} // pose pictures: the idle figure keeps the squad's height
   const b=dead?0:Math.sin(t*2.2+ph)*4,sq=dead?1:1+Math.sin(t*2.2+ph)*.012;
   const strong=ring.startsWith('rgba(255,40');
   // soft ring under the feet replaces visible grid cells; red = big telegraphed hit, orange = targeted
@@ -474,10 +486,11 @@ function clUnit(img,x,y,ph,ring){
   if(warn&&!dead){ctx.save();ctx.strokeStyle=strong?'#ff3b3b':'#ffa63b';ctx.lineWidth=strong?4:3;ctx.setLineDash([10,7]);ctx.lineDashOffset=-t*30;
     ctx.globalAlpha=.75+.25*Math.sin(t*6);ctx.beginPath();ctx.ellipse(x,y,w*.5,w*.18,0,0,7);ctx.stroke();ctx.restore();}
   ctx.save();ctx.globalAlpha=.45;ctx.fillStyle='#1d1020';ctx.beginPath();ctx.ellipse(x,y,w*.33,w*.1,0,0,7);ctx.fill();ctx.restore();
-  HBOX[img]=owlF>=0?{x,y:y-14,h}:wtF>=0?{x,y:y-6,h}:{x,y:y+b-3,h};
+  HBOX[img]=owlF>=0?{x,y:y-14,h}:wtF>=0?{x,y:y-6,h}:paF>=0?{x,y:y-3,h}:{x,y:y+b-3,h};
   if(BT.live===img){}
   else if(owlF>=0){const A=OA.A,f=A.frames[owlF],sc=h/354;ctx.save();ctx.translate(x,y-14);ctx.drawImage(im,(f[1]-A.cx)*sc,(f[2]-433)*sc,f[3]*sc,f[4]*sc);ctx.restore();}
   else if(wtF>=0){const A=WA.A,f=A.frames[wtF],F=A.pts.feet,sc=h/((A.ref&&A.ref.h)||342);ctx.save();ctx.translate(x,y-6);ctx.drawImage(im,(f[1]-F[0])*sc,(f[2]-F[1])*sc,f[3]*sc,f[4]*sc);ctx.restore();}
+  else if(paF>=0){const A=PS.A,f=A.frames[paF],F=A.pts.feet,sc=h/A.ref.h;ctx.save();ctx.translate(x,y-3);ctx.drawImage(im,(f[1]-F[0])*sc,(f[2]-F[1])*sc,f[3]*sc,f[4]*sc);ctx.restore();}
   else{ctx.save();if(dead)ctx.globalAlpha=.3;ctx.translate(x,y);ctx.scale(1/sq,sq);ctx.drawImage(im,-w/2,-h+b-3,w,h);ctx.restore();}
   // order number above the head while planning
   const c=H&&BT.cmds.find(q=>q.h===H);
@@ -1032,7 +1045,7 @@ const CNAME=new Proxy({owl_witch:'แม่มด',red:'แดง',blue:'น้�
 // enemies: 3 front lanes + 1 behind the middle, matching CL_FOES order
 const FOE_LAYOUT=[[0,'f'],[1,'f'],[2,'f'],[1,'b']];
 const BT={round:1,pts:3,wave:1,foes:[],boss:[],target:0,sel:null,phase:'plan',auto:false,spd:1,cmds:[],danger:new Map()};
-function resetHeroes(){if(typeof owlPlay==='function')owlPlay('idle');WA.st=false;wtPlay('idle');HERO.forEach(h=>Object.assign(h,{hp:1,en:Math.round(h.spd*.4),lamp:false,guide:false,shield:0,defend:false,stance:false,bear:false,bearN:0,icpt:false,stripes:0,grudge:0}));}
+function resetHeroes(){if(typeof owlPlay==='function')owlPlay('idle');WA.st=false;wtPlay('idle');Object.keys(PA).forEach(id=>paPlay(id,'idle'));HERO.forEach(h=>Object.assign(h,{hp:1,en:Math.round(h.spd*.4),lamp:false,guide:false,shield:0,defend:false,stance:false,bear:false,bearN:0,icpt:false,stripes:0,grudge:0}));}
 // enemies (DESIGN_TH: ศัตรูเกาะ 1 · ตัวเลขศัตรูเกาะ 1). hp/atk are real numbers: heroes are assumed ATK 100 / HP 1000,
 // so tgh = hp/800 (a basic hit .12 = 96) and an attack deals atk/1000 of a hero's HP. gd = guard (60 normal).
 const EN={
@@ -1242,7 +1255,7 @@ function genEffect(h,k,mv,T){
   if(ty.includes('ยั่ว')){foesNow().forEach(f=>{if(f.alive&&f.intent&&f.intent.kind==='one'){f.intent.h=h;f.intent.txt='⚔ '+CNAME[h.id];}});
     BT.danger=new Map([[h.id,'orange']]);const [x,y]=heroPos(h.id);pop(x,y-260,'ยั่ว! ศัตรูหันมาตีตัวนี้','#ffb07a',true);}
 }
-function buffPose(){HERO.forEach(q=>{if(q.hp<=0)return;if(q.owl)owlPlay('buff');if(q.wt)wtPlay('buff');});}
+function buffPose(){HERO.forEach(q=>{if(q.hp<=0)return;if(q.owl)owlPlay('buff');if(q.wt)wtPlay('buff');if(PA[q.id])paPlay(q.id,'buff');});}
 function numbOn(i){const f=foesNow()[i];if(!f||!f.alive)return;f.numb=Math.max(f.numb|0,2);}
 function woundOn(i){const f=foesNow()[i];if(!f||!f.alive)return;f.wd=f.wd?{r:Math.max(1,f.wd.r),left:3}:{r:1,left:3};const [x,y]=foePos(i);pop(x,y-240,'❄ ติดแผลน้ำแข็ง','#bfe8ff');}
 function ripen(i,n){const f=foesNow()[i];if(!f||!f.alive||!f.wd)return;f.wd.r=Math.min(3,f.wd.r+n);const [x,y]=foePos(i);pop(x,y-270,`❄ แผลสุก +${n}`,'#9fdcff',true);}
@@ -1321,6 +1334,7 @@ function hurt(h,d,label,shared){
   h.hp=Math.max(0,h.hp-d);if(!(h.defend&&FORT))gainEn(h,10);
   if(h.owl&&d>0){if(h.hp<=0)owlPlay('death',{hold:true});else owlPlay('hurt');}
   if(h.wt&&d>0){if(h.hp<=0)wtPlay('death',{hold:true});else wtPlay('hurt');}
+  if(PA[h.id]&&d>0){if(h.hp<=0)paPlay(h.id,'death',{hold:true});else paPlay(h.id,'hurt');}
   const [x,y]=heroPos(h.id);pop(x,y-210,d>0?'-'+Math.round(d*1000):'กันได้!',d>0?'#ff6b6b':'#ffe27a',!!label);
   const el=document.querySelector(`.card[data-id="${h.id}"]`);if(el)el.classList.add('hit');
 }

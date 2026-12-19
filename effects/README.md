@@ -2,7 +2,7 @@
 
 อัปโหลด 2026-12-19 · หน้ารายการ: https://gotkatha02.github.io/grow-a-garden-deluxe/effects/
 
-ทั้งหมด **36 ชุด** (35 ฮีโร่ + ท่ารวมพลังขบวนการ) · **153 หน้าเอฟเฟกต์** · คิทต้นฉบับคำต่อคำ **17 ตัว**
+ทั้งหมด **36 ชุด** (35 ฮีโร่ + ท่ารวมพลังขบวนการ) · **156 หน้าเอฟเฟกต์** · คิทต้นฉบับคำต่อคำ **17 ตัว**
 
 ## ไฟล์ในแต่ละโฟลเดอร์
 
@@ -17,7 +17,7 @@
 
 | ฮีโร่ | id | ไฟล์ | เวอร์ชัน | ขาด / ไม่แน่ใจ |
 |---|---|---|---|---|
-| แดง ด้วงกว่าง | `red` | basic.html, skill.html, ult.html, talent.html, hero.js, KIT.md | 2026-12-18 · ผ่านเช็กรอบสุดท้าย | - |
+| แดง ด้วงกว่าง | `red` | basic.html, skill.html, ult.html, talent.html, hurt.html, death.html, buff.html, hero.js, KIT.md | 2026-12-19 · ผ่านเช็กรอบสุดท้าย | - |
 | น้ำเงิน ด้วงคีม | `blue` | basic.html, skill.html, ult.html, talent.html, hero.js, KIT.md | 2026-12-18 · ผ่านเช็กรอบสุดท้าย | - |
 | เขียว ตั๊กแตน | `green` | basic.html, skill.html, ult.html, talent.html, hero.js, KIT.md | 2026-12-18 · ผ่านเช็กรอบสุดท้าย | - |
 | เหลือง หิ่งห้อย | `yellow` | basic.html, skill.html, ult.html, talent.html, hero.js, KIT.md | 2026-12-18 · ผ่านเช็กรอบสุดท้าย | บางท่าไม่มีจังหวะโดนศัตรู (ฮีล / โล่ / บัฟ หรือคิดดาเมจทางอื่น) |

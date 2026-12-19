@@ -7,48 +7,69 @@
   "element": "ไฟ",
   "kit": "effects/red/KIT.md",
   "kit_original": true,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Horn Slash",
     "file": "effects/red/basic.html",
-    "duration_s": 1.8,
+    "duration_s": 1.97,
     "hit_times_s": [
-     0.45
+     0.48
     ]
    },
    {
     "slot": "skill",
     "name": "Horn Uppercut",
     "file": "effects/red/skill.html",
-    "duration_s": 3.33,
+    "duration_s": 3.13,
     "hit_times_s": [
-     0.9,
-     1.4,
-     1.4
+     0.83,
+     1.33,
+     1.33
     ]
    },
    {
     "slot": "ult",
     "name": "Crimson Wing Judgment",
     "file": "effects/red/ult.html",
-    "duration_s": 10.38,
+    "duration_s": 10.53,
     "hit_times_s": [
-     4.03,
-     4.22,
-     4.42,
-     5
+     4.38,
+     4.57,
+     4.77,
+     5.18
     ]
    },
    {
     "slot": "talent",
     "name": "Squad Leader",
     "file": "effects/red/talent.html",
-    "duration_s": 6.87,
+    "duration_s": 6.67,
     "hit_times_s": [
-     3.23
+     3.2
     ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/red/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/red/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/red/buff.html",
+    "duration_s": 2.65,
+    "hit_times_s": []
    }
   ]
  },
