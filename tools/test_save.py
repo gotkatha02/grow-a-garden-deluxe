@@ -28,8 +28,8 @@ async def main():
         pg.on('console',lambda m: errs.append(m.text) if m.type=='error' and 'fonts.g' not in m.text and 'net::' not in m.text else None)
         await pg.goto(URL); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(1500)
         d=await dbg(pg); print('fresh', d['round'], d['phase'], 'saved', bool(d['saved']))
-        # round 1: s1, s1, b (4th defends) then ACTION
-        for k in ['s1','s1','b']:
+        # round 1: squad = s1, s1, b (4th defends) · solo starter (owl witch) = b · then ACTION
+        for k in (['s1','s1','b'] if len(d['hp'])>1 else ['b']):
             await pg.click(f'.mv[data-k="{k}"]'); await pg.wait_for_timeout(200)
         await pg.click('#bSpeed'); await pg.click('#bAction')
         d=await wait_plan(pg,2)
