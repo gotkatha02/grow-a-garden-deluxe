@@ -1877,52 +1877,73 @@
   "element": "พิษ",
   "kit": "effects/spider/KIT.md",
   "kit_original": true,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Venom Round",
     "file": "effects/spider/basic.html",
-    "duration_s": 1.57,
+    "duration_s": 2.4,
     "hit_times_s": [
-     0.43
+     0.67
     ]
    },
    {
     "slot": "skill",
     "name": "Web Trap",
     "file": "effects/spider/skill.html",
-    "duration_s": 3.4,
+    "duration_s": 4.05,
     "hit_times_s": [
-     1.48,
-     1.68,
-     1.85
+     1.88,
+     2.08,
+     2.25
     ]
    },
    {
     "slot": "ult",
     "name": "Eight-Eye Lock-On",
     "file": "effects/spider/ult.html",
-    "duration_s": 8.97,
+    "duration_s": 9.78,
     "hit_times_s": [
-     3.93,
-     4.07,
-     4.22,
-     4.35,
-     4.48,
-     4.62,
-     4.75,
-     4.88
+     4.52,
+     4.65,
+     4.78,
+     4.92,
+     5.07,
+     5.22,
+     5.35,
+     5.48
     ]
    },
    {
     "slot": "talent",
     "name": "Still Ambush",
     "file": "effects/spider/talent.html",
-    "duration_s": 3.58,
+    "duration_s": 4.17,
     "hit_times_s": [
-     1.35
+     1.67
     ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/spider/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/spider/death.html",
+    "duration_s": 3.22,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/spider/buff.html",
+    "duration_s": 2.6,
+    "hit_times_s": []
    }
   ]
  },
