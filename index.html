@@ -261,8 +261,11 @@ function spawn(){
 
 // ---------- transforms ----------
 let scale=1,offX=0,offY=0;
+// canvas sharpness: phones start at 1.5× pixels (not 3×) and drop step by step if frames get slow (owner 2026-12-19: "แลค")
+const SMALL=Math.min(innerWidth,innerHeight)<600;
+let QDPR=Math.min(SMALL?1.5:2,window.devicePixelRatio||1);
 function resize(){
-  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const dpr=QDPR;
   cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
   scale=Math.max(cv.width/W,cv.height/H); // cover
   offX=(cv.width-W*scale)/2;offY=(cv.height-H*scale)/2;
@@ -658,10 +661,10 @@ function drawLife(dt){
 // (assets/maps/garden/*.webp, same size as base). pv = pivot in picture px: sway bends around a base line, swing hangs from a point.
 const STAGES={garden:{dir:'maps/garden/',iw:1672,ih:941,back:[
     {n:'base',p:.9},
-    {n:'leaf_top',p:.92,anim:'swing',pv:[560,0],amp:.010,sp:.9},
-    {n:'plants_l',p:.92,anim:'sway',pv:[300,548],amp:.010,sp:1},
-    {n:'plants_r',p:.92,anim:'sway',pv:[1380,548],amp:.009,sp:1.15,ph:2}],
-  front:[{n:'grass_l',p:1.06,anim:'sway',pv:[150,941],amp:.035,sp:1.6},{n:'grass_r',p:1.06,anim:'sway',pv:[1500,941],amp:.03,sp:1.5,ph:1}],
+    {n:'leaf_top',r:[209,0,253],p:.92,anim:'swing',pv:[560,0],amp:.010,sp:.9},
+    {n:'plants_l',r:[0,0,570],p:.92,anim:'sway',pv:[300,548],amp:.010,sp:1},
+    {n:'plants_r',r:[880,0,570],p:.92,anim:'sway',pv:[1380,548],amp:.009,sp:1.15,ph:2}],
+  front:[{n:'grass_l',r:[0,619,322],p:1.06,anim:'sway',pv:[150,941],amp:.035,sp:1.6},{n:'grass_r',r:[1310,620,321],p:1.06,anim:'sway',pv:[1500,941],amp:.03,sp:1.5,ph:1}],
   sun:[480,265],rays:'255,226,160',motes:'255,238,180',seeds:[1568,282],dew:[[492,163],[560,207],[612,68],[833,122],[640,205]]}};
 // forest = 1-2 ลานป่า built from separately generated PIECES (owner 2026-12-19, prompts/maps_island1_pieces_B.md):
 // r=[x,y,height] in base-picture px (width from the picture's aspect), fx = mirrored. Also the boss stage until the queen's map exists.
@@ -894,7 +897,10 @@ function updateUlt(dt){
 
 // ---------- loop ----------
 let last=performance.now(),acc=0;
+const FT={n:0,sum:0};
 function frame(now){
+  if(last&&!document.hidden){const ms=now-last;if(ms<200){FT.n++;FT.sum+=ms;}
+    if(FT.n>=90){if(FT.sum/FT.n>24&&QDPR>1){QDPR=Math.max(1,QDPR-.25);resize();}FT.n=0;FT.sum=0;}}
   const dt=Math.min(.05,(now-last)/1000)*(typeof BT!=='undefined'?BT.spd:1);last=now;t+=dt;
   acc+=dt;while(acc>.06){spawn();acc-=.06;}
   cam.flash=Math.max(0,cam.flash-dt*2.2);
@@ -1204,12 +1210,17 @@ const CINES={};window.__CINES=CINES;   // tests
 function buildCines(){
   Object.keys(CINES).forEach(id=>{if(!HERO.some(h=>h.id===id)){CINES[id].el.remove();delete CINES[id];}});
   HERO.forEach(h=>{if(CINES[h.id]||!ROSTER[h.id])return;const el=document.createElement('iframe');
-    el.src=`effects/cine.html?id=${h.id}`+(h.id==='owl_witch'?'':`&spr=../${heroSrc(h.id)}`);el.title='เอฟเฟกต์ '+h.name;el.setAttribute('allowtransparency','true');
-    el.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;opacity:0;pointer-events:none;background:transparent';
+    el.dataset.src=`effects/cine.html?id=${h.id}`+(h.id==='owl_witch'?'':`&spr=../${heroSrc(h.id)}`);el.title='เอฟเฟกต์ '+h.name;el.setAttribute('allowtransparency','true');
+    el.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;opacity:0;visibility:hidden;pointer-events:none;background:transparent';
     document.body.appendChild(el);CINES[h.id]={el,ready:false,n:3,res:null,onHit:null};});
+  setTimeout(cineNext,700);
 }
+// effect files are big (1–4 MB) and run on the page's own thread: load them one after another, not all at once (less lag)
+function cineStart(C){if(C&&!C.el.src){C.el.src=C.el.dataset.src;C.t0=Date.now();}}
+function cineNext(){const L=Object.values(CINES);if(L.some(C=>C.el.src&&!C.ready&&Date.now()-C.t0<20000))return;cineStart(L.find(C=>!C.el.src));}
+setInterval(cineNext,3000);
 addEventListener('message',e=>{const m=e.data||{};const C=Object.values(CINES).find(c=>c.el.contentWindow===e.source);if(!C)return;
-  if(m.cineReady){C.ready=true;C.n=m.n||3;}
+  if(m.cineReady){C.ready=true;C.n=m.n||3;setTimeout(cineNext,400);}
   if(m.cineDone&&C.res){const r=C.res;C.res=null;r();}
   if(m.cineHit&&C.onHit)C.onHit();
   if(m.cineSkip&&C.res)C.el.contentWindow.postMessage({cmd:'stop'},'*');});
@@ -1222,7 +1233,7 @@ function cine(h,slot,T,onHit){return new Promise(res=>{
   let hitDone=false;const hit=()=>{if(hitDone)return;hitDone=true;onHit&&onHit();renderHUD();};
   const C=CINES[h.id];if(!C){hit();res();return;}
   // on a phone the effect file (1–4 MB) may still be loading when ACTION is pressed: wait for it (up to 15 s) instead of skipping it
-  if(!C.ready){let w=0;toast('กำลังโหลดเอฟเฟกต์ '+h.name+'…',15000);const iv=setInterval(()=>{w+=200;
+  if(!C.ready){cineStart(C);let w=0;toast('กำลังโหลดเอฟเฟกต์ '+h.name+'…',15000);const iv=setInterval(()=>{w+=200;
       if(C.ready||w>=15000){clearInterval(iv);$('toast').classList.remove('show');if(C.ready)cine(h,slot,T,onHit).then(res);else{hit();res();}}},200);return;}
   const F=foesNow(),used=new Set(),pick=i=>{const f=i==null?null:F[i];if(!f||!f.alive||used.has(i))return null;used.add(i);const D=foeDef(f),r=f._r;f.inCine=true;
     const o={img:'../assets/enemies/'+D.img+'.webp',h:Math.round(165*D.h*(D.elite?1.1:1)),w:f.wd?f.wd.r:0};
@@ -1232,9 +1243,9 @@ function cine(h,slot,T,onHit){return new Promise(res=>{
   if(f){list[c]=pick(T);const nb=nbrs(T);if(c>0)list[c-1]=pick(nb.find(j=>F[j].lane<f.lane));if(c+1<n)list[c+1]=pick(nb.find(j=>F[j].lane>f.lane));}
   if(slot==='ult')for(let i=0;i<n;i++)if(!list[i]){const j=aliveIdx().find(q=>!used.has(q));if(j!=null)list[i]=pick(j);}
   const hero=boxCss(HBOX[h.id]),allies=HERO.filter(q=>q!==h&&q.hp>0).map(q=>boxCss(HBOX[q.id])).filter(Boolean);
-  let done=false;const fin=()=>{if(done)return;done=true;hit();C.res=null;C.onHit=null;C.el.style.opacity=0;C.el.style.pointerEvents='none';
+  let done=false;const fin=()=>{if(done)return;done=true;hit();C.res=null;C.onHit=null;C.el.style.opacity=0;C.el.style.visibility='hidden';C.el.style.pointerEvents='none';
     BT.live=false;foesNow().forEach(q=>q.inCine=false);setTimeout(res,120);};
-  C.res=fin;C.onHit=hit;BT.live=h.id;C.el.style.opacity=1;C.el.style.pointerEvents='auto';
+  C.res=fin;C.onHit=hit;BT.live=h.id;C.el.style.visibility='visible';C.el.style.opacity=1;C.el.style.pointerEvents='auto';
   C.el.contentWindow.postMessage({cmd:'play',slot,foes:list,speed:BT.spd,live:true,hero,allies,state:h.wt?{stripes:h.stripes|0,grudge:h.grudge|0}:null},'*');
   setTimeout(fin,24000);});}
 function genEffect(h,k,mv,T){
@@ -1554,7 +1565,7 @@ try{
     const dir=location.pathname.replace(/[^/]*$/,'');if(new URL(r.scope).pathname.startsWith(dir))r.unregister();})).catch(()=>{});
   if(window.caches)caches.keys().then(ks=>ks.filter(k=>/^tl-/.test(k)).forEach(k=>caches.delete(k))).catch(()=>{});
 }catch(e){}
-window.__dbg=()=>({phase:BT.phase,round:BT.round,pts:BT.pts,wave:BT.wave,boss,map:mapMode,cmds:BT.cmds.map(c=>c.h.id+':'+c.k),hp:HERO.map(h=>+h.hp.toFixed(2)),en:HERO.map(h=>h.en),lamps:HERO.map(h=>h.lamp),foes:foesNow().map(f=>+f.hp.toFixed(2)),wounds:foesNow().map(f=>f.wd?f.wd.r:0),cine:Object.fromEntries(Object.entries(CINES).map(([k,c])=>[k,c.ready])),intents:foesNow().map(f=>f.intent?f.intent.kind+(f.intent.h?':'+f.intent.h.id:''):null),team:HERO.map(h=>h.id),rec:{...REC},saved:SV?SV.at:0});
+window.__dbg=()=>({qdpr:QDPR,phase:BT.phase,round:BT.round,pts:BT.pts,wave:BT.wave,boss,map:mapMode,cmds:BT.cmds.map(c=>c.h.id+':'+c.k),hp:HERO.map(h=>+h.hp.toFixed(2)),en:HERO.map(h=>h.en),lamps:HERO.map(h=>h.lamp),foes:foesNow().map(f=>+f.hp.toFixed(2)),wounds:foesNow().map(f=>f.wd?f.wd.r:0),cine:Object.fromEntries(Object.entries(CINES).map(([k,c])=>[k,c.ready])),intents:foesNow().map(f=>f.intent?f.intent.kind+(f.intent.h?':'+f.intent.h.id:''):null),team:HERO.map(h=>h.id),rec:{...REC},saved:SV?SV.at:0});
 fillSel();
 })();
 </script>

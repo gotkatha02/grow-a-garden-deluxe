@@ -89,6 +89,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   `saveGame()` / `loadBattle()` / `boot()` near the end of index.html. If you change the battle state shape, keep loading
   old saves or bump `v` (an unknown version starts a fresh fight). The map is not restored on purpose (only the battle map
   shows the HUD and the ⚙ menu).
+- Speed (owner 2026-12-19 "แลค"): the battle canvas renders at QDPR (phones start 1.5×, drops to 1× when frames are
+  slow); effect iframes load one after another (cineStart / cineNext) and are visibility:hidden when idle; stage layers are
+  cropped pictures placed with r=[x,y,height], never full-frame transparent pictures.
 - The page removes the old Totem Legend service worker / 'tl-' caches of this address on load (end of index.html).
 - Battle effects (2026-12-19): every team hero's finished effect plays live over the battle through `effects/cine.html?id=<id>`
   (one transparent iframe per team hero; the battle sends hero / mates / enemy screen positions; first `hit()` = battle damage).
