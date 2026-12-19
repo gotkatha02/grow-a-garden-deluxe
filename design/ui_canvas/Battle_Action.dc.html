@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ต่อสู้ ช่วงลงมือและลงมือเพิ่ม</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#120c1a}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="position: relative; width: 844px; height: 390px; overflow: hidden; background: #22301a; color: #f3eefc; font-family: Mitr, 'Noto Sans Thai', sans-serif">
+  <img src="/_blob/396b0b949af866e998165bc84836dd74" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+  <img src="/_blob/13f8352892dacfe58e2140b86e148b0a" alt="สิงโต" style="position: absolute; left: 26px; top: 136px; height: 122px">
+  <img src="/_blob/94f429b28d7a0d9f31a77006ed5a9efa" alt="เสือขาว" style="position: absolute; left: 92px; top: 166px; height: 114px">
+  <img src="/_blob/aafe9609fb0adb27a87d6804440ae97c" alt="แม่มดนกฮูก" style="position: absolute; left: 160px; top: 132px; height: 118px">
+  <img src="/_blob/51946c971b1eafb1b789772f69aaf5e0" alt="แมงป่อง" style="position: absolute; left: 430px; top: 150px; height: 120px">
+  <img src="/_blob/4fe1b5c407507eedbd5b62148810e551" alt="ทากหมวกกะหล่ำ" style="position: absolute; left: 470px; top: 228px; width: 96px; opacity: .9">
+  <img src="/_blob/da014172e541562c41984cf8bc1f47b5" alt="มดขนผลไม้" style="position: absolute; left: 560px; top: 134px; width: 92px">
+  <img src="/_blob/b8c46ff4caeb2b28bb208a2afd083965" alt="มดสอดแนมแว่นดำ" style="position: absolute; left: 640px; top: 198px; width: 86px">
+  <img src="/_blob/2917f8f7ad52926783f58b4d2cf26341" alt="บิ๊กแอนท์" style="position: absolute; left: 712px; top: 128px; width: 128px">
+
+  <div style="position: absolute; left: 556px; top: 92px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <b style="font-size: 20px; font-weight: 600; color: #fff6d6; padding: 0 10px; border-radius: 10px; background: #b5462a; border: 2px solid #2b160e; transform: rotate(-4deg)">เกราะแตก!</b>
+    <div style="height: 5px; width: 60px; border-radius: 3px; background: #ff5f6d"></div>
+  </div>
+
+  <div style="position: absolute; left: 236px; top: 8px; height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-radius: 14px; background: rgba(18,10,28,.88); border: 1px solid rgba(232,194,122,.4)">
+    <span style="font-size: 12px; color: #ddd3ea">กำลังลงมือ</span>
+    <div style="display: flex; align-items: center; gap: 4px; opacity: .55"><img src="/_blob/aafe9609fb0adb27a87d6804440ae97c" alt="แม่มดนกฮูก ลงมือแล้ว" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; background: #2b1f3c"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 5 9l5-6" stroke="#74e2a0" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+    <div style="width: 34px; height: 34px; border-radius: 50%; border: 3px solid #ffd27a; overflow: hidden; box-shadow: 0 0 10px #ffd27a"><img src="/_blob/51946c971b1eafb1b789772f69aaf5e0" alt="แมงป่อง กำลังลงมือ" style="width: 100%; height: 100%; object-fit: cover; object-position: top; background: #2b1f3c"></div>
+    <img src="/_blob/13f8352892dacfe58e2140b86e148b0a" alt="สิงโต ถัดไป" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; background: #2b1f3c; opacity: .8">
+    <img src="/_blob/94f429b28d7a0d9f31a77006ed5a9efa" alt="เสือขาว ถัดไป" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; background: #2b1f3c; opacity: .8">
+  </div>
+  <div style="position: absolute; right: 10px; top: 8px; display: flex; gap: 6px">
+    <button style="height: 44px; width: 44px; border-radius: 12px; border: 2px solid #2b160e; background: #3a2654; color: #fff; font-size: 13px">x1</button>
+    <button aria-label="หยุดเกม" style="height: 44px; width: 44px; border-radius: 12px; border: 2px solid #2b160e; background: #3a2654; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <div style="position: absolute; inset: 0; background: rgba(10,6,16,.28)"></div>
+  <div style="position: absolute; left: 8px; top: 290px; display: flex; gap: 5px">
+    <div style="width: 76px; height: 92px; border-radius: 12px; background: #1d1529; border: 1px solid rgba(255,255,255,.2); overflow: hidden"><img src="/_blob/13f8352892dacfe58e2140b86e148b0a" alt="สิงโต" style="width: 100%; height: 58px; object-fit: cover; object-position: top"><div style="padding: 5px 6px"><div style="height: 6px; border-radius: 3px; background: #1f3a24"><div style="width: 92%; height: 100%; border-radius: 3px; background: #6be07a"></div></div></div></div>
+    <div style="width: 76px; height: 92px; border-radius: 12px; background: #1d1529; border: 1px solid rgba(255,255,255,.2); overflow: hidden"><img src="/_blob/94f429b28d7a0d9f31a77006ed5a9efa" alt="เสือขาว" style="width: 100%; height: 58px; object-fit: cover; object-position: top"><div style="padding: 5px 6px"><div style="height: 6px; border-radius: 3px; background: #1f3a24"><div style="width: 64%; height: 100%; border-radius: 3px; background: #6be07a"></div></div></div></div>
+    <div style="width: 76px; height: 92px; border-radius: 12px; background: #1d1529; border: 1px solid rgba(255,255,255,.2); overflow: hidden"><img src="/_blob/aafe9609fb0adb27a87d6804440ae97c" alt="แม่มดนกฮูก" style="width: 100%; height: 58px; object-fit: cover; object-position: top"><div style="padding: 5px 6px"><div style="height: 6px; border-radius: 3px; background: #1f3a24"><div style="width: 100%; height: 100%; border-radius: 3px; background: #6be07a"></div></div></div></div>
+    <div style="width: 76px; height: 92px; border-radius: 12px; background: #2a1d10; border: 2px solid #ffd27a; box-shadow: 0 0 10px rgba(255,210,122,.6); overflow: hidden"><img src="/_blob/51946c971b1eafb1b789772f69aaf5e0" alt="แมงป่อง" style="width: 100%; height: 56px; object-fit: cover; object-position: top"><div style="padding: 5px 6px; display: flex; flex-direction: column; gap: 5px"><div style="height: 6px; border-radius: 3px; background: #1f3a24"><div style="width: 86%; height: 100%; border-radius: 3px; background: #6be07a"></div></div><div style="display: flex; gap: 5px; padding-left: 2px"><span style="width: 7px; height: 7px; transform: rotate(45deg); background: #ffcc4f"></span><span style="width: 7px; height: 7px; transform: rotate(45deg); background: #ffcc4f"></span><span style="width: 7px; height: 7px; transform: rotate(45deg); background: #ffcc4f"></span><span style="width: 7px; height: 7px; transform: rotate(45deg); background: #ffcc4f"></span><span style="width: 7px; height: 7px; transform: rotate(45deg); background: #ffcc4f"></span></div></div></div>
+  </div>
+
+
+  <div style="position: absolute; left: 334px; top: 262px; width: 502px; padding: 10px 14px 12px; box-sizing: border-box; border-radius: 18px; background: #1b1326; border: 2px solid #ffcc4f; box-shadow: 0 0 24px rgba(255,204,79,.45); display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <img src="/_blob/51946c971b1eafb1b789772f69aaf5e0" alt="" style="width: 40px; height: 40px; border-radius: 12px; object-fit: cover; object-position: top; background: #2b1f3c">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+        <b style="font-size: 19px; font-weight: 600; color: #ffd27a; line-height: 1.1">แมงป่อง ลงมือเพิ่ม!</b>
+        <span style="display: flex; align-items: center; gap: 5px; font-size: 12px; color: #e8ddf5">พลอยมงกุฎครบ 5
+          <span style="width: 8px; height: 8px; transform: rotate(45deg); background: #ffcc4f"></span><span style="width: 8px; height: 8px; transform: rotate(45deg); background: #ffcc4f"></span><span style="width: 8px; height: 8px; transform: rotate(45deg); background: #ffcc4f"></span><span style="width: 8px; height: 8px; transform: rotate(45deg); background: #ffcc4f"></span><span style="width: 8px; height: 8px; transform: rotate(45deg); background: #ffcc4f"></span>
+        </span>
+      </div>
+      <span style="font-size: 12px; color: #c9bfd8">เกมหยุดรอ</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <button style="height: 54px; border-radius: 14px; border: 2px solid #2b160e; background: #2f5fb0; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0"><b style="font-size: 15px; font-weight: 500">ตีธรรมดา</b><span style="font-size: 11px; color: #dbe8ff">+20</span></button>
+      <button style="height: 54px; border-radius: 14px; border: 2px solid #2b160e; background: #a8344f; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0"><b style="font-size: 15px; font-weight: 500">สกิล</b><span style="font-size: 11px; color: #ffe1e8">−30</span></button>
+      <button style="height: 54px; border-radius: 14px; border: 2px solid #2b160e; background: #e7b13c; color: #2b1a00; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0"><b style="font-size: 15px; font-weight: 500">อัลติ</b><span style="font-size: 11px; color: #3d2600">ใช้ 3 แต้มทีม</span></button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
