@@ -29,8 +29,8 @@ async def main():
         await pg.goto(URL); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(1500)
         d=await dbg(pg); print('fresh', d['round'], d['phase'], 'saved', bool(d['saved']))
         # round 1: squad = s1, s1, b (4th defends) · solo starter (owl witch) = b · then ACTION
-        for k in (['s1','s1','b'] if len(d['hp'])>1 else ['b']):
-            await pg.click(f'.mv[data-k="{k}"]'); await pg.wait_for_timeout(200)
+        for i,k in enumerate(['s1','s1','b'] if len(d['hp'])>1 else ['b']):
+            await pg.click(f'#cards .hm:nth-child({i+1}) [data-k="{k}"]'); await pg.wait_for_timeout(200)
         await pg.click('#bSpeed'); await pg.click('#bAction')
         d=await wait_plan(pg,2)
         print('after r1', json.dumps({k:d[k] for k in ['round','pts','wave','hp','en','lamps','foes','intents']},ensure_ascii=False))
@@ -60,7 +60,7 @@ async def main():
         await pg.evaluate("s=>localStorage.setItem('bugsquad_save_v1',s)", json.dumps(s))
         await pg.reload(); await pg.wait_for_timeout(1500)
         e5=await dbg(pg); print('crafted load', e5['round'], e5['wave'], e5['foes'])
-        await pg.click('.mv[data-k="b"]'); await pg.click('#bAction')
+        await pg.click('#cards .hm:nth-child(1) [data-k="b"]'); await pg.click('#bAction')
         for _ in range(60):
             await pg.wait_for_timeout(250)
             e6=await dbg(pg)

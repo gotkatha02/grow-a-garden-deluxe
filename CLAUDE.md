@@ -53,11 +53,12 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   long-press = details; buttons at least 44 px, main button bottom-right; a line's gauge shows only when the team uses it;
   say why something can't be done. The UI design canvas (12 screens) is the plan for the next UI work: link below,
   pictures in docs/ui/, source in design/ui_canvas/ (its pictures are canvas uploads, ids in blobs.json).
-  Seven Knights-style battle draft (owner asked 2026-12-19 "อยากได้คล้ายๆ seven knight", waiting for his OK, DESIGN_TH.md
-  section แบบ Seven Knights): 3 boards SK_* on the same canvas, docs/ui/12_sk_*–14_sk_*, made by design/ui_canvas/gen_sk.py.
+  Seven Knights-style battle (owner asked 2026-12-19 "อยากได้คล้ายๆ seven knight", DESIGN_TH.md section แบบ Seven Knights;
+  BUILT in index.html the same night, see "Battle HUD" under Files): 3 boards SK_* on the same canvas, docs/ui/12_sk_*–14_sk_*, made by design/ui_canvas/gen_sk.py.
   Layout only (hero row with move icons, turn list left, wave track top, tags over heads, big numbers); rules unchanged.
   Owner 22:57 "หน้าเมนูอื่นๆด้วยสิ" = go ahead with the battle screen + menus in the same style: 7 more boards (lobby on the
   iso garden, hero, team, map, summon, victory, bag frame) docs/ui/15_sk_*–21_sk_*, design/ui_canvas/gen_sk_menus.py.
+  The menu boards are still a draft: build them in home.html only after the owner's OK.
 
 ## Art and prompts
 - Chibi 2D, about 2.5 heads; the SCORPION boy picture is the style / proportion / detail reference for everyone
@@ -147,10 +148,18 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - index.html hooks for home.html (2026-12-19): 🏠 button #bHome → home.html; ?boss=1 picks the boss room; ?new=1 skips the
   saved fight; ?main=<id> sets BT.main (★ main hero, saved as opt.main; home.html's team screen picks it); the link options
   are removed from the address after boot (a reload resumes from the save).
-- Battle tags and gauges (UI design step 1, owner OK 2026-12-19): enemy tag in clSlot() = element icon (elIcon, TAGG glyph
-  paths) + HP/armor plate, intent bubble with the target hero's face (heroImg), status chips via tagChips() (wound + ripeness,
-  numb, ant crown, armor broken); names only on leaders/bosses. Cards: cardBars() (shield end of HP, skill-cost tick, grudge
-  bar), ★ on BT.main. Team points: pipsHTML() on the ult button (#info .pts hidden). Keep these when changing battle UI.
+- Battle tags (UI design step 1, owner OK 2026-12-19): enemy tag in clSlot() = element icon (elIcon, TAGG glyph paths) +
+  HP/armor plate, intent bubble with the target hero's face (heroImg), status chips via tagChips() (wound + ripeness, numb,
+  ant crown, armor broken); names only on leaders/bosses. Hero tag over the head: heroTag() (element, HP, white shield end,
+  grudge bar, chips stripes / stance / defend), queued by clUnit() into HTAGS and drawn after the units in drawClearing().
+- Battle HUD (Seven Knights style, built 2026-12-19): #info = stage · round · squad lamps (#squad inside it); #wave = wave
+  track (boss room: "บอส"); #queue = this round's order (left; fitCards() hides it when the hero row does not fit, then
+  shrinks the row); #topR home / ⚙ diamonds; #sideR auto · x1/x2 · #bFast skip effects (opt.fast, cine() and playUlt()
+  play only the hit); #cards = heroRowHTML(): face (data-k b) + skill (s1, s2 for the squad) + ult (u) icons per hero,
+  tap = command, tap again = cancel, long-press 450 ms = showTip(); cmdWhy() says why a move can't be used; #bFinish above
+  ACTION when all lamps are lit; #mvName = mvBanner() move banner; big slanted numbers in drawPops(). effects/cine.html
+  hides its own #hud (move name + phase chips) because the battle has mvBanner(). Tests click
+  `#cards .hm:nth-child(N) [data-k="..."]`. Keep all of this when changing battle UI.
 
 ## Testing and publishing
 - Serve: `python3 -m http.server 8765` in the repo; Playwright with `/usr/bin/google-chrome --no-sandbox`.

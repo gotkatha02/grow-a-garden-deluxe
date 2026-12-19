@@ -46,66 +46,79 @@
   .stk{border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink),0 8px 14px rgba(0,0,0,.35);color:#fff;font:inherit;font-weight:600;text-shadow:0 2px 0 rgba(0,0,0,.45);cursor:pointer;transition:transform .08s}
   .stk:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink),0 4px 8px rgba(0,0,0,.3)}
   .stk:disabled{filter:grayscale(.85) brightness(.6);cursor:default}
-  #info{position:fixed;left:10px;top:10px;padding:8px 12px;display:grid;gap:4px;min-width:150px}
-  #info .rd{font-size:20px;font-weight:600;color:#fff;line-height:1}
-  #info .rd small{font-size:12px;color:var(--gold);font-weight:400;margin-left:6px}
-  #info .pts{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--gold)}
-  .dot{width:13px;height:13px;transform:rotate(45deg);border:2px solid var(--ink);background:#2a2030}.dot.on{background:#ffd27a;box-shadow:0 0 8px #ffd27a}.dot.res{background:#8a6a2a}
-  #info .star{font-size:11px;opacity:.85}
-  #squad{position:fixed;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 14px}
-  #squad .t{font-size:12px;color:var(--gold);white-space:nowrap}
-  .lamp{width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);background:#2a2030;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+  /* ---- Seven Knights-style HUD (owner 2026-12-19 "อยากได้คล้ายๆ seven knight", then "หน้าเมนูอื่นๆด้วยสิ"; design canvas SK_*):
+     stage badge + wave track on top, this round's order on the left, auto / x2 / skip effects on the right,
+     every hero's face with its skill and ult icons along the bottom (no pick-a-hero step), ACTION bottom-right ---- */
+  #info{position:fixed;left:8px;top:8px;height:38px;padding:0 12px 0 9px;display:flex;align-items:center;gap:7px;border-radius:12px;background:rgba(18,10,28,.86);border:1px solid rgba(232,194,122,.4);box-sizing:border-box}
+  #info b{font-size:16px;font-weight:600;color:#fff;line-height:1}#info .rd{color:#ffd27a}#info i{width:1px;height:18px;background:rgba(255,255,255,.25)}
+  #wave{position:fixed;left:50%;top:8px;transform:translateX(-50%);width:212px;height:38px;border-radius:19px;background:rgba(18,10,28,.62);border:1px solid rgba(232,194,122,.3);box-sizing:border-box;pointer-events:none}
+  #wave .ln,#wave .lf{position:absolute;left:24px;top:16px;height:4px;border-radius:2px}#wave .ln{right:30px;background:rgba(0,0,0,.55)}#wave .lf{background:#ffd27a}
+  #wave .wn{position:absolute;top:7px;width:22px;height:22px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:500 12px/1 Mitr,system-ui;background:#2a2036;border:2px solid #7d6f92;color:#cfc4df}
+  #wave .wn.done{background:#ffd27a;border-color:#2b160e}
+  #wave .wn.now{top:2px;width:32px;height:32px;background:#2b160e;border:3px solid #ffd27a;color:#ffd27a;font-size:15px;font-weight:600;box-shadow:0 0 12px rgba(255,210,122,.8)}
+  #wave .wn.end{top:2px;width:32px;height:32px;background:#3a2654;border-color:#ffd27a}
+  #wave.boss{width:auto;padding:0 14px 0 3px;display:flex;align-items:center;gap:8px;color:#ffd0d6;font-size:15px;font-weight:600}
+  #wave.boss .wn{position:static;width:32px;height:32px;background:#5a0a18;border:3px solid #ff8f8f}
+  #squad{display:flex;align-items:center;gap:7px}#lamps{display:flex;gap:5px}#info .lamp{width:15px;height:15px;border:2px solid var(--c);box-sizing:border-box;background:transparent;opacity:.5;box-shadow:none}#info .lamp.on{background:var(--c);opacity:1;border-color:#fff8;box-shadow:0 0 10px var(--c)}
+  #squad .t{display:none}
+  .lamp{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);background:#2a2030;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
   .lamp.on{background:var(--c);box-shadow:0 0 12px var(--c),inset 0 -3px 0 rgba(0,0,0,.25)}
-  #bFinish{display:none;padding:6px 14px;font-size:15px;background:linear-gradient(90deg,#e0313f,#ffd23d,#45b83a,#2f6bff);animation:pulse 1s infinite}
+  #bFinish{display:none;position:fixed;right:10px;bottom:100px;height:46px;padding:0 16px;font-size:16px;background:linear-gradient(90deg,#e0313f,#ffd23d,#45b83a,#2f6bff);animation:pulse 1s infinite}
   @keyframes pulse{50%{transform:scale(1.08)}}
-  #topR{position:fixed;right:10px;top:10px;display:flex;gap:8px;align-items:center}
-  #topR .stk{padding:6px 12px;font-size:14px;background:linear-gradient(#5b3f7a,#3a2654)}
-  #topR .stk.on{background:linear-gradient(#ffcf5a,#e59a1c);color:#3b1f00;text-shadow:none}
-  #wave{padding:6px 12px;font-size:14px;color:var(--gold)}
-  #cards{position:fixed;left:10px;bottom:10px;display:flex;gap:8px;align-items:flex-end}
-  .card{width:var(--cw,96px);padding:6px 6px 7px;border-radius:16px;position:relative;cursor:pointer;background:var(--glass);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .15s}
-  .card.sel{transform:translateY(-10px);border-color:var(--gold);box-shadow:0 4px 0 var(--ink),0 0 16px rgba(232,194,122,.6)}
-  .card.acting{transform:translateY(-14px) scale(1.05);border-color:#fff}
-  .card .face{width:100%;aspect-ratio:1;border-radius:12px;background:#251a30 center 12%/150% no-repeat;border:2px solid var(--ink)}
-  .card .nm{font-size:11px;text-align:center;margin:4px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar2{height:6px;border-radius:4px;background:#00000080;overflow:hidden;margin-top:3px}.bar2 i{display:block;height:100%;transition:width .3s}
-  .bar2.hp i{background:linear-gradient(90deg,#6fe36a,#2fb36a)}.bar2.en i{background:linear-gradient(90deg,#7fd8ff,#3a8bff)}
-  .card .cmd{font-size:10px;text-align:center;margin-top:4px;min-height:14px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .card .ord{position:absolute;top:-10px;left:-8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;background:var(--c);border:3px solid var(--ink);color:#fff}
-  .card .sh{position:absolute;top:4px;right:6px;font-size:14px}
-  .bar2{position:relative}.bar2 .shd{position:absolute;top:0;height:100%;background:#f4f4ff}.bar2 .tk{position:absolute;top:0;width:2px;height:100%;background:#fff;box-shadow:0 0 2px #000}
-  .bar2.gr i{background:linear-gradient(90deg,#f0c060,#e0a84a)}.bar2.gr.full i{box-shadow:0 0 8px #ffb84d}
-  .card .df{position:absolute;top:4px;right:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#5d5870;border:2px solid var(--ink)}
-  .card .mst{position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#ffcc4f;color:#2b1a00;border:3px solid var(--ink)}
-  .card .face{position:relative}.card .stp{position:absolute;left:3px;bottom:3px;font-size:9px;padding:0 4px;border-radius:6px;background:#0b1430d9;color:#cfe2ff}
-  .mv .pips{display:inline-flex;gap:3px;align-items:center;margin-right:3px}.mv .pips i{width:5px;height:5px;transform:rotate(45deg);background:#ffd27a}.mv .pips i.off{background:transparent;border:1px solid #ffd27a}
-  #info .pts{display:none}
-  .card .wtx{font-size:9px;text-align:center;margin-top:3px;color:#cfe2ff;white-space:nowrap;overflow:hidden;letter-spacing:-.2px}
-  .card.dead{filter:grayscale(1) brightness(.45);pointer-events:none}
-  .card.hit{animation:hit .3s}@keyframes hit{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-  #cmdbox{position:fixed;right:12px;bottom:10px;display:flex;align-items:flex-end;gap:10px}
-  #plan{padding:8px 10px 10px;display:grid;gap:6px}
-  #plan .who{font-size:12px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
-  #moves{display:flex;gap:8px}
-  .mv{width:var(--mw,84px);height:var(--mh,66px);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:12px;line-height:1.15;padding:5px 4px;background:linear-gradient(160deg,var(--c2,#8c7aa8),var(--c,#4b3a66));overflow:hidden}
-  .mv .nmv{display:block;width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.12}
-  .mv .cost{font-size:10px;font-weight:400;background:#0008;border-radius:6px;padding:0 6px;white-space:nowrap;text-shadow:none}
-  .mv.u{background:linear-gradient(160deg,#ffe9a8,#c98a12)}
-  .mv.d{background:linear-gradient(160deg,#b9c3d6,#5b6578)}
-  #bAction{width:var(--ac,104px);height:var(--ac,104px);border-radius:50%;font-size:20px;background:radial-gradient(circle at 35% 30%,#ff8a5c,#d1291f);letter-spacing:.5px}
-  #bAction small{display:block;font-size:10px;font-weight:400;letter-spacing:0}
+  #topR{position:fixed;right:4px;top:2px;display:flex;gap:2px}
+  .dia{position:relative;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff}
+  .dia::before{content:'';position:absolute;inset:7px;transform:rotate(45deg);border-radius:8px;background:linear-gradient(135deg,#46336e,#1c1331);border:2px solid #ffd27a;box-shadow:0 0 0 2px #2b160e,0 3px 7px rgba(0,0,0,.55)}
+  .dia svg{position:relative}.dia:active{transform:scale(.94)}
+  #sideR{position:fixed;right:8px;top:58px;display:flex;flex-direction:column;gap:7px}
+  .sq{width:44px;height:44px;padding:0;border-radius:12px;border:2px solid #2b160e;background:linear-gradient(#5b3f7a,#3a2654);box-shadow:0 3px 0 #2b160e;color:#fff;font:600 15px Mitr,system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .sq.on{background:linear-gradient(#ffcf5a,#e59a1c);color:#2b160e}.sq:active{transform:translateY(2px);box-shadow:0 1px 0 #2b160e}
+  #queue{position:fixed;left:6px;top:56px;padding:9px 8px 10px;display:flex;flex-direction:column;gap:9px;border-radius:14px;background:rgba(18,10,28,.55);border:1px solid rgba(232,194,122,.3);pointer-events:none}
+  .qi{position:relative;width:44px;height:44px;border-radius:11px;border:2px solid #2b160e;box-sizing:border-box;background:#2b1f3c no-repeat;transition:transform .15s}
+  .qi.d{filter:grayscale(.75) brightness(.95)}.qi.done{opacity:.45}
+  .qi.on{border-color:#ffd27a;box-shadow:0 0 0 2px #2b160e,0 0 14px 3px rgba(255,210,122,.85);transform:scale(1.1)}
+  .qi .n{position:absolute;left:-7px;top:-7px;width:19px;height:19px;border-radius:50%;background:#ffcc4f;color:#2b1a00;font:600 12px/15px Mitr,system-ui;text-align:center;border:2px solid #2b160e;box-sizing:border-box}
+  .qi .m{position:absolute;right:-7px;bottom:-7px;width:22px;height:22px;border-radius:7px;border:2px solid #2b160e;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+  .qi .ar{position:absolute;right:-27px;top:10px;width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:14px solid #ffd27a;filter:drop-shadow(0 0 1.5px #2b160e)}
+  .qi.e{background:linear-gradient(#b51c33,#5a0a18);display:flex;align-items:center;justify-content:center}
+  .qi.e .c{position:absolute;right:-7px;bottom:-7px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#2b0a12;border:2px solid #2b160e;color:#ffb3be;font:600 12px/16px Mitr,system-ui;text-align:center}
+  .qsep{height:2px;margin:-2px 2px;border-radius:1px;background:rgba(255,143,143,.6)}
+  #cards{position:fixed;right:104px;bottom:6px;display:flex;gap:10px;align-items:flex-end;transform-origin:100% 100%}
+  .hm{position:relative;display:flex;gap:4px;align-items:center;transition:transform .15s}
+  .hm.act{transform:translateY(-8px)}.hm.dead{filter:grayscale(1) brightness(.45);pointer-events:none}
+  .hm.hit{animation:hit .3s}@keyframes hit{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .pf{position:relative;width:68px;height:68px;padding:0;border-radius:50%;border:3px solid #ffd27a;box-shadow:0 0 0 3px #2b160e,0 4px 0 3px #2b160e;background:#2b1f3c no-repeat;cursor:pointer;box-sizing:border-box}
+  .pf.on{border-color:#fff;box-shadow:0 0 0 3px #2b160e,0 4px 0 3px #2b160e,0 0 16px 5px rgba(255,210,122,.85)}
+  .pf .sw{position:absolute;left:-6px;bottom:-5px;width:24px;height:24px;border-radius:50%;background:rgba(30,22,44,.95);border:2px solid #2b160e;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+  .pf.on .sw{background:#ffcc4f}
+  .pf .n{position:absolute;left:-7px;top:-6px;width:24px;height:24px;border-radius:50%;background:#ffcc4f;color:#2b1a00;font:600 14px/20px Mitr,system-ui;text-align:center;border:2px solid #2b160e;box-sizing:border-box}
+  .pf .mst{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:#ffcc4f;color:#2b1a00;font:13px/18px system-ui;text-align:center;border:2px solid #2b160e;box-sizing:border-box}
+  .pf .df{position:absolute;right:-6px;bottom:-5px;width:24px;height:24px;border-radius:50%;background:#5d5870;border:2px solid #2b160e;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+  .pf .lo{position:absolute;inset:-4px;border-radius:50%;border:3px solid #ff3b52;animation:blink 1s infinite;pointer-events:none}@keyframes blink{50%{opacity:.25}}
+  .mvc{display:grid;grid-template-rows:46px 46px;grid-auto-flow:column;gap:4px}
+  .mk{position:relative;width:46px;height:46px;padding:0;border-radius:10px;border:2px solid #2b160e;box-sizing:border-box;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .mk.on{border-color:#ffd27a;box-shadow:0 0 0 2px #2b160e,0 0 14px 4px rgba(255,210,122,.85)}
+  .mk .dk{position:absolute;left:0;right:0;top:0;background:rgba(12,8,20,.74)}
+  .mk .ev{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:500 11px/1 Mitr,system-ui;color:#fff;text-shadow:0 1px 2px #000}
+  .mk.u{background:linear-gradient(150deg,#ffe9a8,#c98a12)}
+  .mk .pp{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px}.mk .pp i{width:5px;height:5px;transform:rotate(45deg);border:1px solid #fff6d6;box-sizing:border-box}.mk .pp i.f{background:#fff6d6}
+  .mk .uc{position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#2b160e;color:#ffd27a;font:600 10px/15px Mitr,system-ui;text-align:center}
+  .mk .off{position:absolute;inset:0;background:rgba(12,8,20,.62)}.mk svg{position:relative}.mk.u svg{margin:-10px 6px 0 0}
+  .pf,.mk{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+  .hm.sm .pf{width:60px;height:60px}.hm.sm .mvc{grid-template-rows:44px 44px}.hm.sm .mk{width:44px;height:44px}
+  #cards.busy .hm:not(.act) .mk:not(.on),#cards.busy .hm:not(.act) .pf:not(.on){filter:brightness(.6)}
+  #cmdbox{position:fixed;right:10px;bottom:8px}
+  #bAction{width:84px;height:84px;border-radius:50%;font-size:16px;background:radial-gradient(circle at 35% 30%,#ff8a5c,#d1291f);letter-spacing:.5px;padding:0}
+  #mvName{position:fixed;left:50%;top:52px;transform:translateX(-50%);height:44px;display:flex;align-items:center;gap:8px;pointer-events:none;opacity:0;transition:opacity .18s}
+  #mvName.show{opacity:1}
+  #mvName .bg{position:absolute;inset:3px 0 3px 18px;transform:skewX(-12deg);border-radius:8px;background:linear-gradient(90deg,var(--mc,#7a3cff),rgba(18,10,28,.92));border:1px solid rgba(255,255,255,.6);box-shadow:0 0 14px rgba(0,0,0,.4)}
+  #mvName .f{position:relative;width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-sizing:border-box;background:#2b1f3c no-repeat}
+  #mvName b{position:relative;font-size:17px;font-weight:500;color:#fff;padding-right:20px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+  #tip{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);max-width:min(560px,78vw);padding:8px 14px;border-radius:12px;background:rgba(18,10,28,.94);border:1px solid rgba(232,194,122,.55);color:#fff;font-size:13px;line-height:1.45;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6}
+  #tip.show{opacity:1}#tip b{color:#ffd27a;font-weight:500}
   #toast{position:fixed;left:50%;top:21%;transform:translateX(-50%);padding:8px 18px;font-size:18px;color:#fff;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
   #toast.show{opacity:1}
-  #phase{position:fixed;left:50%;top:62px;transform:translateX(-50%);font-size:12px;padding:3px 12px;color:#fff;pointer-events:none}
-  @media (max-height:520px){
-    #hud{--cw:64px;--mw:60px;--mh:46px;--ac:70px}
-    #info{padding:5px 9px;min-width:0}#info .rd{font-size:15px}#info .star{display:none}.dot{width:10px;height:10px}
-    #squad{padding:4px 10px;gap:6px}#squad .t{display:none}.lamp{width:15px;height:15px;border-width:2px}
-    #topR .stk,#wave{padding:4px 9px;font-size:12px}
-    .card{padding:4px 4px 5px}.card .wtx{font-size:8px;margin-top:2px}.card .nm{display:none}.card .cmd{font-size:8px;min-height:10px}.card .ord{width:20px;height:20px;font-size:11px}
-    #plan{padding:5px 6px 6px}#plan .who{font-size:10px;max-width:250px}#moves{gap:5px}.mv{font-size:9px;gap:2px;border-radius:12px}.mv .cost{font-size:7px;padding:0 4px}
-    #bAction{font-size:14px}#bAction small{display:none}#toast{font-size:14px}#phase{display:none}
-  }
+  @media (max-height:520px){#toast{font-size:14px}}
+  @media (min-height:600px){#hud{zoom:1.3}}
   #title{position:fixed;left:12px;top:10px;z-index:5;font-size:13px;opacity:.85;background:var(--ui);padding:6px 10px;border-radius:10px;border:1px solid var(--line)}
   /* save box in the gear menu */
   #saveBox{display:grid;justify-items:end;gap:6px;background:var(--ui);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.55;text-align:right;backdrop-filter:blur(6px)}
@@ -127,12 +140,16 @@
 <canvas id="c"></canvas>
 <div id="title">ภาค 1 · ลานป่าราเงา · ช่องยืนซ่อนอยู่ ใช้วงแสงใต้เท้าแทน</div>
 <div id="hud">
-  <div id="info" class="glass"><div class="rd" id="rd">รอบ 1</div><div class="pts" id="pts"></div><div class="star">⭐ ชนะภายใน 12 รอบ</div></div>
-  <div id="squad" class="glass"><span class="t">พลังขบวนการ</span><div id="lamps" style="display:flex;gap:6px"></div><button id="bFinish" class="stk">ท่ารวมพลัง!</button></div>
-  <div id="phase" class="glass">ตาเรา · วางแผน</div>
-  <div id="topR"><span id="wave" class="glass">คลื่น 1/3</span><button id="bAuto" class="stk">อัตโนมัติ</button><button id="bSpeed" class="stk">x1</button><button id="bHome" class="stk" aria-label="กลับหน้าหลัก">🏠</button><button id="bDev" class="stk">⚙</button></div>
+  <div id="info"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5C5 11 10 5 20 4c-.8 10-7 15.5-15 15.5zM5 19.5l8.5-8.5" stroke="#ffd27a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="stg">1-1</b><i></i><svg width="17" height="17" viewBox="0 0 24 24" aria-label="รอบ"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.6 3.6v4.6H15" stroke="#ddd3ea" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="rd" id="rd">1</b><span id="squad"><i></i><span id="lamps"></span></span></div>
+  <div id="wave"></div>
+  <button id="bFinish" class="stk">ท่ารวมพลัง!</button>
+  <div id="topR"><button id="bHome" class="dia" aria-label="กลับหน้าหลัก"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4.2l8.5 7.3M6 9.6V20h4.6v-5.6h2.8V20H18V9.6" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="bDev" class="dia" aria-label="ตั้งค่า"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.2" stroke="#fff" stroke-width="3.6" fill="none" stroke-dasharray="2.9 2.75"/><circle cx="12" cy="12" r="5.2" stroke="#fff" stroke-width="2.2" fill="none"/><circle cx="12" cy="12" r="1.8" fill="#fff"/></svg></button></div>
+  <div id="sideR"><button id="bAuto" class="sq" aria-label="ออโต้" title="ออโต้"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 9A8.2 8.2 0 0 0 4.6 8.2M4.4 15a8.2 8.2 0 0 0 15 .8M19.8 3.8V9h-5.2M4.2 20.2V15h5.2" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.2 14.6 12 8.4l2.8 6.2M10.2 12.6h3.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="bSpeed" class="sq" aria-label="ความเร็ว">x1</button><button id="bFast" class="sq" aria-label="ย่อเอฟเฟกต์" title="ย่อเอฟเฟกต์"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5v13l8.5-6.5zM12 5.5v13l8.5-6.5z" fill="currentColor"/></svg></button></div>
+  <div id="queue" aria-label="ลำดับรอบนี้"></div>
   <div id="cards"></div>
-  <div id="cmdbox"><div id="plan" class="glass"><div class="who" id="who"></div><div id="moves"></div></div><button id="bAction" class="stk">ACTION<small>เริ่มลงมือ</small></button></div>
+  <div id="cmdbox"><button id="bAction" class="stk">ACTION</button></div>
+  <div id="mvName"></div>
+  <div id="tip"></div>
   <div id="toast" class="glass"></div>
 </div>
 <div class="bar">
@@ -495,14 +512,11 @@ function clUnit(img,x,y,ph,ring){
   else if(wtF>=0){const A=WA.A,f=A.frames[wtF],F=A.pts.feet,sc=h/((A.ref&&A.ref.h)||342);ctx.save();ctx.translate(x,y-6);ctx.drawImage(im,(f[1]-F[0])*sc,(f[2]-F[1])*sc,f[3]*sc,f[4]*sc);ctx.restore();}
   else if(paF>=0){const A=PS.A,f=A.frames[paF],F=A.pts.feet,sc=h/A.ref.h;ctx.save();ctx.translate(x,y-3);ctx.drawImage(im,(f[1]-F[0])*sc,(f[2]-F[1])*sc,f[3]*sc,f[4]*sc);ctx.restore();}
   else{ctx.save();if(dead)ctx.globalAlpha=.3;ctx.translate(x,y);ctx.scale(1/sq,sq);ctx.drawImage(im,-w/2,-h+b-3,w,h);ctx.restore();}
-  // order number above the head while planning
-  const c=H&&BT.cmds.find(q=>q.h===H);
-  if(c&&!dead){const o=BT.cmds.indexOf(c)+1,yy=y-h-14+b;ctx.save();ctx.fillStyle=H.c;ctx.strokeStyle='#2b160e';ctx.lineWidth=4;
-    ctx.beginPath();ctx.arc(x,yy,15,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font='600 17px Mitr,system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o,x,yy+1);ctx.restore();}
-  if(H&&H.defend&&!dead){ctx.save();ctx.font='26px system-ui';ctx.textAlign='center';ctx.fillText('🔰',x+w*.32,y-h*.55);ctx.restore();}
+  // tag over the head (Seven Knights style), drawn after every unit so nothing covers it
+  if(H&&!dead&&BT.live!==img)HTAGS.push([H,x,y+b,h]);
   // white tiger in his stance: a thin blue wind ring + label (KIT: 'a thin blue ring of wind circles him, with a STANCE icon')
   if(H&&H.stance&&!dead&&BT.live!==img){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(150,200,255,.9)';ctx.lineWidth=3;ctx.globalAlpha=.6+.3*Math.sin(t*4);
-    ctx.beginPath();ctx.ellipse(x,y,w*.55,w*.17,0,0,7);ctx.stroke();ctx.restore();ctx.save();ctx.font='600 15px Mitr,system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#0a1430';ctx.fillStyle='#cfe2ff';ctx.strokeText('⚔ ตั้งท่า',x,y-h-44);ctx.fillText('⚔ ตั้งท่า',x,y-h-44);ctx.restore();}
+    ctx.beginPath();ctx.ellipse(x,y,w*.55,w*.17,0,0,7);ctx.stroke();ctx.restore();}
 }
 // ---------- enemy tag icons (UI design canvas, owner OK 2026-12-19: icons and numbers, no clutter) ----------
 const EL_C={'ไฟ':'#ff6a4d','ลม':'#6fe0c8','พิษ':'#b98aff','ดิน':'#d9a66b','สายฟ้า':'#ffe066','น้ำแข็ง':'#9fdcff','น้ำ':'#4da6ff','แสง':'#fff0a8','มืด':'#9a7cff'};
@@ -519,12 +533,32 @@ const TAGG={ // [path in a 14×14 box, stroke width (0 = fill)]
   DROP:['M7 1.5c2.8 3.6 4.2 5.7 4.2 7.4a4.2 4.2 0 0 1-8.4 0c0-1.7 1.4-3.8 4.2-7.4z',0],
   ZIG:['M1.5 8.2 4.4 4.5 6.7 9.3 9.6 4 12.5 8.2',1.6],
   CROWN:['M1.5 11.5 2.6 3.5l3.4 3.4L7 1.8l1 5.1 3.4-3.4 1.1 8z',0],
-  SWORD:['M2.5 11.5 11.5 2.5M8.7 2.5h2.8v2.8M2.5 8.7l2.8 2.8',1.8]};
+  SWORD:['M2.5 11.5 11.5 2.5M8.7 2.5h2.8v2.8M2.5 8.7l2.8 2.8',1.8],
+  STRIPE:['M2.5 4h9M1.5 7h11M2.5 10h9',1.6],
+  SHIELD:['M7 1.6 12 3.6v3.2c0 3-2.1 5.1-5 6.1-2.9-1-5-3.1-5-6.1V3.6z',1.5]};
 const P2D={};const p2d=d=>P2D[d]||(P2D[d]=new Path2D(d));
 function glyph(key,cx,cy,size,color){const g=TAGG[key];if(!g)return;const sc=size/14;ctx.save();ctx.translate(cx-7*sc,cy-7*sc);ctx.scale(sc,sc);
   if(g[1]){ctx.strokeStyle=color;ctx.lineWidth=g[1];ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(p2d(g[0]));}else{ctx.fillStyle=color;ctx.fill(p2d(g[0]));}ctx.restore();}
 function elIcon(x,y,r,el){const c=EL_C[el];if(!c)return;ctx.save();ctx.fillStyle=c;ctx.strokeStyle='#1c0d14';ctx.lineWidth=Math.max(2,r*.18);
   ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.stroke();ctx.restore();glyph(el,x,y,r*1.45,'#1c0d14');}
+// tag over every hero's head, same look as the enemy plate: element, HP (white end = shield), grudge bar if the hero has one;
+// chips: tiger stripes, stance, defend
+const HTAGS=[];
+function heroTag(H,x,y,h){const u=Math.max(.8,.78+(y-450)/900),el=(ROSTER[H.id]||{}).el,pw=92*u,ph=(H.wt?30:24)*u,ty=y-h-30*u,px=x-pw/2+10*u;
+  ctx.save();ctx.fillStyle='rgba(18,10,28,.84)';ctx.beginPath();ctx.roundRect(px-22*u,ty-ph/2,pw+22*u,ph,8*u);ctx.fill();ctx.restore();
+  if(el)elIcon(px-9*u,ty,10*u,el);
+  const bx=px+5*u,bw=pw-12*u,hh=9*u,hy=ty-(H.wt?5*u:0),hp=Math.max(0,Math.min(1,H.hp)),sh=Math.min(1,Math.max(0,+H.shield||0));
+  ctx.save();ctx.fillStyle='#1f3a24';ctx.beginPath();ctx.roundRect(bx,hy-hh/2,bw,hh,4*u);ctx.fill();
+  if(hp>0){ctx.fillStyle=hp<.3?'#ff8a5c':'#6be07a';ctx.beginPath();ctx.roundRect(bx,hy-hh/2,Math.max(hh,bw*hp),hh,4*u);ctx.fill();}
+  if(sh>0){ctx.fillStyle='#f4f4ff';ctx.fillRect(bx+bw*Math.min(hp,1-sh),hy-hh/2,bw*sh,hh);}
+  if(H.wt){const gy=hy+hh/2+2*u,g=Math.min(1,(H.grudge|0)/100);ctx.fillStyle='#3a2c18';ctx.fillRect(bx,gy,bw,5*u);ctx.fillStyle=g>=1?'#ffb84d':'#e0a84a';ctx.fillRect(bx,gy,bw*g,5*u);}
+  ctx.restore();
+  let cx=px+pw+4*u;const chip=(g,txt,col)=>{ctx.save();ctx.font=`600 ${Math.round(22*u)}px Mitr,system-ui`;const w2=(txt?ctx.measureText(txt).width+8*u:0)+30*u;
+    ctx.fillStyle='rgba(18,10,28,.88)';ctx.beginPath();ctx.roundRect(cx,ty-14*u,w2,28*u,8*u);ctx.fill();glyph(g,cx+15*u,ty,19*u,col);
+    if(txt){ctx.fillStyle='#f3eefc';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(txt,cx+28*u,ty+1);}ctx.restore();cx+=w2+4*u;};
+  if(H.wt&&(H.stripes|0))chip('STRIPE',String(H.stripes|0),'#cfe2ff');
+  if(H.stance)chip('SWORD','','#cfe2ff');
+  if(H.defend)chip('SHIELD','','#ffffff');}
 // status chips (wound + ripeness, numb, ant crown, armor broken) drawn in one row starting at x0
 function tagChips(F,x0,cy,u){const chips=[];
   if(F.wd)chips.push(['wd',F.wd.r]);if(F.numb>0)chips.push(['numb',F.numb]);if(F.crown)chips.push(['crown',F.crown]);if(F.broke)chips.push(['broke',0]);
@@ -805,6 +839,7 @@ function drawClearing(dt){
   if(boss)list.push({y:CL_BOSS[1],d:()=>clSlot(CL_BOSS[0],CL_BOSS[1],2.1,0)});
   else CL_FOES.forEach(([x,y],k)=>list.push({y,d:()=>clSlot(x,y,1,k)}));
   list.sort((a,b)=>a.y-b.y).forEach(u=>u.d());
+  HTAGS.forEach(a=>heroTag(...a));HTAGS.length=0;
   drawPops(dt);
   if(ST){drawStageFront(ST,dt);return;}
   // particles: spores rise on the right, pollen drifts in the light, leaves fall on the left
@@ -1091,7 +1126,13 @@ function pop(x,y,text,color,big){POPS.push({x:x+(Math.random()-.5)*30,y,text,col
 function drawPops(dt){
   layerTransform(.95);
   for(let i=POPS.length-1;i>=0;i--){const p=POPS[i];p.life+=dt;if(p.life>1.2){POPS.splice(i,1);continue;}
-    const sc=p.big?1.5:1,k=Math.min(1,p.life*6),y=p.y-p.life*70;
+    const sc=p.big?1.5:1,k=Math.min(1,p.life*6),y=p.y-p.life*70,m=/^(คริ! )?([+\-−]?[\d,]+)$/.exec(p.text);
+    if(m){ // damage / heal numbers like Seven Knights: big, slanted, thick dark outline; crits bigger with a small tag
+      const crit=!!m[1],sz=Math.round((p.big||crit?92:64)*(1.35-.35*k));ctx.save();ctx.globalAlpha=Math.min(1,(1.2-p.life)*3);
+      ctx.translate(p.x,y);ctx.transform(1,0,-.2,1,0,0);ctx.font=`600 ${sz}px Mitr,system-ui`;ctx.textAlign='center';ctx.lineJoin='round';
+      ctx.lineWidth=sz*.17;ctx.strokeStyle='#1d0f2e';ctx.strokeText(m[2],0,0);ctx.fillStyle=crit?'#ffd27a':p.color==='#fff'?'#ffffff':p.color;ctx.fillText(m[2],0,0);
+      if(crit){ctx.font=`600 ${Math.round(sz*.38)}px Mitr,system-ui`;ctx.lineWidth=sz*.09;ctx.strokeText('คริ!',-sz*.95,-sz*.66);ctx.fillStyle='#fff3c4';ctx.fillText('คริ!',-sz*.95,-sz*.66);}
+      ctx.restore();continue;}
     ctx.save();ctx.globalAlpha=Math.min(1,(1.2-p.life)*3);ctx.font=`600 ${Math.round(30*sc*(1.4-.4*k))}px Mitr,system-ui`;ctx.textAlign='center';
     ctx.lineWidth=6;ctx.strokeStyle='#1c0d14';ctx.strokeText(p.text,p.x,y);ctx.fillStyle=p.color;ctx.fillText(p.text,p.x,y);ctx.restore();}
 }
@@ -1126,55 +1167,115 @@ function toast(msg,ms=1100){const el=$('toast');el.textContent=msg;el.classList.
 const cmdOf=h=>BT.cmds.find(c=>c.h===h);
 const ptsReserved=()=>BT.cmds.filter(c=>c.k==='u').reduce((s,c)=>s+ulCost(c.h),0);
 function mvName(h,k){return k==='d'?'ตั้งรับ':h[k];}
-// card gauges (UI design canvas, owner OK 2026-12-19): shield = white end of the HP bar, tick = energy the skill needs,
-// grudge bar only for heroes that have one (white tiger now; tanks and ox samurai when their kits are built)
-const SHIELD_SVG='<svg width="12" height="12" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2 15 4.5v4c0 3.6-2.6 6.2-6 7.5-3.4-1.3-6-3.9-6-7.5v-4z" fill="none" stroke="#fff" stroke-width="2.2"/></svg>';
-function cardBars(h){
-  const hp=Math.max(0,Math.min(1,h.hp))*100,sh=Math.min(100,Math.max(0,+h.shield||0)*100),en=Math.min(100,Math.max(0,h.en)),c1=Math.min(100,skCost(h,'s1')||0);
-  return `<div class="bar2 hp"><i style="width:${hp}%"></i>${sh>0?`<b class="shd" style="left:${Math.min(hp,100-sh)}%;width:${sh}%"></b>`:''}</div>`
-    +`<div class="bar2 en"><i style="width:${en}%"></i>${c1?`<b class="tk" style="left:${c1}%"></b>`:''}</div>`
-    +(h.wt?`<div class="bar2 gr ${(h.grudge|0)>=100?'full':''}" title="ความแค้น ${h.grudge|0}/100"><i style="width:${Math.min(100,h.grudge|0)}%"></i></div>`:'');
+// ---- HUD pictures: round faces cut from each hero picture (face spot = x, y, head height as parts of the picture) ----
+const FACEP={owl_witch:[.58,.44,.30],white_tiger:[.55,.27,.30],lion:[.52,.25,.31],scorpion:[.57,.29,.30],bat:[.55,.25,.26],dragonfly_fairy:[.58,.17,.24],
+  hyena:[.52,.27,.32],red:[.5,.3,.3],blue:[.52,.33,.32],green:[.58,.32,.26],yellow:[.6,.33,.3],spider:[.55,.32,.25],wolf:[.6,.27,.27]};
+function faceCss(id,D){const im=heroImg(id),[fx,fy,hs]=FACEP[id]||[.5,.24,.3],a=im.naturalWidth?im.naturalWidth/im.naturalHeight:.8,Hr=1.05*D/hs,Wr=Hr*a;
+  return `background-image:url(${heroSrc(id)});background-size:${Wr.toFixed(1)}px ${Hr.toFixed(1)}px;background-position:${(D/2-fx*Wr).toFixed(1)}px ${(D/2-fy*Hr).toFixed(1)}px`;}
+// move icons (24 box): basic = sword, ult = burst; the skill picks its picture from the move's tags (data/build_th.json)
+const MVG={sword:'<path d="M20.6 3.4 19.7 8.1 10.6 17.2 6.8 13.4 15.9 4.3z" fill="C"/><path d="M5 11.7l7.3 7.3" stroke="C" stroke-width="2.6" stroke-linecap="round"/><path d="M7.7 16.3 3.6 20.4" stroke="C" stroke-width="3" stroke-linecap="round"/>',
+  burst:'<path d="M12 1.5l2.4 6.3 6.6-1.8-3.8 5.7 5.3 4.1-6.7.6.3 6.8L12 18.6 7.9 23.2l.3-6.8-6.7-.6 5.3-4.1L3 6l6.6 1.8z" fill="C"/>',
+  slash3:'<path d="M5.5 18.5 12 5.5M10 20l6.5-13M14.5 20.5l4.5-9" stroke="C" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+  spark:'<path d="M12 2l1.8 7.2L21 12l-7.2 1.8L12 22l-1.8-8.2L3 12l7.2-2.8z" fill="C"/>',
+  shield:'<path d="M12 2.5 20 5.8v5.3c0 4.8-3.4 8.3-8 10.2-4.6-1.9-8-5.4-8-10.2V5.8z" stroke="C" stroke-width="2.4" fill="none" stroke-linejoin="round"/>',
+  heal:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="C"/>',
+  up:'<path d="M12 3 4 11h5v10h6V11h5z" fill="C"/>',
+  swirl:'<path d="M20.5 9A8.6 8.6 0 1 0 12 20.6a5.6 5.6 0 1 0-5.3-7.3 2.9 2.9 0 1 0 5.4 2" stroke="C" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+  taunt:'<path d="M10 3h4l-.8 11h-2.4zM12 17.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" fill="C"/>',
+  drop:'<path d="M12 2.9c4.8 6.2 7.2 9.8 7.2 12.7a7.2 7.2 0 0 1-14.4 0c0-2.9 2.4-6.5 7.2-12.7z" fill="C"/>',
+  snow:'<path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.3 3.9 12 6.4l2.7-2.5M9.3 20.1 12 17.6l2.7 2.5" stroke="C" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  stance:'<path d="M5 19.5 17 7.5" stroke="C" stroke-width="3.2" stroke-linecap="round"/><path d="M15.5 4.5l4 4" stroke="C" stroke-width="2.4" stroke-linecap="round"/><path d="M3.5 12.5a8.5 8.5 0 0 1 8-8.5M20.5 11.5a8.5 8.5 0 0 1-8 8.5" stroke="C" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-dasharray="2.4 2.6"/>',
+  claws:'<path d="M5.5 18.5 12 5.5M10 20l6.5-13M14.5 20.5l4.5-9" stroke="C" stroke-width="2.6" fill="none" stroke-linecap="round"/>'};
+const mvSvg=(g,sz,c)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true">${(MVG[g]||MVG.spark).replace(/C/g,c)}</svg>`;
+const SKC={'ไฟ':['#ff8a66','#b3262c','#fff'],'ลม':['#62d9c2','#157a69','#fff'],'พิษ':['#c79cff','#5a2bb0','#fff'],'ดิน':['#e0b27a','#8a5a2a','#fff'],
+  'สายฟ้า':['#fff08a','#d1a00f','#2b160e'],'น้ำแข็ง':['#8fd0ff','#2a5fc0','#fff'],'น้ำ':['#5fb6ff','#1f4fa8','#fff'],'แสง':['#fff6c4','#e0b43a','#2b160e'],'มืด':['#a68bff','#3a2477','#fff']};
+function skGlyph(h,k){if(k==='b')return 'sword';if(k==='u')return 'burst';if(h.owl)return 'snow';if(h.wt)return 'stance';
+  if(k==='s2')return {red:'slash3',blue:'swirl',green:'slash3',yellow:'heal'}[h.id]||'spark';
+  const m=(ROSTER[h.id]&&ROSTER[h.id].m.skill)||[['ตี'],['เดี่ยว'],[]],[ty,tg,fl]=m;
+  if(ty.includes('ฮีล'))return 'heal';if(ty.includes('โล่'))return 'shield';if(ty.includes('ยั่ว'))return 'taunt';if(ty.includes('คุม'))return 'swirl';
+  if(!ty.includes('ตี')&&ty.includes('บัฟ'))return 'up';if(fl.includes('ฝังแผล'))return 'drop';if(tg.includes('ทุกตัว')||tg.includes('ข้าง')||tg.includes('เด้ง'))return 'slash3';return 'spark';}
+function mkBg(h,k){if(k==='b')return 'background:linear-gradient(150deg,#8a97b2,#4a5570)';if(k==='u')return 'background:linear-gradient(150deg,#ffe9a8,#c98a12)';const c=SKC[(ROSTER[h.id]||{}).el]||SKC['มืด'];return `background:linear-gradient(150deg,${c[0]},${c[1]})`;}
+const mkFg=(h,k)=>k==='u'?'#3b1f00':k==='b'?'#fff':(SKC[(ROSTER[h.id]||{}).el]||SKC['มืด'])[2];
+// left: this round's order (commanded heroes in tap order, then the ones that defend, then the enemy turn)
+function queueHTML(){const act=BT.phase!=='plan',L=[];
+  const qi=(h,k,n,on,done)=>`<div class="qi ${k==='d'?'d':''} ${on?'on':''} ${done?'done':''}" style="${faceCss(h.id,40)}">${n?`<span class="n">${n}</span>`:''}`+
+    `<span class="m" style="${k==='d'?'background:#5d5870':mkBg(h,k)}">${mvSvg(k==='d'?'shield':skGlyph(h,k),14,k==='d'?'#fff':mkFg(h,k))}</span>${on?'<span class="ar"></span>':''}</div>`;
+  let n=0;BT.cmds.forEach((c,i)=>{if(!act&&c.h.hp<=0)return;const num=c.k==='d'?0:++n;L.push(qi(c.h,c.k,num,act&&BT.ci===i,act&&(BT.phase!=='act'||i<BT.ci)));});
+  if(!act)alive().filter(h=>!cmdOf(h)).forEach(h=>L.push(qi(h,'d',0,false,false)));
+  L.push('<div class="qsep"></div>');
+  L.push(`<div class="qi e ${BT.phase==='enemy'?'on':''}">${mvSvg('claws',26,'#ffd6dc')}<span class="c">${aliveIdx().length}</span>${BT.phase==='enemy'?'<span class="ar"></span>':''}</div>`);
+  return L.join('');}
+// bottom: every hero's round face (tap = basic attack) + skill and ult icons, energy and team points shown on the icons
+function heroRowHTML(acting){const plan=BT.phase==='plan',sm=HERO.length>3&&HERO.some(h=>h.s2),D=sm?60:68,num=c=>c&&c.k!=='d'?BT.cmds.filter(q=>q.k!=='d').indexOf(c)+1:0;
+  return HERO.map(h=>{const c=cmdOf(h),o=num(c),dead=h.hp<=0,en=Math.max(0,Math.round(h.en)),free=BT.pts-ptsReserved()+(c&&c.k==='u'?ulCost(h):0);
+    const sk=(k,cost)=>{const on=c&&c.k===k,miss=Math.max(0,1-en/cost);
+      return `<button class="mk ${on?'on':''}" style="${mkBg(h,k)}" data-h="${h.id}" data-k="${k}" aria-label="${mvName(h,k)}">${mvSvg(skGlyph(h,k),sm?26:28,mkFg(h,k))}`+
+        (miss>0&&!on?`<span class="dk" style="height:${Math.round(miss*100)}%"></span><span class="ev">${en}/${cost}</span>`:'')+'</button>';};
+    const ult=()=>{const on=c&&c.k==='u',uc=ulCost(h);
+      return `<button class="mk u ${on?'on':''}" data-h="${h.id}" data-k="u" aria-label="${mvName(h,'u')}">${mvSvg('burst',sm?19:21,'#3b1f00')}`+
+        `<span class="pp">${Array.from({length:5},(_,i)=>`<i class="${i<Math.max(0,free)?'f':''}"></i>`).join('')}</span><span class="uc">${uc}</span>`+
+        (free<uc&&!on?'<span class="off"></span>':'')+'</button>';};
+    return `<div class="hm ${sm?'sm':''} ${acting===h?'act':''} ${dead?'dead':''}" data-id="${h.id}">`+
+      `<button class="pf ${c&&c.k==='b'?'on':''}" style="${faceCss(h.id,D-6)}" data-h="${h.id}" data-k="b" aria-label="${h.name} · ${mvName(h,'b')}">`+
+      (o?`<span class="n">${o}</span>`:'')+(BT.main===h.id?'<span class="mst" title="ตัวหลัก">★</span>':'')+
+      (h.defend&&!plan?`<span class="df">${mvSvg('shield',13,'#fff')}</span>`:`<span class="sw">${mvSvg('sword',13,c&&c.k==='b'?'#2b1a00':'#e9dcc0')}</span>`)+
+      (!dead&&h.hp<.3?'<span class="lo"></span>':'')+'</button>'+
+      `<div class="mvc">${sk('s1',skCost(h,'s1'))}${ult()}${h.s2?sk('s2',COST.s2):''}</div></div>`;}).join('');}
+function waveHTML(){const el=$('wave');
+  if(boss){el.className='boss';el.innerHTML=`<span class="wn">${mvSvg('claws',16,'#ffd6dc')}</span>บอส`;return;}
+  el.className='';let h='<span class="ln"></span><span class="lf" style="width:'+((BT.wave-1)*54)+'px"></span>';
+  for(let i=1;i<=3;i++){const x=12+(i-1)*54;h+=i<BT.wave?`<span class="wn done" style="left:${x}px"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="#2b160e" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
+    :i===BT.wave?`<span class="wn now" style="left:${x-5}px">${i}</span>`:`<span class="wn" style="left:${x}px">${i}</span>`;}
+  h+=`<span class="wn end" style="left:170px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.2h17v9.3h-17zM3.5 10.2C3.5 6.6 6.4 4.5 12 4.5s8.5 2.1 8.5 5.7" stroke="#ffd27a" stroke-width="2.1" fill="none" stroke-linejoin="round"/><path d="M10.4 11.6h3.2v3.6h-3.2z" fill="#ffd27a"/></svg></span>`;
+  el.innerHTML=h;}
+// narrow phones: if the hero row does not fit between the order list and ACTION, hide the order list
+// (every face already shows its number) so buttons stay 44 px; shrink the row only if it still does not fit
+function fitCards(){
+  const C=$('cards'),Q=$('queue');if(!C||!Q)return;C.style.transform='';Q.style.visibility='';
+  const w=C.getBoundingClientRect().width;if(!w)return;
+  const right=$('cmdbox').getBoundingClientRect().left-8;let left=Q.getBoundingClientRect().right+6;
+  if(right-left<w){Q.style.visibility='hidden';left=8;}
+  if(right-left<w)C.style.transform=`scale(${((right-left)/w).toFixed(3)})`;
 }
-const pipsHTML=(free,cost)=>`<span class="pips">${Array.from({length:5},(_,i)=>`<i class="${i<free?'':'off'}"></i>`).join('')}</span>−${cost}`;
+addEventListener('resize',()=>fitCards());
 function renderHUD(acting){
   const plan=BT.phase==='plan';
-  $('rd').innerHTML=`รอบ ${BT.round}<small>${boss?'บอส':'1-1 สวนบ้าน · คลื่น '+BT.wave+'/3'}</small>`;
-  const res=plan?ptsReserved():0;
-  $('pts').innerHTML='แต้มทีม '+Array.from({length:5},(_,i)=>`<div class="dot ${i<BT.pts-res?'on':i<BT.pts?'res':''}"></div>`).join('');
+  $('stg').textContent=boss?'บอส':'1-1';$('rd').textContent=BT.round;waveHTML();
   $('lamps').innerHTML=HERO.map(h=>`<div class="lamp ${h.lamp?'on':''}" style="--c:${h.c}"></div>`).join('');
-  $('squad').style.display=isSquad()?'':'none';
+  $('squad').style.display=isSquad()?'':'none';$('hud').classList.toggle('sqd',isSquad());
   $('bFinish').style.display=isSquad()&&plan&&HERO.every(h=>h.lamp||h.hp<=0)?'block':'none';
-  $('wave').textContent=boss?'บอส':`คลื่น ${BT.wave}/3`;
-  $('phase').textContent=plan?'ตาเรา · สั่งทีละตัว แล้วกด ACTION':BT.phase==='act'?'ฮีโร่ลงมือตามลำดับที่สั่ง':'ตาศัตรู';
-  $('cards').innerHTML=HERO.map(h=>{const c=cmdOf(h),o=c?BT.cmds.indexOf(c)+1:0;
-    return `<div class="card ${BT.sel===h&&plan?'sel':''} ${acting===h?'acting':''} ${h.hp<=0?'dead':''}" data-id="${h.id}" style="--c:${h.c}">
-    ${o?`<div class="ord">${o}</div>`:''}${BT.main===h.id?'<div class="mst" title="ตัวหลัก">★</div>':''}${h.defend?`<div class="df" title="ตั้งรับ">${SHIELD_SVG}</div>`:''}
-    <div class="face" style="background-image:url(${heroSrc(h.id)})">${h.wt&&(h.stripes|0)?`<span class="stp">ลาย ${h.stripes|0}</span>`:''}</div>
-    <div class="nm">${h.name}</div>
-    ${cardBars(h)}
-    <div class="cmd">${c?mvName(h,c.k):plan&&h.hp>0?'—':''}</div></div>`;}).join('');
-  const h=BT.sel;
-  if(plan&&h){
-    const free=BT.pts-ptsReserved()+(cmdOf(h)&&cmdOf(h).k==='u'?ulCost(h):0);
-    $('who').textContent=`${h.name} · พลังงาน ${h.en}/100 · แตะศัตรูเพื่อเลือกเป้า`;
-    const c1=skCost(h,'s1'),mv=[['b',h.b,'ฟรี',true,''],['s1',h.s1,'พลังงาน '+c1,h.en>=c1,''],['s2',h.s2,'พลังงาน 50',h.en>=50,''],['u',h.u,pipsHTML(Math.max(0,free),ulCost(h)),free>=ulCost(h),'u'],['d','ตั้งรับ','ลดดาเมจครึ่ง',true,'d']].filter(m=>m[1]);
-    $('moves').innerHTML=mv.map(([k,n,c,ok,cls])=>`<button class="mv stk ${cls}" data-k="${k}" ${ok?'':'disabled'} title="${DESC[h.id][k]||'รับดาเมจครึ่งเดียวรอบนี้'}" style="${cls?'':`--c:${h.c};--c2:${h.c2}`}"><span class="nmv" style="font-size:${n.length>13?.78:n.length>9?.88:1}em">${n}</span><span class="cost">${c}</span></button>`).join('');
-  }else{$('who').textContent=plan?'ทุกตัวสั่งครบแล้ว · กด ACTION':'…';$('moves').innerHTML='';}
+  $('queue').innerHTML=queueHTML();
+  $('cards').innerHTML=heroRowHTML(acting);$('cards').classList.toggle('busy',!plan);fitCards();
   $('bAction').disabled=!plan;
   if(plan)saveGame();
 }
-// ---------- planning ----------
-function selectNext(){BT.sel=alive().find(h=>!cmdOf(h))||null;}
-function issue(k){
-  const h=BT.sel;if(!h||BT.phase!=='plan')return;
-  const old=cmdOf(h);if(old)BT.cmds.splice(BT.cmds.indexOf(old),1);
-  BT.cmds.push({h,k,t:BT.target});selectNext();renderHUD();
-}
-$('moves').addEventListener('click',e=>{const b=e.target.closest('.mv');if(b&&!b.disabled)issue(b.dataset.k);});
-$('cards').addEventListener('click',e=>{const el=e.target.closest('.card');if(!el||BT.phase!=='plan')return;
-  const h=HERO.find(q=>q.id===el.dataset.id);const c=cmdOf(h);
-  if(c&&BT.sel!==h){BT.cmds.splice(BT.cmds.indexOf(c),1);toast(`ยกเลิกคำสั่ง ${h.name}`,700);}
-  BT.sel=h;renderHUD();});
+// ---------- planning: tap a hero's face = basic attack, tap an icon = skill / ult, tap the same again = cancel (that hero defends) ----------
+function selectNext(){BT.sel=null;}
+function cmdWhy(h,k,old){
+  if(k==='s1'||k==='s2'){const c=k==='s1'?skCost(h,'s1'):COST.s2;if(h.en<c)return `พลังงานไม่พอ ${Math.round(h.en)}/${c}`;}
+  if(k==='u'){const free=BT.pts-ptsReserved()+(old&&old.k==='u'?ulCost(h):0);if(free<ulCost(h))return `แต้มทีมไม่พอ ${Math.max(0,free)}/${ulCost(h)}`;}
+  return '';}
+function issue(h,k){
+  if(!h||BT.phase!=='plan'||h.hp<=0)return;
+  const old=cmdOf(h),oi=old?BT.cmds.indexOf(old):-1;
+  if(old&&old.k===k){BT.cmds.splice(oi,1);renderHUD();return;}
+  const why=cmdWhy(h,k,old);if(why){toast(why,1000);return;}
+  if(old)BT.cmds[oi]={h,k,t:BT.target};else BT.cmds.push({h,k,t:BT.target});   // a new move keeps the hero's place in the order
+  renderHUD();}
+// long-press an icon or face = what the move does
+const LP={t:0,fired:false};
+function showTip(h,k){const el=$('tip');el.innerHTML=`<b>${h.name} · ${mvName(h,k)}</b><br>${DESC[h.id][k]||''}`;el.classList.add('show');
+  clearTimeout(showTip.t);showTip.t=setTimeout(()=>el.classList.remove('show'),2800);}
+$('cards').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;LP.fired=false;clearTimeout(LP.t);
+  LP.t=setTimeout(()=>{LP.fired=true;showTip(HERO.find(q=>q.id===b.dataset.h),b.dataset.k);},450);});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>$('cards').addEventListener(ev,()=>clearTimeout(LP.t)));
+$('cards').addEventListener('contextmenu',e=>e.preventDefault());
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;if(LP.fired){LP.fired=false;return;}
+  if(BT.phase!=='plan'){toast('รอให้จบตานี้ก่อน',800);return;}
+  issue(HERO.find(q=>q.id===b.dataset.h),b.dataset.k);});
+function mvBanner(h,k,extra){const el=$('mvName');el.style.setProperty('--mc',h.c||'#7a3cff');
+  el.innerHTML=`<span class="bg"></span><span class="f" style="${faceCss(h.id,38)}"></span><b>${mvName(h,k)}${extra?' · ตีเพิ่ม':''}</b>`;
+  el.classList.add('show');clearTimeout(mvBanner.t);mvBanner.t=setTimeout(()=>el.classList.remove('show'),1400/BT.spd);}
 // ---------- combat helpers ----------
 function hitFoe(i,base,guard,color='#fff',big=false){
   const f=foesNow()[i];if(!f||!f.alive)return 0;
@@ -1196,7 +1297,7 @@ function frontRow(){return aliveIdx().filter(i=>foesNow()[i].row==='f');}
 function laneOf(i){const L=foesNow()[i]?.lane;return aliveIdx().filter(j=>foesNow()[j].lane===L);}
 function heal(h,v){if(h.hp<=0)return;h.hp=Math.min(1,h.hp+v);const [x,y]=heroPos(h.id);pop(x,y-210,'+'+Math.round(v*1000),'#8dffa0');}
 // ---------- ultimate cut-in reuses the camera sequence; resolves when it ends ----------
-function playUlt(info,onHit){return new Promise(res=>{CUTI=info;ult={t:0,onHit,hit:false,done:res};});}
+function playUlt(info,onHit){if(BT.fast)return new Promise(res=>{onHit&&onHit();renderHUD();setTimeout(res,380/BT.spd);});return new Promise(res=>{CUTI=info;ult={t:0,onHit,hit:false,done:res};});}
 const _upd=updateUlt;
 updateUlt=function(dt){
   if(ult&&ult.onHit&&!ult.hit&&ult.t>=1.7){ult.hit=true;ult.onHit();renderHUD();}
@@ -1233,6 +1334,7 @@ const boxCss=b=>{if(!b)return null;const [x,y,k]=w2css(b.x,b.y);return {x,y,h:b.
 function cine(h,slot,T,onHit){return new Promise(res=>{
   let hitDone=false;const hit=()=>{if(hitDone)return;hitDone=true;onHit&&onHit();renderHUD();};
   const C=CINES[h.id];if(!C){hit();res();return;}
+  if(BT.fast){hit();setTimeout(res,380/BT.spd);return;}   // ย่อเอฟเฟกต์ (Seven Knights' short animation): the hit only
   // on a phone the effect file (1–4 MB) may still be loading when ACTION is pressed: wait for it (up to 15 s) instead of skipping it
   if(!C.ready){cineStart(C);let w=0;toast('กำลังโหลดเอฟเฟกต์ '+h.name+'…',15000);const iv=setInterval(()=>{w+=200;
       if(C.ready||w>=15000){clearInterval(iv);$('toast').classList.remove('show');if(C.ready)cine(h,slot,T,onHit).then(res);else{hit();res();}}},200);return;}
@@ -1275,8 +1377,8 @@ async function doMove(h,k,T,extra){
   if(h.hp<=0)return;
   CUR=h;h.slimed=false;
   fixTarget();if(!foesNow()[T]||!foesNow()[T].alive)T=BT.target;
-  renderHUD(h);toast(`${h.name} · ${mvName(h,k)}${extra?' (ตีเพิ่ม)':''}`,800);await wait(380);
-  if(k==='d'){h.defend=true;renderHUD(h);await wait(250);return;}
+  renderHUD(h);if(k!=='d')mvBanner(h,k,extra);await wait(k==='d'?120:380);
+  if(k==='d'){h.defend=true;renderHUD(h);await wait(150);return;}
   if(h.owl){ // KITS_TH frame × build gems: basic −20% (ฝังแผล) · skill −20% (ประหยัดแรง) −25% (เร่งสุก) · ult ทำให้ชา
     if(k==='b'){await cine(h,'basic',T,()=>{gainEn(h,hitFoe(T,.12*.8,.15,'#bfe8ff'));woundOn(T);});}
     if(k==='s1'){h.en-=skCost(h,'s1');renderHUD(h);const n=nbrs(T);await cine(h,'skill',T,()=>{hitFoe(T,.12*1.08,.25,'#bfe8ff',true);n.forEach(j=>hitFoe(j,.12*.42,.1,'#bfe8ff'));ripen(T,2);});}
@@ -1348,7 +1450,7 @@ function hurt(h,d,label,shared){
   if(h.wt&&d>0){if(h.hp<=0)wtPlay('death',{hold:true});else wtPlay('hurt');}
   if(PA[h.id]&&d>0){if(h.hp<=0)paPlay(h.id,'death',{hold:true});else paPlay(h.id,'hurt');}
   const [x,y]=heroPos(h.id);pop(x,y-210,d>0?'-'+Math.round(d*1000):'กันได้!',d>0?'#ff6b6b':'#ffe27a',!!label);
-  const el=document.querySelector(`.card[data-id="${h.id}"]`);if(el)el.classList.add('hit');
+  const el=document.querySelector(`.hm[data-id="${h.id}"]`);if(el)el.classList.add('hit');
 }
 // white tiger skill (Hidden Blade Stance): the first enemy that attacks while he waits is cut by a counter-draw (192%, x2 with full grudge)
 async function stanceCounter(i){
@@ -1411,8 +1513,9 @@ async function runAction(){
   if(BT.phase!=='plan')return;
   // heroes without an order defend automatically
   alive().forEach(h=>{if(!cmdOf(h))BT.cmds.push({h,k:'d',t:BT.target});});
-  BT.phase='act';BT.sel=null;renderHUD();
-  for(const c of [...BT.cmds]){await doMove(c.h,c.k,c.t);if(!aliveIdx().length)break;}
+  BT.phase='act';BT.sel=null;BT.ci=-1;renderHUD();
+  const L=[...BT.cmds];for(let i=0;i<L.length;i++){const c=L[i];BT.ci=i;await doMove(c.h,c.k,c.t);if(!aliveIdx().length)break;}
+  BT.ci=L.length;
   if(await checkWave())return;
   if(aliveIdx().length){await enemyPhase();if(await checkWave())return;}
   endRound();
@@ -1449,6 +1552,7 @@ function autoPlan(){
   renderHUD();setTimeout(runAction,500/BT.spd);
 }
 $('bAuto').onclick=()=>{BT.auto=!BT.auto;$('bAuto').classList.toggle('on',BT.auto);if(BT.auto)autoPlan();};
+$('bFast').onclick=()=>{BT.fast=!BT.fast;$('bFast').classList.toggle('on',BT.fast);toast(BT.fast?'ย่อเอฟเฟกต์: เล่นแค่จังหวะโดน':'เอฟเฟกต์เต็ม',900);saveGame();};
 $('bSpeed').onclick=()=>{BT.spd=BT.spd===1?2:1;$('bSpeed').textContent='x'+BT.spd;$('bSpeed').classList.toggle('on',BT.spd===2);saveGame();};
 $('bDev').onclick=()=>document.querySelector('.bar').classList.toggle('open');
 // tap an enemy to target it (applies to the next order)
@@ -1504,7 +1608,7 @@ function snapBattle(){return {escaped:!!BT.escaped,round:BT.round,pts:BT.pts,wav
 function saveGame(endFight){
   if(!saveOK)return;
   const d=SV||{v:1};
-  d.at=Date.now();d.opt={map:mapMode,stage:stagePick,boss,fx,shake:SHAKE,spd:BT.spd,team:HERO.map(h=>h.id),main:BT.main||null};d.rec=REC;
+  d.at=Date.now();d.opt={map:mapMode,stage:stagePick,boss,fx,shake:SHAKE,spd:BT.spd,fast:!!BT.fast,team:HERO.map(h=>h.id),main:BT.main||null};d.rec=REC;
   if(endFight)delete d.bt;else if(BT.phase==='plan')d.bt=snapBattle();
   SV=d;try{localStorage.setItem(SAVE_KEY,JSON.stringify(d));}catch(e){}
 }
@@ -1544,6 +1648,7 @@ function boot(){
     if(o.stage)setStage(o.stage);
     SHAKE=!!o.shake;$('bShake').classList.toggle('on',SHAKE);
     BT.spd=o.spd===2?2:1;$('bSpeed').textContent='x'+BT.spd;$('bSpeed').classList.toggle('on',BT.spd===2);
+    BT.fast=!!o.fast;$('bFast').classList.toggle('on',BT.fast);
     Object.assign(REC,d.rec||{});setTitle();
     if(Array.isArray(o.team))setTeam(o.team);
     if(o.main)BT.main=o.main; // ★ ตัวหลัก, picked on home.html's team screen (KITS_TH: crown, shards, grudge, signals go to this hero)

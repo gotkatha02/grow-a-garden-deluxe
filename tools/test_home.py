@@ -79,7 +79,7 @@ def main():
         st = pg.evaluate("JSON.parse(localStorage.getItem('bugsquad_save_v1')).opt")
         if st.get('main') != main:
             fails.append(f'battle main hero {st.get("main")}, wanted {main}')
-        if pg.evaluate('document.querySelector("#cards .card .mst") ? 1 : 0') != 1:
+        if pg.evaluate('document.querySelector("#cards .hm .mst") ? 1 : 0') != 1:
             fails.append('no ★ on the main hero card in battle')
         if st.get('team') != team or st.get('boss'):
             fails.append(f'battle opened with team {st.get("team")} boss {st.get("boss")}, wanted {team} and no boss')
