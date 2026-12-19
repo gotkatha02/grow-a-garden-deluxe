@@ -58,7 +58,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   Layout only (hero row with move icons, turn list left, wave track top, tags over heads, big numbers); rules unchanged.
   Owner 22:57 "หน้าเมนูอื่นๆด้วยสิ" = go ahead with the battle screen + menus in the same style: 7 more boards (lobby on the
   iso garden, hero, team, map, summon, victory, bag frame) docs/ui/15_sk_*–21_sk_*, design/ui_canvas/gen_sk_menus.py.
-  The menu boards are still a draft: build them in home.html only after the owner's OK.
+  Owner OK 2026-12-19 (after 23:42, picked from 4 next-step choices): build the 7 menu boards in home.html (the victory screen
+  is a UI layer in index.html; never move units, slots or stages there). Other choices left for later: real kits for every
+  hero, gems/items/tree affecting battle, zones 1-2 to 1-6.
 
 ## Art and prompts
 - Chibi 2D, about 2.5 heads; the SCORPION boy picture is the style / proportion / detail reference for everyone
