@@ -56,8 +56,10 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Animation later: AI video clips cut into frames.
 - Battle view (owner changed it 2026-12-19, reference shot): side view, heroes on the left, enemies mirrored on the right,
   open middle, zig-zag slots (SLOT_L in index.html), glow rings under the feet. Backgrounds: symmetric one-point 3D-looking
-  stages built from moving LAYERS, never one flat picture (owner 2026-12-19): STAGES in index.html loads assets/maps/<map>/
-  back · clouds · floor · side · lantern · front (side/front mirrored); prompts in prompts/maps_island1_layers.md.
+  stages made of moving LAYERS (owner 2026-12-19): he generates ONE full picture per map (prompts/maps_island1.md) and
+  Claude cuts it into layers (sky/far, left side, right side, floor, foreground corners) with masks and animates them, as
+  buildClearingLayers() does for the forest clearing. STAGES in index.html draws layers from assets/maps/<map>/.
+  Per-piece prompts (prompts/maps_island1_layers.md) are only a fallback.
   Lots of motion (Seven Knights). **No screen shake.**
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
 
