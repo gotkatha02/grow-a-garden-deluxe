@@ -58,7 +58,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Chibi 2D, about 2.5 heads; the SCORPION boy picture is the style / proportion / detail reference for everyone
   (thin outline, flat cel shading, matte colours, medium detail). The insect squad has no wings.
 - Cut-out pictures: green #00FF00 background; green-heavy designs on magenta #FF00FF. Heroes face right, enemies face left.
-- Animation later: AI video clips cut into frames.
+- Animation (owner 2026-12-19 after the red test: "ทำเป็นรูปดีกว่าสวยดี"): still key-pose pictures snapped in code (flash, afterimage,
+  squash), no more video clips; owl witch, white tiger and spider keep their clip frames. Per hero: start frame → one pose
+  prompt per message → the owner's pictures → Claude fixes size and ground → effect page + battle pictures (PA in index.html).
 - Battle view (owner changed it 2026-12-19, reference shot): side view, heroes on the left, enemies mirrored on the right,
   open middle, zig-zag slots (SLOT_L in index.html), glow rings under the feet. Backgrounds: symmetric one-point 3D-looking
   stages made of moving LAYERS (owner 2026-12-19): he generates ONE full picture per map (prompts/maps_island1.md) and
