@@ -751,15 +751,15 @@
   "element": "ดิน",
   "kit": "effects/tiger/KIT_FROM_EFFECT.md",
   "kit_original": false,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Stone Spear Thrust",
     "file": "effects/tiger/basic.html",
-    "duration_s": 1.8,
+    "duration_s": 1.52,
     "hit_times_s": [
-     0.55
+     0.42
     ]
    },
    {
@@ -768,31 +768,50 @@
     "file": "effects/tiger/skill.html",
     "duration_s": 3.05,
     "hit_times_s": [
-     1.1
+     0.93
     ]
    },
    {
     "slot": "ult",
     "name": "Sabertooth Roar",
     "file": "effects/tiger/ult.html",
-    "duration_s": 8.3,
+    "duration_s": 7.55,
     "hit_times_s": [
-     3.43,
-     3.88,
-     4.33,
-     5.02,
-     5.02,
-     5.02
+     2.93,
+     3.38,
+     3.83,
+     4.52,
+     4.52,
+     4.52
     ]
    },
    {
     "slot": "talent",
     "name": "Share the Kill",
     "file": "effects/tiger/talent.html",
-    "duration_s": 4.05,
-    "hit_times_s": [
-     0
-    ]
+    "duration_s": 2.93,
+    "hit_times_s": []
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/tiger/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/tiger/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/tiger/buff.html",
+    "duration_s": 2.65,
+    "hit_times_s": []
    }
   ]
  },

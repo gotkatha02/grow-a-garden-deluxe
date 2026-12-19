@@ -114,7 +114,7 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   (one transparent iframe per team hero; the battle sends hero / mates / enemy screen positions; first `hit()` = battle damage).
   Team picker = ⚙ → 👥 เลือกทีม (1–4 of the 35 heroes, saved in opt.team). Owl witch and white tiger have their full kits
   (and clip frames for idle / hurt / death / buff in battle, assets/<id>/; white tiger also stance + counter),
-  red, bear_bass, phoenix, lace_lady and betta use still pose pictures instead of clips (owner 2026-12-19: PA in index.html, assets/<id>/, effects/<id>/ snaps between them; the next pose heroes join the PA list one by one), the squad its prototype kit,
+  red, bear_bass, phoenix, lace_lady, betta and tiger use still pose pictures instead of clips (owner 2026-12-19: PA in index.html, assets/<id>/, effects/<id>/ snaps between them; the next pose heroes join the PA list one by one), the squad its prototype kit,
   everyone else a generic kit from data/build_th.json move tags (ROSTER in index.html) until their line mechanics are built.
   A link can pick the team: index.html?team=owl_witch,white_tiger.
   Hero pictures: assets/heroes/<id>.webp (cut from the effect files; replace when new sprites come). Rules for the effect
