@@ -40,13 +40,12 @@ async def main():
         print('reload same:', same, '| speed btn:', await pg.inner_text('#bSpeed'))
         if not same: print(' after reload', json.dumps(e,ensure_ascii=False))
         await pg.screenshot(path=OUT+'r_resume.jpg',type='jpeg',quality=80)
-        # map switch to iso, reload -> map kept, then back to clearing -> battle kept
-        await pg.click('#bDev'); await pg.click('#bMap'); await pg.wait_for_timeout(500)
+        # the map button is gone (owner 2026-12-19: no isometric boards); reload keeps the battle map
+        await pg.click('#bDev'); await pg.wait_for_timeout(300)
+        print('map button hidden:', not await pg.is_visible('#bMap'))
         await pg.reload(); await pg.wait_for_timeout(1500)
-        e2=await dbg(pg); print('map after reload:', e2['map'], '| hud display:', await pg.evaluate("getComputedStyle(document.getElementById('hud')).display"), 'round', e2['round'])
-        await pg.click('#bDev'); await pg.click('#bMap'); await pg.wait_for_timeout(300)
-        for _ in range(3): await pg.click('#bMap'); await pg.wait_for_timeout(200)
-        e3=await dbg(pg); print('back to', e3['map'], 'round', e3['round'], 'hp same', e3['hp']==d['hp'])
+        e3=await dbg(pg); print('map after reload', e3['map'], 'round', e3['round'], 'hp same', e3['hp']==d['hp'])
+        await pg.click('#bDev'); await pg.wait_for_timeout(300)
         await pg.screenshot(path=OUT+'r_menu.jpg',type='jpeg',quality=80)
         # new fight: two taps
         await pg.click('#bNew'); txt=await pg.inner_text('#bNew'); await pg.click('#bNew'); await pg.wait_for_timeout(300)
