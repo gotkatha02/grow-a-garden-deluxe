@@ -65,6 +65,7 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   left side, right side, hanging prop, foreground grass) and Claude keys and assembles them: prompts/maps_island1_pieces_B.md. Garden (1-1) is done: assets/maps/garden/ base + feathered cut layers.
   Forest clearing (1-2) is done from pieces: assets/maps/forest/ (layers with r=[x,y,height] in STAGES.forest); it is also
   the boss stage for now. ZONE_STAGE picks the map; ?map=<name> forces one for testing.
+  The isometric boards and the diorama mode are NOT used (owner 2026-12-19): MAPS=['clearing'], the 🗺 button is hidden.
   Lots of motion (Seven Knights). **No screen shake.**
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
 
