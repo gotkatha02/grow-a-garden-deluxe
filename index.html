@@ -73,6 +73,13 @@
   .card .cmd{font-size:10px;text-align:center;margin-top:4px;min-height:14px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card .ord{position:absolute;top:-10px;left:-8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;background:var(--c);border:3px solid var(--ink);color:#fff}
   .card .sh{position:absolute;top:4px;right:6px;font-size:14px}
+  .bar2{position:relative}.bar2 .shd{position:absolute;top:0;height:100%;background:#f4f4ff}.bar2 .tk{position:absolute;top:0;width:2px;height:100%;background:#fff;box-shadow:0 0 2px #000}
+  .bar2.gr i{background:linear-gradient(90deg,#f0c060,#e0a84a)}.bar2.gr.full i{box-shadow:0 0 8px #ffb84d}
+  .card .df{position:absolute;top:4px;right:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#5d5870;border:2px solid var(--ink)}
+  .card .mst{position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#ffcc4f;color:#2b1a00;border:3px solid var(--ink)}
+  .card .face{position:relative}.card .stp{position:absolute;left:3px;bottom:3px;font-size:9px;padding:0 4px;border-radius:6px;background:#0b1430d9;color:#cfe2ff}
+  .mv .pips{display:inline-flex;gap:3px;align-items:center;margin-right:3px}.mv .pips i{width:5px;height:5px;transform:rotate(45deg);background:#ffd27a}.mv .pips i.off{background:transparent;border:1px solid #ffd27a}
+  #info .pts{display:none}
   .card .wtx{font-size:9px;text-align:center;margin-top:3px;color:#cfe2ff;white-space:nowrap;overflow:hidden;letter-spacing:-.2px}
   .card.dead{filter:grayscale(1) brightness(.45);pointer-events:none}
   .card.hit{animation:hit .3s}@keyframes hit{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -481,6 +488,39 @@ function clUnit(img,x,y,ph,ring){
   if(H&&H.stance&&!dead&&BT.live!==img){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(150,200,255,.9)';ctx.lineWidth=3;ctx.globalAlpha=.6+.3*Math.sin(t*4);
     ctx.beginPath();ctx.ellipse(x,y,w*.55,w*.17,0,0,7);ctx.stroke();ctx.restore();ctx.save();ctx.font='600 15px Mitr,system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#0a1430';ctx.fillStyle='#cfe2ff';ctx.strokeText('⚔ ตั้งท่า',x,y-h-44);ctx.fillText('⚔ ตั้งท่า',x,y-h-44);ctx.restore();}
 }
+// ---------- enemy tag icons (UI design canvas, owner OK 2026-12-19: icons and numbers, no clutter) ----------
+const EL_C={'ไฟ':'#ff6a4d','ลม':'#6fe0c8','พิษ':'#b98aff','ดิน':'#d9a66b','สายฟ้า':'#ffe066','น้ำแข็ง':'#9fdcff','น้ำ':'#4da6ff','แสง':'#fff0a8','มืด':'#9a7cff'};
+const TAGG={ // [path in a 14×14 box, stroke width (0 = fill)]
+  'ไฟ':['M7 1.5c2.6 2.6 3.8 4.8 3.8 6.7a3.8 3.8 0 0 1-7.6 0c0-1.3.6-2.5 1.6-3.4.2 1.2.8 1.9 1.4 2.1C5.8 5.3 6.2 3.4 7 1.5z',0],
+  'ลม':['M1.7 5.3h7a2.1 2.1 0 1 0-2.1-2.1M1.7 9h9.2a2.1 2.1 0 1 1-2.1 2.1',1.7],
+  'พิษ':['M2 8.5a3 3 0 1 0 6 0a3 3 0 1 0-6 0M7.3 5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0',0],
+  'ดิน':['M1.4 12 5.5 4.2l2.7 4.3 1.7-2.4L12.6 12z',0],
+  'สายฟ้า':['M8 1 3 8h3.5L5.5 13 11 5.5H7.5z',0],
+  'น้ำแข็ง':['M7 1.5v11M2.2 4.2l9.6 5.6M2.2 9.8l9.6-5.6',1.5],
+  'น้ำ':['M7 1.7c2.8 3.6 4.2 5.7 4.2 7.4a4.2 4.2 0 0 1-8.4 0c0-1.7 1.4-3.8 4.2-7.4z',0],
+  'แสง':['M4.4 7a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0M7 1v2M7 11v2M1 7h2M11 7h2M2.8 2.8l1.4 1.4M9.8 9.8l1.4 1.4M2.8 11.2l1.4-1.4M9.8 4.2l1.4-1.4',1.3],
+  'มืด':['M9.5 1.8a5.2 5.2 0 1 0 2.7 8.9A4.4 4.4 0 0 1 9.5 1.8z',0],
+  DROP:['M7 1.5c2.8 3.6 4.2 5.7 4.2 7.4a4.2 4.2 0 0 1-8.4 0c0-1.7 1.4-3.8 4.2-7.4z',0],
+  ZIG:['M1.5 8.2 4.4 4.5 6.7 9.3 9.6 4 12.5 8.2',1.6],
+  CROWN:['M1.5 11.5 2.6 3.5l3.4 3.4L7 1.8l1 5.1 3.4-3.4 1.1 8z',0],
+  SWORD:['M2.5 11.5 11.5 2.5M8.7 2.5h2.8v2.8M2.5 8.7l2.8 2.8',1.8]};
+const P2D={};const p2d=d=>P2D[d]||(P2D[d]=new Path2D(d));
+function glyph(key,cx,cy,size,color){const g=TAGG[key];if(!g)return;const sc=size/14;ctx.save();ctx.translate(cx-7*sc,cy-7*sc);ctx.scale(sc,sc);
+  if(g[1]){ctx.strokeStyle=color;ctx.lineWidth=g[1];ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(p2d(g[0]));}else{ctx.fillStyle=color;ctx.fill(p2d(g[0]));}ctx.restore();}
+function elIcon(x,y,r,el){const c=EL_C[el];if(!c)return;ctx.save();ctx.fillStyle=c;ctx.strokeStyle='#1c0d14';ctx.lineWidth=Math.max(2,r*.18);
+  ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.stroke();ctx.restore();glyph(el,x,y,r*1.45,'#1c0d14');}
+// status chips (wound + ripeness, numb, ant crown, armor broken) drawn in one row starting at x0
+function tagChips(F,x0,cy,u){const chips=[];
+  if(F.wd)chips.push(['wd',F.wd.r]);if(F.numb>0)chips.push(['numb',F.numb]);if(F.crown)chips.push(['crown',F.crown]);if(F.broke)chips.push(['broke',0]);
+  let cx=x0;const chh=31*u;ctx.save();ctx.font=`600 ${Math.round(24*u)}px Mitr,system-ui`;ctx.textBaseline='middle';ctx.textAlign='left';
+  chips.forEach(([kd,n])=>{const txt=kd==='broke'?'+30%':String(n),ic=kd!=='broke',w2=ctx.measureText(txt).width+(ic?36:18)*u,ripe=kd==='wd'&&n>=3;
+    ctx.fillStyle='rgba(18,10,28,.88)';ctx.beginPath();ctx.roundRect(cx,cy-chh/2,w2,chh,8*u);ctx.fill();
+    if(ripe){ctx.save();ctx.strokeStyle='#ffcc4f';ctx.lineWidth=2.5;ctx.shadowColor='#b98aff';ctx.shadowBlur=12;ctx.stroke();ctx.restore();}
+    if(kd==='wd')glyph('DROP',cx+16*u,cy,21*u,'#9fdcff');
+    if(kd==='numb')glyph('ZIG',cx+16*u,cy,21*u,'#fff3a8');
+    if(kd==='crown')glyph('CROWN',cx+16*u,cy,21*u,'#ffcc4f');
+    ctx.fillStyle=ripe?'#ffe39a':kd==='broke'?'#ffb59e':'#f3eefc';ctx.fillText(txt,cx+(ic?29:9)*u,cy+1);cx+=w2+5*u;});
+  ctx.restore();}
 function clSlot(x,y,s,i){
   const F=(boss?BT.boss:BT.foes)[i]||{hp:1,g:1,alive:true};
   const k=.78+(y-450)/900,b=Math.sin(t*2+i)*4;let h=175*k*s;
@@ -500,26 +540,34 @@ function clSlot(x,y,s,i){
     if(since<220){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.55*(1-since/220);ctx.drawImage(im,-sw/2,-sh+b-4,sw,sh);}
     ctx.restore();}h=sh*.92;
   }
-  const ELI={'ดิน':'🪨','ลม':'🌪','น้ำ':'💧','ไฟ':'🔥','พิษ':'☠','สายฟ้า':'⚡','น้ำแข็ง':'❄','แสง':'✨','มืด':'🌑'}[D.el]||'';
-  ctx.save();ctx.font=`600 ${Math.round(16*Math.max(1,s*.7))}px Mitr,system-ui`;ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#1c0d14';
-  const nm=ELI+' '+D.name+(F.crown?' 👑'+F.crown:''),ny=y+34*k*s;ctx.strokeText(nm,x,ny);ctx.fillStyle=D.elite||boss?'#ffd27a':'#fff';ctx.fillText(nm,x,ny);ctx.restore();
-  // hp + guard bars, lock and target marks
-  const bw=110*k*Math.min(1.6,s),bx=x-bw/2,by=y-h*1.12+b;
-  ctx.fillStyle='rgba(10,5,15,.75)';ctx.fillRect(bx-2,by-2,bw+4,16);
-  ctx.fillStyle='#ff4d6d';ctx.fillRect(bx,by,bw*F.hp,7);
-  ctx.fillStyle='#e9eef5';ctx.fillRect(bx,by+8,bw*F.g,4);
-  if(F.alive&&F.wd){ctx.save();ctx.font='600 20px Mitr,system-ui';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle='#08142c';
-    const wt='❄'+'●'.repeat(F.wd.r)+'○'.repeat(3-F.wd.r);ctx.strokeText(wt,bx+bw+8,by+12);ctx.fillStyle='#bfe8ff';ctx.fillText(wt,bx+bw+8,by+12);ctx.restore();}
-  if(F.alive&&F.numb>0){ctx.save();ctx.font='600 18px Mitr,system-ui';ctx.textAlign='right';ctx.fillStyle='#ffe680';ctx.fillText('ชา',bx-8,by+12);ctx.restore();}
+  // enemy tag: element icon + HP / armor bars on one plate, statuses as icons with numbers under it,
+  // names only for leaders and bosses (long-press will show the rest)
+  const u=k*Math.min(1.6,Math.max(1,s*.8)),lead=D.elite||boss;
+  if(lead){ctx.save();ctx.font=`600 ${Math.round(22*u)}px Mitr,system-ui`;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#1c0d14';
+    const ny=y+36*k*s;ctx.strokeText(D.name,x,ny);ctx.fillStyle='#ffd27a';ctx.fillText(D.name,x,ny);ctx.restore();}
+  const bw=(lead?140:116)*u,bx=x-bw/2+16*u,by=y-h*1.12+b;
+  ctx.save();ctx.fillStyle='rgba(18,10,28,.84)';ctx.beginPath();ctx.roundRect(bx-40*u,by-8*u,bw+50*u,32*u,10*u);ctx.fill();
+  if(lead){ctx.strokeStyle='#ffcc4f';ctx.lineWidth=2.5;ctx.stroke();}ctx.restore();
+  elIcon(bx-21*u,by+8*u,12*u,D.el);
+  ctx.fillStyle='#3a1a22';ctx.fillRect(bx,by,bw,10*u);ctx.fillStyle='#ff5f6d';ctx.fillRect(bx,by,bw*Math.max(0,F.hp),10*u);
+  if(F.broke){ctx.save();ctx.strokeStyle='#ff7d5e';ctx.lineWidth=5*u;ctx.setLineDash([9*u,6*u]);ctx.beginPath();ctx.moveTo(bx,by+16*u);ctx.lineTo(bx+bw,by+16*u);ctx.stroke();ctx.restore();}
+  else{ctx.fillStyle='#2a2f3a';ctx.fillRect(bx,by+13.5*u,bw,5*u);ctx.fillStyle='#c9d3e0';ctx.fillRect(bx,by+13.5*u,bw*Math.max(0,F.g),5*u);}
   if(F.lock){ctx.save();ctx.strokeStyle='#5ad1ff';ctx.lineWidth=3;ctx.shadowColor='#5ad1ff';ctx.shadowBlur=10;
     const r=34*k*s+Math.sin(t*6)*3;ctx.beginPath();ctx.arc(x,y-h*.55+b,r,0,7);ctx.stroke();
     ctx.beginPath();ctx.moveTo(x-r-10,y-h*.55+b);ctx.lineTo(x-r+8,y-h*.55+b);ctx.moveTo(x+r-8,y-h*.55+b);ctx.lineTo(x+r+10,y-h*.55+b);ctx.stroke();ctx.restore();}
-  if(F.alive&&F.intent){ctx.save();const big=F.intent.kind!=='one';ctx.font=`600 ${big?18:20}px Mitr,system-ui`;ctx.textAlign='center';
-    const txt=F.stun?'💫 มึน':F.intent.txt;const tw=ctx.measureText(txt).width+16,ty=by-(big?44:40);
-    ctx.fillStyle=big?'rgba(200,20,30,.92)':'rgba(30,15,25,.85)';ctx.beginPath();ctx.roundRect(x-tw/2,ty-16,tw,26,10);ctx.fill();
-    ctx.fillStyle='#fff';ctx.fillText(txt,x,ty+3);ctx.restore();}
-  if(BT.target===i&&F.alive){ctx.save();ctx.fillStyle='#ffd27a';const ay=by-18+Math.sin(t*5)*4;
-    ctx.beginPath();ctx.moveTo(x-11,ay-12);ctx.lineTo(x+11,ay-12);ctx.lineTo(x,ay);ctx.closePath();ctx.fill();ctx.restore();}
+  // intent: who it will hit, as that hero's face; big moves and stun keep a short text
+  if(F.alive&&F.intent){const I=F.intent,one=I.kind==='one'&&I.h&&!F.stun,ty=by-40*u;ctx.save();
+    if(one){const fr=19*u,w2=78*u,x0=x-w2/2+16*u;ctx.fillStyle='rgba(70,10,24,.92)';ctx.strokeStyle='#ff8f8f';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x0,ty-21*u,w2,42*u,21*u);ctx.fill();ctx.stroke();
+      glyph('SWORD',x0+19*u,ty,23*u,'#ffc2c2');
+      const im=heroImg(I.h.id),fx=x0+w2-22*u;ctx.beginPath();ctx.arc(fx,ty,fr,0,7);ctx.fillStyle='#2b1f3c';ctx.fill();ctx.save();ctx.clip();
+      if(im.naturalWidth){const sw=im.naturalWidth*.72;ctx.drawImage(im,im.naturalWidth*.14,0,sw,sw,fx-fr,ty-fr,fr*2,fr*2);}ctx.restore();tagChips(F,x0+w2+5*u,ty,u);}
+    else{const big=I.kind!=='one'&&!F.stun,txt=F.stun?'มึน':I.txt;ctx.font=`600 ${Math.round(23*u)}px Mitr,system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
+      const tw=ctx.measureText(txt).width+24*u;ctx.fillStyle=big?'rgba(200,20,30,.92)':'rgba(30,15,25,.88)';ctx.beginPath();ctx.roundRect(x+16*u-tw/2,ty-19*u,tw,38*u,12*u);ctx.fill();
+      ctx.fillStyle='#fff';ctx.fillText(txt,x+16*u,ty+1);ctx.restore();ctx.save();tagChips(F,x+16*u+tw/2+5*u,ty,u);}
+    ctx.restore();}
+  else if(F.alive)tagChips(F,bx-40*u,by-40*u,u);
+  if(BT.target===i&&F.alive){ctx.save();ctx.fillStyle='#ffd27a';ctx.strokeStyle='#2b160e';ctx.lineWidth=3;const u2=k*Math.min(1.6,Math.max(1,s*.8)),ay=by-(F.intent?66:16)*u2+Math.sin(t*5)*4,ax=x+16*u2;
+    ctx.beginPath();ctx.moveTo(ax-13*u2,ay-14*u2);ctx.lineTo(ax+13*u2,ay-14*u2);ctx.lineTo(ax,ay);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();}
   ctx.restore();
 }
 // ---------- clearing: split the painted map into depth layers ----------
@@ -1048,6 +1096,16 @@ function toast(msg,ms=1100){const el=$('toast');el.textContent=msg;el.classList.
 const cmdOf=h=>BT.cmds.find(c=>c.h===h);
 const ptsReserved=()=>BT.cmds.filter(c=>c.k==='u').reduce((s,c)=>s+ulCost(c.h),0);
 function mvName(h,k){return k==='d'?'ตั้งรับ':h[k];}
+// card gauges (UI design canvas, owner OK 2026-12-19): shield = white end of the HP bar, tick = energy the skill needs,
+// grudge bar only for heroes that have one (white tiger now; tanks and ox samurai when their kits are built)
+const SHIELD_SVG='<svg width="12" height="12" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2 15 4.5v4c0 3.6-2.6 6.2-6 7.5-3.4-1.3-6-3.9-6-7.5v-4z" fill="none" stroke="#fff" stroke-width="2.2"/></svg>';
+function cardBars(h){
+  const hp=Math.max(0,Math.min(1,h.hp))*100,sh=Math.min(100,Math.max(0,+h.shield||0)*100),en=Math.min(100,Math.max(0,h.en)),c1=Math.min(100,skCost(h,'s1')||0);
+  return `<div class="bar2 hp"><i style="width:${hp}%"></i>${sh>0?`<b class="shd" style="left:${Math.min(hp,100-sh)}%;width:${sh}%"></b>`:''}</div>`
+    +`<div class="bar2 en"><i style="width:${en}%"></i>${c1?`<b class="tk" style="left:${c1}%"></b>`:''}</div>`
+    +(h.wt?`<div class="bar2 gr ${(h.grudge|0)>=100?'full':''}" title="ความแค้น ${h.grudge|0}/100"><i style="width:${Math.min(100,h.grudge|0)}%"></i></div>`:'');
+}
+const pipsHTML=(free,cost)=>`<span class="pips">${Array.from({length:5},(_,i)=>`<i class="${i<free?'':'off'}"></i>`).join('')}</span>−${cost}`;
 function renderHUD(acting){
   const plan=BT.phase==='plan';
   $('rd').innerHTML=`รอบ ${BT.round}<small>${boss?'บอส':'1-1 สวนบ้าน · คลื่น '+BT.wave+'/3'}</small>`;
@@ -1060,18 +1118,16 @@ function renderHUD(acting){
   $('phase').textContent=plan?'ตาเรา · สั่งทีละตัว แล้วกด ACTION':BT.phase==='act'?'ฮีโร่ลงมือตามลำดับที่สั่ง':'ตาศัตรู';
   $('cards').innerHTML=HERO.map(h=>{const c=cmdOf(h),o=c?BT.cmds.indexOf(c)+1:0;
     return `<div class="card ${BT.sel===h&&plan?'sel':''} ${acting===h?'acting':''} ${h.hp<=0?'dead':''}" data-id="${h.id}" style="--c:${h.c}">
-    ${o?`<div class="ord">${o}</div>`:''}${h.shield>0?'<div class="sh">🛡</div>':''}${h.defend?'<div class="sh">🔰</div>':''}
-    <div class="face" style="background-image:url(${heroSrc(h.id)})"></div>
+    ${o?`<div class="ord">${o}</div>`:''}${BT.main===h.id?'<div class="mst" title="ตัวหลัก">★</div>':''}${h.defend?`<div class="df" title="ตั้งรับ">${SHIELD_SVG}</div>`:''}
+    <div class="face" style="background-image:url(${heroSrc(h.id)})">${h.wt&&(h.stripes|0)?`<span class="stp">ลาย ${h.stripes|0}</span>`:''}</div>
     <div class="nm">${h.name}</div>
-    <div class="bar2 hp"><i style="width:${Math.max(0,h.hp)*100}%"></i></div>
-    <div class="bar2 en"><i style="width:${Math.min(100,h.en)}%"></i></div>
-    ${h.wt?`<div class="wtx">ลาย${h.stripes|0} แค้น${h.grudge|0}${h.stance?' ⚔':''}</div>`:''}
+    ${cardBars(h)}
     <div class="cmd">${c?mvName(h,c.k):plan&&h.hp>0?'—':''}</div></div>`;}).join('');
   const h=BT.sel;
   if(plan&&h){
     const free=BT.pts-ptsReserved()+(cmdOf(h)&&cmdOf(h).k==='u'?ulCost(h):0);
     $('who').textContent=`${h.name} · พลังงาน ${h.en}/100 · แตะศัตรูเพื่อเลือกเป้า`;
-    const c1=skCost(h,'s1'),mv=[['b',h.b,'ฟรี',true,''],['s1',h.s1,'พลังงาน '+c1,h.en>=c1,''],['s2',h.s2,'พลังงาน 50',h.en>=50,''],['u',h.u,'แต้มทีม '+ulCost(h),free>=ulCost(h),'u'],['d','ตั้งรับ','ลดดาเมจครึ่ง',true,'d']].filter(m=>m[1]);
+    const c1=skCost(h,'s1'),mv=[['b',h.b,'ฟรี',true,''],['s1',h.s1,'พลังงาน '+c1,h.en>=c1,''],['s2',h.s2,'พลังงาน 50',h.en>=50,''],['u',h.u,pipsHTML(Math.max(0,free),ulCost(h)),free>=ulCost(h),'u'],['d','ตั้งรับ','ลดดาเมจครึ่ง',true,'d']].filter(m=>m[1]);
     $('moves').innerHTML=mv.map(([k,n,c,ok,cls])=>`<button class="mv stk ${cls}" data-k="${k}" ${ok?'':'disabled'} title="${DESC[h.id][k]||'รับดาเมจครึ่งเดียวรอบนี้'}" style="${cls?'':`--c:${h.c};--c2:${h.c2}`}"><span class="nmv" style="font-size:${n.length>13?.78:n.length>9?.88:1}em">${n}</span><span class="cost">${c}</span></button>`).join('');
   }else{$('who').textContent=plan?'ทุกตัวสั่งครบแล้ว · กด ACTION':'…';$('moves').innerHTML='';}
   $('bAction').disabled=!plan;
@@ -1412,7 +1468,7 @@ function snapBattle(){return {escaped:!!BT.escaped,round:BT.round,pts:BT.pts,wav
 function saveGame(endFight){
   if(!saveOK)return;
   const d=SV||{v:1};
-  d.at=Date.now();d.opt={map:mapMode,stage:stagePick,boss,fx,shake:SHAKE,spd:BT.spd,team:HERO.map(h=>h.id)};d.rec=REC;
+  d.at=Date.now();d.opt={map:mapMode,stage:stagePick,boss,fx,shake:SHAKE,spd:BT.spd,team:HERO.map(h=>h.id),main:BT.main||null};d.rec=REC;
   if(endFight)delete d.bt;else if(BT.phase==='plan')d.bt=snapBattle();
   SV=d;try{localStorage.setItem(SAVE_KEY,JSON.stringify(d));}catch(e){}
 }
@@ -1454,8 +1510,10 @@ function boot(){
     BT.spd=o.spd===2?2:1;$('bSpeed').textContent='x'+BT.spd;$('bSpeed').classList.toggle('on',BT.spd===2);
     Object.assign(REC,d.rec||{});setTitle();
     if(Array.isArray(o.team))setTeam(o.team);
+    if(o.main)BT.main=o.main; // ★ ตัวหลัก, picked on home.html's team screen (KITS_TH: crown, shards, grudge, signals go to this hero)
   }
   const qs=new URLSearchParams(location.search),qt=qs.get('team');if(qt)setTeam(qt.split(',')); // a link like ?team=owl_witch,white_tiger opens with that team
+  if(qs.get('main'))BT.main=qs.get('main');
   if(qs.has('boss')){boss=qs.get('boss')==='1';bBoss.classList.toggle('on',boss);setTitle();} // home.html: ?boss=1 = the boss stage
   const fresh=qs.get('new')==='1'; // home.html starts a stage with ?new=1: skip the saved fight
   const resumed=!fresh&&!!(d&&d.bt&&loadBattle(d.bt));

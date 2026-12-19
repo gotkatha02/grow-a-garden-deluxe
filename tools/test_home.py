@@ -64,6 +64,12 @@ def main():
         pg.click(f'[data-act=gPut][data-v="{name}"]')
         if name not in pg.inner_text('.hd-body'):
             fails.append('gem did not go into the socket')
+        # pick the main hero (★) on the team screen
+        pg.evaluate("location.hash='#team'"); pg.wait_for_timeout(200)
+        main = pg.eval_on_selector('[data-act=setMain]', 'e => e.dataset.v')
+        pg.click(f'[data-act=setMain][data-v="{main}"]'); pg.wait_for_timeout(150)
+        if not pg.query_selector('.slot .mrib'):
+            fails.append('no main-hero ribbon after tapping the star')
         # start stage 1-1 with a 2-hero team
         pg.evaluate("location.hash='#stages'"); pg.wait_for_timeout(200)
         pg.click('[data-act=zone][data-v="1-1"]')
@@ -71,6 +77,10 @@ def main():
         pg.click('[data-act=fight][data-v="1-1"]')
         pg.wait_for_function('window.__dbg && window.__dbg().phase', timeout=20000)
         st = pg.evaluate("JSON.parse(localStorage.getItem('bugsquad_save_v1')).opt")
+        if st.get('main') != main:
+            fails.append(f'battle main hero {st.get("main")}, wanted {main}')
+        if pg.evaluate('document.querySelector("#cards .card .mst") ? 1 : 0') != 1:
+            fails.append('no ★ on the main hero card in battle')
         if st.get('team') != team or st.get('boss'):
             fails.append(f'battle opened with team {st.get("team")} boss {st.get("boss")}, wanted {team} and no boss')
         if pg.evaluate('location.search'):
@@ -81,7 +91,7 @@ def main():
             fails.append(f'flow page errors: {errs[:3]}')
         br.close()
     srv.shutdown()
-    print(f'{len(ROUTES)} screens × 3 sizes, 35 trees, gem drawer, stage start: {len(fails)} problems')
+    print(f'{len(ROUTES)} screens × 3 sizes, 35 trees, gem drawer, main hero, stage start: {len(fails)} problems')
     for f in fails:
         print(' -', f)
     sys.exit(1 if fails else 0)

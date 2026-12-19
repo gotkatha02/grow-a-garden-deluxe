@@ -118,12 +118,14 @@ function sanitize(s) {
     const sets = b.sets.slice(0, 3).map(x => cleanSet(hid, x)); while (sets.length < 3) sets.push(emptySet());
     B[hid] = { cur: Math.min(2, Math.max(0, b.cur | 0)), sets };
   }
-  o.builds = B; o.pity = o.pity | 0;
+  o.builds = B; o.pity = o.pity | 0; o.main = typeof s.main === 'string' && BC.H[s.main] ? s.main : (bt && bt.opt && BC.H[bt.opt.main] ? bt.opt.main : null);
   return o;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const bk = hid => S.builds[hid] || (S.builds[hid] = { cur: 0, sets: [recSet(hid), emptySet(), emptySet()] });
 const cur = hid => bk(hid).sets[bk(hid).cur];
+// ★ main hero (KITS_TH: the crown starts on this hero; shards, grudge and signals go to it). Default: the first team member
+const mainOf = () => (S.main && S.team.includes(S.main)) ? S.main : S.team[0] || null;
 const winCount = () => { const b = bsave(); return b && b.rec ? (b.rec.win | 0) + (b.rec.boss | 0) : 0; };
 const bossCount = () => { const b = bsave(); return b && b.rec ? b.rec.boss | 0 : 0; };
 const fullBuilds = () => Object.values(S.builds).filter(b => b.sets.some(x => BC.SLOTS.every(s => x.gems[s].every(Boolean)))).length;
@@ -175,7 +177,7 @@ function render(keep) {
 
 // ---------- lobby ----------
 function vHome() {
-  const lead = S.team[0] || 'owl_witch', h = BC.H[lead], bt = !EXT && bsave(), resume = bt && bt.bt;
+  const lead = mainOf() || 'owl_witch', h = BC.H[lead], bt = !EXT && bsave(), resume = bt && bt.bt;
   const claim = MIS.day.concat(MIS.week).some(m => !S.claimed[m.id] && m.prog() >= m.goal), mail = MAIL.some(m => !S.mailRead[m.id]);
   const tiles = [['heroes', 'hero', 'ฮีโร่'], ['team', 'team', 'จัดทีม'], ['summon', 'summon', 'ซัมมอน'], ['bag', 'bag', 'กระเป๋า'], ['shop', 'shop', 'ร้านค้า'], ['guide', 'book', 'คู่มือ']];
   return `<section class="lobby">
@@ -389,21 +391,22 @@ function vTeam() {
     const id = S.team[i], sel = ui.teamSel === i;
     if (!id) return `<button class="slot${sel ? ' sel' : ''}" data-act="slot" data-v="${i}"><span class="no">${i + 1}</span><span class="ph">＋ ว่าง</span></button>`;
     const fx = FX[id] || {};
-    return `<div class="slot f${sel ? ' sel' : ''}" role="button" tabindex="0" aria-label="ช่อง ${i + 1} ${esc(BC.H[id].name)}" data-act="slot" data-v="${i}" style="--el:${EL[fx.element] || '#e8c27a'}"><img src="${heroSrc(id)}" alt=""><span class="no">${i + 1}${i === 0 ? ' · หัวหน้า' : ''}</span><button class="rm" data-act="slotRm" data-v="${i}" aria-label="เอาออก">${icon('x')}</button><b style="position:relative">${esc(BC.H[id].name)}</b></div>`;
+    return `<div class="slot f${sel ? ' sel' : ''}" role="button" tabindex="0" aria-label="ช่อง ${i + 1} ${esc(BC.H[id].name)}" data-act="slot" data-v="${i}" style="--el:${EL[fx.element] || '#e8c27a'}"><img src="${heroSrc(id)}" alt="">${mainOf() === id ? '<span class="mrib">★ ตัวหลัก</span>' : `<button class="mstar" data-act="setMain" data-v="${id}" aria-label="ตั้ง${esc(BC.H[id].name)}เป็นตัวหลัก"><span>☆</span></button>`}<button class="rm" data-act="slotRm" data-v="${i}" aria-label="เอาออก">${icon('x')}</button><b style="position:relative">${esc(BC.H[id].name)}</b></div>`;
   }).join('');
   const cnt = {}; S.team.forEach(id => BC.H[id].lines.forEach(l => (cnt[l] = (cnt[l] || 0) + 1)));
   const syn = Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([l, n]) => `<p><b>สาย${esc(l)} ${n} ตัว</b> · ${esc(LINE_INFO[l])}</p>`).join('');
   const squad = ['red', 'blue', 'green', 'yellow'].every(id => S.team.includes(id));
   return `<section class="scr">${topbar('จัดทีม', ['home'])}<div class="team"><div class="left" data-ks="team">
-    <p class="hint" style="margin-top:0">แตะช่องแล้วแตะฮีโร่ด้านล่างเพื่อใส่ · ช่อง 1 เป็นหัวหน้า (ยืนหน้าหลัก) · สูงสุด 4 ตัว</p><div class="slots">${slots}</div>
+    <p class="hint" style="margin-top:0">แตะช่องแล้วแตะฮีโร่ด้านล่างเพื่อใส่ · แตะ ☆ เพื่อเลือกตัวหลัก · สูงสุด 4 ตัว</p><div class="slots">${slots}</div>
     <div style="margin-top:12px">${lineChips(f, 'teamLine')}</div><div class="grid">${list.map(id => heroCard(id, 'pick')).join('')}</div></div>
     <aside class="right"><div class="card syn"><h3>สายในทีม</h3>${syn || '<p class="mute">ยังไม่มีฮีโร่ในทีม</p>'}${squad ? '<p class="ok">ขบวนการครบ 4 สี จุดไฟครบแล้วใช้ท่ารวมพลังได้</p>' : ''}</div>
+    ${mainOf() ? `<div class="card" style="margin-top:10px"><h3>★ ตัวหลัก: ${esc(BC.H[mainOf()].name)}</h3><p class="mute">มงกุฎเริ่มด่านที่ตัวนี้ และรับเศษเกราะ ความแค้น สัญญาณจากเพื่อน</p></div>` : ''}
     <p class="hint">ฮีโร่ที่มีชุดสกิลเต็มในฉากต่อสู้ตอนนี้: แม่มดนกฮูก เสือขาว · ขบวนการ 4 สีใช้ชุดต้นแบบ · ตัวอื่นใช้ชุดทั่วไปไปก่อน</p>
     <button class="stk gold go2" data-go="stages"${S.team.length ? '' : ' disabled'}>${icon('sword')}ไปเลือกด่าน</button></aside></div></section>`;
 }
 
 // ---------- stages ----------
-function battleURL(boss) { return (EXT ? PAGES : '') + `index.html?team=${S.team.join(',')}&boss=${boss ? 1 : 0}&new=1`; }
+function battleURL(boss) { return (EXT ? PAGES : '') + `index.html?team=${S.team.join(',')}&main=${mainOf() || ''}&boss=${boss ? 1 : 0}&new=1`; }
 function vStages() {
   const tab = ui.stTab, tabs = `<div class="tabs" role="tablist">${[['story', 'เนื้อเรื่อง'], ['daily', 'ประจำวัน'], ['weekly', 'ท้าทาย']].map(([k, t]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-act="stTab" data-v="${k}">${t}</button>`).join('')}</div>`;
   let main = '', side = '';
@@ -600,6 +603,7 @@ const ACT = {
   tRec: () => { cur(ui.tree.id).tree = recSet(ui.tree.id).tree; ui.tree.sel = null; save(); drawTree(); fitTree(); toast('ลงแต้มตามทางแนะนำแล้ว'); },
   tClear: () => confirmDo('ล้างแต้มผังพรสวรรค์ของชุดนี้ทั้งหมด?', () => { cur(ui.tree.id).tree = []; ui.tree.sel = null; save(); drawTree(); fitTree(); }, 'ล้างแต้ม'),
   slot: v => { ui.teamSel = Math.min(+v, S.team.length); render(true); },
+  setMain: v => { if (!S.team.includes(v)) return; S.main = v; render(true); toast(BC.H[v].name + ' เป็นตัวหลักแล้ว'); },
   slotRm: v => { S.team.splice(+v, 1); ui.teamSel = Math.min(S.team.length, 3); render(true); },
   pick: v => {
     let sel = ui.teamSel == null ? S.team.length : ui.teamSel; const j = S.team.indexOf(v);
@@ -610,7 +614,7 @@ const ACT = {
   stTab: v => { ui.stTab = v; render(); }, zone: v => { ui.zone = v; render(true); },
   fight: v => {
     const z = ZONES.find(q => q.id === v); if (!z || !z.play || !S.team.length) return;
-    const d = bsave() || { v: 1 }; d.opt = Object.assign({}, d.opt || {}, { team: S.team.slice(), boss: !!z.boss }); delete d.bt; bwrite(d); save();
+    const d = bsave() || { v: 1 }; d.opt = Object.assign({}, d.opt || {}, { team: S.team.slice(), main: mainOf(), boss: !!z.boss }); delete d.bt; bwrite(d); save();
     location.href = battleURL(z.boss);
   },
   pull: v => pull(+v), resClose: () => { const r = document.querySelector('.res'); if (r) r.remove(); },

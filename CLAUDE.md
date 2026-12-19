@@ -127,7 +127,12 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   tools/check_build.py, and tree tools (startOf, pathTo, refund, planNode). Used by skills.html and home.html; tree.html
   still has its own keyWhy().
 - index.html hooks for home.html (2026-12-19): 🏠 button #bHome → home.html; ?boss=1 picks the boss room; ?new=1 skips the
-  saved fight; the link options are removed from the address after boot (a reload resumes from the save).
+  saved fight; ?main=<id> sets BT.main (★ main hero, saved as opt.main; home.html's team screen picks it); the link options
+  are removed from the address after boot (a reload resumes from the save).
+- Battle tags and gauges (UI design step 1, owner OK 2026-12-19): enemy tag in clSlot() = element icon (elIcon, TAGG glyph
+  paths) + HP/armor plate, intent bubble with the target hero's face (heroImg), status chips via tagChips() (wound + ripeness,
+  numb, ant crown, armor broken); names only on leaders/bosses. Cards: cardBars() (shield end of HP, skill-cost tick, grudge
+  bar), ★ on BT.main. Team points: pipsHTML() on the ult button (#info .pts hidden). Keep these when changing battle UI.
 
 ## Testing and publishing
 - Serve: `python3 -m http.server 8765` in the repo; Playwright with `/usr/bin/google-chrome --no-sandbox`.
