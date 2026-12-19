@@ -415,7 +415,7 @@ function clUnit(img,x,y,ph,ring){
   if(img==='owl_witch'){const now=performance.now()/1000,dt=Math.min(.1,now-(owlLast||now));owlLast=now;owlF=OA.ready?owlFrame(dt*BT.spd):-1;im=owlF>=0?OA.imgs[owlF]:IMG.owl_witch_still;}
   if(!im||!im.naturalWidth)return;
   const k=.78+(y-450)/900;let h=218*k,w=h*im.naturalWidth/im.naturalHeight;
-  if(img==='owl_witch'){h=300*k;w=h*.95;}
+  if(img==='owl_witch'){h=225*k;w=h*.95;}
   const b=dead?0:Math.sin(t*2.2+ph)*4,sq=dead?1:1+Math.sin(t*2.2+ph)*.012;
   const strong=ring.startsWith('rgba(255,40');
   // soft ring under the feet replaces visible grid cells; red = big telegraphed hit, orange = targeted
