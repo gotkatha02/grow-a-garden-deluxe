@@ -90,7 +90,8 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   The isometric boards (land1 snow field, land2 castle) are playable battle stages too (owner 2026-12-19 "เอาไอโซเมตริกมาใช้"):
   isoStage() in STAGES, units stand on board cells (cells L/R/boss, cellC), placeUnits() sets every position each frame.
   ⚙ → 🗺 picks the stage (STAGE_PICK, saved as opt.stage; 'auto' = ZONE_STAGE). New iso 3D garden: STAGES.garden_iso
-  built from the owner's 6 separate pieces (assets/maps/garden_iso/, prompts/maps_island1_iso.md; cellPx = stand points in picture px; glows = lantern flicker). Decided: iso for every stage. Iso forest (1-2, also the boss room for now): STAGES.forest_iso, assets/maps/forest_iso/.
+  built from the owner's 6 separate pieces (assets/maps/garden_iso/, prompts/maps_island1_iso.md; cellPx = stand points in picture px; glows = lantern flicker). Decided: iso for every stage. Iso forest (1-2, also the boss room for now): STAGES.forest_iso, assets/maps/forest_iso/. Iso mushroom field (1-3): STAGES.mush_iso,
+  assets/maps/mush_iso/. Key new pieces with tools/key_piece.py (border-connected background, so purple on magenta stays solid).
   Lots of motion (Seven Knights). **No screen shake.**
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
 
