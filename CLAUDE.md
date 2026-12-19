@@ -100,6 +100,11 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   DONE 2026-12-20: the owner's 7 sheets are cut (tools/cut_icon_sheets.py <card>=<picture>) to assets/icons/gems/01–45.webp and
   assets/icons/items/01–18.webp (NN = order in data/build_th.json, from 1; sheets kept in assets/icons/sheets/); gemIcon() / itemIcon()
   in js/home.js and skills.html return them (img.pi, rounded, line-colour ring).
+- UI art (owner asked 2026-12-20 00:40 "ขอพรอมต์เจนหน้า UI ด้วย"): 12 prompts from tools/make_ui_prompts.py → prompts/ui_art.md and
+  docs/ui_prompts.html (cards u1–u5 icon/button sheets on magenta, b1 lobby buildings on magenta, b2–b6 full 16:9 backgrounds
+  for map / summon / hero / team / storeroom, b7 result pieces on magenta). Parts for the approved SK layout, not whole-screen
+  mockups; no text in pictures. When sheets arrive: key and cut into assets/ui/, swap gl() glyphs, CSS button faces and screen
+  backgrounds in home.html and #resv in index.html; re-measure MAPXY on the b2 map; place b1 buildings at PLACES.
 
 ## Files
 - index.html = the battle page; home.html is the lobby (canvas 1920×1080 world, cover-scaled; HUD in HTML). assets/*.webp = pictures.
