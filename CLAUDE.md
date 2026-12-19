@@ -24,6 +24,8 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - Never ask the owner to copy or paste old chat text. If something is missing, say what you will do instead.
 - Do not invent new combos or mechanics for existing heroes. The original kits (the ones he already made effects for) win.
   The build-system doc (https://claude.ai/artifact/C9Vzqbrjg9vPzCuCxF91st) had new combos — all cancelled by the owner.
+- `BUILD_TH.md` (draft 2026-12-19) = skill gems (4 sockets per hero) and unique items rebuilt on KITS_TH.md. It replaces the
+  old build-system doc; its talent tree was not carried over. Gems and items never change a kit; when they clash, the kit wins.
 
 ## Design (summary — details in DESIGN_TH.md)
 - Battle: plan every hero → ACTION → heroes act in the order the player commanded → enemy phase → end of round.
