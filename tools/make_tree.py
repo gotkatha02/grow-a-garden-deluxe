@@ -157,16 +157,17 @@ GROUP = [('ATK', 'atk'), ('HP', 'hp'), ('ดาเมจที่ได้รั
          ('ดาเมจใส่บอส', 'boss'), ('ดาเมจใส่ศัตรูที่เลือดต่ำ', 'exec'), ('ดาเมจตีธรรมดา', 'basic'), ('ดาเมจแผล', 'wnd'),
          ('แผลที่ตัวนี้', 'wnd'), ('ดาเมจเก็บเกี่ยว', 'hrv'), ('ดาเมจตีตาม', 'fu'), ('ตีตามแต่ละครั้ง', 'fu'), ('ดาเมจท่าเป้าเดี่ยว', 'st'),
          ('อัลติแรง', 'ult'), ('ใช้อัลติแล้ว', 'ult'), ('พลังงานเริ่มด่าน', 'en'), ('ตีธรรมดาได้พลังงาน', 'en'), ('ฮีลและโล่', 'heal'),
-         ('บัฟที่ให้เพื่อน', 'buff'), ('ท่าที่ใส่เพื่อน', 'buff'), ('โล่ที่ได้รับ', 'shr'), ('ฮีลที่ได้รับ', 'hin')]
+         ('บัฟที่ให้เพื่อน', 'buff'), ('ท่าที่ใส่เพื่อน', 'allyen'), ('โล่ที่ได้รับ', 'shr'), ('ฮีลที่ได้รับ', 'hin')]
 def group(stat):
     for pre, g in GROUP:
         if stat.startswith(pre): return g
     raise ValueError(stat)
 
 # hero: (keystones, regions to stay in, weights). Weight keys: atk hp dr brk boss exec basic wnd hrv fu st ult en heal buff shr hin
+# (allyen = cheaper moves on allies: worth what buff or en is worth to that hero)
 PLAN = {
     'red': (['ไม่ถอย'], ['fang', 'ult', 'poison'], dict(atk=3, ult=3, basic=1, exec=1, boss=1, en=1)),
-    'bat': (['พิษซึม', 'ไม่ถอย'], ['poison', 'fang', 'ult'], dict(wnd=3, atk=2, hrv=1, hin=1)),
+    'bat': (['พิษซึม', 'ไม่ถอย'], ['poison', 'fang', 'ult'], dict(wnd=3, atk=2, hin=1)),
     'scorpion': (['ไม่ถอย', 'เร่งเพาะ'], ['poison', 'fang', 'ult'], dict(hrv=3, atk=3, wnd=1, exec=1)),
     'shark': (['ตามไม่ลดละ'], ['poison', 'hunt', 'fang'], dict(fu=3, wnd=2, atk=2, st=1)),
     'peacock': (['ตามไม่ลดละ', 'ล่าเดี่ยว'], ['hunt', 'poison', 'fang'], dict(fu=3, st=3, atk=2, boss=1)),
@@ -175,8 +176,8 @@ PLAN = {
     'stag_beetle': (['ไม่ถอย'], ['fang', 'ult', 'poison'], dict(atk=3, brk=2, ult=2, st=1)),
     'kitsune': (['ไม่ถอย', 'รอจังหวะ'], ['fang', 'ult', 'poison'], dict(atk=3, ult=3, exec=1, en=1)),
     'wolf': (['รอจังหวะ'], ['ult', 'fang', 'poison'], dict(ult=3, atk=2, exec=1, en=1)),
-    'ox_samurai': (['รอจังหวะ'], ['ult', 'fang', 'poison'], dict(ult=3, atk=2, hp=2, dr=1)),
-    'white_tiger': (['รอจังหวะ'], ['ult', 'fang', 'poison'], dict(ult=3, atk=3, hp=2, dr=1, exec=1)),
+    'ox_samurai': (['รอจังหวะ', 'ไม่ถอย'], ['ult', 'fang', 'poison'], dict(ult=3, atk=2, hp=2, dr=1)),
+    'white_tiger': (['รอจังหวะ'], ['ult', 'aid', 'fang'], dict(ult=3, hp=3, atk=2, dr=1)),
     'blue': (['ตามไม่ลดละ', 'ล่าเดี่ยว'], ['hunt', 'poison', 'rock'], dict(fu=3, st=3, atk=1, boss=1)),
     'owl_witch': (['พิษซึม', 'เร่งเพาะ'], ['poison', 'hunt', 'fang'], dict(wnd=3, atk=1, ult=1, en=1)),
     'spider': (['ไม่ถอย'], ['poison', 'fang', 'hunt'], dict(atk=3, wnd=2, st=1, boss=1)),
@@ -188,7 +189,7 @@ PLAN = {
     'hyena': (['เก็บแรง'], ['ult', 'aid', 'rock'], dict(en=3, ult=1, atk=1, hp=1)),
     'owl_sage': (['เก็บแรง'], ['ult', 'fang', 'aid'], dict(en=3, brk=2, ult=1)),
     'bear_bass': ([], ['ult', 'aid', 'rock'], dict(en=3, buff=3, ult=2, heal=1)),
-    'tiger': (['ไม่ถอย'], ['ult', 'fang', 'aid'], dict(atk=3, en=2, boss=1, ult=1, buff=1)),
+    'tiger': (['ไม่ถอย'], ['ult', 'fang', 'aid'], dict(atk=3, en=2, boss=1, ult=1)),
     'lace_lady': (['ผู้คุ้มกัน'], ['aid', 'ult', 'rock'], dict(buff=3, en=2, ult=2, heal=1)),
     'lion': ([], ['aid', 'ult', 'rock'], dict(buff=3, en=3, ult=1)),
     'jellyfish': (['ผู้คุ้มกัน'], ['aid', 'rock', 'ult'], dict(buff=3, hp=2, en=1, dr=1)),
@@ -227,29 +228,54 @@ def path_to(alloc, target):
     while u not in alloc: out.append(u); u = prev[u]
     return out[::-1]
 
-def plan(hid, role, keys, regions, w):
+def relevant(h, b):
+    """Stat groups this hero can use with its kit and recommended gems (planner only)."""
+    mv = h['moves'].values(); gems = {n for g in b['gems'].values() for n in g}
+    hit = any('ตี' in m['types'] for m in mv)
+    wnd = any('ฝังแผล' in m['flags'] for m in mv) or bool(gems & {'ฝังแผล', 'แผลเรื้อรัง', 'แผลลาม'})
+    hrv = any('เก็บเกี่ยว' in m['flags'] for m in mv) or bool(gems & {'เก็บเกี่ยว', 'ดูดแผล'})
+    fu = bool(h.get('followup')) or bool(gems & {'รับไม้', 'ตีรัว'}) or b.get('unique') == 'เงาตามติด'
+    st = any('ตี' in m['types'] and 'เดี่ยว' in m['targets'] for m in mv)
+    ally = any(set(m['types']) & {'ฮีล', 'โล่', 'บัฟ'} and set(m['targets']) & {'เพื่อน', 'ทีม'} for m in mv)
+    return dict(atk=hit, brk=hit, boss=hit, exec=hit, basic='ตี' in h['moves']['basic']['types'], wnd=wnd, hrv=hrv, fu=fu,
+                st=st, heal=ally, buff=ally, ult=True, en=True, hp=True, dr=True, shr=True, hin=True,
+                allyen=any(set(m['targets']) & {'เพื่อน', 'ทีม'} for m in mv))
+
+def plan(hid, role, keys, regions, w, rel):
     start = START_OF[role]; alloc = {start}
     for k in keys:
         p = path_to(alloc, KEY_BY_NAME[k])
         assert p and len(alloc) - 1 + len(p) <= POINTS, (hid, k)
         alloc.update(p)
     w = dict(w); w.setdefault('hp', 0.5); w.setdefault('dr', 0.3)
+    for g in list(w):
+        if not rel.get(g, True): print('  note:', hid, 'weight on a stat it cannot use:', g); w[g] = 0
+    if rel['allyen']: w.setdefault('allyen', max(w.get('buff', 0), w.get('en', 0)))
+    for g, ok in rel.items():
+        if ok and not w.get(g): w[g] = 0.25   # anything the hero can use is worth a little; what it cannot use is worth nothing
     inside = lambda v: nodes[v].get('region') in regions or set(nodes[v].get('between') or ['-']) <= set(regions)
-    wide = False
+    worth = lambda v: value(v, w) * (1 if inside(v) else 0.6)
+    wall = lambda v: nodes[v]['kind'] in ('key', 'start')
     while len(alloc) - 1 < POINTS:
-        ok = lambda v: v not in alloc and nodes[v]['kind'] not in ('key', 'start') and (wide or inside(v))
+        # PoE-planner style: the best value per point over every short path out of what is already taken
         left, best = POINTS - (len(alloc) - 1), None
-        for f in sorted({v for a in alloc for v in ADJ[a] if ok(v)}):
-            s = value(f, w)
-            for g in (ADJ[f] if left >= 2 else ()):
-                if not ok(g): continue
-                s = max(s, (value(f, w) + value(g, w)) / 2)
-                for h in (ADJ[g] if left >= 3 else ()):
-                    if ok(h) and h != f: s = max(s, (value(f, w) + value(g, w) + value(h, w)) / 3)
-            if best is None or s > best[0] + 1e-9: best = (s, f)
-        if best is None:
-            wide = True; print('  note:', hid, 'left its regions'); continue
-        alloc.add(best[1])
+        prev, q, depth = {a: None for a in alloc}, deque(sorted(alloc)), {a: 0 for a in alloc}
+        while q:
+            u = q.popleft()
+            if depth[u] >= min(left, 7): continue
+            for v in sorted(ADJ[u]):
+                if v in prev or wall(v): continue
+                prev[v], depth[v] = u, depth[u] + 1; q.append(v)
+                path, x = [], v
+                while x not in alloc: path.append(x); x = prev[x]
+                val = sum(worth(x) for x in path)
+                if val <= 0: continue
+                score = (val / len(path), -len(path))
+                if best is None or score > best[0]: best = (score, path[::-1])
+        if best is None:   # the last point or two with nothing useful in reach: take the best plain neighbour
+            front = sorted({v for a in alloc for v in ADJ[a] if v not in alloc and not wall(v)})
+            alloc.add(max(front, key=lambda v: (worth(v), inside(v)))); continue
+        alloc.update(best[1])
     alloc.discard(start)
     order = list(nodes)
     return sorted(alloc, key=order.index)
@@ -278,7 +304,7 @@ D['talent_tree'] = {
 for h in D['heroes']:
     keys, regions, w = PLAN[h['id']]
     h['start'] = ROLE_OF[h['id']]
-    D['builds'][h['id']]['tree'] = {'keys': [KEY_BY_NAME[k] for k in keys], 'nodes': plan(h['id'], h['start'], keys, regions, w)}
+    D['builds'][h['id']]['tree'] = {'keys': [KEY_BY_NAME[k] for k in keys], 'nodes': plan(h['id'], h['start'], keys, regions, w, relevant(h, D['builds'][h['id']]))}
 
 kinds = {}
 for n in nodes.values(): kinds[n['kind']] = kinds.get(n['kind'], 0) + 1
