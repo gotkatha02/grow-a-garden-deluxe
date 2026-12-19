@@ -73,6 +73,7 @@
   .card .cmd{font-size:10px;text-align:center;margin-top:4px;min-height:14px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card .ord{position:absolute;top:-10px;left:-8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;background:var(--c);border:3px solid var(--ink);color:#fff}
   .card .sh{position:absolute;top:4px;right:6px;font-size:14px}
+  .card .wtx{font-size:9px;text-align:center;margin-top:3px;color:#cfe2ff;white-space:nowrap;overflow:hidden;letter-spacing:-.2px}
   .card.dead{filter:grayscale(1) brightness(.45);pointer-events:none}
   .card.hit{animation:hit .3s}@keyframes hit{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   #cmdbox{position:fixed;right:12px;bottom:10px;display:flex;align-items:flex-end;gap:10px}
@@ -94,7 +95,7 @@
     #info{padding:5px 9px;min-width:0}#info .rd{font-size:15px}#info .star{display:none}.dot{width:10px;height:10px}
     #squad{padding:4px 10px;gap:6px}#squad .t{display:none}.lamp{width:15px;height:15px;border-width:2px}
     #topR .stk,#wave{padding:4px 9px;font-size:12px}
-    .card{padding:4px 4px 5px}.card .nm{display:none}.card .cmd{font-size:8px;min-height:10px}.card .ord{width:20px;height:20px;font-size:11px}
+    .card{padding:4px 4px 5px}.card .wtx{font-size:8px;margin-top:2px}.card .nm{display:none}.card .cmd{font-size:8px;min-height:10px}.card .ord{width:20px;height:20px;font-size:11px}
     #plan{padding:5px 6px 6px}#plan .who{font-size:10px;max-width:250px}#moves{gap:5px}.mv{font-size:9px;gap:2px;border-radius:12px}.mv .cost{font-size:7px;padding:0 4px}
     #bAction{font-size:14px}#bAction small{display:none}#toast{font-size:14px}#phase{display:none}
   }
@@ -423,16 +424,31 @@ function owlPlay(name,o={}){if(!OA.A||!OA.A.clips[name])return 0;const c=OA.A.cl
 function owlFrame(dt){const A=OA.A;if(!A)return -1;const c=A.clips[OA.clip];OA.t+=dt;let k=Math.floor(OA.t*c.fps);
   if(OA.loop)k%=c.f.length;else if(k>=c.f.length){k=c.f.length-1;if(!OA.hold){owlPlay('idle');OA.t=(A.idleStart||0)/A.clips.idle.fps;return owlFrame(0);}}
   return c.f[k];}
+// ---- white tiger frame animation: clips from effects/white_tiger (idle, stance, hurt, death, buff ...), same way as the owl witch ----
+const WA={A:null,imgs:[],ready:false,clip:'idle',t:0,hold:false,loop:true,st:false};
+fetch('assets/white_tiger/anim.json').then(r=>r.json()).then(A=>{WA.A=A;let left=A.frames.length;
+  A.frames.forEach((f,i)=>{const im=new Image();im.onload=()=>{if(--left===0)WA.ready=true;};im.src=`assets/white_tiger/${String(i).padStart(3,'0')}.avif`;WA.imgs[i]=im;});}).catch(()=>{});
+function wtPlay(name,o={}){if(!WA.A||!WA.A.clips[name])return 0;const c=WA.A.clips[name];Object.assign(WA,{clip:name,t:0,hold:!!o.hold,loop:o.loop??c.loop});return c.f.length/c.fps;}
+// skill stance: he stays crouched in the iai pose (last frame of 'stance') until his counter or the end of the round
+function wtStance(on){WA.st=on;if(!WA.A)return;if(on){wtPlay('stance',{hold:true});const c=WA.A.clips.stance;WA.t=(c.f.length-1)/c.fps;}else if(WA.clip==='stance')wtPlay('idle');}
+function wtFrame(dt){const A=WA.A;if(!A)return -1;const c=A.clips[WA.clip];WA.t+=dt;let k=Math.floor(WA.t*c.fps);
+  if(WA.loop)k%=c.f.length;else if(k>=c.f.length){k=c.f.length-1;if(!WA.hold){
+    if(WA.st){wtStance(true);return wtFrame(0);}
+    wtPlay('idle');WA.t=(A.idleStart||0)/A.clips.idle.fps;return wtFrame(0);}}
+  return c.f[k];}
+let wtLast=0;
 let owlLast=0;const HBOX={};
 const heroSrc=id=>id==='owl_witch'?'assets/owl_witch.webp':['red','blue','green','yellow','pink'].includes(id)?`assets/${id}.webp`:`assets/heroes/${id}.webp`;
 function heroImg(id){if(!IMG['h_'+id]){const i=new Image();i.src=heroSrc(id);IMG['h_'+id]=i;}return IMG['h_'+id];}
 function clUnit(img,x,y,ph,ring){
   const H=HERO.find(q=>q.id===img),dead=H&&H.hp<=0;
-  let im=heroImg(img),owlF=-1;
+  let im=heroImg(img),owlF=-1,wtF=-1;
   if(img==='owl_witch'){const now=performance.now()/1000,dt=Math.min(.1,now-(owlLast||now));owlLast=now;owlF=OA.ready?owlFrame(dt*BT.spd):-1;im=owlF>=0?OA.imgs[owlF]:IMG.owl_witch_still;}
+  if(img==='white_tiger'){const now=performance.now()/1000,dt=Math.min(.1,now-(wtLast||now));wtLast=now;wtF=WA.ready?wtFrame(dt*BT.spd):-1;if(wtF>=0)im=WA.imgs[wtF];}
   if(!im||!im.naturalWidth)return;
   const k=.78+(y-450)/900;let h=218*k,w=h*im.naturalWidth/im.naturalHeight;
   if(img==='owl_witch'){h=190*k;w=h*.95;}
+  if(img==='white_tiger'){h=190*k;w=h*.8;} // same height as the owl witch (owner 2026-12-19)
   const b=dead?0:Math.sin(t*2.2+ph)*4,sq=dead?1:1+Math.sin(t*2.2+ph)*.012;
   const strong=ring.startsWith('rgba(255,40');
   // soft ring under the feet replaces visible grid cells; red = big telegraphed hit, orange = targeted
@@ -445,15 +461,19 @@ function clUnit(img,x,y,ph,ring){
   if(warn&&!dead){ctx.save();ctx.strokeStyle=strong?'#ff3b3b':'#ffa63b';ctx.lineWidth=strong?4:3;ctx.setLineDash([10,7]);ctx.lineDashOffset=-t*30;
     ctx.globalAlpha=.75+.25*Math.sin(t*6);ctx.beginPath();ctx.ellipse(x,y,w*.5,w*.18,0,0,7);ctx.stroke();ctx.restore();}
   ctx.save();ctx.globalAlpha=.45;ctx.fillStyle='#1d1020';ctx.beginPath();ctx.ellipse(x,y,w*.33,w*.1,0,0,7);ctx.fill();ctx.restore();
-  HBOX[img]=owlF>=0?{x,y:y-14,h}:{x,y:y+b-3,h};
+  HBOX[img]=owlF>=0?{x,y:y-14,h}:wtF>=0?{x,y:y-6,h}:{x,y:y+b-3,h};
   if(BT.live===img){}
   else if(owlF>=0){const A=OA.A,f=A.frames[owlF],sc=h/354;ctx.save();ctx.translate(x,y-14);ctx.drawImage(im,(f[1]-A.cx)*sc,(f[2]-433)*sc,f[3]*sc,f[4]*sc);ctx.restore();}
+  else if(wtF>=0){const A=WA.A,f=A.frames[wtF],F=A.pts.feet,sc=h/((A.ref&&A.ref.h)||342);ctx.save();ctx.translate(x,y-6);ctx.drawImage(im,(f[1]-F[0])*sc,(f[2]-F[1])*sc,f[3]*sc,f[4]*sc);ctx.restore();}
   else{ctx.save();if(dead)ctx.globalAlpha=.3;ctx.translate(x,y);ctx.scale(1/sq,sq);ctx.drawImage(im,-w/2,-h+b-3,w,h);ctx.restore();}
   // order number above the head while planning
   const c=H&&BT.cmds.find(q=>q.h===H);
   if(c&&!dead){const o=BT.cmds.indexOf(c)+1,yy=y-h-14+b;ctx.save();ctx.fillStyle=H.c;ctx.strokeStyle='#2b160e';ctx.lineWidth=4;
     ctx.beginPath();ctx.arc(x,yy,15,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font='600 17px Mitr,system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o,x,yy+1);ctx.restore();}
   if(H&&H.defend&&!dead){ctx.save();ctx.font='26px system-ui';ctx.textAlign='center';ctx.fillText('🔰',x+w*.32,y-h*.55);ctx.restore();}
+  // white tiger in his stance: a thin blue wind ring + label (KIT: 'a thin blue ring of wind circles him, with a STANCE icon')
+  if(H&&H.stance&&!dead&&BT.live!==img){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(150,200,255,.9)';ctx.lineWidth=3;ctx.globalAlpha=.6+.3*Math.sin(t*4);
+    ctx.beginPath();ctx.ellipse(x,y,w*.55,w*.17,0,0,7);ctx.stroke();ctx.restore();ctx.save();ctx.font='600 15px Mitr,system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#0a1430';ctx.fillStyle='#cfe2ff';ctx.strokeText('⚔ ตั้งท่า',x,y-h-44);ctx.fillText('⚔ ตั้งท่า',x,y-h-44);ctx.restore();}
 }
 function clSlot(x,y,s,i){
   const F=(boss?BT.boss:BT.foes)[i]||{hp:1,g:1,alive:true};
@@ -813,6 +833,10 @@ const HERO_SQUAD=[
 // recommended build gems (BUILD_TH.md): basic ฝังแผล · skill เร่งสุก + ประหยัดแรง · ult ทำให้ชา
 const OWL={id:'owl_witch',name:'แม่มดนกฮูก',c:'#2f6fc4',c2:'#7cc4ff',cd:'#0b1a3e',spd:100,lane:1,row:'f',owl:1,
   b:'ขนนกเยือกแข็ง',s1:'หิมะกัดลึก',u:'พายุหิมะไม้กวาด',cost:{s1:20}};
+// white tiger (owner 2026-12-19: in the game, same size as the owl witch) · kit = effects/white_tiger/KIT.md + KITS_TH.md frame
+// × his recommended build (BUILD_TH.md): basic ทำให้ชา · skill ประหยัดแรง + แบกรับ · ult ทุ่มสุดตัว (4 team points) · item ป้อมตั้งรับ
+const WTG={id:'white_tiger',name:'เสือขาว',c:'#3a6fd8',c2:'#cfe2ff',cd:'#0a1430',spd:100,lane:2,row:'f',wt:1,
+  b:'ฟันกวาดโอดาจิ',s1:'ท่าซ่อนดาบ',u:'เขี้ยวพยัคฆ์ขาว',cost:{s1:30,u:4}};
 const HERO=[OWL];
 // every hero with finished effects (effects/effects.json + move tags from data/build_th.json): name, element, line, move names, tags
 const ROSTER={"red":{"n":"แดง ด้วงกว่าง","el":"ไฟ","ln":"สายขบวนการ","b":"Horn Slash","s":"Horn Uppercut","u":"Crimson Wing Judgment","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี"],["ข้าง"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"blue":{"n":"น้ำเงิน ด้วงคีม","el":"สายฟ้า","ln":"สายขบวนการ","b":"Pincer Slash","s":"Lightning Pincer Lock","u":"Thunder Pincer","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี","คุม"],["เดี่ยว"],[]],"ult":[["ตี","คุม"],["ทุกตัว"],[]]}},"green":{"n":"เขียว ตั๊กแตน","el":"ลม","ln":"สายขบวนการ","b":"Spring Kick","s":"Relay Leap","u":"Grasshopper Storm Dive","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี","บัฟ"],["เดี่ยว","เพื่อน"],[]],"ult":[["ตี","บัฟ"],["ทุกตัว","ทีม"],[]]}},"yellow":{"n":"เหลือง หิ่งห้อย","el":"แสง","ln":"สายขบวนการ","b":"Firefly Orb","s":"Guiding Light","u":"Firefly Field at Night","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["โล่","บัฟ"],["เพื่อน"],[]],"ult":[["โล่","บัฟ"],["ทีม"],[]]}},"owl_witch":{"n":"แม่มดนกฮูก","el":"น้ำแข็ง","ln":"สายแผล","b":"ขนนกเยือกแข็ง","s":"หิมะกัดลึก","u":"พายุหิมะไม้กวาด","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี"],["ข้าง"],[]],"ult":[["ตี","บัฟ"],["ทุกตัว","ทีม"],[]]}},"bear_bass":{"n":"หมีเบส","el":"สายฟ้า","ln":"สายส่งไม้","b":"Axe Bass Slam","s":"Stage-Opening Riff","u":"Roaring Bear Solo","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี","บัฟ"],["ทุกตัว","เพื่อน"],[]],"ult":[["ตี","บัฟ"],["ทุกตัว","ทีม"],[]]}},"scorpion":{"n":"แมงป่อง","el":"พิษ","ln":"สายแผล","b":"Hook Chain Whip","s":"Venom Tail Sting","u":"Scorpion King","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี"],["เดี่ยว"],["ฝังแผล"]],"ult":[["ตี"],["ทุกตัว"],["ฝังแผล","เก็บเกี่ยว"]]}},"phoenix":{"n":"ฟีนิกซ์","el":"ไฟ","ln":"สายมงกุฎ","b":"Falling Star","s":"Star Path","u":"Phoenix Dawn","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ฮีล"],["เพื่อน","ทีม"],[]],"ult":[["ฮีล"],["ทีม"],[]]}},"wolf":{"n":"หมาป่า","el":"น้ำแข็ง","ln":"สายมงกุฎ","b":"Snow Slash","s":"Ice Fang","u":"Winter Hunt","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี"],["ข้าง"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"betta":{"n":"ปลากัด","el":"น้ำ","ln":"สายรับแทน","b":"Water Ribbon Whip","s":"Water Dance","u":"Battle Fins","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ฮีล","โล่"],["เพื่อน"],[]],"ult":[["ฮีล","บัฟ"],["ทีม"],[]]}},"tiger":{"n":"เสือ","el":"ดิน","ln":"สายทุบเกราะ","b":"Stone Spear Thrust","s":"Declare the Hunt","u":"Sabertooth Roar","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี","คุม"],["เดี่ยว"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"dragonfly_fairy":{"n":"นางฟ้าแมลงปอ","el":"ลม","ln":"สายแผล","b":"Pollen Pierce","s":"Thread of Life","u":"Thousand-Needle Dance","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ฮีล"],["เพื่อน"],[]],"ult":[["ตี","ฮีล"],["ทุกตัว","ทีม"],[]]}},"giraffe":{"n":"ยีราฟ","el":"แสง","ln":"สายทุบเกราะ","b":"Twin Chakram","s":"Ring Dance","u":"Savanna Dance","m":{"basic":[["ตี"],["เด้ง"],[]],"skill":[["ตี"],["เด้ง"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"hyena":{"n":"ไฮยีน่า","el":"พิษ","ln":"สายแผล","b":"Spray","s":"City Tag","u":"Bomb the City","m":{"basic":[["ตี"],["ข้าง"],["ฝังแผล"]],"skill":[["ตี"],["ทุกตัว"],["ฝังแผล"]],"ult":[["ตี"],["ทุกตัว"],["ฝังแผล"]]}},"octopus_captain":{"n":"กัปตันปลาหมึก","el":"น้ำ","ln":"สายส่งไม้","b":"Anchor Swing","s":"Drop Anchor","u":"Kraken Awakens","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี","คุม"],["เดี่ยว"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"swan":{"n":"หงส์","el":"ลม","ln":"สายส่งไม้","b":"Lunge","s":"Pas de Deux","u":"Swan Lake","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี","บัฟ"],["เดี่ยว","เพื่อน"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"lace_lady":{"n":"สาวลูกไม้","el":"มืด","ln":"สายมงกุฎ","b":"Parasol Tip","s":"Invest","u":"Family Parasol","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["บัฟ"],["เพื่อน"],[]],"ult":[["โล่","บัฟ"],["เพื่อน"],[]]}},"bull":{"n":"กระทิง","el":"ไฟ","ln":"สายรับแทน","b":"Shoulder Charge","s":"Line Block","u":"Touchdown","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ยั่ว"],["ทีม"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"stag_beetle":{"n":"ด้วงคีม (ตัวเดี่ยว)","el":"มืด","ln":"สายทุบเกราะ","b":"Snip","s":"Twin Pincers","u":"Beetle's Verdict","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี"],["เดี่ยว"],[]],"ult":[["ตี"],["ข้าง"],[]]}},"pearl":{"n":"ไข่มุก","el":"น้ำ","ln":"สายรับแทน","b":"Pearl Bubble","s":"Shell Wrap","u":"Giant Clam Embrace","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["โล่"],["ทีม"],[]],"ult":[["โล่"],["ทีม"],[]]}},"crane_samurai":{"n":"ซามูไรนกกระเรียน","el":"แสง","ln":null,"b":"Quick Draw","s":"Fold the Cranes","u":"Thousand Cranes","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ฮีล"],["เพื่อน"],[]],"ult":[["ฮีล"],["ทีม"],[]]}},"crow_tengu":{"n":"เทนงุอีกา","el":"ลม","ln":"สายทุบเกราะ","b":"Feather Slash","s":"Crow Wing Guard","u":"Tengu Storm","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ยั่ว","โล่"],["ทีม"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"owl_sage":{"n":"นักปราชญ์นกฮูก","el":"มืด","ln":"สายทุบเกราะ + สายแผล","b":"Pointer Star","s":"Weakness Analysis","u":"Night Tome","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี"],["เดี่ยว"],["ฝังแผล"]],"ult":[["ตี"],["ทุกตัว"],[]]}},"kitsune":{"n":"คิตสึเนะ","el":"ไฟ","ln":"สายมงกุฎ","b":"Naginata Slash","s":"Fox Fire","u":"Nine-Tail Dance","m":{"basic":[["ตี"],["ข้าง"],[]],"skill":[["ตี"],["ข้าง"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"ox_samurai":{"n":"ซามูไรวัว","el":"ดิน","ln":"สายรับแทน","b":"Chained Strike","s":"Chain Lash","u":"Unchained","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี"],["ข้าง"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"bat":{"n":"ค้างคาว","el":"มืด","ln":"สายแผล","b":"Needle Prick","s":"Sip of Life","u":"Bat Night","m":{"basic":[["ตี"],["เดี่ยว"],["ฝังแผล"]],"skill":[["ตี","ฮีล"],["เดี่ยว","ตัวเอง"],[]],"ult":[["ตี","ฮีล"],["ทุกตัว","ทีม"],[]]}},"jellyfish":{"n":"แมงกะพรุน","el":"สายฟ้า","ln":"สายรับแทน","b":"Floating Talisman","s":"Talisman Tentacles","u":"Jellyfish Sea","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["บัฟ","คุม"],["เพื่อน"],[]],"ult":[["ตี","คุม","บัฟ"],["ทุกตัว","ทีม"],[]]}},"drill_ram":{"n":"แกะสว่าน","el":"ดิน","ln":"สายทุบเกราะ","b":"Light Drill","s":"Deep Drill","u":"Burrow Through","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี"],["เดี่ยว"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"peacock":{"n":"นกยูง","el":"แสง","ln":"สายส่งไม้","b":"Twin Shot","s":"Spin the Cylinder","u":"Peacock Display","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["ตี","คุม"],["เดี่ยว"],[]],"ult":[["ตี","คุม"],["ทุกตัว"],[]]}},"rhino":{"n":"แรด","el":"ไฟ","ln":"สายทุบเกราะ","b":"Buckshot","s":"Breaching Shell","u":"Rhino Charge","m":{"basic":[["ตี"],["ข้าง"],[]],"skill":[["ตี"],["เดี่ยว"],[]],"ult":[["ตี","คุม"],["ทุกตัว"],[]]}},"armadillo":{"n":"ตัวนิ่ม","el":"ดิน","ln":"สายรับแทน","b":"Point-Blank Buckshot","s":"Bodyguard","u":"Curl and Roll","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["โล่","คุม"],["เพื่อน"],[]],"ult":[["ตี","โล่"],["ทุกตัว","ทีม"],[]]}},"spider":{"n":"แมงมุม","el":"พิษ","ln":"สายแผล","b":"Venom Round","s":"Web Trap","u":"Eight-Eye Lock-On","m":{"basic":[["ตี"],["เดี่ยว"],["ฝังแผล"]],"skill":[["ตี","คุม"],["ข้าง"],[]],"ult":[["ตี","คุม"],["ทุกตัว"],[]]}},"lion":{"n":"สิงโต","el":"แสง","ln":"สายมงกุฎ","b":"Lion Slash","s":"Knighting","u":"Lion's Roar","m":{"basic":[["ตี"],["เดี่ยว"],[]],"skill":[["บัฟ"],["เพื่อน"],[]],"ult":[["บัฟ"],["ทีม"],[]]}},"white_tiger":{"n":"เสือขาว","el":"ลม","ln":"สายรับแทน","b":"Odachi Sweep","s":"Hidden Blade Stance","u":"White Tiger's Fang","m":{"basic":[["ตี"],["ข้าง"],[]],"skill":[["คุม"],["ตัวเอง"],[]],"ult":[["ตี"],["ทุกตัว"],[]]}},"shark":{"n":"ฉลาม","el":"น้ำ","ln":"สายแผล + สายส่งไม้","b":"Saw Slash","s":"Rip and Tear","u":"Shark Frenzy","m":{"basic":[["ตี"],["เดี่ยว"],["ฝังแผล"]],"skill":[["ตี"],["เดี่ยว"],["ฝังแผล"]],"ult":[["ตี"],["ทุกตัว"],[]]}}};
@@ -823,6 +847,7 @@ const SOLO_K={1:{hp:.45,atk:.7},2:{hp:.65,atk:.8},3:{hp:.85,atk:.9},4:{hp:1,atk:
 let SOLO=SOLO_K[1];
 function mkHero(id){
   if(id==='owl_witch')return OWL;
+  if(id==='white_tiger')return WTG;
   const sq=HERO_SQUAD.find(h=>h.id===id);if(sq)return sq;
   const r=ROSTER[id],c=ELC[r.el]||['#888','#ccc','#222'];
   return {id,name:r.n,c:c[0],c2:c[1],cd:c[2],spd:100,gen:1,b:r.b,s1:r.s,u:r.u};
@@ -838,6 +863,7 @@ function setTeam(ids){
 const isSquad=()=>['red','blue','green','yellow'].every(id=>HERO.some(h=>h.id===id));
 const DESC=new Proxy({
  owl_witch:{b:'ตีเป้า 80% + ติดแผลน้ำแข็ง',s1:'เป้า 108% ข้างๆ 42% · แผลเป้าสุก +2',u:'ศัตรูทุกตัว 200% · แผลสุก +1 · ชา'},
+ white_tiger:{b:'ตีเป้า 100% · ตัวทางขวาโดนปลายดาบ 40% · ติดชา',s1:'ตั้งท่า: ศัตรูตัวแรกที่ลงมือโดนสวนกลับ 192% (แค้นเต็ม x2) · รับดาเมจแทนเพื่อน 30% จนจบรอบ',u:'ศัตรูทุกตัว 300% +10% ต่อลายเสือ (แต้มทีม 4)'},
  red:{b:'ตีเป้า',s1:'เป้า + ข้างๆ',s2:'ศัตรูแถวหน้าทั้งแถว',u:'ศัตรูทุกตัว'},
  blue:{b:'ตีเป้า',s1:'ล็อกเป้า ทุกคนตีแรงขึ้น',s2:'ตีแรง + ทำให้มึน ขัดท่าได้',u:'ศัตรูทุกตัว'},
  green:{b:'ตีเป้า',s1:'ตี + ให้เพื่อนคนถัดไปตีเพิ่มทันที',s2:'ศัตรูทั้งเลนของเป้า',u:'ศัตรูทุกตัว + พลังงานทีม'},
@@ -852,11 +878,12 @@ function genDesc(id){const r=ROSTER[id];if(!r)return {};const o={},K={b:'basic',
     fl.forEach(x=>t.push(x));o[k]=t.join(' · ')+' (ชุดกลาง ยังไม่ใช่กลไกเต็ม)';}
   return o;}
 const skCost=(h,k)=>(h.cost&&h.cost[k])||COST[k];
+const ulCost=h=>(h.cost&&h.cost.u)||3;
 const CNAME=new Proxy({owl_witch:'แม่มด',red:'แดง',blue:'น้ำเงิน',green:'เขียว',yellow:'เหลือง'},{get:(o,k)=>o[k]||(ROSTER[k]?ROSTER[k].n:k)});
 // enemies: 3 front lanes + 1 behind the middle, matching CL_FOES order
 const FOE_LAYOUT=[[0,'f'],[1,'f'],[2,'f'],[1,'b']];
 const BT={round:1,pts:3,wave:1,foes:[],boss:[],target:0,sel:null,phase:'plan',auto:false,spd:1,cmds:[],danger:new Map()};
-function resetHeroes(){if(typeof owlPlay==='function')owlPlay('idle');HERO.forEach(h=>Object.assign(h,{hp:1,en:Math.round(h.spd*.4),lamp:false,guide:false,shield:0,defend:false}));}
+function resetHeroes(){if(typeof owlPlay==='function')owlPlay('idle');WA.st=false;wtPlay('idle');HERO.forEach(h=>Object.assign(h,{hp:1,en:Math.round(h.spd*.4),lamp:false,guide:false,shield:0,defend:false,stance:false,bear:false,bearN:0,icpt:false,stripes:0,grudge:0}));}
 // enemies (DESIGN_TH: ศัตรูเกาะ 1 · ตัวเลขศัตรูเกาะ 1). hp/atk are real numbers: heroes are assumed ATK 100 / HP 1000,
 // so tgh = hp/800 (a basic hit .12 = 96) and an attack deals atk/1000 of a hero's HP. gd = guard (60 normal).
 const EN={
@@ -928,7 +955,7 @@ function planIntents(){
 const $=id=>document.getElementById(id);
 function toast(msg,ms=1100){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),ms/BT.spd);}
 const cmdOf=h=>BT.cmds.find(c=>c.h===h);
-const ptsReserved=()=>BT.cmds.filter(c=>c.k==='u').length*3;
+const ptsReserved=()=>BT.cmds.filter(c=>c.k==='u').reduce((s,c)=>s+ulCost(c.h),0);
 function mvName(h,k){return k==='d'?'ตั้งรับ':h[k];}
 function renderHUD(acting){
   const plan=BT.phase==='plan';
@@ -947,12 +974,13 @@ function renderHUD(acting){
     <div class="nm">${h.name}</div>
     <div class="bar2 hp"><i style="width:${Math.max(0,h.hp)*100}%"></i></div>
     <div class="bar2 en"><i style="width:${Math.min(100,h.en)}%"></i></div>
+    ${h.wt?`<div class="wtx">ลาย${h.stripes|0} แค้น${h.grudge|0}${h.stance?' ⚔':''}</div>`:''}
     <div class="cmd">${c?mvName(h,c.k):plan&&h.hp>0?'—':''}</div></div>`;}).join('');
   const h=BT.sel;
   if(plan&&h){
-    const free=BT.pts-ptsReserved()+(cmdOf(h)&&cmdOf(h).k==='u'?3:0);
+    const free=BT.pts-ptsReserved()+(cmdOf(h)&&cmdOf(h).k==='u'?ulCost(h):0);
     $('who').textContent=`${h.name} · พลังงาน ${h.en}/100 · แตะศัตรูเพื่อเลือกเป้า`;
-    const c1=skCost(h,'s1'),mv=[['b',h.b,'ฟรี',true,''],['s1',h.s1,'พลังงาน '+c1,h.en>=c1,''],['s2',h.s2,'พลังงาน 50',h.en>=50,''],['u',h.u,'แต้มทีม 3',free>=3,'u'],['d','ตั้งรับ','ลดดาเมจครึ่ง',true,'d']].filter(m=>m[1]);
+    const c1=skCost(h,'s1'),mv=[['b',h.b,'ฟรี',true,''],['s1',h.s1,'พลังงาน '+c1,h.en>=c1,''],['s2',h.s2,'พลังงาน 50',h.en>=50,''],['u',h.u,'แต้มทีม '+ulCost(h),free>=ulCost(h),'u'],['d','ตั้งรับ','ลดดาเมจครึ่ง',true,'d']].filter(m=>m[1]);
     $('moves').innerHTML=mv.map(([k,n,c,ok,cls])=>`<button class="mv stk ${cls}" data-k="${k}" ${ok?'':'disabled'} title="${DESC[h.id][k]||'รับดาเมจครึ่งเดียวรอบนี้'}" style="${cls?'':`--c:${h.c};--c2:${h.c2}`}"><span class="nmv" style="font-size:${n.length>13?.78:n.length>9?.88:1}em">${n}</span><span class="cost">${c}</span></button>`).join('');
   }else{$('who').textContent=plan?'ทุกตัวสั่งครบแล้ว · กด ACTION':'…';$('moves').innerHTML='';}
   $('bAction').disabled=!plan;
@@ -1034,7 +1062,7 @@ function cine(h,slot,T,onHit){return new Promise(res=>{
   let done=false;const fin=()=>{if(done)return;done=true;hit();C.res=null;C.onHit=null;C.el.style.opacity=0;C.el.style.pointerEvents='none';
     BT.live=false;foesNow().forEach(q=>q.inCine=false);setTimeout(res,120);};
   C.res=fin;C.onHit=hit;BT.live=h.id;C.el.style.opacity=1;C.el.style.pointerEvents='auto';
-  C.el.contentWindow.postMessage({cmd:'play',slot,foes:list,speed:BT.spd,live:true,hero,allies},'*');
+  C.el.contentWindow.postMessage({cmd:'play',slot,foes:list,speed:BT.spd,live:true,hero,allies,state:h.wt?{stripes:h.stripes|0,grudge:h.grudge|0}:null},'*');
   setTimeout(fin,24000);});}
 function genEffect(h,k,mv,T){
   const [ty,tg,fl]=mv,P=GENP[k],bf=BT.teamBuff>0?1.15:1,gd={b:.15,s1:.25,u:.4}[k],col=h.c2,hitList=[];
@@ -1049,11 +1077,13 @@ function genEffect(h,k,mv,T){
   const who=()=>tg.includes('ทีม')?alive():tg.includes('เพื่อน')?[alive().slice().sort((a,b)=>a.hp-b.hp)[0]]:[h];
   if(ty.includes('ฮีล'))who().forEach(q=>heal(q,{b:.1,s1:.25,u:.25}[k]));
   if(ty.includes('โล่'))who().forEach(q=>{q.shield=Math.max(q.shield,{b:.1,s1:.2,u:.25}[k]);const [x,y]=heroPos(q.id);pop(x,y-240,'🛡 โล่','#ffe27a');});
-  if(ty.includes('บัฟ')){BT.teamBuff=2;const [x,y]=heroPos(h.id);pop(x,y-280,'บัฟทีม ดาเมจ +15%','#ffe27a',true);}
+  if(ty.includes('บัฟ')){BT.teamBuff=2;buffPose();const [x,y]=heroPos(h.id);pop(x,y-280,'บัฟทีม ดาเมจ +15%','#ffe27a',true);}
   if(ty.includes('คุม')){const f=foesNow()[T];if(f&&f.alive){f.stun=true;const [x,y]=foeMid(T);pop(x,y-40,'ช้า!','#ffe680',true);}}
   if(ty.includes('ยั่ว')){foesNow().forEach(f=>{if(f.alive&&f.intent&&f.intent.kind==='one'){f.intent.h=h;f.intent.txt='⚔ '+CNAME[h.id];}});
     BT.danger=new Map([[h.id,'orange']]);const [x,y]=heroPos(h.id);pop(x,y-260,'ยั่ว! ศัตรูหันมาตีตัวนี้','#ffb07a',true);}
 }
+function buffPose(){HERO.forEach(q=>{if(q.hp<=0)return;if(q.owl)owlPlay('buff');if(q.wt)wtPlay('buff');});}
+function numbOn(i){const f=foesNow()[i];if(!f||!f.alive)return;f.numb=Math.max(f.numb|0,2);}
 function woundOn(i){const f=foesNow()[i];if(!f||!f.alive)return;f.wd=f.wd?{r:Math.max(1,f.wd.r),left:3}:{r:1,left:3};const [x,y]=foePos(i);pop(x,y-240,'❄ ติดแผลน้ำแข็ง','#bfe8ff');}
 function ripen(i,n){const f=foesNow()[i];if(!f||!f.alive||!f.wd)return;f.wd.r=Math.min(3,f.wd.r+n);const [x,y]=foePos(i);pop(x,y-270,`❄ แผลสุก +${n}`,'#9fdcff',true);}
 async function doMove(h,k,T,extra){
@@ -1067,7 +1097,15 @@ async function doMove(h,k,T,extra){
     if(k==='s1'){h.en-=skCost(h,'s1');renderHUD(h);const n=nbrs(T);await cine(h,'skill',T,()=>{hitFoe(T,.12*1.08,.25,'#bfe8ff',true);n.forEach(j=>hitFoe(j,.12*.42,.1,'#bfe8ff'));ripen(T,2);});}
     if(k==='u'){BT.pts-=3;renderHUD(h);await cine(h,'ult',T,()=>
       aliveIdx().forEach(i=>{hitFoe(i,.12*2,.4,'#bfe8ff',true);ripen(i,1);const f=foesNow()[i];if(f&&f.alive)f.numb=2;}));
-      BT.harvest=2;owlPlay('buff');const [x,y]=heroPos(h.id);pop(x,y-300,'ทีมได้บัฟ +30% เก็บเกี่ยว','#ffe27a',true);}
+      BT.harvest=2;buffPose();const [x,y]=heroPos(h.id);pop(x,y-300,'ทีมได้บัฟ +30% เก็บเกี่ยว','#ffe27a',true);}
+    renderHUD(h);await wait(380);return;}
+  if(h.wt){ // effects/white_tiger/KIT.md + KITS_TH frame × build gems: basic ทำให้ชา (+15 energy) · skill ประหยัดแรง −20% + แบกรับ · ult ทุ่มสุดตัว (4 points, +50%)
+    if(k==='b'){const f=foesNow()[T],R=f?nbrs(T).find(j=>foesNow()[j].lane>f.lane):null;
+      await cine(h,'basic',T,()=>{const r=hitFoe(T,.12,.15,'#dfefff');numbOn(T);if(R!=null){hitFoe(R,.12*.4,.05,'#dfefff');numbOn(R);}gainEn(h,Math.max(0,r-5));});}
+    if(k==='s1'){h.en-=skCost(h,'s1');renderHUD(h);
+      await cine(h,'skill',T,()=>{h.stance=true;h.bear=true;h.bearN=0;const [x,y]=heroPos(h.id);pop(x,y-300,'⚔ ตั้งท่า · รอสวนกลับ','#cfe2ff',true);});wtStance(true);}
+    if(k==='u'){BT.pts-=ulCost(h);renderHUD(h);const n=h.stripes|0;
+      await cine(h,'ult',T,()=>{aliveIdx().forEach(i=>hitFoe(i,.12*2*1.5*(1+.1*n),.4,'#dfefff',true));h.stripes=0;});}
     renderHUD(h);await wait(380);return;}
   if(h.gen){ // heroes without their full kit yet: KITS_TH frame numbers by move tags, their own finished effect
     const slot={b:'basic',s1:'skill',u:'ult'}[k],mv=ROSTER[h.id].m[slot]||[['ตี'],['เดี่ยว'],[]];
@@ -1110,15 +1148,29 @@ async function doMove(h,k,T,extra){
   renderHUD(h);await wait(420);
 }
 // ---------- enemy phase ----------
-function hurt(h,d,label){
+function hurt(h,d,label,shared){
   if(h.hp<=0)return;
-  if(h.defend)d*=.5;
+  const T=shared?null:HERO.find(q=>q.wt&&q.hp>0&&q!==h),FORT=HERO.some(q=>q.wt);
+  // แบกรับ (white tiger skill): until the round ends 30% of what a friend takes comes to him; grudge +10 each (max +30 a round)
+  if(T&&T.bear&&d>0){const s=d*.3;d-=s;if((T.bearN|0)<3&&!(T.defend&&FORT)){T.grudge=Math.min(100,(T.grudge|0)+10);T.bearN=(T.bearN|0)+1;}hurt(T,s,false,true);}
+  if(h.defend)d*=FORT?.25:.5; // ป้อมตั้งรับ (his item, whole team): a defender takes 25% and gets no energy from the hit
   if(h.shield>0){const a=Math.min(h.shield,d);h.shield-=a;d-=a;}
-  h.hp=Math.max(0,h.hp-d);gainEn(h,10);
+  // his talent: a hit that would knock a friend out — he intercepts first (once a round), the hit splits in two
+  if(T&&!T.icpt&&d>0&&h.hp-d<=0){d*=.5;T.icpt=true;T.stripes=Math.min(15,(T.stripes|0)+1);T.grudge=Math.min(100,(T.grudge|0)+10);
+    const [ix,iy]=heroPos(h.id);pop(ix,iy-300,'🐯 สกัด! −50%','#cfe2ff',true);toast('🐯 เสือขาวสกัดท่าถึงตาย · ลายเสือ +1',1100);}
+  h.hp=Math.max(0,h.hp-d);if(!(h.defend&&FORT))gainEn(h,10);
   if(h.owl&&d>0){if(h.hp<=0)owlPlay('death',{hold:true});else owlPlay('hurt');}
+  if(h.wt&&d>0){if(h.hp<=0)wtPlay('death',{hold:true});else wtPlay('hurt');}
   const [x,y]=heroPos(h.id);pop(x,y-210,d>0?'-'+Math.round(d*1000):'กันได้!',d>0?'#ff6b6b':'#ffe27a',!!label);
   const el=document.querySelector(`.card[data-id="${h.id}"]`);if(el)el.classList.add('hit');
 }
+// white tiger skill (Hidden Blade Stance): the first enemy that attacks while he waits is cut by a counter-draw (192%, x2 with full grudge)
+async function stanceCounter(i){
+  const T=HERO.find(q=>q.wt&&q.hp>0&&q.stance),f=foesNow()[i];if(!T||!f||!f.alive)return;
+  T.stance=false;wtStance(false);const red=(T.grudge|0)>=100;CUR=T;T.slimed=false;
+  await cine(T,'counter',i,()=>{hitFoe(i,.12*2.4*.8*(red?2:1),.2,red?'#ff9aa0':'#dfefff',true);T.stripes=Math.min(15,(T.stripes|0)+1);if(red)T.grudge=0;
+    const [x,y]=heroPos(T.id);pop(x,y-300,red?'⚔ สวนกลับ x2!':'⚔ สวนกลับ!',red?'#ff9aa0':'#cfe2ff',true);});
+  CUR=null;renderHUD();await wait(300);}
 async function enemyPhase(){
   CUR=null;
   BT.phase='enemy';renderHUD();
@@ -1137,7 +1189,8 @@ async function enemyPhase(){
     if(f.intent.kind==='one'){let h=f.intent.h;if(h.hp<=0)h=alive()[0];toast(`${f.boss?'👑':'⚔'} ${f.name} โจมตี ${h.name}`,800);await wait(450);
       const dmg=(f.boss?.18:D.atk/1000*(1+.1*(f.crown|0)))*SOLO.atk*(f.numb>0?.9:1);f.hitT=performance.now()-400;
       const n=D.trio?Math.max(1,Math.ceil(f.hp*3-1e-6)):1;
-      for(let q=0;q<n;q++){if(h.hp<=0)break;hurt(h,dmg*(.85+Math.random()*.3));if(n>1)await wait(220);}}
+      for(let q=0;q<n;q++){if(h.hp<=0)break;hurt(h,dmg*(.85+Math.random()*.3));if(n>1)await wait(220);}
+      renderHUD();await stanceCounter(i);}
     else if(f.intent.kind==='summon'){
       const j=BT.foes.findIndex(q=>!q.alive);toast(`📯 ${f.name} เป่านกหวีด!`,900);await wait(500);
       if(j>=0){BT.foes[j]=mkFoe('fruit_ant',j);const [sx,sy]=foePos(j);pop(sx,sy-200,'มดมาช่วยแล้ว!','#ffd27a',true);}}
@@ -1146,12 +1199,12 @@ async function enemyPhase(){
       else{f.alive=false;f.fade=1;f.escaped=true;BT.escaped=true;const ft=setInterval(()=>{f.fade-=.05;if(f.fade<=0)clearInterval(ft);},40);
         toast('💨 บิ๊กแอนท์ขนผลไม้หนีไปได้! ชนะแต่ได้ดาวน้อยลง',1800);await wait(900);}}
     else{const hs=f.intent.kind==='lane'?alive().filter(h=>h.lane===f.intent.lane):alive().filter(h=>h.row==='f');
-      toast(`👑 ${f.name} ปล่อยท่าใหญ่!`,1000);await wait(550);hs.forEach(h=>hurt(h,.32*SOLO.atk*(f.numb>0?.9:1),true));}
+      toast(`👑 ${f.name} ปล่อยท่าใหญ่!`,1000);await wait(550);hs.forEach(h=>hurt(h,.32*SOLO.atk*(f.numb>0?.9:1),true));renderHUD();await stanceCounter(i);}
     renderHUD();await wait(650);
   }
 }
 async function endRound(){
-  HERO.forEach(h=>{h.defend=false;if(h.shield>0)h.shield=Math.max(0,h.shield-.1);});
+  HERO.forEach(h=>{h.defend=false;if(h.shield>0)h.shield=Math.max(0,h.shield-.1);if(h.wt&&h.stance)wtStance(false);h.stance=false;h.bear=false;h.bearN=0;h.icpt=false;});
   foesNow().forEach(f=>{f.stun=false;if(f.lock>0)f.lock--;if(f.alive)f.age=(f.age|0)+1;
     if(f.wd){f.wd.r=Math.min(3,f.wd.r+1);if(--f.wd.left<=0)f.wd=null;}if(f.numb>0)f.numb--;});
   if(BT.harvest>0)BT.harvest--;if(BT.teamBuff>0)BT.teamBuff--;
@@ -1192,7 +1245,7 @@ function autoPlan(){
   BT.cmds=[];fixTarget();
   if(!isSquad()){const tg=foesNow()[BT.target];let pts=BT.pts;
     alive().forEach(h=>{let k='b';const sk=h.gen&&ROSTER[h.id].m.skill?ROSTER[h.id].m.skill[0]:[];
-      if(pts>=3&&(aliveIdx().length>=2||boss)){k='u';pts-=3;}
+      if(pts>=ulCost(h)&&(aliveIdx().length>=2||boss)){k='u';pts-=ulCost(h);}
       else if(h.owl){if(h.en>=skCost(h,'s1')&&tg&&tg.wd&&tg.wd.r<3)k='s1';}
       else if(h.en>=skCost(h,'s1')&&(!sk.includes('ฮีล')||alive().some(q=>q.hp<.6)))k='s1';
       BT.cmds.push({h,k,t:BT.target});});
@@ -1259,7 +1312,7 @@ function foeLoad(o){
   if(o.intent){f.intent=Object.assign({},o.intent,{h:o.intent.h?HERO.find(h=>h.id===o.intent.h)||null:null});if(f.intent.kind==='one'&&!f.intent.h)f.intent=null;}
   return f;}
 function snapBattle(){return {escaped:!!BT.escaped,round:BT.round,pts:BT.pts,wave:BT.wave,target:BT.target,
-  heroes:HERO.map(h=>({id:h.id,hp:+h.hp.toFixed(4),en:h.en,lamp:!!h.lamp,guide:!!h.guide,shield:+(+h.shield).toFixed(4)})),
+  heroes:HERO.map(h=>({id:h.id,hp:+h.hp.toFixed(4),en:h.en,lamp:!!h.lamp,guide:!!h.guide,shield:+(+h.shield).toFixed(4),stripes:h.stripes|0,grudge:h.grudge|0})),
   foes:BT.foes.map(foeSave),bossF:BT.boss.map(foeSave),danger:[...BT.danger]};}
 function saveGame(endFight){
   if(!saveOK)return;
@@ -1271,7 +1324,7 @@ function saveGame(endFight){
 function loadBattle(b){
   try{
     if(!b||!Array.isArray(b.heroes)||b.heroes.length!==HERO.length||b.heroes.some((q,i)=>!HERO[i]||q.id!==HERO[i].id)||!Array.isArray(b.foes)||b.foes.length!==CL_FOES.length||!Array.isArray(b.bossF)||b.bossF.length!==1)return false;
-    b.heroes.forEach(s=>{const h=HERO.find(q=>q.id===s.id);if(h)Object.assign(h,{hp:Math.max(0,Math.min(1,+s.hp||0)),en:Math.max(0,Math.min(100,+s.en||0)),lamp:!!s.lamp,guide:!!s.guide,shield:Math.max(0,+s.shield||0),defend:false});});
+    b.heroes.forEach(s=>{const h=HERO.find(q=>q.id===s.id);if(h)Object.assign(h,{hp:Math.max(0,Math.min(1,+s.hp||0)),en:Math.max(0,Math.min(100,+s.en||0)),lamp:!!s.lamp,guide:!!s.guide,shield:Math.max(0,+s.shield||0),defend:false,stripes:Math.max(0,Math.min(15,s.stripes|0)),grudge:Math.max(0,Math.min(100,s.grudge|0))});});
     BT.foes=b.foes.map(foeLoad);BT.boss=b.bossF.map(foeLoad);
     BT.escaped=!!b.escaped;BT.round=Math.max(1,b.round|0);BT.pts=Math.max(0,Math.min(5,b.pts|0));BT.wave=Math.max(1,Math.min(3,b.wave|0));BT.target=b.target|0;
     BT.cmds=[];BT.phase='plan';BT.danger=new Map(Array.isArray(b.danger)?b.danger:[]);
@@ -1306,6 +1359,7 @@ function boot(){
     Object.assign(REC,d.rec||{});setTitle();
     if(Array.isArray(o.team))setTeam(o.team);
   }
+  const qt=new URLSearchParams(location.search).get('team');if(qt)setTeam(qt.split(',')); // a link like ?team=owl_witch,white_tiger opens with that team
   const resumed=!!(d&&d.bt&&loadBattle(d.bt));
   if(!resumed)restart();
   SV=d;saveOK=true;

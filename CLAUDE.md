@@ -68,8 +68,10 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - The page removes the old Totem Legend service worker / 'tl-' caches of this address on load (end of index.html).
 - Battle effects (2026-12-19): every team hero's finished effect plays live over the battle through `effects/cine.html?id=<id>`
   (one transparent iframe per team hero; the battle sends hero / mates / enemy screen positions; first `hit()` = battle damage).
-  Team picker = ⚙ → 👥 เลือกทีม (1–4 of the 35 heroes, saved in opt.team). Owl witch has her full kit, the squad its prototype kit,
+  Team picker = ⚙ → 👥 เลือกทีม (1–4 of the 35 heroes, saved in opt.team). Owl witch and white tiger have their full kits
+  (and clip frames for idle / hurt / death / buff in battle, assets/<id>/; white tiger also stance + counter), the squad its prototype kit,
   everyone else a generic kit from data/build_th.json move tags (ROSTER in index.html) until their line mechanics are built.
+  A link can pick the team: index.html?team=owl_witch,white_tiger.
   Hero pictures: assets/heroes/<id>.webp (cut from the effect files; replace when new sprites come). Rules for the effect
   chat: effects/HANDOFF_TH.md.
 - effects/ = the skill effects from the effect chat: effects/<hero_id>/<basic|skill|ult|talent>.html (each opens alone, with

@@ -1979,41 +1979,71 @@
   "element": "ลม",
   "kit": "effects/white_tiger/KIT.md",
   "kit_original": true,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Odachi Sweep",
     "file": "effects/white_tiger/basic.html",
-    "duration_s": 2.12,
+    "duration_s": 2.17,
     "hit_times_s": [
-     0.6,
-     0.77
+     0.4,
+     0.62
     ]
    },
    {
     "slot": "skill",
     "name": "Hidden Blade Stance",
     "file": "effects/white_tiger/skill.html",
-    "duration_s": 4.87,
+    "duration_s": 3.17,
     "hit_times_s": []
    },
    {
     "slot": "ult",
     "name": "White Tiger's Fang",
     "file": "effects/white_tiger/ult.html",
-    "duration_s": 10.6,
+    "duration_s": 9.48,
     "hit_times_s": [
-     6.5,
-     6.88,
-     7.2
+     6.32,
+     6.7,
+     7.02
     ]
    },
    {
     "slot": "talent",
     "name": "Tiger Stripes",
     "file": "effects/white_tiger/talent.html",
-    "duration_s": 3.3,
+    "duration_s": 2.8,
+    "hit_times_s": []
+   },
+   {
+    "slot": "counter",
+    "name": "Hidden Blade",
+    "file": "effects/white_tiger/counter.html",
+    "duration_s": 1.98,
+    "hit_times_s": [
+     0.8
+    ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/white_tiger/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/white_tiger/death.html",
+    "duration_s": 3.13,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/white_tiger/buff.html",
+    "duration_s": 2,
     "hit_times_s": []
    }
   ]

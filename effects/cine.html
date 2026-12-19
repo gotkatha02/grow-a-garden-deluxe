@@ -132,30 +132,34 @@ document.write('<script src="'+CINE_ID+'/hero.js"><\/script>');
   const hitFn=window.hit;window.hit=function(){if(!hitSent){hitSent=true;post({cineHit:1});}return hitFn.apply(this,arguments);};
   const ready=()=>sprite.ready&&(!CHAR.anim||HA.ready);
   const post=m=>{try{parent.postMessage(m,'*');}catch(_){}};
-  let cur=null;
+  let cur=null;const CV=document.getElementById('c');CV.style.visibility='hidden';
   addEventListener('message',async ev=>{
     const m=ev.data||{};if(ev.source!==parent)return;
     if(m.cmd==='play'){
+      CV.style.visibility='hidden'; // never show the last (stale) frame while moving to the battle's positions
       window.__resume();
       const t0=performance.now();while(!ready()&&performance.now()-t0<8000)await new Promise(r=>setTimeout(r,60));
-      LIVE=!!m.live;bgDirty=true;
+      LIVE=!!m.live;window.__live=LIVE;bgDirty=true;
       // screen (css px) -> engine world
       const W2=(x,y)=>[(x*view.dpr-view.ox)/view.s,(y*view.dpr-view.oy)/view.s],S2=h=>h*view.dpr/view.s;
       (m.foes||[]).forEach((f,i)=>{const e=enemies[i];if(!e)return;e.img=f?f.img:'none';e.ih=f?(m.live?S2(f.h):f.h):240;e.wound=f&&f.w?f.w:0;e.useWound=!!(f&&f.w);
         if(m.live&&f){const [x,y]=W2(f.x,f.y);e.x=x;e.y=y;} else if(!m.live){e.x=[870,1015,1160][i];e.y=560;}});
       if(m.live&&m.hero){const [bx,by]=W2(m.hero.x,m.hero.y);let pos;
-        if(CHAR.anim){const A=CHAR.anim,kk=S2(m.hero.h)/354;pos={x:bx,y:by-(433-A.cy)*kk,sc:kk*A.size0/(A.k*HERO0size)};}
+        // frames from clips: CHAR.anim.ref = {h: idle height, feet: [x,y]} in key px (the owl witch's defaults: 354 tall, feet at 433)
+        if(CHAR.anim){const A=CHAR.anim,R=A.ref||{h:354,feet:[A.cx,433]},kk=S2(m.hero.h)/R.h;pos={x:bx-(R.feet[0]-A.cx)*kk,y:by-(R.feet[1]-A.cy)*kk,sc:kk*A.size0/(A.k*HERO0size)};}
         else{const hw=S2(m.hero.h);pos={x:bx,y:by-hw/2,sc:hw/HERO0size};}
         Object.assign(HERO0,pos);Object.assign(HERO,pos);}
       else Object.assign(HERO0,HOME),Object.assign(HERO,HOME);
       // the engine's practice allies stand where the real team mates stand (the battle draws the mates)
       if(m.live)allies.forEach((al,i)=>{const t=(m.allies||[])[i]||m.hero;if(!t)return;const [x,y]=W2(t.x,t.y);al.x=x;al.y=y;al.sc=Math.max(.4,S2(t.h)/300);});
+      if(m.state&&typeof CHAR.setState==='function')CHAR.setState(m.state); // the hero's own battle numbers (e.g. white tiger stripes / grudge)
       P.shake=LIVE?0:SHK;hitSent=false;
       VFX.P.timeScale=m.speed||1;const tok={};cur=tok;
-      await VFX.play(m.slot);
-      if(cur===tok){cur=null;window.__pause();post({cineDone:m.slot});}
+      const pl=VFX.play(m.slot);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));CV.style.visibility='visible';
+      await pl;
+      if(cur===tok){cur=null;CV.style.visibility='hidden';window.__pause();post({cineDone:m.slot});}
     }
-    if(m.cmd==='stop'){cur=null;VFX.stopAll();window.__pause();post({cineDone:'stop'});}
+    if(m.cmd==='stop'){cur=null;VFX.stopAll();CV.style.visibility='hidden';window.__pause();post({cineDone:'stop'});}
   });
   document.addEventListener('pointerdown',()=>{if(cur)post({cineSkip:1});},true);
   const wr=()=>{if(ready()){window.__pause();post({cineReady:1,n:enemies.length,moves:Object.keys(CHAR.moves)});}else setTimeout(wr,100);};wr();
