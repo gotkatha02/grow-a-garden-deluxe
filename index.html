@@ -211,8 +211,13 @@ let mapMode='clearing';
 // stand points follow the dirt path: allies bottom-left, foes upper-right (world 1920x1080)
 const CL_HEROES_SQUAD=[['blue',590,545],['red',700,680],['green',810,815],['yellow',455,715]];
 const CL_HEROES=[['owl_witch',640,660]];
-const CL_FOES=[[1070,415],[1180,555],[1290,695],[1335,455]];
-const CL_BOSS=[1230,560];
+// side-view stage (owner 2026-12-19, like the reference shot): heroes on the left, enemies mirrored on the right, facing each other
+// across an open middle; zig-zag spacing so nobody hides behind anybody. lane 0/1/2 = upper/middle/lower, row b = back.
+const SLOT_L={'0f':[730,600],'1f':[560,700],'2f':[770,810],'1b':[330,660]};
+const stageX=(side,lane,row)=>{const x=SLOT_L[lane+row][0];return side<0?x:1920-x;};
+const stageY=(lane,row)=>SLOT_L[lane+row][1];
+const CL_FOES=[[0,'f'],[1,'f'],[2,'f'],[1,'b']].map(([l,r])=>[stageX(1,l,r),stageY(l,r)]);
+const CL_BOSS=[1380,740];
 const CL_GLOW=[[1160,150,90],[1711,195,120],[1722,735,90],[1458,930,90],[1332,207,40],[1378,482,60],[1527,413,60],[1378,804,60],[1665,608,70],[1240,330,45]];
 const CL_OBJS=[
  {id:'clVine',img:'vine',x:1840,y:-60,s:.85,p:1.12,anchor:'top',anim:'swing',flip:true},
@@ -852,12 +857,11 @@ function mkHero(id){
   const r=ROSTER[id],c=ELC[r.el]||['#888','#ccc','#222'];
   return {id,name:r.n,c:c[0],c2:c[1],cd:c[2],spd:100,gen:1,b:r.b,s1:r.s,u:r.u};
 }
-const TEAM_POS={1:[[640,660]],2:[[600,585],[720,735]],3:[[590,545],[700,680],[810,815]],4:[[590,545],[700,680],[810,815],[455,715]]};
-const TEAM_LR=[[0,'f'],[1,'f'],[2,'f'],[1,'b']];
+const TEAM_LRS={1:[[1,'f']],2:[[0,'f'],[2,'f']],3:[[0,'f'],[1,'f'],[2,'f']],4:[[0,'f'],[1,'f'],[2,'f'],[1,'b']]};
 function setTeam(ids){
   ids=ids.filter(id=>ROSTER[id]).slice(0,4);if(!ids.length)ids=['owl_witch'];
   HERO.length=0;CL_HEROES.length=0;
-  ids.forEach((id,i)=>{const h=mkHero(id);const lr=ids.length===1?[1,'f']:TEAM_LR[i];h.lane=lr[0];h.row=lr[1];HERO.push(h);CL_HEROES.push([id,...TEAM_POS[ids.length][i]]);});
+  ids.forEach((id,i)=>{const h=mkHero(id);const lr=TEAM_LRS[ids.length][i];h.lane=lr[0];h.row=lr[1];HERO.push(h);CL_HEROES.push([id,stageX(-1,lr[0],lr[1]),stageY(lr[0],lr[1])]);});
   SOLO=SOLO_K[ids.length];buildCines();
 }
 const isSquad=()=>['red','blue','green','yellow'].every(id=>HERO.some(h=>h.id===id));

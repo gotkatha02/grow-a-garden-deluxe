@@ -54,7 +54,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   (thin outline, flat cel shading, matte colours, medium detail). The insect squad has no wings.
 - Cut-out pictures: green #00FF00 background; green-heavy designs on magenta #FF00FF. Heroes face right, enemies face left.
 - Animation later: AI video clips cut into frames.
-- Battle view: diagonal isometric, allies bottom-left, enemies top-right, hidden grid with glow rings under the feet.
+- Battle view (owner changed it 2026-12-19, reference shot): side view, heroes on the left, enemies mirrored on the right,
+  open middle, zig-zag slots (SLOT_L in index.html), glow rings under the feet. Backgrounds: symmetric one-point 3D-looking
+  stages (prompts/maps_island1.md).
   Lots of motion (Seven Knights). **No screen shake.**
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
 
