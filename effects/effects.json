@@ -1647,22 +1647,22 @@
   "element": "ดิน",
   "kit": "effects/ox_samurai/KIT.md",
   "kit_original": true,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Chained Strike",
     "file": "effects/ox_samurai/basic.html",
-    "duration_s": 2.27,
+    "duration_s": 2.05,
     "hit_times_s": [
-     0.63
+     0.6
     ]
    },
    {
     "slot": "skill",
     "name": "Chain Lash",
     "file": "effects/ox_samurai/skill.html",
-    "duration_s": 3.97,
+    "duration_s": 3.8,
     "hit_times_s": [
      1,
      1.53,
@@ -1673,14 +1673,14 @@
     "slot": "ult",
     "name": "Unchained",
     "file": "effects/ox_samurai/ult.html",
-    "duration_s": 10.9,
+    "duration_s": 10.65,
     "hit_times_s": [
-     5,
-     5.2,
-     5.4,
-     6.48,
-     6.82,
-     7.05
+     4.85,
+     5.05,
+     5.25,
+     6.28,
+     6.62,
+     6.85
     ]
    },
    {
@@ -1688,6 +1688,27 @@
     "name": "Five Chains",
     "file": "effects/ox_samurai/talent.html",
     "duration_s": 3.88,
+    "hit_times_s": []
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/ox_samurai/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/ox_samurai/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/ox_samurai/buff.html",
+    "duration_s": 2.65,
     "hit_times_s": []
    }
   ]
