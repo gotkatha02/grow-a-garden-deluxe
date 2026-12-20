@@ -516,6 +516,21 @@ const EEL = { fruit_ant: 'ดิน', scout_ant: 'ลม', cabbage_slug: 'น้
   spore_shroom: 'พิษ', mushroom_toad: 'น้ำ', purple_ladybug: 'มืด', garden_snail: 'ดิน', turf_wasp_mold: 'ลม', mushroom_king: 'พิษ', mold_minion: 'มืด', mold_grub: 'พิษ', mold_strider: 'น้ำ', mold_leech: 'มืด',
   mushroom_toad_mold: 'น้ำ', giant_mold_worm: 'พิษ', spore_moth: 'พิษ', mold_bat: 'มืด', ice_spider: 'น้ำแข็ง', dark_firefly: 'มืด', armored_centipede: 'มืด', mold_root_guard: 'มืด', mold_soldier: 'มืด', mold_butterfly: 'ลม', mold_queen: 'มืด' };
 const foeFaces = z => `${z.foes.slice(0, 5).map(f => `<span class="fface" style="background-image:url(assets/enemies/${f}.webp)" title="${esc(ENAME[f] || f)}">${eld(EEL[f], 14)}</span>`).join('')}<span class="fface el" style="background-image:url(assets/enemies/${z.elite}.webp)" title="${esc(ENAME[z.elite] || z.elite)}">${eld(EEL[z.elite], 15)}</span>`;
+// ---------- daily stages (js/level.js DAILY; enemies ZONES['d-…'] in js/foes_i1.js): open after the first win in 1-1, each kind pays 3 times a day ----------
+const rwIcons = r => Object.entries(r).map(([k, v]) => `<i>${art('cur', k === 'coin' ? 'coin' : MATP[k], 16)}${k === 'coin' ? fmt(v) : '×' + v}</i>`).join('');
+function dailyPanel(close) {
+  const open = zoneOpen(ZONES[1]), sel = ui.daily && LV.ZONE[ui.daily] ? ui.daily : 'd-exp-1', Z = LV.ZONE[sel], ch = gl('chev2', 20, '#6b4300');
+  const card = kind => { const K = LV.DAILY[kind], left = LV.dailyLeft(kind);
+    return `<div class="dcard"><div class="dt">${art('cur', kind === 'exp' ? 'exp_m' : 'breakstone', 24)}<div class="tx">${K.name}</div><span class="dleft">วันนี้เหลือ <b class="${left ? '' : 'no'}">${left}/${LV.DPER}</b></span></div>
+      <div class="dtiers">${K.tiers.map(id => { const z = LV.ZONE[id], r = zrec(id);
+        return `<button class="dtier${id === sel ? ' on' : ''}" data-act="dpick" data-v="${id}" aria-pressed="${id === sel}"><b>ขั้น ${z.tier}${r.win ? ' ' + '★'.repeat(r.stars | 0) : ''}</b><small>Lv ${z.lv}</small><span class="drw">${rwIcons(z.again)}</span></button>`; }).join('')}</div></div>`; };
+  const why = !open ? 'ชนะโซน 1-1 ก่อน แล้วด่านประจำวันจะเปิด' : !S.team.length ? 'ใส่ฮีโร่ในทีมก่อน' : '', left = LV.dailyLeft(Z.daily), label = `เริ่มสู้ ขั้น ${Z.tier}`;
+  const go = why ? `<button class="gbtn zgo off" data-act="whyToast" data-v="${esc(why)}">${label}${ch}</button>`
+    : EXT ? `<a class="gbtn zgo" href="${battleURL({ id: sel })}" target="_blank" rel="noopener">${label}${ch}</a>` : `<button class="gbtn zgo" data-act="dfight" data-v="${sel}">${label}${ch}</button>`;
+  return `<aside class="zsheet dsheet" data-ks="ds"><div class="zh"><b>ด่านประจำวัน</b>${close}</div>
+    <p class="sub">ได้ของวันละ ${LV.DPER} ครั้งต่อด่าน ครบแล้วได้แค่ EXP · ทีม Lv ${S.team.map(id => LV.get(id).lv).join('/') || '—'} · ป่าผงเจมรอระบบเลเวลเจม</p>
+    ${card('exp')}${card('stone')}${go}</aside>`;
+}
 function fightBtn(z, cls, label) {
   const why = !S.team.length ? 'ใส่ฮีโร่ในทีมก่อน' : !zoneOpen(z) ? `ผ่านโซน ${ZONES[ZONES.indexOf(z) - 1].id} ก่อน แล้วโซน ${z.id} จะเปิด` : '';
   const ch = gl('chev2', 20, '#6b4300');
@@ -568,8 +583,7 @@ function vStages() {
     ${LV.ZONE[z.id] ? `<p class="sub">เลเวลแนะนำ <b class="zlv${S.team.length && S.team.reduce((a, id) => a + LV.get(id).lv, 0) / S.team.length < LV.ZONE[z.id].lv ? ' low' : ''}">Lv ${LV.ZONE[z.id].lv}</b> · ทีม Lv ${S.team.map(id => LV.get(id).lv).join('/') || '—'} · ชนะได้ EXP ${fmt(LV.ZONE[z.id].xp)} ทุกตัว · ${(zrec(z.id).win | 0) ? 'ได้อีก' : 'ครั้งแรก'}: ${esc(rewardTxt((zrec(z.id).win | 0) ? LV.ZONE[z.id].again : LV.ZONE[z.id].first))}</p>` : ''}
     <div class="zteam">${S.team.map(id => `<span class="fc" style="${faceBg(id, 36)}" title="${esc(BC.H[id].name)}"></span>`).join('') || '<span class="sub">ยังไม่มีทีม</span>'}<button class="wpill" data-go="team">${gl('swap', 16, '#2b2340')}จัดทีม</button></div>
     ${fightBtn(z, 'zgo', 'เริ่มสู้')}</aside>`;
-  else if (side === 'daily') panel = `<aside class="zsheet"><div class="zh"><b>ด่านประจำวัน</b>${close}</div><p class="sub"><span class="sample2">ตัวอย่าง</span> ยังไม่มีในฉากต่อสู้ จำนวนรอบต่อวันและของรางวัลยังไม่ได้ตัดสิน</p>
-    <div class="dlist">${[['ป่าผงเจม', 'ได้ผงเจมไว้อัปเลเวลเจม 1–5'], ['ลานฝึกฮีโร่', 'ได้หนังสือ EXP ไว้อัปเลเวลฮีโร่'], ['เหมืองหินทะลวง', 'ได้หินทะลวงไว้ทะลวงขั้น']].map(([t, d]) => `<div class="li2">${gl('lock', 18, '#d9cdee')}<div class="tx">${t}<small>${d}</small></div></div>`).join('')}</div></aside>`;
+  else if (side === 'daily') panel = dailyPanel(close);
   else if (side === 'weekly') { const wk = Math.floor((Date.now() / 864e5 + 3) / 7) % WEEKLY.length;
     panel = `<aside class="zsheet"><div class="zh"><b>ด่านท้าทายรายสัปดาห์</b>${close}</div><p>กฎหมุนทุกสัปดาห์ ผ่านแล้วเลือกไอเทมยูนีคเองสัปดาห์ละ 1 ชิ้น</p><p class="sub"><span class="sample2">ยังไม่เปิด</span></p>
     <div class="dlist">${WEEKLY.map((r, i) => `<div class="li2${i === wk ? ' now' : ''}">${gl(i === wk ? 'star' : 'calendar', 18, i === wk ? '#ffd27a' : '#d9cdee')}<div class="tx">${i === wk ? 'สัปดาห์นี้' : 'กฎหมุนเวียน'}<small>${esc(r)}</small></div></div>`).join('')}</div></aside>`; }
@@ -779,6 +793,10 @@ const ACT = {
     const d = bsave() || { v: 1 }; d.opt = Object.assign({}, d.opt || {}, { team: S.team.slice(), main: mainOf(), boss: false, zone: z.id, bossDirect: false }); delete d.bt; bwrite(d); save();
     location.href = battleURL(z);
   },
+  dpick: v => { ui.daily = v; render(true); },
+  dfight: v => { const z = LV.ZONE[v]; if (!z || !z.daily || !zoneOpen(ZONES[1]) || !S.team.length) return;
+    const d = bsave() || { v: 1 }; d.opt = Object.assign({}, d.opt || {}, { team: S.team.slice(), main: mainOf(), boss: false, zone: v, bossDirect: false }); delete d.bt; bwrite(d); save();
+    location.href = battleURL({ id: v }); },
   pull: v => pull(+v), banner: v => { ui.banner = v; render(true); },
   rates: () => modal(`<h3>อัตรา (ตัวอย่าง)</h3><ul><li>แบนเนอร์เพิ่มเรท: ตัวเพิ่มเรท 3% · ฮีโร่ตัวอื่น 6% · ของอื่น 91% (ผงเจม หนังสือ EXP เหรียญ)</li><li>ครั้งที่ 90 ของแบนเนอร์เพิ่มเรทได้ตัวเพิ่มเรทแน่นอน</li><li>ซัมมอนปกติ: ฮีโร่ 9% ไม่นับการันตี</li><li>10 ครั้งได้ฮีโร่อย่างน้อย 1 ตัว</li></ul><p style="font-size:13px;color:#d9cdee;margin-bottom:10px">อัตราและราคายังไม่ได้ตัดสิน</p><button class="gbtn" data-act="hlpClose">ปิด</button>`),
   bagMat: v => { ui.bagMat = v; render(true); }, shopSel: v => { ui.shopSel = v; render(true); },

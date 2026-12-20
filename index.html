@@ -153,7 +153,7 @@
   #resv .rwd{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
   #resv .rwd>span{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 8px;border-radius:8px;background:#3a2a1a;border:2px solid #fff3d0;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
   #resv .rwd img{width:24px;height:24px;object-fit:contain}#resv .rwd .rx b{color:#8fe3ff;font-size:11px;margin-right:2px}
-  #resv .rwd .r1{background:#ff3b52;border-color:#ffd6dc;font-size:11px}
+  #resv .rwd .r1{background:#ff3b52;border-color:#ffd6dc;font-size:11px}#resv .rwd .r1.dl{background:#3a6cc9;border-color:#d6e6ff}
   #resv .btns{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:10px;align-items:center}#resv .btns .sp{flex:1}
   #resv .wp{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:22px;background:linear-gradient(#fff,#e4dff0);border:2px solid #fff;box-shadow:0 0 0 2px #2b160e,0 3px 0 2px #2b160e;color:#2b2340;font:500 15px Mitr,system-ui;text-decoration:none;white-space:nowrap}
   #resv .gb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:170px;height:54px;padding:0 16px;border-radius:14px;background:linear-gradient(#fff1bd 0%,#f6cf62 46%,#dc9f33 100%);border:2px solid #fff4cf;box-shadow:0 0 0 2px #2b160e,0 4px 0 2px #2b160e,0 8px 14px rgba(0,0,0,.4);color:#3b2400;font:600 19px Mitr,system-ui;text-decoration:none;cursor:pointer}
@@ -1410,11 +1410,13 @@ function heroRowHTML(acting){const plan=BT.phase==='plan',sm=HERO.length>3&&HERO
       (!dead&&h.hp<.3?'<span class="lo"></span>':'')+'</button>'+
       `<div class="mvc">${sk('s1',skCost(h,'s1'))}${ult()}${h.s2?sk('s2',COST.s2):''}</div></div>`;}).join('');}
 function waveHTML(){const el=$('wave');
-  if(boss){el.className='boss';el.innerHTML=`<span class="wn">${mvSvg('claws',16,'#ffd6dc')}</span>บอส`;return;}
+  if(boss){el.className='boss';el.style.width='';el.innerHTML=`<span class="wn">${mvSvg('claws',16,'#ffd6dc')}</span>บอส`;return;}
+  // as many dots as the zone has waves (daily stages 2, zone 1-6 one wave then the boss: the end mark is the boss, not the chest)
+  const NW=zoneDef().waves.length,ZB=!!zoneDef().boss;el.style.width=(NW*54+50)+'px';
   el.className='';let h='<span class="ln"></span><span class="lf" style="width:'+((BT.wave-1)*54)+'px"></span>';
-  for(let i=1;i<=3;i++){const x=12+(i-1)*54;h+=i<BT.wave?`<span class="wn done" style="left:${x}px"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="#2b160e" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
+  for(let i=1;i<=NW;i++){const x=12+(i-1)*54;h+=i<BT.wave?`<span class="wn done" style="left:${x}px"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="#2b160e" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
     :i===BT.wave?`<span class="wn now" style="left:${x-5}px">${i}</span>`:`<span class="wn" style="left:${x}px">${i}</span>`;}
-  h+=`<span class="wn end" style="left:170px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.2h17v9.3h-17zM3.5 10.2C3.5 6.6 6.4 4.5 12 4.5s8.5 2.1 8.5 5.7" stroke="#ffd27a" stroke-width="2.1" fill="none" stroke-linejoin="round"/><path d="M10.4 11.6h3.2v3.6h-3.2z" fill="#ffd27a"/></svg></span>`;
+  h+=ZB?`<span class="wn end" style="left:${12+NW*54-4}px;background:#5a0a18;border-color:#ff8f8f">${mvSvg('claws',16,'#ffd6dc')}</span>`:`<span class="wn end" style="left:${12+NW*54-4}px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.2h17v9.3h-17zM3.5 10.2C3.5 6.6 6.4 4.5 12 4.5s8.5 2.1 8.5 5.7" stroke="#ffd27a" stroke-width="2.1" fill="none" stroke-linejoin="round"/><path d="M10.4 11.6h3.2v3.6h-3.2z" fill="#ffd27a"/></svg></span>`;
   el.innerHTML=h;}
 // narrow phones: if the hero row does not fit between the order list and ACTION, hide the order list
 // (every face already shows its number) so buttons stay 44 px; shrink the row only if it still does not fit
@@ -1428,7 +1430,7 @@ function fitCards(){
 addEventListener('resize',()=>fitCards());
 function renderHUD(acting){
   const plan=BT.phase==='plan';
-  $('stg').textContent=ZONE+(boss?' บอส':'');$('rd').textContent=BT.round;waveHTML();
+  $('stg').textContent=(zoneDef().tag||ZONE)+(boss?' บอส':'');$('rd').textContent=BT.round;waveHTML();
   $('lamps').innerHTML=HERO.map(h=>`<div class="lamp ${h.lamp?'on':''}" style="--c:${h.c}"></div>`).join('');
   $('squad').style.display=isSquad()?'':'none';$('hud').classList.toggle('sqd',isSquad());
   $('bFinish').style.display=isSquad()&&plan&&(HERO.every(h=>h.lamp||h.hp<=0)||(teamIt('ตะเกียงขาด')&&HERO.filter(h=>h.lamp&&h.hp>0).length>=3))?'block':'none';
@@ -2312,22 +2314,22 @@ function showResult(kind){return new Promise(done=>{
   const t=BT.t0?Math.round((Date.now()-BT.t0)/1000):0,tm=t?`${String(t/60|0).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`:'—';
   const ink=win?'#4a3010':'#e9e0f5',ch=rvg('chev2',20,'#6b4300');
   const why=kind==='win'?(stars===3?'ชนะภายใน 12 รอบ ได้ 3 ดาว':stars===2?'เกิน 12 รอบ ได้ 2 ดาว · ภายใน 12 รอบได้ 3 ดาว':'บิ๊กแอนท์หนีไปได้ ได้ 1 ดาว'):kind==='boss'?'ชนะราชินีราเงา':'ฮีโร่ล้มหมด · ลองเปลี่ยนทีมหรือลำดับท่า';
-  const ZR=(REC.z||{})[ZONE]||{},nxt=['1-1','1-2','1-3','1-4','1-5','1-6'][['1-1','1-2','1-3','1-4','1-5','1-6'].indexOf(ZONE)+1];
+  const ZR=(REC.z||{})[ZONE]||{},ZL=['1-1','1-2','1-3','1-4','1-5','1-6'],nxt=ZL.indexOf(ZONE)>=0?ZL[ZL.indexOf(ZONE)+1]:null;
   const tiles=kind!=='lose'?[[kind==='boss'?'ชนะบอส':'ผ่านด่าน',(ZR.win|0)+' ครั้ง'],['ดีสุด',ZR.best?ZR.best+' รอบ':'—']]:[['แพ้',(REC.lose|0)+' ครั้ง'],['คลื่น',BT.wave+'/'+zoneWaves()]];
   // hero levels: EXP each, level-ups on the faces, the reward (first win = bigger) as small tiles
   const LR=win&&BT.lvRes,lvOf=id=>LR&&LR.xp.find(x=>x.id===id),RWI={coin:'coin',exp1:'exp_s',exp2:'exp_m',exp3:'exp_l',stone:'breakstone'};
-  const rwd=LR?`<div class="rwd"><span class="rx" title="EXP ทุกตัวในทีม"><b>EXP</b>+${LR.each.toLocaleString()}</span>${Object.entries(LR.rw).filter(([k,v])=>RWI[k]&&v>0).map(([k,v])=>`<span class="ri"><img src="assets/ui/cur/${RWI[k]}.webp" alt="">${k==='coin'?'+'+v.toLocaleString():'×'+v}</span>`).join('')}${LR.first?'<span class="r1">ครั้งแรก</span>':''}</div>`:'';
+  const rwd=LR?`<div class="rwd"><span class="rx" title="EXP ทุกตัวในทีม"><b>EXP</b>+${LR.each.toLocaleString()}</span>${Object.entries(LR.rw).filter(([k,v])=>RWI[k]&&v>0).map(([k,v])=>`<span class="ri"><img src="assets/ui/cur/${RWI[k]}.webp" alt="">${k==='coin'?'+'+v.toLocaleString():'×'+v}</span>`).join('')}${LR.first?'<span class="r1">ครั้งแรก</span>':''}${LR.daily?`<span class="r1 dl">${LR.capped?'ครบ 3 ครั้งวันนี้แล้ว ได้แค่ EXP':'วันนี้เหลือ '+LR.left+'/'+LV.DPER}</span>`:''}</div>`:'';
   el.className=win?'':'lose';
   el.innerHTML=`<div class="wg">${win?'<img class="pw l" src="assets/ui/result/wing_l.webp" alt=""><img class="pw r" src="assets/ui/result/wing_r.webp" alt=""><img class="rib" src="assets/ui/result/ribbon.webp" alt="">':''}
     <div class="stars">${kind==='boss'?'<img class="st cr" src="assets/ui/result/crown.webp" alt="" style="animation-delay:.25s">':kind==='lose'?'<img class="lf" src="assets/ui/result/lose_flag.webp" alt="">':[0,1,2].map(i=>`<span style="margin-top:${i===1?0:12}px">${rvStar(i===1?38:30,i<stars,i)}</span>`).join('')}</div>
     <b class="big">${kind==='lose'?'แพ้':kind==='boss'?'ชนะบอส!':'ชนะ!'}</b></div>
-  <div class="zn">${ZONE} ${zoneDef().name}${boss?' · ราชินีราเงา':''}</div>
+  <div class="zn">${zoneDef().daily?'':ZONE+' '}${zoneDef().name}${boss?' · ราชินีราเงา':''}</div>
   <div class="meta"><span>${rvg('clock2',18,ink)}${tm}</span><span>${rvg('turn',18,ink)}${BT.round} รอบ</span></div>
   <div class="band">${tiles.map(([a,b])=>`<div class="rt">${a}<b>${b}</b></div>`).join('')}<span class="why">${why}</span>${rwd}</div>
   ${tot?`<div class="shr">${share.map(([h,p])=>{const L=lvOf(h.id),up=L&&L.lv>L.lv0;return `<div class="hc${h===mvp?' mvp':''}">${h===mvp?'<span class="mv">MVP</span>':''}<div class="f" style="${faceCss(h.id,50)}"></div>${L?`<span class="lvb${up?' up':''}">${up?'▲ ':''}Lv ${L.lv}</span>`:''}<div class="rbar"><i style="width:${Math.round(p/top*100)}%"></i></div><small>${Math.round(p*100)}%</small></div>`;}).join('')}</div>`:''}
   <a class="hmd" href="home.html" aria-label="หน้าหลัก">${rvg('home',22,'#fff')}</a>
   <div class="btns"><a class="wp" href="home.html#stages">${rvg('map',18,'#2b2340')}แผนที่</a><a class="wp" href="home.html#team">${rvg('team',18,'#2b2340')}ทีม</a><span class="sp"></span>
-    <button class="gb" id="rvAgain">${win?'เล่นอีกครั้ง':'ลองอีกครั้ง'}</button>${win?`<a class="gb" href="${nxt?'index.html?zone='+nxt+'&new=1':'home.html#stages'}">ด่านต่อไป${ch}</a>`:''}</div>`;
+    <button class="gb" id="rvAgain">${win?'เล่นอีกครั้ง':'ลองอีกครั้ง'}</button>${win?`<a class="gb" href="${nxt?'index.html?zone='+nxt+'&new=1':'home.html#stages'}">${zoneDef().daily?'ด่านอื่น':'ด่านต่อไป'}${ch}</a>`:''}</div>`;
   el.hidden=false;
   $('rvAgain').onclick=()=>{el.hidden=true;done();};
 });}

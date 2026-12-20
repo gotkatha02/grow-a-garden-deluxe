@@ -41,6 +41,12 @@ def main():
         ok(m['room'] == 0 and m['asc'] and m['after']['asc'] == 1 and m['after']['lv'] == 21, f"ascension 1 levels the stored EXP up: {m['after']}")
         ok(m['pts'] == 10 and m['keys'] == 0 and m['socks'] == {'basic': 1, 'skill': 1, 'ult': 0}, f"Lv 21 asc 1: 10 points, no keystone, basic socket: {m}")
         ok(abs(m['mul'] - (1 + .025 * 20) * 1.04) < 1e-3, f"stat multiplier {m['mul']}")
+        # daily stages: 3 paid wins a day per kind, the 4th gives EXP only; the inbox gets the 3 rewards
+        d = pg.evaluate("""() => { const r = []; for (let k = 0; k < 4; k++) { const w = LV.win(['tester'], 'd-stone-1', false); r.push([w.capped, w.left, Object.keys(w.rw).length]); }
+          const inbox = JSON.parse(localStorage.getItem('bugsquad_lv_v1')).inbox.filter(x => x.zone === 'd-stone-1').length, got = LV.takeInbox();
+          return { r, left: LV.dailyLeft('stone'), exp: LV.dailyLeft('exp'), inbox, stone: got && got.stone }; }""")
+        ok(d['r'][2] == [False, 0, 2] and d['r'][3] == [True, 0, 0] and d['left'] == 0 and d['exp'] == 3 and d['inbox'] == 3 and d['stone'] == 3,
+           f'daily limit: {d}')
         # home: a fresh hero is Lv 1, its basic socket is locked, the tree has no points
         pg.evaluate("location.hash='#hero-scorpion'"); pg.wait_for_timeout(250)
         ok('Lv. 1/20' in pg.inner_text('.lvbtn'), 'hero page shows Lv. 1/20')
@@ -95,7 +101,7 @@ def main():
             fails.append(f'page errors: {errs[:3]}')
         br.close()
     srv.shutdown()
-    print(f'hero levels: curve, level sheet, sockets, tree points, battle EXP and reward, inbox: {len(fails)} problems')
+    print(f'hero levels: curve, daily limit, level sheet, sockets, tree points, battle EXP and reward, inbox: {len(fails)} problems')
     for f in fails:
         print(' -', f)
     sys.exit(1 if fails else 0)

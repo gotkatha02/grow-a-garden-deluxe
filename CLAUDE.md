@@ -215,6 +215,10 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   coins; the set stays the plan (extra tree nodes drawn dashed, locked sockets .sk2.lk). Battle: mkBuild() uses LV.active() and
   drops keystones whose needs fail; lvM(h) multiplies hero damage in hitFoe0() and woundTickMul() and divides damage taken in
   hurt(); checkWave() calls LV.win() → BT.lvRes → result screen .lvb (level, ▲ when up) and .rwd (EXP, coins, books, stones).
+  Daily stages (2026-12-20): LV.DAILY {exp, stone} × 3 tiers, ZONE['d-exp-1'…'d-stone-3'] (daily, tier, again reward), DPER = 3 paid
+  wins a day per kind (LV.today() local date, LV.dailyLeft(kind); LV.win() stops paying after that, EXP still comes); their enemies /
+  maps are ZONES['d-…'] in js/foes_i1.js (tag = short HUD name, daily:1); home.js dailyPanel() (map → ประจำวัน), ACT dpick / dfight;
+  open after the first 1-1 win. waveHTML() draws as many dots as the zone has waves (boss mark at the end for 1-6).
   Tests: `python3 tools/test_level.py` (must say 0 problems); test_home.py turns the test switch on first. Balance sims in the chat's
   work dir: bal.py <zone> <team> <lv> <asc> <max rounds> [runs] [spd] (sets __B.BT.spd = 8), bossl.py (boss log).
 - Enemy attack effects (owner 2026-12-20): enemyPhase() awaits enemyStrike(i, heroes, big) → damage at impact; styles per

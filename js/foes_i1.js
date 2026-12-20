@@ -45,7 +45,14 @@ const ZONES={
   '1-5':{name:'ถ้ำใยมืด',stage:'mush_iso',waves:[['spore_moth','mold_bat','ice_spider',null],['dark_firefly','mold_grub_5','spore_moth','mold_bat'],['ice_spider','armored_centipede','dark_firefly','spore_moth']]},
   // 1-6: one wave, then the boss room (tuned 2026-12-20 with hero levels: a second wave before the boss wore every team down)
   '1-6':{name:'ต้นไม้แม่',stage:'forest_iso',waves:[['mold_soldier','mold_butterfly','mold_bat_6','mold_root_guard']],
-    boss:{kind:'mold_queen',escort:['mold_root_guard','mold_butterfly','mold_root_guard',null]}}
+    boss:{kind:'mold_queen',escort:['mold_root_guard','mold_butterfly','mold_root_guard',null]}},
+  // daily stages (js/level.js DAILY): 2 waves of island-1 enemies picked for the tier's level · tag = the short name on the HUD
+  'd-exp-1':{name:'ลานฝึกฮีโร่ ขั้น 1',tag:'ลานฝึก 1',daily:1,stage:'garden_iso',waves:[['pompadour_beetle','turf_wasp','scout_ant_2',null],['train_millipede','speaker_cicada','pompadour_beetle','turf_wasp']]},
+  'd-exp-2':{name:'ลานฝึกฮีโร่ ขั้น 2',tag:'ลานฝึก 2',daily:1,stage:'garden_iso',waves:[['mold','mold_grub','mold_strider',null],['mold_strider','mold_leech','mushroom_toad_mold','mold_grub']]},
+  'd-exp-3':{name:'ลานฝึกฮีโร่ ขั้น 3',tag:'ลานฝึก 3',daily:1,stage:'garden_iso',waves:[['mold_soldier','mold_butterfly','mold_bat_6',null],['mold_root_guard','mold_soldier','spore_moth','dark_firefly']]},
+  'd-stone-1':{name:'เหมืองหินทะลวง ขั้น 1',tag:'เหมือง 1',daily:1,stage:'mush_iso',waves:[['train_millipede','garden_snail','train_millipede',null],['train_millipede','garden_snail','pompadour_beetle','turf_wasp']]},
+  'd-stone-2':{name:'เหมืองหินทะลวง ขั้น 2',tag:'เหมือง 2',daily:1,stage:'mush_iso',waves:[['train_millipede','mold_strider','garden_snail',null],['brokenhorn_boss','train_millipede','mold_leech','garden_snail']]},
+  'd-stone-3':{name:'เหมืองหินทะลวง ขั้น 3',tag:'เหมือง 3',daily:1,stage:'mush_iso',waves:[['mold_root_guard','mold_soldier','mold_root_guard',null],['armored_centipede','mold_root_guard','ice_spider','dark_firefly']]}
 };
 const one=(o)=>Object.assign({ai:true,kind:'one',h:F.tgt()},o||{});
 const at=(f,n,k)=>((f.age|0)%n)===(k==null?n-1:k);            // true on the rounds k, k+n, k+2n… of this enemy's life (age 0 = first round)

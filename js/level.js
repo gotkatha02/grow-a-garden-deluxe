@@ -20,6 +20,18 @@
     '1-5': { lv: 15, xp: 1700, first: { coin: 6000, exp2: 3, stone: 2 }, again: { coin: 700, exp1: 3, stone: 1 } },
     '1-6': { lv: 20, xp: 2200, first: { coin: 10000, exp3: 1, stone: 4 }, again: { coin: 1000, exp2: 1, stone: 1 } }
   };
+  // daily stages (owner 2026-12-20 "อันไหนก็ได้ทำเลย" → ด่านประจำวัน): each kind pays out 3 times a day (local date), 3 tiers each;
+  // a win after that gives the team EXP only. Enemies and maps: ZONES['d-…'] in js/foes_i1.js. The gem dust forest waits for gem levels.
+  const DAILY = { exp: { name: 'ลานฝึกฮีโร่', what: 'หนังสือ EXP', tiers: ['d-exp-1', 'd-exp-2', 'd-exp-3'] },
+    stone: { name: 'เหมืองหินทะลวง', what: 'หินทะลวง', tiers: ['d-stone-1', 'd-stone-2', 'd-stone-3'] } }, DPER = 3;
+  Object.assign(ZONE, {
+    'd-exp-1': { lv: 5, xp: 300, daily: 'exp', tier: 1, again: { exp1: 6 } },
+    'd-exp-2': { lv: 12, xp: 600, daily: 'exp', tier: 2, again: { exp2: 3 } },
+    'd-exp-3': { lv: 20, xp: 1000, daily: 'exp', tier: 3, again: { exp2: 4, exp3: 1 } },
+    'd-stone-1': { lv: 5, xp: 300, daily: 'stone', tier: 1, again: { stone: 1, coin: 1000 } },
+    'd-stone-2': { lv: 12, xp: 600, daily: 'stone', tier: 2, again: { stone: 2, coin: 2000 } },
+    'd-stone-3': { lv: 20, xp: 1000, daily: 'stone', tier: 3, again: { stone: 4, coin: 3000 } }
+  });
   const UNLOCK = [[1, 'ช่องเจมตีธรรมดา'], [2, 'ช่องเจมสกิลช่องที่สอง · จุดหลักอันแรก'], [3, 'ช่องเจมอัลติ'], [4, 'จุดหลักอันที่สอง'], [5, 'ค่าพลังขั้นถัดไป'], [6, 'ค่าพลังขั้นสุดท้าย']];
   let S = null;
   const fresh = () => ({ v: 1, h: {}, inbox: [], max: false });
@@ -30,7 +42,7 @@
     return S;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  const LV = { KEY, CAPS, TOP, BOOK, ASC, ZONE, UNLOCK };
+  const LV = { KEY, CAPS, TOP, BOOK, ASC, ZONE, UNLOCK, DAILY, DPER };
   LV.reload = () => { S = null; return load(); };
   LV.need = lv => lv >= TOP ? 0 : Math.round(40 + 20 * lv + .6 * lv * lv);     // EXP from this level to the next
   LV.cap = asc => CAPS[Math.max(0, Math.min(6, asc | 0))];
@@ -60,12 +72,18 @@
   LV.room = id => { const r = LV.get(id), cap = LV.cap(r.asc); if (r.lv >= cap) return 0; let t = LV.need(r.lv) - r.exp; for (let l = r.lv + 1; l < cap; l++) t += LV.need(l); return Math.max(0, t); };
   LV.canAscend = id => { const r = LV.get(id); return !r.max && r.asc < 6 && r.lv >= LV.cap(r.asc); };
   LV.ascend = id => { if (!LV.canAscend(id)) return false; const r = LV.get(id); r.asc++; put(id, r); LV.gain(id, 0); return true; };   // stored EXP levels up at once
-  // a battle win: EXP for each hero of the team, the zone reward goes to the inbox
+  // today's date on this device (the daily count resets at local midnight)
+  LV.today = () => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+  LV.dailyLeft = kind => { const s = load(), d = s.daily && s.daily.d === LV.today() ? s.daily : null; return Math.max(0, DPER - ((d && d[kind]) | 0)); };
+  // a battle win: EXP for each hero of the team, the zone reward goes to the inbox (a daily stage pays only while today's count lasts)
   LV.win = (ids, zone, first) => {
     const Z = ZONE[zone]; if (!Z) return null;
-    const xp = ids.map(id => LV.gain(id, Z.xp)), rw = Object.assign({}, first ? Z.first : Z.again), s = load();
-    s.inbox.push(Object.assign({ zone, first: !!first }, rw)); if (s.inbox.length > 50) s.inbox.splice(0, s.inbox.length - 50); save();
-    return { xp, rw, first: !!first, each: Z.xp };
+    const xp = ids.map(id => LV.gain(id, Z.xp)), s = load();
+    let rw = Object.assign({}, first && !Z.daily ? Z.first : Z.again), capped = false;
+    if (Z.daily) { if (LV.dailyLeft(Z.daily) > 0) { if (!s.daily || s.daily.d !== LV.today()) s.daily = { d: LV.today() }; s.daily[Z.daily] = (s.daily[Z.daily] | 0) + 1; } else { rw = {}; capped = true; } }
+    if (Object.keys(rw).length) { s.inbox.push(Object.assign({ zone, first: !!first && !Z.daily }, rw)); if (s.inbox.length > 50) s.inbox.splice(0, s.inbox.length - 50); }
+    save();
+    return { xp, rw, first: !!first && !Z.daily, each: Z.xp, daily: Z.daily || null, left: Z.daily ? LV.dailyLeft(Z.daily) : null, capped };
   };
   LV.takeInbox = () => {
     const s = load(); if (!s.inbox.length) return null;
