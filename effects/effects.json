@@ -225,7 +225,7 @@
   "element": "แสง",
   "kit": "effects/yellow/KIT.md",
   "kit_original": true,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
@@ -233,7 +233,7 @@
     "file": "effects/yellow/basic.html",
     "duration_s": 2.35,
     "hit_times_s": [
-     1.17
+     1.13
     ]
    },
    {
@@ -260,6 +260,27 @@
      1.47,
      1.62
     ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/yellow/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/yellow/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/yellow/buff.html",
+    "duration_s": 2.65,
+    "hit_times_s": []
    }
   ]
  },
