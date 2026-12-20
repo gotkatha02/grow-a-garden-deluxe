@@ -1753,15 +1753,15 @@
   "element": "สายฟ้า",
   "kit": "effects/jellyfish/KIT.md",
   "kit_original": true,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Floating Talisman",
     "file": "effects/jellyfish/basic.html",
-    "duration_s": 2.58,
+    "duration_s": 2.48,
     "hit_times_s": [
-     1.48
+     1.38
     ]
    },
    {
@@ -1795,7 +1795,28 @@
     "slot": "talent",
     "name": "Immortal",
     "file": "effects/jellyfish/talent.html",
-    "duration_s": 5.68,
+    "duration_s": 4.85,
+    "hit_times_s": []
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/jellyfish/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/jellyfish/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/jellyfish/buff.html",
+    "duration_s": 2.65,
     "hit_times_s": []
    }
   ]
