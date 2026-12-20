@@ -46,7 +46,7 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   exploration skills.
 - New heroes: one main line (hybrids allowed), fill missing lines first, a new line needs 3 heroes at launch.
   Deliver per hero: kit (basic / skill / ult / talent) + ONE copy-paste English astra6.3 VFX prompt with a tuning panel.
-- Elements (provisional): 9, no reactions, only advantage. Cycle ไฟ → ลม → พิษ → ดิน → สายฟ้า → น้ำแข็ง → น้ำ → ไฟ
+- Elements (owner confirmed the cycle 2026-12-20 and asked for it in battle): 9, no reactions, only advantage. Cycle ไฟ → ลม → พิษ → ดิน → สายฟ้า → น้ำแข็ง → น้ำ → ไฟ
   (arrow points at the loser), แสง ⇄ มืด. Advantage ×1.25, disadvantage ×0.8, enemy element shown as an icon.
 
 - UI rule (owner 2026-12-19: "กดง่าย เข้าใจง่าย ไม่รก"): main screens show pictures, icons and numbers only; tap = select,
