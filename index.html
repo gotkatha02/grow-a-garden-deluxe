@@ -503,7 +503,7 @@ function wtFrame(dt){const A=WA.A;if(!A)return -1;const c=A.clips[WA.clip];WA.t+
 let wtLast=0;
 // heroes drawn from still pose pictures (owner 2026-12-19: red tried his key pictures in place of video clips, then "ทำเป็นรูปดีกว่าสวยดี"):
 // assets/<id>/anim.json + NNN.avif — idle (breathing), hurt, death, buff here; their moves play in effects/<id>/ like everyone's
-const PA={};['red','bear_bass','phoenix','lace_lady','betta','tiger','scorpion','lion'].forEach(id=>{const S=PA[id]={A:null,imgs:[],ready:false,clip:'idle',t:0,hold:false,loop:true,last:0};
+const PA={};['red','bear_bass','phoenix','lace_lady','betta','tiger','scorpion','lion','green'].forEach(id=>{const S=PA[id]={A:null,imgs:[],ready:false,clip:'idle',t:0,hold:false,loop:true,last:0};
   fetch(`assets/${id}/anim.json`).then(r=>r.json()).then(A=>{S.A=A;let left=A.frames.length;
     A.frames.forEach((f,i)=>{const im=new Image();im.onload=()=>{if(--left===0)S.ready=true;};im.src=`assets/${id}/${String(i).padStart(3,'0')}.avif`;S.imgs[i]=im;});}).catch(()=>{});});
 function paPlay(id,name,o={}){const S=PA[id];if(!S||!S.A||!S.A.clips[name])return 0;const c=S.A.clips[name];Object.assign(S,{clip:name,t:0,hold:!!o.hold,loop:o.loop??c.loop});return c.f.length/c.fps;}
@@ -1289,7 +1289,7 @@ const ptsReserved=()=>BT.cmds.filter(c=>c.k==='u').reduce((s,c)=>s+ulCost(c.h),0
 function mvName(h,k){return k==='d'?'ตั้งรับ':h[k];}
 // ---- HUD pictures: round faces cut from each hero picture (face spot = x, y, head height as parts of the picture) ----
 const FACEP={owl_witch:[.58,.44,.30],white_tiger:[.55,.27,.30],lion:[.52,.25,.31],scorpion:[.57,.29,.30],bat:[.55,.25,.26],dragonfly_fairy:[.58,.17,.24],
-  hyena:[.52,.27,.32],red:[.5,.3,.3],blue:[.52,.33,.32],green:[.58,.32,.26],yellow:[.6,.33,.3],spider:[.55,.32,.25],wolf:[.6,.27,.27]};
+  hyena:[.52,.27,.32],red:[.5,.3,.3],blue:[.52,.33,.32],green:[.6,.31,.27],yellow:[.6,.33,.3],spider:[.55,.32,.25],wolf:[.6,.27,.27]};
 function faceCss(id,D){const im=heroImg(id),[fx,fy,hs]=FACEP[id]||[.5,.24,.3],a=im.naturalWidth?im.naturalWidth/im.naturalHeight:.8,Hr=1.05*D/hs,Wr=Hr*a;
   return `background-image:url(${heroSrc(id)});background-size:${Wr.toFixed(1)}px ${Hr.toFixed(1)}px;background-position:${(D/2-fx*Wr).toFixed(1)}px ${(D/2-fy*Hr).toFixed(1)}px`;}
 // move icons (24 box): basic = sword, ult = burst; the skill picks its picture from the move's tags (data/build_th.json)

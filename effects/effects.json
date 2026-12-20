@@ -133,45 +133,66 @@
   "element": "ลม",
   "kit": "effects/green/KIT.md",
   "kit_original": true,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Spring Kick",
     "file": "effects/green/basic.html",
-    "duration_s": 1.72,
+    "duration_s": 1.63,
     "hit_times_s": [
-     0.38
+     0.43
     ]
    },
    {
     "slot": "skill",
     "name": "Relay Leap",
     "file": "effects/green/skill.html",
-    "duration_s": 4.33,
+    "duration_s": 4.23,
     "hit_times_s": [
-     1.1
+     1.03
     ]
    },
    {
     "slot": "ult",
     "name": "Grasshopper Storm Dive",
     "file": "effects/green/ult.html",
-    "duration_s": 9.15,
+    "duration_s": 8.57,
     "hit_times_s": [
-     4.97,
-     5.23,
-     5.43
+     4.47,
+     4.73,
+     4.93
     ]
    },
    {
     "slot": "talent",
     "name": "Compressed Spring",
     "file": "effects/green/talent.html",
-    "duration_s": 2.58,
+    "duration_s": 2.57,
     "hit_times_s": [
      0.75
     ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/green/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/green/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/green/buff.html",
+    "duration_s": 2.65,
+    "hit_times_s": []
    }
   ]
  },
