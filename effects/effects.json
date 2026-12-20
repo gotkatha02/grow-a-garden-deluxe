@@ -1763,15 +1763,15 @@
   "element": "มืด",
   "kit": "effects/bat/KIT.md",
   "kit_original": true,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Needle Prick",
     "file": "effects/bat/basic.html",
-    "duration_s": 1.77,
+    "duration_s": 1.65,
     "hit_times_s": [
-     0.48
+     0.52
     ]
    },
    {
@@ -1780,23 +1780,23 @@
     "file": "effects/bat/skill.html",
     "duration_s": 3.77,
     "hit_times_s": [
-     0.58,
-     1.7,
-     1.88
+     0.65,
+     1.77,
+     1.95
     ]
    },
    {
     "slot": "ult",
     "name": "Bat Night",
     "file": "effects/bat/ult.html",
-    "duration_s": 9.1,
+    "duration_s": 9.08,
     "hit_times_s": [
-     3.23,
-     3.53,
-     3.83,
-     5.82,
-     6.13,
-     6.13
+     3.22,
+     3.52,
+     3.82,
+     5.8,
+     6.12,
+     6.12
     ]
    },
    {
@@ -1804,6 +1804,27 @@
     "name": "Full of Life",
     "file": "effects/bat/talent.html",
     "duration_s": 3.12,
+    "hit_times_s": []
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/bat/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/bat/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/bat/buff.html",
+    "duration_s": 2.65,
     "hit_times_s": []
    }
   ]
