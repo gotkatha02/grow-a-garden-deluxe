@@ -1494,13 +1494,13 @@
   "element": "ลม",
   "kit": "effects/crow_tengu/KIT_FROM_EFFECT.md",
   "kit_original": false,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Feather Slash",
     "file": "effects/crow_tengu/basic.html",
-    "duration_s": 1.97,
+    "duration_s": 1.85,
     "hit_times_s": [
      0.58
     ]
@@ -1509,46 +1509,67 @@
     "slot": "skill",
     "name": "Crow Wing Guard",
     "file": "effects/crow_tengu/skill.html",
-    "duration_s": 3.77,
+    "duration_s": 3.5,
     "hit_times_s": []
    },
    {
     "slot": "ult",
     "name": "Tengu Storm",
     "file": "effects/crow_tengu/ult.html",
-    "duration_s": 9.4,
+    "duration_s": 9.17,
     "hit_times_s": [
-     3.87,
-     3.95,
-     4.03,
-     4.15,
-     4.23,
-     4.32,
-     4.43,
-     4.52,
-     4.6,
-     4.72,
-     4.8,
-     4.88,
-     5,
-     5.08,
-     5.17,
-     5.28,
-     5.37,
-     5.45,
+     3.63,
+     3.72,
+     3.8,
+     3.92,
+     4,
+     4.08,
+     4.2,
+     4.28,
+     4.37,
+     4.48,
+     4.57,
+     4.65,
+     4.77,
+     4.85,
+     4.93,
+     5.05,
+     5.13,
+     5.22,
+     5.63,
      5.87,
-     6.1,
-     6.32
+     6.08
     ]
    },
    {
     "slot": "talent",
     "name": "Mountain Guardian",
     "file": "effects/crow_tengu/talent.html",
-    "duration_s": 6.8,
+    "duration_s": 6.82,
     "hit_times_s": [
      0.62
     ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/crow_tengu/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/crow_tengu/death.html",
+    "duration_s": 3.03,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/crow_tengu/buff.html",
+    "duration_s": 2.65,
+    "hit_times_s": []
    }
   ]
  },
