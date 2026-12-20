@@ -157,7 +157,7 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   #hero-<id> #tree-<id> #team #stages #summon #bag #missions #shop #mail #options #guide (ids with hyphens). Real: heroes,
   moves, effects, gems, items, tree (tap a node → "ลงแต้ม N" takes the shortest path; tap a taken node to refund), 3 build
   sets per hero, team, island 1 enemies; every island-1 zone starts the battle (zoneOpen(): 1-1 always, the next zone after a win in the one before, from the battle save rec.z). Sample, marked "ตัวอย่าง" on the
-  page and not designed yet: summon, shop, missions, currencies, materials, daily stages, hero level / ascension, gem levels.
+  page and not designed yet: summon, shop, missions, currencies, materials, daily stages, gem levels (hero levels are real since 2026-12-20).
   Look (Seven Knights style, 2026-12-20): every screen is a `<section class="sk …">` with topbar() = diamond back · title · sub ·
   "? ช่วย" (HELP texts, modal() box #hlp) · currency pills (+ → shop) · diamond home; glyphs gl() are the boards' filled set
   (GLY), eld() element dots, faceBg() face crops (HSIZE/FACEP, same numbers as the battle), mcirc() magic circle. Lobby =
@@ -201,9 +201,22 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   API (filled in the foe block before `let ATKI`), FAPI proxy, zoneDef()/zoneWaves(), ZONE (saved as opt.zone and bt.zone), newFoes()
   builds waves or the boss stage (mkBossStage: queen BT.boss[0] + escorts 1–4, bossXY() stands her behind them; foePos/foesNow know
   it), foeDo() runs AI intents (one/multi/lane/row/summon/self), heroWoundTick() = wounds and slow on heroes (h.hw, h.mk.hslow → only
-  defend), autoTarget() hits the cocoon, then root guards. Records per zone: REC.z[zone] {win, best, stars} (REC.win/best stay for 1-1,
-  REC.boss for the boss). Result "ด่านต่อไป" → index.html?zone=<next>&new=1. 1-5 and 1-6 borrow mush_iso / forest_iso until their maps
+  defend), autoTarget() in the boss room: cocoon → butterfly → root guards → queen. Records per zone: REC.z[zone] {win, best, stars} (REC.win/best stay for 1-1,
+  REC.boss for the boss). 1-6 = one wave then the boss room; enemy shields (FA.foeShield) do not stack. Result "ด่านต่อไป" → index.html?zone=<next>&new=1. 1-5 and 1-6 borrow mush_iso / forest_iso until their maps
   exist (ZONE_STAGE). New enemy kinds need an ATK_STYLE entry. Test: the chat's work dir zt.py "<zones>" "<team>" <max rounds>.
+- Hero levels (owner 2026-12-20 "ระบบเลเวลฮีโร่"; DESIGN_TH.md "ระบบเลเวลฮีโร่"): js/level.js = window.LV, loaded by home.html and
+  index.html before their own script. localStorage `bugsquad_lv_v1` = {v:1, h:{id:{lv,exp,asc}}, inbox:[rewards], max:false}
+  (missing hero = Lv 1 asc 0; max = the options test switch, every hero Lv 80 asc 6). LV.need/cap/get/mul/pts/keys/socks/sockAsc,
+  gain/room/canAscend/ascend, win(ids, zone, first) → EXP to the team + reward into the inbox, takeInbox(), ZONE (recommended level,
+  EXP, first / again rewards), BOOK, ASC costs, cutTree()/active(H, set) = the part of a build set the level allows (tree points =
+  lv/2 taken in the set's order, keystones at asc 2/4, sockets: basic asc 1, 2nd skill asc 2, ult asc 3). js/build_core.js planNode()
+  asks BC.lim(h) for {pts, keys, why} when a page sets it (home.html does; skills.html / tree.html keep 40 / 2). home.js: lvSet() /
+  lvCosts() / lvLim() / lvSheet() (level sheet in #hlp), ACT lvOpen/lvBook/lvFill/lvAsc/lvMax, start() puts the inbox into S.mat /
+  coins; the set stays the plan (extra tree nodes drawn dashed, locked sockets .sk2.lk). Battle: mkBuild() uses LV.active() and
+  drops keystones whose needs fail; lvM(h) multiplies hero damage in hitFoe0() and woundTickMul() and divides damage taken in
+  hurt(); checkWave() calls LV.win() → BT.lvRes → result screen .lvb (level, ▲ when up) and .rwd (EXP, coins, books, stones).
+  Tests: `python3 tools/test_level.py` (must say 0 problems); test_home.py turns the test switch on first. Balance sims in the chat's
+  work dir: bal.py <zone> <team> <lv> <asc> <max rounds> [runs] [spd] (sets __B.BT.spd = 8), bossl.py (boss log).
 - Enemy attack effects (owner 2026-12-20): enemyPhase() awaits enemyStrike(i, heroes, big) → damage at impact; styles per
   kind in ATK_STYLE (lunge, charge, hop, pebble, slime, tendril, beam; big move = wave), drawn by drawEnFx() after the units,
   enemy body moves by foeAtkOffset() inside clSlot(). New enemies: add their kind to ATK_STYLE.

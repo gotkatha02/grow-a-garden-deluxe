@@ -50,6 +50,9 @@ def main():
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(base + 'home.html')
+        # hero levels (js/level.js): the test switch makes every hero Lv 80 / ascension 6, so the whole tree and all 4 sockets are open
+        # for the replay and the gem flow below; tools/test_level.py tests the level limits themselves
+        pg.evaluate("localStorage.setItem('bugsquad_lv_v1', JSON.stringify({v:1,h:{},inbox:[],max:true}))"); pg.reload()
         pg.wait_for_function('window.__home && window.BC && BC.H')
         pg.evaluate("""() => { window.__recOf = id => { const r = JSON.parse(JSON.stringify(window.__D.builds[id])); return { gems: r.gems, unique: r.unique, tree: r.tree.nodes }; }; }""")
         bad = pg.evaluate(REPLAY)

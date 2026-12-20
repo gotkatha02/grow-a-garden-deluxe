@@ -166,9 +166,11 @@
     if (n.kind === 'start') return { path: null, why: n.id === BC.startOf(h) ? 'จุดเริ่มของตัวนี้' : 'จุดเริ่มของบทบาทอื่น เดินผ่านไม่ได้' };
     const path = BC.pathTo(h, ids, target);
     if (!path) return { path: null, why: 'ไปไม่ถึงจากทางที่ลงไว้ (ติดจุดเริ่มหรือจุดหลักอื่น)' };
-    if (ids.length + path.length > BC.POINTS) return { path, why: `แต้มไม่พอ ต้องใช้ ${path.length} เหลือ ${BC.POINTS - ids.length}` };
-    const keys = BC.keysOf(ids).length + path.filter(i => BC.N[i].kind === 'key').length;
-    if (keys > BC.MAX_KEYS) return { path, why: `ลงจุดหลักได้ไม่เกิน ${BC.MAX_KEYS} อัน` };
+    // BC.lim(h) (set by home.html from the hero's level, js/level.js) = {pts, keys, why}; without it the full 40 points / 2 keystones
+    const L = BC.lim ? BC.lim(h) : { pts: BC.POINTS, keys: BC.MAX_KEYS };
+    if (ids.length + path.length > L.pts) return { path, why: L.pts < BC.POINTS ? `แต้มไม่พอ ต้องใช้ ${path.length} เหลือ ${Math.max(0, L.pts - ids.length)} · ${L.why || ''}` : `แต้มไม่พอ ต้องใช้ ${path.length} เหลือ ${BC.POINTS - ids.length}` };
+    const addK = path.filter(i => BC.N[i].kind === 'key').length, keys = BC.keysOf(ids).length + addK;
+    if (addK && keys > L.keys) return { path, why: L.keys < BC.MAX_KEYS ? (L.keys ? `ตอนนี้ลงจุดหลักได้ ${L.keys} อัน · ทะลวงขั้น 4 เปิดอันที่สอง` : 'ยังลงจุดหลักไม่ได้ · ทะลวงขั้น 2 เปิดอันแรก') : `ลงจุดหลักได้ไม่เกิน ${BC.MAX_KEYS} อัน` };
     if (n.kind === 'key') { const w = BC.keyWhy(n.needs, h, b); if (w) return { path, why: 'จุดหลักนี้ใช้ไม่ได้กับชุดนี้: ' + w }; }
     return { path, why: '' };
   };

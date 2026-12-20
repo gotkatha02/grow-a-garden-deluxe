@@ -43,7 +43,8 @@ const ZONES={
   '1-3':{name:'ทุ่งเห็ด',stage:'mush_iso',waves:[['spore_shroom','mushroom_toad','spore_shroom','garden_snail'],['purple_ladybug','turf_wasp_mold','mushroom_toad','garden_snail'],['spore_shroom','mushroom_king','purple_ladybug','garden_snail']]},
   '1-4':{name:'ลำธารรากไม้',stage:'stream_iso',waves:[['mold','mold_grub','mold',null],['mold_strider','mold_leech','mushroom_toad_mold','mold_grub'],['mold','giant_mold_worm','mold_strider','mold_leech']]},
   '1-5':{name:'ถ้ำใยมืด',stage:'mush_iso',waves:[['spore_moth','mold_bat','ice_spider',null],['dark_firefly','mold_grub_5','spore_moth','mold_bat'],['ice_spider','armored_centipede','dark_firefly','spore_moth']]},
-  '1-6':{name:'ต้นไม้แม่',stage:'forest_iso',waves:[['mold_soldier','mold_butterfly','mold_bat_6',null],['mold_root_guard','mold_soldier','mold_bat_6','mold_butterfly']],
+  // 1-6: one wave, then the boss room (tuned 2026-12-20 with hero levels: a second wave before the boss wore every team down)
+  '1-6':{name:'ต้นไม้แม่',stage:'forest_iso',waves:[['mold_soldier','mold_butterfly','mold_bat_6','mold_root_guard']],
     boss:{kind:'mold_queen',escort:['mold_root_guard','mold_butterfly','mold_root_guard',null]}}
 };
 const one=(o)=>Object.assign({ai:true,kind:'one',h:F.tgt()},o||{});

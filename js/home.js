@@ -116,7 +116,7 @@ const mcirc = (x, y, size, op = .22, c) => `<div class="mc" style="left:${x};top
 const sparks = (pts, c = '#fff') => pts.map(([x, y, s, o, d]) => `<span class="spk" style="left:${x};top:${y};opacity:${o};animation-delay:${d || 0}s">${gl('summon', s, c)}</span>`).join('');
 const HELP = {
   home: ['แตะฮีโร่ที่ยืนในสวนเพื่อดูข้อมูลฮีโร่', 'ป้ายในสวน: ร้านค้า · ภารกิจ · ซัมมอน', 'ปุ่มเพชรซ้ายล่าง: ฮีโร่ · จัดทีม · กระเป๋า · คู่มือ', 'ปุ่มทองขวาล่าง: ออกรบ'],
-  hero: ['แตะไอคอนท่าเพื่อดูชื่อท่า ค่าพลังงาน และดูท่า', 'แท็บ เจม: แตะช่องเพื่อใส่เจม · แท็บ ผัง: ลงแต้มผังพรสวรรค์', 'แถบล่าง: แตะเพื่อเปลี่ยนฮีโร่ · ปุ่มกรวย: เลือกสาย', 'ปุ่มซ้าย: ดูท่า · ใส่หรือเอาออกจากทีม · สลับชุดบิลด์ 1–3'],
+  hero: ['แตะเลเวลใต้ชื่อ: ใช้หนังสือ EXP อัปเลเวล ถึงเพดานแล้วทะลวงขั้นด้วยหินทะลวง · ชนะด่านได้ EXP ทุกตัวในทีม', 'แตะไอคอนท่าเพื่อดูชื่อท่า ค่าพลังงาน และดูท่า', 'แท็บ เจม: แตะช่องเพื่อใส่เจม · แท็บ ผัง: ลงแต้มผังพรสวรรค์', 'แถบล่าง: แตะเพื่อเปลี่ยนฮีโร่ · ปุ่มกรวย: เลือกสาย', 'ปุ่มซ้าย: ดูท่า · ใส่หรือเอาออกจากทีม · สลับชุดบิลด์ 1–3'],
   team: ['แตะฮีโร่หรือช่องว่างเพื่อเลือกช่อง แล้วกด เปลี่ยนฮีโร่', 'แตะดาวเพื่อเลือกตัวหลัก (★ ทอง)', 'ซ้ายไปขวา = ลำดับยืนในฉากต่อสู้', 'ปุ่มทองขวาล่าง: เริ่มสู้ด่านที่เลือกไว้'],
   stages: ['แตะโซนบนแผนที่เพื่อดูศัตรูและเริ่มสู้', 'โซนสีเทามีกุญแจ = ยังไม่เปิด แตะเพื่อดูเหตุผล', 'ขวา: ด่านประจำวัน · ด่านท้าทายรายสัปดาห์'],
   summon: ['ซัมมอนยังเป็นตัวอย่าง อัตราและราคายังไม่ได้ตัดสิน', 'x1 ใช้ตั๋ว 1 ใบหรือคริสตัล 160 · x10 ใช้ตั๋ว 10 ใบหรือคริสตัล 1,600', 'ครบ 90 ครั้งได้ตัวเพิ่มเรทแน่นอน'],
@@ -170,6 +170,30 @@ const bk = hid => S.builds[hid] || (S.builds[hid] = { cur: 0, sets: [recSet(hid)
 const cur = hid => bk(hid).sets[bk(hid).cur];
 // ★ main hero (KITS_TH: the crown starts on this hero; shards, grudge and signals go to it). Default: the first team member
 const mainOf = () => (S.main && S.team.includes(S.main)) ? S.main : S.team[0] || null;
+// ---------- hero levels (js/level.js, owner 2026-12-20 "ระบบเลเวลฮีโร่"): EXP books, ascension at the level cap ----------
+// The build set is the plan; the level decides how much of it works (lvSet = what the battle uses): tree points = level / 2,
+// keystones at ascension 2 / 4, gem sockets at ascension 1 (basic) / 2 (second skill) / 3 (ult).
+const lvSet = id => LV.active(BC.H[id], cur(id));
+const lvCosts = id => { const a = lvSet(id); return BC.validate(BC.H[id], a, a.tree, (D.builds[id] || {}).skill_rare).c; };
+const lvLim = h => { const r = LV.get(h.id), pts = LV.pts(h.id), plan = cur(h.id).tree.length;
+  return { pts, keys: LV.keys(h.id), why: `เลเวล ${r.lv} ได้ ${pts} แต้ม (ทุก 2 เลเวลได้ 1 แต้ม)${plan > pts ? ' · ทางที่วางไว้ใช้แต้มครบแล้ว กดล้างแต้มเพื่อเลือกเอง' : ''}` }; };
+const lvPct = r => r.max || r.lv >= LV.cap(r.asc) ? 100 : Math.min(100, Math.round(r.exp / Math.max(1, LV.need(r.lv)) * 100));
+function lvSheet(id) {
+  const h = BC.H[id], r = LV.get(id), cap = LV.cap(r.asc), atCap = r.lv >= cap, next = r.asc < 6 ? LV.ASC[r.asc + 1] : null;
+  const books = ['exp1', 'exp2', 'exp3'].map(k => `<button class="lvbk" data-act="lvBook" data-v="${id}|${k}"${!(S.mat[k] > 0) || atCap || r.max ? ' disabled' : ''} aria-label="ใช้${MAT[k][0]}">${art('cur', MATP[k], 34)}<b>+${fmt(LV.BOOK[k])}</b><small>มี ${fmt(S.mat[k] | 0)}</small></button>`).join('');
+  const nu = LV.UNLOCK.find(([a]) => a > r.asc);
+  let low = '';
+  if (r.max) low = `<p class="hint">โหมดทดสอบ: ทุกตัวเลเวล 80 ทะลวงขั้น 6 · ปิดได้ที่ตั้งค่า</p>`;
+  else if (atCap && next) low = `<div class="lvasc"><p>ถึงเพดาน Lv ${cap} · ทะลวงขั้น ${r.asc + 1} แล้วเพดานเป็น Lv ${LV.cap(r.asc + 1)}${nu ? ' · ปลด' + esc(nu[1]) : ''}</p>
+    <div class="row"><span class="cost${(S.mat.stone | 0) < next.stone ? ' no' : ''}">${art('cur', 'breakstone', 24)}${S.mat.stone | 0}/${next.stone}</span><span class="cost${S.player.coin < next.coin ? ' no' : ''}">${art('cur', 'coin', 24)}${fmt(next.coin)}</span><button class="gbtn" data-act="lvAsc" data-v="${id}">ทะลวงขั้น ${r.asc + 1}</button></div></div>`;
+  else if (atCap) low = '<p class="hint">เลเวลสูงสุดแล้ว</p>';
+  else if (nu) low = `<p class="hint">ทะลวงขั้น ${nu[0]} (ที่ Lv ${LV.cap(nu[0] - 1)}): ${esc(nu[1])}</p>`;
+  return `<div class="lvs"><div class="hd"><span class="f" style="${faceBg(id, 50)}"></span><div><h3>${esc(h.name)}</h3><p>Lv <b>${r.lv}</b>/${cap} · ทะลวงขั้น ${r.asc} · ATK/HP ×${LV.mul(id).toFixed(2)} · แต้มผัง ${LV.pts(id)}</p></div><button class="dia" data-act="hlpClose" aria-label="ปิด">${icon('x')}</button></div>
+  <div class="xpb2"><i style="width:${lvPct(r)}%"></i><span>${r.lv >= LV.TOP ? 'MAX' : atCap ? 'เต็มเพดาน · ทะลวงขั้นเพื่อไปต่อ' : `EXP ${fmt(r.exp)}/${fmt(LV.need(r.lv))}`}</span></div>
+  <div class="lvbks">${books}<button class="wpill" data-act="lvFill" data-v="${id}"${atCap || r.max ? ' disabled' : ''}>ใช้จนเต็มเพดาน</button></div>${low}
+  ${atCap && next && !r.max ? '' : '<p class="lvul">ปลดตามทะลวงขั้น · 1 ช่องเจมตีธรรมดา · 2 ช่องเจมสกิลช่องที่ 2 และจุดหลักอันแรก · 3 ช่องเจมอัลติ · 4 จุดหลักอันที่ 2 · ชนะด่านได้ EXP ทุกตัวในทีม</p>'}</div>`;
+}
+const lvShow = id => { ui.lvId = id; render(true); modal(lvSheet(id)); };
 const zrec = id => ((bsave() || {}).rec || {}).z && bsave().rec.z[id] || {};
 const zoneOpen = q => { const i = ZONES.indexOf(q); return i <= 0 || (zrec(ZONES[i - 1].id).win | 0) > 0 || (ZONES[i - 1].id === '1-1' && ((bsave() || {}).rec || {}).win > 0); };
 const winCount = () => { const b = bsave(), r = b && b.rec; if (!r) return 0; const z = r.z ? Object.values(r.z).reduce((a, x) => a + (x.win | 0), 0) : 0; return Math.max(z, (r.win | 0) + (r.boss | 0)); };
@@ -293,7 +317,7 @@ function mvBg(id, slot) {
 const mvTile = (id, slot, s) => `<span class="mtile" style="--tb:${mvBg(id, slot)}">${gl(mvGlyph(id, slot), s, slot === 'ult' ? '#3b1f00' : '#fff')}</span>`;
 const lineChips = (cur, act) => `<div class="chips scroll" role="group">${['ทั้งหมด', ...LINE_ORDER].map(l => `<button class="chip${cur === l ? ' on' : ''}" data-act="${act}" data-v="${l}" aria-pressed="${cur === l}">${l === 'ทั้งหมด' ? 'ทั้งหมด' : 'สาย' + l}</button>`).join('')}</div>`;
 const hcard = (x, on, attrs) => { const h = BC.H[x];
-  return `<button class="hcd${on ? ' on' : ''}" ${attrs} style="--lc:${LC[LK[h.lines[0]]]}" aria-label="${esc(h.name)}"><span class="f" style="${faceBg(x, 56, 44)}"></span>${eld((FX[x] || {}).element, 15)}${S.team.includes(x) ? '<i class="tmk" title="ในทีม"></i>' : ''}<i class="lvn">80</i><b>${esc(h.name)}</b></button>`; };
+  return `<button class="hcd${on ? ' on' : ''}" ${attrs} style="--lc:${LC[LK[h.lines[0]]]}" aria-label="${esc(h.name)}"><span class="f" style="${faceBg(x, 56, 44)}"></span>${eld((FX[x] || {}).element, 15)}${S.team.includes(x) ? '<i class="tmk" title="ในทีม"></i>' : ''}<i class="lvn">${LV.get(x).lv}</i><b>${esc(h.name)}</b></button>`; };
 function heroStrip(curId) {
   const f = ui.heroLine, list = ORDER.filter(x => f === 'ทั้งหมด' || BC.H[x].lines.includes(f));
   return `<div class="hstrip"><button class="rb" data-act="heroFilter" aria-label="เลือกสาย">${gl('filter', 20)}<span class="lb">${f === 'ทั้งหมด' ? list.length : esc(f)}</span></button><div class="cards" data-ks="strip">${list.map(x => hcard(x, x === curId, `data-go="hero" data-arg="${x}"`)).join('')}</div></div>`;
@@ -302,11 +326,11 @@ function vHeroes() { return vHero(ui.lastHero && BC.H[ui.lastHero] ? ui.lastHero
 function vHero(id) {
   ui.lastHero = id;
   const h = BC.H[id], el = (FX[id] || {}).element, b = bk(id), inT = S.team.includes(id), tab = ui.heroTab, isMain = mainOf() === id;
-  const c = cur(id), v = BC.validate(h, c, c.tree, (D.builds[id] || {}).skill_rare), k = v.c, l0 = h.lines[0], lc = LC[LK[l0]] || '#b98aff';
-  const gems = BC.SLOTS.reduce((n, s) => n + BC.gemsOf(c, s).length, 0);
+  const c = cur(id), v = BC.validate(h, c, c.tree, (D.builds[id] || {}).skill_rare), k = lvCosts(id), l0 = h.lines[0], lc = LC[LK[l0]] || '#b98aff';
+  const act = lvSet(id), gems = BC.SLOTS.reduce((n, s) => n + BC.gemsOf(act, s).length, 0), so = LV.socks(id), lr = LV.get(id), lcap = LV.cap(lr.asc);
   const stats = [[eld(el, 22) || gl('star', 17), 'ธาตุ', esc(el || '—')], [lineIco(l0, 22), 'สาย', esc(h.lines.join(' + '))], [art('line', 'energy', 22), 'สกิลใช้พลังงาน', k.skill],
-    [art('line', 'teampt', 22), 'อัลติใช้แต้มทีม', k.tp + (k.ue ? ` · พลังงาน ${k.ue}` : '')], [gl('gem', 17, '#c79cff'), 'เจม', `${gems}/4${c.unique ? ' · ไอเทม 1' : ''}`]];
-  const body = tab === 'gems' ? heroGems(id, v) : tab === 'tree' ? heroTree(id) : heroMoves(id);
+    [art('line', 'teampt', 22), 'อัลติใช้แต้มทีม', k.tp + (k.ue ? ` · พลังงาน ${k.ue}` : '')], [gl('gem', 17, '#c79cff'), 'เจม', `${gems}/${so.basic + so.skill + so.ult}${c.unique ? ' · ไอเทม 1' : ''}`]];
+  const body = tab === 'gems' ? heroGems(id, v, k) : tab === 'tree' ? heroTree(id) : heroMoves(id);
   post = () => { const e = document.querySelector('.hstrip .hcd.on'); if (e) e.scrollIntoView({ block: 'nearest', inline: 'center' }); };
   return `<section class="sk pur hpg pic">
   ${sparks([['36%', '16%', 10, .6, .7], ['57%', '12%', 14, .5, 1.4], ['30%', '40%', 9, .4, 2]])}
@@ -318,7 +342,7 @@ function vHero(id) {
     <div class="hp-id"><span class="lnp" style="--c1:${lc};--c2:${shadeHex(lc, .55)}">${eld(el, 16)}สาย${esc(l0)}${el ? ' · ' + esc(el) : ''}</span>
       <div class="npl"><i class="a"></i><b>${esc(h.name)}</b><i class="z"></i></div>
       <span class="role">${ROLEID[h.start] ? art('role', ROLEID[h.start], 22) : ''}${esc(h.role || '')}</span>${isMain ? '<span class="mainb">★ ตัวหลักของทีม</span>' : ''}
-      <span class="stars">${gl('star', 16, '#ffd24a').repeat(6)}</span><span class="lvt">Lv. 80/80 <span class="sample2">ตัวอย่าง</span></span><div class="maxb">MAX</div></div>
+      <span class="stars">${gl('star', 16, '#ffd24a').repeat(6)}</span><button class="lvbtn" data-act="lvOpen" data-v="${id}" aria-label="อัปเลเวล"><span class="lvt">Lv. ${lr.lv}/${lcap}${lr.asc ? ` · ทะลวง ${lr.asc}` : ''}</span><span class="xpb"><i style="width:${lvPct(lr)}%"></i></span><span class="lvup">${LV.canAscend(id) ? 'ทะลวงขั้นได้' : lr.max ? 'ทดสอบ Lv 80' : 'อัปเลเวล'}</span></button></div>
     <div class="hp-fig"><span class="ring" style="--rc:#d9b8ff"></span><div class="fig"><img src="${heroSrc(id)}" alt="${esc(h.name)}"></div></div>
     <aside class="hp-r">${tab === 'over' ? `<div class="stats">${stats.map(([g, t, x]) => `<div>${g}<span>${t}</span><b>${x}</b></div>`).join('')}</div>` : ''}
       <div class="tabs3" role="tablist">${[['over', 'ท่า'], ['gems', 'เจม'], ['tree', 'ผัง']].map(([q, t]) => `<button role="tab" class="ctab${tab === q ? ' on' : ''}" aria-selected="${tab === q}" data-act="heroTab" data-v="${q}">${t}</button>`).join('')}</div>
@@ -343,10 +367,13 @@ function showMove(id, slot) {
     <p class="cost">${moveCost(slot, k)}</p>${tags.length ? `<div class="tags">${tags.map(x => `<span>${esc(x)}</span>`).join(' ')}</div>` : ''}
     ${slot !== 'talent' ? `<p class="cost">เจมในท่านี้: ${gm.length ? gm.map(esc).join(' · ') : 'ยังไม่ใส่'}</p>` : ''}<div class="row">${see}<button class="wpill" data-act="hlpClose">ปิด</button></div></div>`);
 }
-function heroGems(id, v) {
-  const h = BC.H[id], c = cur(id), k = v.c, it = c.unique && BC.U[c.unique], errs = [];
+function heroGems(id, v, k) {
+  const h = BC.H[id], c = cur(id), it = c.unique && BC.U[c.unique], errs = [], so = LV.socks(id), asc = LV.get(id).asc; k = k || v.c;
   const row = slot => `<div class="gsl"><span class="mtile mt2" title="${BC.SLOT_TH[slot]}">${art('role', slot === 'basic' ? 'basic' : slot === 'skill' ? 'skill' : 'ult', 40)}</span><div class="ss">${c.gems[slot].map((n, i) => {
       const bad = v.sock[slot + ':' + i]; if (bad && n) errs.push(`${n}: ${bad}`);
+      const la = i >= so[slot] ? LV.sockAsc(slot, i) : 0;
+      if (la && !n) return `<button class="sk2 e lk" data-act="whyToast" data-v="ช่องนี้เปิดเมื่อทะลวงขั้น ${la} (ตอนนี้ขั้น ${asc})">${gl('lock', 15, '#ffd27a')}ทะลวงขั้น ${la}</button>`;
+      if (la) { const g = BC.G[n]; return `<button class="sk2 lk" data-act="gemPick" data-v="${id}|${slot}|${i}">${gemIcon(g, 32)}<span>${esc(n)}<i class="lkn">${gl('lock', 11, '#ffd27a')}ทะลวงขั้น ${la}</i></span></button>`; }
       if (!n) return `<button class="sk2 e" data-act="gemPick" data-v="${id}|${slot}|${i}" aria-label="ใส่เจม${BC.SLOT_TH[slot]} ช่อง ${i + 1}">＋ เจม</button>`;
       const g = BC.G[n]; return `<button class="sk2${bad ? ' bad' : ''}" data-act="gemPick" data-v="${id}|${slot}|${i}">${gemIcon(g, 32)}<span>${esc(n)}${starOn(g, h) ? '<i class="star">★</i>' : ''}</span></button>`; }).join('')}</div></div>`;
   const rows = BC.SLOTS.map(row).join(''), all = [...errs, ...v.list];
@@ -356,9 +383,9 @@ function heroGems(id, v) {
   ${all.length ? `<div class="errs">${all.map(x => `<p>✗ ${esc(x)}</p>`).join('')}</div>` : ''}`;
 }
 function heroTree(id) {
-  const h = BC.H[id], c = cur(id), keys = BC.keysOf(c.tree);
-  return `<div class="tmini"><svg viewBox="-650 -650 1300 1300" data-go="tree" data-arg="${id}" role="button" aria-label="เปิดผังพรสวรรค์">${treeSVG(h, c.tree, null, [])}</svg>
-    <div class="tx"><p>ใช้ <b>${c.tree.length}</b>/${BC.POINTS} แต้ม</p><p>จุดหลัก <b>${keys.length}</b>/${BC.MAX_KEYS}</p>${keys.map(q => `<p style="color:${COL[BC.N[q].region]}">${esc(BC.N[q].name)}</p>`).join('')}<p style="font-size:12px;color:#d9cdee">เริ่มที่จุด${esc(h.start)}</p></div></div>
+  const h = BC.H[id], c = cur(id), act = lvSet(id).tree, keys = BC.keysOf(act), plan = c.tree.filter(i => !act.includes(i));
+  return `<div class="tmini"><svg viewBox="-650 -650 1300 1300" data-go="tree" data-arg="${id}" role="button" aria-label="เปิดผังพรสวรรค์">${treeSVG(h, act, null, plan)}</svg>
+    <div class="tx"><p>ใช้ <b>${act.length}</b>/${LV.pts(id)} แต้ม</p><p>จุดหลัก <b>${keys.length}</b>/${LV.keys(id)}</p>${plan.length ? `<p style="font-size:12px;color:#ffd27a">วางไว้อีก ${plan.length} จุด (เส้นประ)</p>` : ''}${keys.map(q => `<p style="color:${COL[BC.N[q].region]}">${esc(BC.N[q].name)}</p>`).join('')}<p style="font-size:12px;color:#d9cdee">เริ่มที่จุด${esc(h.start)}</p></div></div>
   <div class="tbtns"><button class="gbtn" data-go="tree" data-arg="${id}">${gl('tree', 18, '#3b2400')}เปิดผัง</button><button class="wpill" data-act="treeRec" data-v="${id}">ทางแนะนำ</button></div>`;
 }
 
@@ -404,7 +431,7 @@ function treeSVG(h, ids, sel, preview) {
       if (isSel) s += `<circle cx="${x}" cy="${y}" r="33" fill="none" stroke="#fff" stroke-width="4"/>`;
     }
   }
-  return s + `<text class="cn" x="0" y="-12">${esc(h.start)}</text><text class="cs" x="0" y="20">${ids.length}/${BC.POINTS}</text>`;
+  return s + `<text class="cn" x="0" y="-12">${esc(h.start)}</text><text class="cs" x="0" y="20">${ids.length}/${LV.pts(h.id)}</text>`;
 }
 function vTree(id) {
   const h = BC.H[id];
@@ -419,9 +446,10 @@ function drawTree() {
   const t = ui.tree, h = BC.H[t.id], c = cur(t.id), svg = $('#tmap'); if (!svg) return;
   let pre = [];
   if (t.sel && !c.tree.includes(t.sel) && t.sel !== BC.startOf(h)) { const p = BC.planNode(h, c, c.tree, t.sel); if (p.path) pre = p.path.filter(i => i !== t.sel); }
-  svg.innerHTML = treeSVG(h, c.tree, t.sel, pre);
-  const keys = BC.keysOf(c.tree).length;
-  $('#tpts').innerHTML = `ใช้ <b>${c.tree.length}</b>/${BC.POINTS} · จุดหลัก <b>${keys}</b>/${BC.MAX_KEYS}`;
+  const act = lvSet(t.id).tree, plan = c.tree.filter(i => !act.includes(i));
+  svg.innerHTML = treeSVG(h, act, t.sel, [...plan, ...pre]);
+  const keys = BC.keysOf(act).length;
+  $('#tpts').innerHTML = `Lv ${LV.get(t.id).lv} · ใช้ <b>${act.length}</b>/${LV.pts(t.id)} · จุดหลัก <b>${keys}</b>/${LV.keys(t.id)}${plan.length ? ` · วางไว้อีก ${plan.length}` : ''}`;
   const T = D.talent_tree, n = t.sel && BC.N[t.sel];
   let card = '<div class="card"><p>แตะจุดบนผังเพื่อดูว่าได้อะไร แล้วกดปุ่มลงแต้ม ระบบเดินทางที่สั้นที่สุดจากทางที่ลงไว้ให้</p><p class="hint">ลากเพื่อเลื่อน · ถ่างสองนิ้วหรือปุ่มแว่นขยายเพื่อซูม</p></div>';
   if (n) {
@@ -433,7 +461,8 @@ function drawTree() {
     else if (n.stats) info = `<ul>${n.stats.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
     else info = `<p>${n.id === BC.startOf(h) ? 'จุดเริ่มของ' + esc(h.name) + ' (บทบาท' + esc(h.start) + ')' : 'จุดเริ่มของบทบาท' + esc(n.role) + ' เดินผ่านไม่ได้'}</p>`;
     let btn = '';
-    if (c.tree.includes(n.id)) { const back = c.tree.length - BC.refund(h, c.tree, n.id).length; btn = `<button class="stk dark act" data-act="tBack">เอาแต้มคืน ${back} แต้ม</button>${back > 1 ? '<p class="hint">รวมจุดที่ต่อจากจุดนี้</p>' : ''}`; }
+    if (c.tree.includes(n.id)) { const back = c.tree.length - BC.refund(h, c.tree, n.id).length, on = act.includes(n.id);
+      btn = `${on ? '' : `<p class="hint" style="color:#ffd27a">อยู่ในทางที่วางไว้ ยังไม่ทำงาน · ${n.kind === 'key' && !LV.keys(t.id) ? 'จุดหลักเปิดที่ทะลวงขั้น 2' : n.kind === 'key' && BC.keysOf(act).length >= LV.keys(t.id) ? 'จุดหลักอันที่สองเปิดที่ทะลวงขั้น 4' : 'แต้มยังไม่พอ ได้เพิ่มทุก 2 เลเวล'}</p>`}<button class="stk dark act" data-act="tBack">${on ? 'เอาแต้มคืน' : 'เอาออกจากทาง'} ${back} ${on ? 'แต้ม' : 'จุด'}</button>${back > 1 ? '<p class="hint">รวมจุดที่ต่อจากจุดนี้</p>' : ''}`; }
     else if (n.kind !== 'start') { const p = BC.planNode(h, c, c.tree, n.id); btn = p.why ? `<button class="stk act" disabled>ลงแต้มไม่ได้</button><p class="bad" style="margin-top:6px;font-size:14px">${esc(p.why)}</p>` : `<button class="stk gold act" data-act="tTake">ลงแต้ม ${p.path.length} แต้ม</button>`; }
     card = `<div class="card nd"><h3 style="color:${colOf(n)}">${esc(title)}</h3><p class="kind">${kind} · ${esc(place)}</p>${info}${btn}</div>`;
   }
@@ -501,7 +530,7 @@ function vTeam() {
     if (!id) return `<button class="slot2 e${sel ? ' sel' : ''}" data-act="slot" data-v="${i}" style="left:${x}%;top:${top}%" aria-label="ช่อง ${i + 1} ว่าง"><span class="ring" style="--rc:#ffffff66"></span><span class="plus">＋</span></button>`;
     const h = BC.H[id];
     return `<div class="slot2 f${sel ? ' sel' : ''}" role="button" tabindex="0" data-act="slot" data-v="${i}" style="left:${x}%;top:${top}%;--hk:${id === 'owl_witch' ? .8 : 1}" aria-label="ช่อง ${i + 1} ${esc(h.name)}"><span class="ring" style="--rc:${row === 'f' ? '#7fc8ff' : '#ff9ad5'}"></span><div class="fig"><img src="${heroSrc(id)}" alt=""></div>
-      <span class="ttag">${eld((FX[id] || {}).element, 15)}<span style="color:${LC[LK[h.lines[0]]]}">${esc(h.lines[0])}</span><b>Lv.80</b></span>
+      <span class="ttag">${eld((FX[id] || {}).element, 15)}<span style="color:${LC[LK[h.lines[0]]]}">${esc(h.lines[0])}</span><b>Lv.${LV.get(id).lv}</b></span>
       ${main === id ? `<span class="mrib" style="top:calc(-1 * ${H} * var(--hk) + 10px)" title="ตัวหลัก"><span>★</span></span>` : `<button class="mstar" data-act="setMain" data-v="${id}" style="top:calc(-1 * ${H} * var(--hk) + 10px)" aria-label="ตั้ง${esc(h.name)}เป็นตัวหลัก"><span>☆</span></button>`}</div>`;
   }).join('');
   const cnt = {}; S.team.forEach(id => BC.H[id].lines.forEach(l => (cnt[l] = (cnt[l] || 0) + 1)));
@@ -536,6 +565,7 @@ function vStages() {
   if (side === 'zone') panel = `<aside class="zsheet" data-ks="zs"><div class="zh"><b>${z.id} ${esc(z.name)}</b>${close}</div>
     <p class="sub">เกาะ 1 · เกาะพงไพร · ${esc(z.scene)} · ความเข้ม ${esc(z.heat)}</p><p>${esc(z.story)} <span class="sample2">เรื่องร่าง</span></p>
     <div class="zfoes">${foeFaces(z)}</div><p class="sub">หัวหน้า: ${esc(ENAME[z.elite] || '')} · พบฮีโร่: ${esc(z.meet)}</p>
+    ${LV.ZONE[z.id] ? `<p class="sub">เลเวลแนะนำ <b class="zlv${S.team.length && S.team.reduce((a, id) => a + LV.get(id).lv, 0) / S.team.length < LV.ZONE[z.id].lv ? ' low' : ''}">Lv ${LV.ZONE[z.id].lv}</b> · ทีม Lv ${S.team.map(id => LV.get(id).lv).join('/') || '—'} · ชนะได้ EXP ${fmt(LV.ZONE[z.id].xp)} ทุกตัว · ${(zrec(z.id).win | 0) ? 'ได้อีก' : 'ครั้งแรก'}: ${esc(rewardTxt((zrec(z.id).win | 0) ? LV.ZONE[z.id].again : LV.ZONE[z.id].first))}</p>` : ''}
     <div class="zteam">${S.team.map(id => `<span class="fc" style="${faceBg(id, 36)}" title="${esc(BC.H[id].name)}"></span>`).join('') || '<span class="sub">ยังไม่มีทีม</span>'}<button class="wpill" data-go="team">${gl('swap', 16, '#2b2340')}จัดทีม</button></div>
     ${fightBtn(z, 'zgo', 'เริ่มสู้')}</aside>`;
   else if (side === 'daily') panel = `<aside class="zsheet"><div class="zh"><b>ด่านประจำวัน</b>${close}</div><p class="sub"><span class="sample2">ตัวอย่าง</span> ยังไม่มีในฉากต่อสู้ จำนวนรอบต่อวันและของรางวัลยังไม่ได้ตัดสิน</p>
@@ -663,6 +693,7 @@ function vOptions() {
   <div class="opt"><div class="tx">ความเร็วการต่อสู้ x2<small>ท่าและศัตรูเล่นเร็วขึ้น${EXT ? ' · ตั้งได้ในเกมบนเว็บ' : ''}</small></div>${tg('optSpd', fast, EXT)}</div>
   <div class="opt"><div class="tx">จอสั่น<small>ปิดถาวรตามที่เจ้าของเกมสั่ง</small></div>${tg('', false, true)}</div>
   <div class="opt"><div class="tx">หน้าดูข้อมูลแยก<small>ผังพรสวรรค์และหน้าปรับแต่งสกิลแบบหน้าเว็บ</small></div><a class="stk dark" href="${EXT ? PAGES : ''}tree.html" ${EXT ? 'target="_blank" rel="noopener"' : ''}>ผัง</a><a class="stk dark" href="${EXT ? PAGES : ''}skills.html" ${EXT ? 'target="_blank" rel="noopener"' : ''}>เจม</a></div>
+  <div class="opt"><div class="tx">ทดสอบ: ฮีโร่ทุกตัวเลเวล 80<small>ทะลวงขั้น 6 ใช้ผังและเจมครบ ไว้ลองชุดสกิล · ปิดแล้วกลับเป็นเลเวลจริง</small></div>${tg('lvMax', LV.isMax())}</div>
   <div class="opt"><div class="tx">เริ่มหน้าหลักใหม่<small>ล้างบิลด์ ทีม ภารกิจ และของตัวอย่างในหน้านี้</small></div><button class="stk dark" data-act="resetHome">ล้าง</button></div>
   ${EXT ? '' : `<div class="opt"><div class="tx">ลบเซฟการต่อสู้<small>ล้างด่านที่เล่นค้างและสถิติชนะแพ้</small></div><button class="stk dark" data-act="resetBattle">ลบ</button></div>`}
   <p class="hint">ต้นแบบ 2026-12-19 · ภาค 1 ราเงากลืนป่า</p></div></section>`;
@@ -771,6 +802,18 @@ const ACT = {
   heroFilter: () => modal(`<h3>เลือกสาย</h3><div class="lchips">${['ทั้งหมด', ...LINE_ORDER].map(l => `<button class="ctab${ui.heroLine === l ? ' on' : ''}" data-act="heroLineSet" data-v="${l}">${l === 'ทั้งหมด' ? 'ทั้งหมด' : 'สาย' + l}</button>`).join('')}</div>`),
   heroLineSet: v => { ui.heroLine = v; $('#hlp').hidden = true; render(true); },
   treeRec: v => { cur(v).tree = recSet(v).tree; save(); render(true); toast('ลงแต้มตามทางแนะนำแล้ว'); },
+  lvOpen: v => lvShow(v),
+  lvBook: v => { const [id, k] = v.split('|'); if (!(S.mat[k] > 0)) return toast('ไม่มี' + MAT[k][0]); if (!LV.room(id)) return toast('ถึงเพดานเลเวลแล้ว ทะลวงขั้นก่อน');
+    S.mat[k]--; const g = LV.gain(id, LV.BOOK[k]); lvShow(id); toast(g.lv > g.lv0 ? `เลเวลอัปเป็น ${g.lv}!` : `EXP +${fmt(LV.BOOK[k])}`) ; },
+  lvFill: id => { let used = 0, g0 = LV.get(id).lv;
+    for (let n = 0; n < 999; n++) { const room = LV.room(id); if (room <= 0) break;
+      const k = ['exp3', 'exp2', 'exp1'].find(q => S.mat[q] > 0 && LV.BOOK[q] <= room) || ['exp1', 'exp2', 'exp3'].find(q => S.mat[q] > 0); if (!k) break;
+      S.mat[k]--; LV.gain(id, LV.BOOK[k]); used++; }
+    lvShow(id); toast(used ? `ใช้หนังสือ ${used} เล่ม · Lv ${g0} → ${LV.get(id).lv}` : 'ไม่มีหนังสือ EXP'); },
+  lvAsc: id => { const r = LV.get(id), c = LV.ASC[r.asc + 1]; if (!LV.canAscend(id) || !c) return;
+    if ((S.mat.stone | 0) < c.stone) return toast(`หินทะลวงไม่พอ (มี ${S.mat.stone | 0} ต้องใช้ ${c.stone})`); if (S.player.coin < c.coin) return toast('เหรียญไม่พอ');
+    S.mat.stone -= c.stone; S.player.coin -= c.coin; LV.ascend(id); const u = LV.UNLOCK.find(([a]) => a === r.asc + 1); lvShow(id); toast(`ทะลวงขั้น ${r.asc + 1} แล้ว${u ? ' · ปลด' + u[1] : ''}`, 2600); },
+  lvMax: () => { LV.setMax(!LV.isMax()); render(true); toast(LV.isMax() ? 'ทุกตัวเลเวล 80 (ทดสอบ)' : 'กลับเป็นเลเวลจริง'); },
   dlgNo: () => { $('#dlg').hidden = true; dlgYes = null; }, dlgYes: () => { $('#dlg').hidden = true; const f = dlgYes; dlgYes = null; if (f) f(); }
 };
 document.addEventListener('click', e => {
@@ -782,7 +825,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => { if (e.target.id === 'pname') { S.player.name = e.target.value.trim().slice(0, 16) || 'ผู้พิทักษ์ป่า'; save(); toast('บันทึกชื่อแล้ว'); } });
 addEventListener('keydown', e => { const rb = e.target.closest && e.target.closest('[role=button][data-act]'); if (rb && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); rb.click(); return; } if (e.key !== 'Escape') return; if (!$('#hlp').hidden) $('#hlp').hidden = true; else if (!$('#fx').hidden) closeFx(); else if (!$('#dlg').hidden) ACT.dlgNo(); else if (document.querySelector('.res')) ACT.resClose(); else if (ui.dw) closeDw(); });
 addEventListener('hashchange', () => render());
-window.__home = () => ({ view: view.name, arg: view.arg, team: S.team.slice(), player: Object.assign({}, S.player), builds: Object.keys(S.builds).length, tree: ui.tree && cur(ui.tree.id).tree.length });
+window.__home = () => ({ view: view.name, arg: view.arg, team: S.team.slice(), player: Object.assign({}, S.player), builds: Object.keys(S.builds).length, tree: ui.tree && cur(ui.tree.id).tree.length, mat: Object.assign({}, S.mat) });
 
 // ---------- start ----------
 function start(saved) {
@@ -790,10 +833,11 @@ function start(saved) {
   if (!st) try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   S = sanitize(st);
   const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => S);
+  const got = LV.takeInbox(); if (got) { give(got); save(); setTimeout(() => toast('ได้ของจากการต่อสู้: ' + rewardTxt(got), 3600), 300); }   // battle rewards (js/level.js inbox)
   render();
 }
 Promise.all([fetch('data/build_th.json').then(r => r.json()), fetch('effects/effects.json').then(r => r.json()).catch(() => [])]).then(([d, fx]) => {
-  D = d; window.__D = d; BC.init(D); fx.forEach(e => (FX[e.id] = e));
+  D = d; window.__D = d; BC.init(D); BC.lim = lvLim; fx.forEach(e => (FX[e.id] = e));
   ORDER = LINE_ORDER.flatMap(l => D.heroes.filter(h => h.lines[0] === l).map(h => h.id)); D.heroes.forEach(h => { if (!ORDER.includes(h.id)) ORDER.push(h.id); });
   D.talent_tree.regions.forEach(r => (REGNAME[r.id] = r.name));
   gemDefs();
