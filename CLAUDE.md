@@ -129,7 +129,8 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   Team picker = ⚙ → 👥 เลือกทีม (1–4 of the 35 heroes, saved in opt.team). Owl witch and white tiger have their full kits
   (and clip frames for idle / hurt / death / buff in battle, assets/<id>/; white tiger also stance + counter),
   red, bear_bass, phoenix, lace_lady, betta, tiger, scorpion, lion and green use still pose pictures instead of clips (owner 2026-12-19: PA in index.html, assets/<id>/, effects/<id>/ snaps between them; the next pose heroes join the PA list one by one), the squad its prototype kit,
-  everyone else a generic kit from data/build_th.json move tags (ROSTER in index.html) until their line mechanics are built.
+  everyone else (29 heroes) its REAL kit from js/kits.js (2026-12-20; numbers Claude filled in: KITS_BATTLE_TH.md); heroes without a
+  kit (none in ROSTER today) fall back to the generic kit from data/build_th.json move tags (genEffect).
   A link can pick the team: index.html?team=owl_witch,white_tiger.
   Hero pictures: assets/heroes/<id>.webp (cut from the effect files; replace when new sprites come). Rules for the effect
   chat: effects/HANDOFF_TH.md.
@@ -181,7 +182,19 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   item (It), costs (BC.costs → skCost/ulCost/basicGain). Every hit of a commanded move goes hitFoe() → hitOne() (reshape
   gems, dmgMul/armMul, after-hit gems, items); raw hits use hitFoe0(). CTX = the move being done (set in doMove(), which
   wraps doMove0()). heal()/shieldTo()/tauntBy()/takenMul()/defMul()/woundTurns()/harvest() carry the rest. Not in battle yet
-  (do nothing at all): BOFF_G / BOFF_I. Tests: window.__B, window.__BLD.
+  (do nothing at all): BOFF_G = ไฟสำรอง, ธาตุแปร (the line gems/items work since 2026-12-20). Tests: window.__B, window.__BLD.
+- Line mechanics (2026-12-20, block "combo-line mechanics" in index.html, before the ult cut-in helper): wounds of many kinds
+  f.wds {kind:{r,left,o,nm,st}} (wList/woundOn/ripen/harvest/harvestAll), signals + follow-ups (sendSignal/followUp/followTail,
+  depth guard FDEPTH), armour break → f.brk rounds then grows back + giveShard() to mainHero() (BT.shards ≤ 6, kit.onShard),
+  crown BT.crown {h,g} (addGems/useGems/crownTo; 5 gems → BT.xq extra action), extra action = phase 'extra' (askExtra, the
+  #cards click resolves BT.xres, #cards.xpick glows; auto uses aiPick), grudge (grudgeAdd/grudgeSend/grudgeToTank, h.gb = the
+  main hero's next-attack bonus), slowOn (boss big move → f.delayed / f.keepBig), numbOn stacks (numbMul), shields h.shs
+  [{v,left,o,hard}] (shieldAdd/shAbsorb/shSync, total ≤ 60%), buffs h.bf / f.bf {k:'atk'|'taken'}, marks f.mk / h.mk (chips).
+  Talents listen to emit(event, e) (hit break kill harvest ripe wound follow signal shard grudge gemsUsed extraStart extraDone
+  aim aimBig struck foeAct hurt dying heal absorbed moveDone used roundStart roundEnd); timed work goes to later() and runs in
+  flushLater() after each move / enemy hit / round start / round end. Kits get the API object G (window.__G in tests).
+  js/kits.js = window.KITS_MAKE(G) → kits {desc, b, s1, u, follow, onSignal, onShard, onGrudge, on, init, chips, ai}; doMove0()
+  pays costs then calls the kit. Test helpers in the chat's work dir: kt.py (auto teams), xt*.py (extra action / signals).
 - Enemy attack effects (owner 2026-12-20): enemyPhase() awaits enemyStrike(i, heroes, big) → damage at impact; styles per
   kind in ATK_STYLE (lunge, charge, hop, pebble, slime, tendril, beam; big move = wave), drawn by drawEnFx() after the units,
   enemy body moves by foeAtkOffset() inside clSlot(). New enemies: add their kind to ATK_STYLE.
