@@ -701,13 +701,13 @@
   "element": "น้ำแข็ง",
   "kit": "effects/wolf/KIT_FROM_EFFECT.md",
   "kit_original": false,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Snow Slash",
     "file": "effects/wolf/basic.html",
-    "duration_s": 2,
+    "duration_s": 1.93,
     "hit_times_s": [
      0.65
     ]
@@ -716,54 +716,75 @@
     "slot": "skill",
     "name": "Ice Fang",
     "file": "effects/wolf/skill.html",
-    "duration_s": 3.4,
+    "duration_s": 3.17,
     "hit_times_s": [
-     0.8,
-     0.98,
-     1.17,
-     1.87,
-     1.95
+     0.73,
+     0.92,
+     1.1,
+     1.8,
+     1.88
     ]
    },
    {
     "slot": "ult",
     "name": "Winter Hunt",
     "file": "effects/wolf/ult.html",
-    "duration_s": 8.6,
+    "duration_s": 8.9,
     "hit_times_s": [
-     4.05,
-     4.17,
-     4.28,
-     5.27,
-     5.27,
-     5.27
+     4.12,
+     4.23,
+     4.35,
+     5.33,
+     5.33,
+     5.33
     ]
    },
    {
     "slot": "talent",
     "name": "Pack Leader · Alpha Turn",
     "file": "effects/wolf/talent.html",
-    "duration_s": 5.87,
+    "duration_s": 6,
     "hit_times_s": [
-     2.62,
+     2.63,
      2.77,
      2.9,
      2.9,
      2.98,
-     3.07,
-     3.13,
+     3.1,
      3.18,
      3.27,
-     3.33,
-     3.33,
-     3.38,
-     3.5,
-     3.5,
-     3.63,
-     3.78,
-     3.95,
-     4.13
+     3.35,
+     3.42,
+     3.48,
+     3.57,
+     3.67,
+     3.75,
+     3.85,
+     3.92,
+     4.08,
+     4.27
     ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/wolf/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/wolf/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/wolf/buff.html",
+    "duration_s": 2.65,
+    "hit_times_s": []
    }
   ]
  },
@@ -1063,13 +1084,13 @@
   "element": "พิษ",
   "kit": "effects/hyena/KIT_FROM_EFFECT.md",
   "kit_original": false,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Spray",
     "file": "effects/hyena/basic.html",
-    "duration_s": 1.93,
+    "duration_s": 1.9,
     "hit_times_s": [
      0.83,
      0.83,
@@ -1080,16 +1101,16 @@
     "slot": "skill",
     "name": "City Tag",
     "file": "effects/hyena/skill.html",
-    "duration_s": 3.92,
+    "duration_s": 3.9,
     "hit_times_s": [
-     0.98,
+     0.97,
      1.05,
      1.13,
      1.23,
-     1.83,
-     2.03,
-     2.18,
-     2.3
+     1.82,
+     2.02,
+     2.17,
+     2.28
     ]
    },
    {
@@ -1112,6 +1133,27 @@
     "hit_times_s": [
      0
     ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/hyena/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/hyena/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/hyena/buff.html",
+    "duration_s": 2.65,
+    "hit_times_s": []
    }
   ]
  },
@@ -1649,7 +1691,7 @@
   "element": "ไฟ",
   "kit": "effects/kitsune/KIT.md",
   "kit_original": true,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
@@ -1657,27 +1699,27 @@
     "file": "effects/kitsune/basic.html",
     "duration_s": 2.22,
     "hit_times_s": [
-     0.73,
-     0.98
+     0.75,
+     1
     ]
    },
    {
     "slot": "skill",
     "name": "Fox Fire",
     "file": "effects/kitsune/skill.html",
-    "duration_s": 3.47,
+    "duration_s": 3.48,
     "hit_times_s": [
-     0.75,
-     0.87,
-     1.02,
-     1.72
+     0.78,
+     0.9,
+     1.05,
+     1.75
     ]
    },
    {
     "slot": "ult",
     "name": "Nine-Tail Dance",
     "file": "effects/kitsune/ult.html",
-    "duration_s": 9.27,
+    "duration_s": 9.2,
     "hit_times_s": [
      3.48,
      3.58,
@@ -1698,6 +1740,27 @@
     "name": "Growing Tails",
     "file": "effects/kitsune/talent.html",
     "duration_s": 2.55,
+    "hit_times_s": []
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/kitsune/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/kitsune/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/kitsune/buff.html",
+    "duration_s": 2.65,
     "hit_times_s": []
    }
   ]
@@ -2178,45 +2241,45 @@
     "slot": "basic",
     "name": "Venom Round",
     "file": "effects/spider/basic.html",
-    "duration_s": 2.4,
+    "duration_s": 1.75,
     "hit_times_s": [
-     0.67
+     0.43
     ]
    },
    {
     "slot": "skill",
     "name": "Web Trap",
     "file": "effects/spider/skill.html",
-    "duration_s": 4.05,
+    "duration_s": 3.55,
     "hit_times_s": [
-     1.88,
-     2.08,
-     2.25
+     1.75,
+     1.95,
+     2.12
     ]
    },
    {
     "slot": "ult",
     "name": "Eight-Eye Lock-On",
     "file": "effects/spider/ult.html",
-    "duration_s": 9.78,
+    "duration_s": 8.62,
     "hit_times_s": [
+     3.95,
+     4.08,
+     4.23,
+     4.38,
      4.52,
-     4.65,
-     4.78,
-     4.92,
-     5.07,
-     5.22,
-     5.35,
-     5.48
+     4.67,
+     4.8,
+     4.93
     ]
    },
    {
     "slot": "talent",
     "name": "Still Ambush",
     "file": "effects/spider/talent.html",
-    "duration_s": 4.17,
+    "duration_s": 3.57,
     "hit_times_s": [
-     1.67
+     1.45
     ]
    },
    {
@@ -2230,14 +2293,14 @@
     "slot": "death",
     "name": "Knocked out · death pose",
     "file": "effects/spider/death.html",
-    "duration_s": 3.22,
+    "duration_s": 3.08,
     "hit_times_s": []
    },
    {
     "slot": "buff",
     "name": "Buffed · buff pose",
     "file": "effects/spider/buff.html",
-    "duration_s": 2.6,
+    "duration_s": 2.65,
     "hit_times_s": []
    }
   ]
