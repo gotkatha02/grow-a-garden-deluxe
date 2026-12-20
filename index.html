@@ -222,6 +222,7 @@
 </div>
 <script src="js/build_core.js"></script>
 <script src="js/kits.js"></script>
+<script src="js/foes_i1.js"></script>
 <script>
 (()=>{
 const W=1920,H=1080;
@@ -617,10 +618,12 @@ function heroTag(H,x,y,h){const u=Math.max(.8,.78+(y-450)/900),el=(ROSTER[H.id]|
   if((BT.shards|0)>0&&mainHero()===H)chip('SHARD',String(BT.shards),'#9fe8ff');
   if((H.gb|0)>0)chip('ไฟ','+'+Math.round(Math.min(100,H.gb)*.5)+'%','#ff9a6a');
   if(H.mk)Object.values(H.mk).forEach(m=>chip(m.g||'MARK',m.n==null?'':String(m.n),m.c||'#f3eefc'));
+  if(H.hw&&H.hw.length)chip('DROP',String(H.hw.length),'#ff8a8a');
   const K=kitOf(H.id);if(K&&K.chips)try{(K.chips(H)||[]).forEach(c=>chip(c[0],c[1]==null?'':String(c[1]),c[2]||'#f3eefc'));}catch(e){}}
 // status chips (wound + ripeness, numb, ant crown, armor broken) drawn in one row starting at x0
 function tagChips(F,x0,cy,u){const chips=[];
   wList(F).sort((a,b)=>b.r-a.r).slice(0,3).forEach(w=>chips.push(['wd',w.r,wCol(w.o)]));if(F.numb>0)chips.push(['numb',F.numbN||1]);if(F.crown)chips.push(['crown',F.crown]);if(F.broke)chips.push(['broke',0]);
+  {const A=FAI[F.kind],m=A&&A.mark?A.mark(F):null;if(m)chips.push(['mk',m.n==null?'':m.n,m.c||'#fff',m.g||'MARK']);}
   if(F.stun||F.delayed)chips.push(['slow','']);if(F.warn)chips.push(['warn','']);if(F.mk)Object.values(F.mk).forEach(m=>chips.push(['mk',m.n==null?'':m.n,m.c||'#fff',m.g||'MARK']));
   let cx=x0;const chh=31*u;ctx.save();ctx.font=`600 ${Math.round(24*u)}px Mitr,system-ui`;ctx.textBaseline='middle';ctx.textAlign='left';
   chips.forEach(([kd,n,col,gk])=>{const txt=kd==='broke'?'+30%':String(n),ic=kd!=='broke'||!!uiReady('BROKE'),w2=ctx.measureText(txt).width+(ic?(txt?36:30):18)*u,ripe=kd==='wd'&&n>=3;
@@ -633,18 +636,18 @@ function tagChips(F,x0,cy,u){const chips=[];
     ctx.fillStyle=ripe?'#ffe39a':kd==='broke'?'#ffb59e':'#f3eefc';ctx.fillText(txt,cx+(ic?29:9)*u,cy+1);cx+=w2+5*u;});
   ctx.restore();}
 function clSlot(x,y,s,i){
-  const F=(boss?BT.boss:BT.foes)[i]||{hp:1,g:1,alive:true};
+  const F=foesNow()[i]||{hp:1,g:1,alive:true};
   const k=.78+(y-450)/900,b=Math.sin(t*2+i)*4;let h=175*k*s;
   if(F.empty||(!F.alive&&F.fade<=0))return;
-  ctx.save();ctx.globalAlpha=F.alive?1:Math.max(0,F.fade);if(!F.alive)ctx.translate(0,(1-F.fade)*-30);
+  ctx.save();ctx.globalAlpha=(F.alive?1:Math.max(0,F.fade))*(F.hidden?.28:1);if(!F.alive)ctx.translate(0,(1-F.fade)*-30);
   ctx.save();ctx.globalCompositeOperation='lighter';
   const rg=ctx.createRadialGradient(x,y,0,x,y,90*k*s);
   rg.addColorStop(0,'rgba(255,70,110,.28)');rg.addColorStop(1,'rgba(255,70,110,0)');
   ctx.fillStyle=rg;ctx.beginPath();ctx.ellipse(x,y,90*k*s,32*k*s,0,0,7);ctx.fill();ctx.restore();
   ctx.save();ctx.globalAlpha=.45;ctx.fillStyle='#1d1020';ctx.beginPath();ctx.ellipse(x,y,60*k*s,18*k*s,0,0,7);ctx.fill();ctx.restore();
-  const D=foeDef(F),im=IMG['enemies/'+D.img];
+  const D=foeDef(F),im=enemyImg(F.imgOv||D.img);
   if(im&&im.naturalWidth){
-    const sh=172*k*D.h*(boss?1.8:1),sw=sh*im.naturalWidth/im.naturalHeight,since=performance.now()-(F.hitT||0);
+    const sh=172*k*D.h*(F.boss?(boss&&BT.boss.length>1?1.45:1.8):1),sw=sh*im.naturalWidth/im.naturalHeight,since=performance.now()-(F.hitT||0);
     F._r={x0:x-sw/2,x1:x+sw/2,y0:y-sh+b-4,y1:y,fx:x,fy:y,sh};
     const jx=since<220?Math.sin(since/18)*6*(1-since/220):0,sq=1+Math.sin(t*2.2+i)*.015;
     const [aox,aoy]=typeof foeAtkOffset==='function'?foeAtkOffset(F):[0,0];
@@ -654,7 +657,7 @@ function clSlot(x,y,s,i){
   }
   // enemy tag: element icon + HP / armor bars on one plate, statuses as icons with numbers under it,
   // names only for leaders and bosses (long-press will show the rest)
-  const u=k*Math.min(1.6,Math.max(1,s*.8)),lead=D.elite||boss;
+  const u=k*Math.min(1.6,Math.max(1,s*.8)),lead=D.elite||F.boss;
   if(lead){ctx.save();ctx.font=`600 ${Math.round(22*u)}px Mitr,system-ui`;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#1c0d14';
     const ny=y+36*k*s;ctx.strokeText(D.name,x,ny);ctx.fillStyle='#ffd27a';ctx.fillText(D.name,x,ny);ctx.restore();}
   const bw=(lead?140:116)*u,bx=x-bw/2+16*u,by=y-h*1.12+b;
@@ -662,6 +665,7 @@ function clSlot(x,y,s,i){
   if(lead){ctx.strokeStyle='#ffcc4f';ctx.lineWidth=2.5;ctx.stroke();}ctx.restore();
   elIcon(bx-21*u,by+8*u,12*u,D.el);
   ctx.fillStyle='#3a1a22';ctx.fillRect(bx,by,bw,10*u);ctx.fillStyle='#ff5f6d';ctx.fillRect(bx,by,bw*Math.max(0,F.hp),10*u);
+  if(F.fsh>0){ctx.fillStyle='#f4f4ff';ctx.fillRect(bx+bw*Math.max(0,Math.min(1,F.hp)),by,bw*Math.min(F.fsh,Math.max(0,1-F.hp)+.02),10*u);}
   if(F.broke){ctx.save();ctx.strokeStyle='#ff7d5e';ctx.lineWidth=5*u;ctx.setLineDash([9*u,6*u]);ctx.beginPath();ctx.moveTo(bx,by+16*u);ctx.lineTo(bx+bw,by+16*u);ctx.stroke();ctx.restore();}
   else{ctx.fillStyle='#2a2f3a';ctx.fillRect(bx,by+13.5*u,bw,5*u);ctx.fillStyle='#c9d3e0';ctx.fillRect(bx,by+13.5*u,bw*Math.max(0,F.g),5*u);}
   if(F.lock){ctx.save();ctx.strokeStyle='#5ad1ff';ctx.lineWidth=3;ctx.shadowColor='#5ad1ff';ctx.shadowBlur=10;
@@ -673,7 +677,7 @@ function clSlot(x,y,s,i){
       if(uiReady('ATTACK'))glyph('ATTACK',x0+19*u,ty,23*u,'#ffc2c2');else glyph('SWORD',x0+19*u,ty,23*u,'#ffc2c2');
       const im=heroImg(I.h.id),fx=x0+w2-22*u;ctx.beginPath();ctx.arc(fx,ty,fr,0,7);ctx.fillStyle='#2b1f3c';ctx.fill();ctx.save();ctx.clip();
       if(im.naturalWidth){const sw=im.naturalWidth*.72;ctx.drawImage(im,im.naturalWidth*.14,0,sw,sw,fx-fr,ty-fr,fr*2,fr*2);}ctx.restore();tagChips(F,x0+w2+5*u,ty,u);}
-    else{const big=I.kind!=='one'&&!F.stun,txt=F.stun?'มึน':I.txt;ctx.font=`600 ${Math.round(23*u)}px Mitr,system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
+    else{const big=(I.ai?!!I.big:I.kind!=='one')&&!F.stun,txt=F.stun?'มึน':I.txt||'⚔';ctx.font=`600 ${Math.round(23*u)}px Mitr,system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
       const tw=ctx.measureText(txt).width+24*u;ctx.fillStyle=big?'rgba(200,20,30,.92)':'rgba(30,15,25,.88)';ctx.beginPath();ctx.roundRect(x+16*u-tw/2,ty-19*u,tw,38*u,12*u);ctx.fill();
       ctx.fillStyle='#fff';ctx.fillText(txt,x+16*u,ty+1);const pk=F.stun?'STUN':big?'BIG':null;if(pk&&uiReady(pk))uiDraw(UIIMG[pk],x+16*u-tw/2-4*u,ty,34*u);ctx.restore();ctx.save();tagChips(F,x+16*u+tw/2+5*u,ty,u);}
     ctx.restore();}
@@ -826,12 +830,12 @@ STAGES.stream_iso={dir:'maps/stream_iso/',iw:1672,ih:941,cellPx:1,water:'water_m
   dew:[[501, 137], [365, 244], [665, 182], [418, 83], [328, 65], [671, 200], [556, 264], [320, 116], [792, 197], [1572, 433], [1524, 258], [1547, 369], [1486, 416], [1549, 348], [1522, 467]],
   cells:isoMirror([880,515],{'0f':[500,545],'1f':[640,620],'2f':[780,695],'1b':[330,600]})};
 // owner 2026-12-19: every stage is isometric. Until each zone has its own iso map, the iso garden stands in.
-const ZONE_STAGE={'1-1':'garden_iso','1-2':'forest_iso','1-3':'mush_iso','1-4':'stream_iso',boss:'forest_iso'};
+const ZONE_STAGE={'1-1':'garden_iso','1-2':'forest_iso','1-3':'mush_iso','1-4':'stream_iso','1-5':'mush_iso','1-6':'forest_iso',boss:'forest_iso'};
 const STAGE_PICK=['auto','garden_iso','forest_iso','mush_iso','stream_iso','garden','forest','land1','land2'],STAGE_NAME={auto:'ตามด่าน',garden_iso:'สวนบ้าน (ไอโซเมตริก 3D)',forest_iso:'ลานป่า (ไอโซเมตริก 3D)',mush_iso:'ทุ่งเห็ด (ไอโซเมตริก 3D)',stream_iso:'ลำธารรากไม้ (ไอโซเมตริก 3D)',garden:'สวนบ้าน',forest:'ลานป่า',land1:'ลานหิมะ (ไอโซเมตริก)',land2:'ปราสาท (ไอโซเมตริก)'};
 let stagePick='auto';
 const MAPQ=new URLSearchParams(location.search).get('map');
 Object.values(STAGES).forEach(S=>[...S.back,...S.front].forEach(L=>{const k=S.dir+L.n;if(!IMG[k]){const i=new Image();i.src='assets/'+k+'.webp';IMG[k]=i;}}));
-function stageOn(){const S=STAGES[MAPQ&&STAGES[MAPQ]?MAPQ:stagePick!=='auto'&&STAGES[stagePick]?stagePick:ZONE_STAGE[boss?'boss':'1-1']];if(!S)return null;const b=IMG[S.dir+S.back[0].n];return b&&b.naturalWidth?S:null;}
+function stageOn(){const S=STAGES[MAPQ&&STAGES[MAPQ]?MAPQ:stagePick!=='auto'&&STAGES[stagePick]?stagePick:(typeof ZONE!=='undefined'&&(zoneDef().stage||ZONE_STAGE[ZONE]))||ZONE_STAGE[boss?'boss':'1-1']];if(!S)return null;const b=IMG[S.dir+S.back[0].n];return b&&b.naturalWidth?S:null;}
 // where everybody stands on the current stage (side-view slots, or the cells of an isometric board)
 function placeUnits(S){const pos=(side,l,r)=>{if(S&&S.cells){const c=S.cells[side<0?'L':'R'][l+r];return S.cellPx?spx(S,c[0],c[1]):spx(S,...cellC(c[0],c[1]));}return [stageX(side,l,r),stageY(l,r)];};
   HERO.forEach((h,i)=>{const c=CL_HEROES[i];if(c&&c[0]===h.id){const p=pos(-1,h.lane,h.row);c[1]=p[0];c[2]=p[1];}});
@@ -972,7 +976,7 @@ function drawClearing(dt){
   // units and enemy slots, back to front
   layerTransform(.95);
   const list=CL_HEROES.map(([img,x,y],k)=>({y,d:()=>clUnit(img,x,y,k,heroRing(img))}));
-  if(boss)list.push({y:CL_BOSS[1],d:()=>clSlot(CL_BOSS[0],CL_BOSS[1],2.1,0)});
+  if(boss){const [qx,qy]=bossXY();list.push({y:qy,d:()=>clSlot(qx,qy,2.1,0)});CL_FOES.forEach(([x,y],k)=>{if(BT.boss[k+1])list.push({y,d:()=>clSlot(x,y,1,k+1)});});}
   else CL_FOES.forEach(([x,y],k)=>list.push({y,d:()=>clSlot(x,y,1,k)}));
   list.sort((a,b)=>a.y-b.y).forEach(u=>u.d());
   if(typeof drawEnFx==='function')drawEnFx(dt);
@@ -1109,7 +1113,7 @@ function setTitle(){
   else if(mapMode==='forest')T.textContent=boss?'ภาค 1 · ห้องบอส ราชินีราเงา · ต้นแบบฉาก':'ภาค 1 · ราเงากลืนป่า · ต้นแบบฉาก';
   else T.textContent=`กระดานไอโซเมตริก · ${MAPNAME[mapMode]}${boss?' · บอส':''} · ฝั่งละ 3 เลน × 2 แถว`;
 }
-bBoss.onclick=()=>{boss=!boss;bBoss.classList.toggle('on',boss);setTitle();fillSel();};
+bBoss.onclick=()=>{const on=!(BT.bossDirect&&ZONE==='1-6');BT.bossDirect=on;if(on)ZONE='1-6';bBoss.classList.toggle('on',on);setTitle();fillSel();};
 function setMap(m){
   mapMode=m;
   bMap.textContent='🗺 ฉาก: '+MAPNAME[mapMode];
@@ -1245,21 +1249,39 @@ const EN={
   queen:{name:'ราชินีราเงา',img:'mold_queen',el:'มืด',hp:2560,atk:180,gd:300,h:1.25,elite:1}
 };
 const foeDef=f=>EN[f.kind]||(f.boss?EN.queen:EN.mold);
+// island 1 zones 1-1 … 1-6 (owner 2026-12-20 "เกาะ 1 ครบ 6 โซน"): enemies, waves and enemy skills come from js/foes_i1.js;
+// FA (filled in the enemy block below) is the enemy API the file gets: targets, wounds and slow on heroes, summons, shields…
+const FA={},FAPI=new Proxy({},{get:(o,k)=>(...a)=>FA[k](...a)});
+const FOES=window.FOES_MAKE?window.FOES_MAKE(FAPI):{EN:{},ZONES:{},AI:{}};Object.assign(EN,FOES.EN);
+const FAI=FOES.AI,ZONES=FOES.ZONES;
+let ZONE='1-1';
+function zoneDef(){return ZONES[ZONE]||ZONES['1-1']||{name:'สวนบ้าน',stage:'garden_iso',waves:WAVES};}
+const zoneWaves=()=>zoneDef().waves.length+(zoneDef().boss?1:0);
+function enemyImg(n){return IMG['enemies/'+n]||(IMG['enemies/'+n]=Object.assign(new Image(),{src:'assets/enemies/'+n+'.webp'}));}
 // zone 1-1 สวนบ้าน: 3 waves, slots = 3 front lanes + 1 behind the middle (null = empty)
 const WAVES=[['fruit_ant','cabbage_slug','scout_ant',null],['aphid_trio','fruit_ant','scout_ant','cabbage_slug'],[null,'big_ant','scout_ant','fruit_ant']];
 function mkFoe(kind,k){
   const L={lane:FOE_LAYOUT[k][0],row:FOE_LAYOUT[k][1]};
   if(!kind)return Object.assign({kind:null,empty:true,hp:0,g:0,alive:false,fade:0,lock:0,stun:false,name:'',tgh:1,intent:null},L);
-  const d=EN[kind];
-  return Object.assign({kind,hp:1,g:1,gs:60/d.gd,alive:true,fade:1,lock:0,stun:false,name:d.name,tgh:d.hp*SOLO.hp/800,intent:null,age:0,crown:0,flee:0},L);
+  const d=EN[kind];enemyImg(d.img);
+  const o=Object.assign({kind,hp:1,g:1,gs:60/d.gd,alive:true,fade:1,lock:0,stun:false,name:d.name,tgh:d.hp*SOLO.hp/800,intent:null,age:0,crown:0,flee:0},L);
+  const A=FAI[kind];if(A&&A.init)A.init(o);return o;
 }
+// the boss wave of a zone: the boss (index 0, its own big slot) and escorts in the 4 normal slots (index 1–4)
+function mkBossStage(B){const q=mkFoe(B.kind,1);Object.assign(q,{boss:true,lane:1,row:'f'});const L=[q];(B.escort||[]).forEach((k,j)=>L.push(mkFoe(k,j)));return L;}
+function legacyQueen(){return {kind:'queen',hp:1,g:1,alive:true,fade:1,lock:0,stun:false,lane:1,row:'f',name:'ราชินีราเงา',tgh:3.2*SOLO.hp,boss:true,intent:null};}
 function newFoes(){
-  BT.foes=WAVES[Math.min(2,BT.wave-1)].map((kind,k)=>mkFoe(kind,k));
-  BT.boss=[{kind:'queen',hp:1,g:1,alive:true,fade:1,lock:0,stun:false,lane:1,row:'f',name:'ราชินีราเงา',tgh:3.2*SOLO.hp,boss:true,intent:null}];
+  const Z=zoneDef(),nw=Z.waves.length;
+  if(Z.boss&&BT.wave>nw){boss=true;BT.foes=[];BT.boss=mkBossStage(Z.boss);}
+  else{boss=false;BT.foes=Z.waves[Math.min(nw,BT.wave)-1].map((kind,k)=>mkFoe(kind,k));BT.boss=[legacyQueen()];}
+  if(typeof bBoss!=='undefined')bBoss.classList.toggle('on',boss);
 }
 resetHeroes();newFoes();
 const foesNow=()=>boss?BT.boss:BT.foes;
-const foePos=i=>boss?CL_BOSS:CL_FOES[i];
+const foePos=i=>boss?(i===0?bossXY():CL_FOES[i-1]||CL_FOES[0]):CL_FOES[i];
+// the boss stands back while the cocoon holds the stage (queen phase 2)
+// the queen stands behind her escorts (between the middle and the back cell); in phase 2 she steps further back
+function bossXY(){const q=BT.boss[0],a=CL_FOES[1],b=CL_FOES[3],x=(a[0]+b[0])/2+40,y=(a[1]+b[1])/2-10;return q&&q.back?[x+90,y-50]:[x,y];}
 const heroPos=id=>{const h=CL_HEROES.find(q=>q[0]===id);return [h[1],h[2]];};
 const alive=()=>HERO.filter(h=>h.hp>0);
 function aliveIdx(){return foesNow().map((f,i)=>f.alive?i:-1).filter(i=>i>=0);}
@@ -1286,7 +1308,7 @@ function drawPops(dt){
 }
 // ---------- enemy intents (telegraph) ----------
 function planIntents(){
-  BT.danger=new Map();
+  BT.danger=new Map();FA.tgt=()=>tgt();
   const tz=alive().find(h=>h.taunt>0||It(h,'ตราล่อเป้า'));
   const tgt=()=>{if(tz)return tz;const f=alive().filter(h=>h.row==='f'),pool=f.length&&Math.random()<.7?f:alive();return pool[Math.floor(Math.random()*pool.length)];};
   const hm=HERO.find(h=>h.hp>0&&It(h,'หน้ากากนักล่า'));foesNow().forEach(f=>{f.hunt=null;});if(hm){const lo=aliveIdx().sort((a,b)=>foesNow()[a].hp-foesNow()[b].hp)[0];if(lo!=null)foesNow()[lo].hunt=hm.id;}
@@ -1294,12 +1316,19 @@ function planIntents(){
   const scout=foesNow().find(f=>f.alive&&foeDef(f).mark);let mark=null;
   const order=foesNow().map((f,i)=>i).sort((a,b)=>(foeDef(foesNow()[b]).mark?1:0)-(foeDef(foesNow()[a]).mark?1:0));
   foesNow().forEach(f=>{f.warn=false;});
+  if(teamIt('ระฆังเตือนภัย'))foesNow().forEach(f=>{const A=FAI[f.kind];if(!f.alive||!A||!A.intent||f.intent&&f.intent.big)return;try{const nx=A.intent(Object.assign({},f,{age:(f.age|0)+1}),-1);if(nx&&nx.big)f.warn=true;}catch(e){}});
   if(teamIt('ระฆังเตือนภัย')&&boss&&(BT.round+1)%3===0){const q=BT.boss[0];if(q&&q.alive){q.warn=true;toast('🔔 รอบหน้าราชินีจะปล่อยท่าใหญ่',1600);}}
+  const markI=it=>{const c=it.big?'red':'orange',set=h=>{if(h&&(!BT.danger.has(h.id)||c==='red'))BT.danger.set(h.id,c);};
+    if(it.kind==='one')set(it.h);else if(it.kind==='lane')alive().filter(h=>h.lane===it.lane).forEach(set);else if(it.kind==='row')alive().filter(h=>h.row==='f').forEach(set);else if(it.kind==='multi')alive().forEach(set);};
   order.map(i=>foesNow()[i]).forEach(f=>{if(!f.alive){f.intent=null;return;}
+    const AI=FAI[f.kind];
+    if(AI&&AI.intent){if(f.keepBig&&f.prevBig){f.keepBig=false;f.intent=f.prevBig;markI(f.intent);return;}
+      const it=AI.intent(f,foesNow().indexOf(f));if(it&&it.none){f.intent=null;return;}
+      if(it){if(it.kind==='one'&&!it.h)it.h=tgt();if(it.kind==='one'&&!it.h){f.intent=null;return;}if(it.kind==='one'&&!it.txt)it.txt='⚔ '+CNAME[it.h.id];f.intent=it;if(it.big)f.prevBig=it;markI(it);return;}}
     if(f.boss){
-      if(BT.round%3===0||f.keepBig){f.keepBig=false;const lane=Math.floor(Math.random()*3);f.intent={kind:'lane',lane,txt:'‼ ท่าใหญ่: ทั้งเลน'};
+      if(BT.round%3===0||f.keepBig){f.keepBig=false;const lane=Math.floor(Math.random()*3);f.intent={kind:'lane',lane,txt:'‼ ท่าใหญ่: ทั้งเลน',big:true};
         alive().filter(h=>h.lane===lane).forEach(h=>BT.danger.set(h.id,'red'));
-        if(![...BT.danger.keys()].length){f.intent={kind:'row',row:'f',txt:'‼ ท่าใหญ่: แถวหน้า'};alive().filter(h=>h.row==='f').forEach(h=>BT.danger.set(h.id,'red'));}}
+        if(![...BT.danger.keys()].length){f.intent={kind:'row',row:'f',txt:'‼ ท่าใหญ่: แถวหน้า',big:true};alive().filter(h=>h.row==='f').forEach(h=>BT.danger.set(h.id,'red'));}}
       else{const h=tgt();f.intent={kind:'one',h,txt:'⚔ '+CNAME[h.id]};if(!BT.danger.has(h.id))BT.danger.set(h.id,'orange');}
     }else{
       const d=foeDef(f);
@@ -1392,7 +1421,7 @@ function fitCards(){
 addEventListener('resize',()=>fitCards());
 function renderHUD(acting){
   const plan=BT.phase==='plan';
-  $('stg').textContent=boss?'บอส':'1-1';$('rd').textContent=BT.round;waveHTML();
+  $('stg').textContent=ZONE+(boss?' บอส':'');$('rd').textContent=BT.round;waveHTML();
   $('lamps').innerHTML=HERO.map(h=>`<div class="lamp ${h.lamp?'on':''}" style="--c:${h.c}"></div>`).join('');
   $('squad').style.display=isSquad()?'':'none';$('hud').classList.toggle('sqd',isSquad());
   $('bFinish').style.display=isSquad()&&plan&&(HERO.every(h=>h.lamp||h.hp<=0)||(teamIt('ตะเกียงขาด')&&HERO.filter(h=>h.lamp&&h.hp>0).length>=3))?'block':'none';
@@ -1409,6 +1438,7 @@ function cmdWhy(h,k,old){
   return '';}
 function issue(h,k){
   if(!h||BT.phase!=='plan'||h.hp<=0)return;
+  if(h.mk&&h.mk.hslow&&k!=='d'){toast(`${h.name} ติดช้า ตานี้ลงมือไม่ได้ (ตั้งรับ)`,1200);return;}
   const old=cmdOf(h),oi=old?BT.cmds.indexOf(old):-1;
   if(old&&old.k===k){BT.cmds.splice(oi,1);renderHUD();return;}
   const why=cmdWhy(h,k,old);if(why){toast(why,1000);return;}
@@ -1433,19 +1463,24 @@ function mvBanner(h,k,extra){const el=$('mvName');el.style.setProperty('--mc',h.
 // ---------- combat helpers ----------
 function hitFoe0(i,base,guard,color='#fff',big=false){
   const f=foesNow()[i];if(!f||!f.alive)return 0;
+  if(f.hidden){const [mx,my]=foeMid(i);pop(mx,my,'MISS','#9fb4d8');return 0;}
   const D=foeDef(f),em=CUR?elMul(heroEl(CUR),D.el):1;
   const crit=(CTX&&CTX.forceCrit)||Math.random()<.15,mult=(crit?1.5:1)*(f.lock>0?1.2:1)*(f.g<=0?1.3:1)*em*(1+bfSum(f,'taken'));
-  const d=base*mult/f.tgh;
+  let d=base*mult/f.tgh;
+  if(f.boss&&boss&&i===0){const rg=BT.boss.find(q=>q.alive&&q.kind==='mold_root_guard');if(rg&&d>0){const half=d/2;d-=half;foeLoss(BT.boss.indexOf(rg),half*f.tgh/rg.tgh,'#c99aff');}}
+  if(f.fsh>0&&d>0){const a=Math.min(f.fsh,d);f.fsh-=a;d-=a;if(d<=0){const [sx,sy]=foeMid(i);pop(sx,sy,'🛡 โล่','#f4f4ff');}}
   if(CUR)DMG[CUR.id]=(DMG[CUR.id]||0)+Math.min(f.hp,d)*800*f.tgh; // result screen: each hero's share
   f.hp=Math.max(0,f.hp-d);f.g=Math.max(0,f.g-guard*(f.gs||1));f.hitT=performance.now();
   const [x,y]=foeMid(i);pop(x,y,(crit?'คริ! ':'')+elMark(em)+Math.round(d*800*f.tgh).toLocaleString(),crit?'#ffd27a':color,big||crit);
   let broke=false;if(f.g<=0&&!f.broke){f.broke=true;broke=true;f.brk=CUR&&It(CUR,'ค้อนไม่ให้ฟื้น')?(f.boss?4:99):2;pop(x,y-60,'เกราะแตก!','#9fe8ff',true);
+    const AB=FAI[f.kind];if(AB&&AB.onBreak&&AB.onBreak(f,i)){f.broke=false;f.g=1;f.brk=0;}
     if(f.flee>0){f.flee=0;f.fled=true;f.stun=true;pop(x,y-290,'รถคว่ำ! ไม่ได้หนี','#ffe680',true);toast('🛒 รถเข็นคว่ำ! บิ๊กแอนท์มึน 1 รอบ',1200);}}
   if(D.slime&&CUR&&!CUR.slimed){CUR.slimed=true;CUR.en=Math.max(0,CUR.en-5);const [hx,hy]=heroPos(CUR.id);pop(hx,hy-250,'เมือก! พลังงาน −5','#c8e27a');}
   if(f.hp<=0){f.alive=false;f.fade=1;const ft=setInterval(()=>{f.fade-=.08;if(f.fade<=0)clearInterval(ft);},40);
     const big=D.ant&&!D.elite&&foesNow().find(q=>q.alive&&q.kind==='big_ant');
     if(big&&big.crown<3){big.crown++;const [bx,by]=foePos(foesNow().indexOf(big));pop(bx,by-300,`👑 แค้นแทนลูกน้อง! ATK +${big.crown*10}%`,'#ffd27a',true);}}
   if(CTX)CTX.hitAny=true;
+  if(f.alive){const AH=FAI[f.kind];if(AH&&AH.onHit)AH.onHit(f,i,{h:CUR,crit});}else foeDeath(f,i);
   emit('hit',{i,f,h:CUR,C:CTX,d:d*800*f.tgh,crit,killed:f.hp<=0});
   if(broke){const be=emit('break',{i,f,h:CUR,C:CTX,noShard:false});if(!be.noShard)giveShard(1,{i,by:CUR});}
   if(f.hp<=0)emit('kill',{i,f,h:CUR,C:CTX});
@@ -1709,7 +1744,7 @@ function grudgeSend(from,to,n){if(!from||!to||to.hp<=0)return 0;const v=n==null?
 // ---- statuses: ช้า (slow) skips the next action — a boss's announced big move moves back 1 round instead; ชา (numb) stacks to 3,
 // each −8% enemy damage, 2 rounds ----
 function slowOn(i){const f=foesNow()[i];if(!f||!f.alive)return;const [x,y]=foeMid(i);
-  if((f.boss||foeDef(f).elite)&&f.intent&&!['one','summon','flee'].includes(f.intent.kind)){if(!f.delayed){f.delayed=true;pop(x,y-60,'ช้า! ท่าใหญ่เลื่อน 1 รอบ','#ffe680',true);}return;}
+  if(f.intent&&(f.intent.ai?!!f.intent.big:(f.boss||foeDef(f).elite)&&!['one','summon','flee'].includes(f.intent.kind))){if(!f.delayed){f.delayed=true;pop(x,y-60,'ช้า! ท่าใหญ่เลื่อน 1 รอบ','#ffe680',true);}return;}
   f.stun=true;pop(x,y-40,'ช้า!','#ffe680',true);}
 function numbOn(i,n){const f=foesNow()[i];if(!f||!f.alive)return;f.numbN=Math.min(3,(f.numbN|0)+(n||1));f.numb=2;}
 const numbMul=f=>f&&f.numb>0?1-.08*(f.numbN||1):1;
@@ -1798,7 +1833,7 @@ function cine(h,slot,T,onHit){return new Promise(res=>{
   if(!C.ready){cineStart(C);let w=0;toast('กำลังโหลดเอฟเฟกต์ '+h.name+'…',15000);const iv=setInterval(()=>{w+=200;
       if(C.ready||w>=15000){clearInterval(iv);$('toast').classList.remove('show');if(C.ready)cine(h,slot,T,onHit).then(res);else{hit();res();}}},200);return;}
   const F=foesNow(),used=new Set(),pick=i=>{const f=i==null?null:F[i];if(!f||!f.alive||used.has(i))return null;used.add(i);const D=foeDef(f),r=f._r;f.inCine=true;
-    const o={img:'../assets/enemies/'+D.img+'.webp',h:Math.round(165*D.h*(D.elite?1.1:1)),w:wCount(f)?wTop(f).r:0};
+    const o={img:'../assets/enemies/'+(f.imgOv||D.img)+'.webp',h:Math.round(165*D.h*(D.elite?1.1:1)),w:wCount(f)?wTop(f).r:0};
     if(r){const [x,y,k]=w2css(r.fx,r.fy);Object.assign(o,{x,y,h:r.sh*k});}return o;};
   // the engine's practice dummies: the target sits where most moves aim (the middle one), neighbours beside it
   const n=C.n,c=n===2?0:1,list=new Array(n).fill(null),f=F[T];
@@ -1969,11 +2004,15 @@ async function stanceCounter(i){
 // Every enemy attack moves the enemy (lunge, charge, hop) and draws its own effect from it to the hero; the damage lands at
 // the effect's impact (enemyStrike() resolves then). Big moves hit every hero in the lane/row. No screen shake.
 const ENFX=[],EPART=[];
-const ATK_STYLE={fruit_ant:'lunge',scout_ant:'pebble',cabbage_slug:'slime',aphid_trio:'hop',big_ant:'charge',mold:'tendril',queen:'beam'};
-const ATK_T={lunge:[620,.42],charge:[820,.46],hop:[560,.5],pebble:[700,.72],slime:[760,.74],tendril:[780,.5],beam:[1050,.55],wave:[1200,.6]};
-function enemyStrike(i,hs,big){
+const ATK_STYLE={fruit_ant:'lunge',scout_ant:'pebble',cabbage_slug:'slime',aphid_trio:'hop',big_ant:'charge',mold:'tendril',queen:'beam',
+  scout_ant_2:'pebble',pompadour_beetle:'lunge',turf_wasp:'lunge',speaker_cicada:'sound',train_millipede:'charge',brokenhorn_boss:'charge',spore_shroom:'spore',mushroom_toad:'hop',
+  purple_ladybug:'charge',garden_snail:'slime',turf_wasp_mold:'lunge',mushroom_king:'spore',mold_grub:'lunge',mold_grub_s:'lunge',mold_grub_5:'lunge',mold_strider:'hop',
+  mold_leech:'tendril',mushroom_toad_mold:'hop',giant_mold_worm:'tendril',spore_moth:'spore',mold_bat:'lunge',mold_bat_6:'lunge',ice_spider:'pebble',dark_firefly:'pebble',
+  armored_centipede:'charge',mold_root_guard:'tendril',mold_soldier:'lunge',mold_butterfly:'spore',mold_queen:'beam'};
+const ATK_T={sound:[760,.62],spore:[820,.7],lunge:[620,.42],charge:[820,.46],hop:[560,.5],pebble:[700,.72],slime:[760,.74],tendril:[780,.5],beam:[1050,.55],wave:[1200,.6]};
+function enemyStrike(i,hs,big,style){
   const f=foesNow()[i];if(!f)return Promise.resolve();const D=foeDef(f);
-  const st=big?(f.boss?'wave':'charge'):f.boss?'beam':(ATK_STYLE[f.kind]||(D.el==='มืด'?'tendril':'lunge'));
+  const st=ATK_T[style]?style:big?(f.boss?'wave':'charge'):f.boss?'beam':(ATK_STYLE[f.kind]||(D.el==='มืด'?'tendril':'lunge'));
   const [dur0,hitAt]=ATK_T[st],dur=dur0/BT.spd,[fx,fy]=foeMid(i),[px,py]=foePos(i);
   const tg=hs.filter(Boolean).map(h=>{const [x,y]=heroPos(h.id);return [x,y-100,y];});
   const col=ELC[D.el]?ELC[D.el][1]:'#ff9a9a',t0=performance.now();
@@ -2009,6 +2048,18 @@ function drawEnFx(dt){
           ctx.beginPath();ctx.moveTo(E.fx,E.fy);const mx=(E.fx+ex)/2,my=(E.fy+ey)/2-(E.st==='beam'?20:60)+Math.sin(now/90)*18;ctx.quadraticCurveTo(mx,my,ex,ey);ctx.stroke();}
         if(hit){ctx.fillStyle=`rgba(200,120,255,${.5*a})`;ctx.beginPath();ctx.arc(x,y,40+(1-a)*90,0,7);ctx.fill();}
         ctx.globalCompositeOperation='source-over';}
+      else if(E.st==='sound'){ // speaker cicada: sound rings rolling at the heroes
+        ctx.globalCompositeOperation='lighter';ctx.lineWidth=7;
+        for(let k=0;k<3;k++){const pp=pre-k*.18;if(pp<=0||hit&&pp>=1)continue;const px=E.fx+(x-E.fx)*Math.min(1,pp),py=E.fy+(y-E.fy)*Math.min(1,pp),r=26+pp*34;
+          ctx.globalAlpha=(hit?a:1)*(1-k*.25);ctx.strokeStyle=k%2?'#fff3a8':'#8fc4ff';ctx.beginPath();ctx.arc(px,py,r,Math.PI*.65,Math.PI*1.35);ctx.stroke();}
+        if(hit){ctx.globalAlpha=a;ctx.strokeStyle='#fff3a8';ctx.beginPath();ctx.arc(x,y,40+(1-a)*80,0,7);ctx.stroke();}
+        ctx.globalCompositeOperation='source-over';}
+      else if(E.st==='spore'){ // spore clouds drifting at the heroes, then a purple puff
+        ctx.globalCompositeOperation='lighter';
+        if(!hit)for(let k=0;k<6;k++){const pp=Math.max(0,pre-k*.06),px=E.fx+(x-E.fx)*pp+Math.sin(now/200+k)*18,py=E.fy+(y-E.fy)*pp-Math.sin(pp*Math.PI)*60+Math.cos(now/170+k)*12;
+          ctx.globalAlpha=.55;ctx.fillStyle=k%2?'rgba(214,150,255,.8)':'rgba(170,110,230,.8)';ctx.beginPath();ctx.arc(px,py,14+k*2,0,7);ctx.fill();}
+        else{ctx.globalAlpha=a;for(let k=0;k<8;k++){const ang=k/8*Math.PI*2,rr=(1-a)*80+16;ctx.fillStyle='rgba(200,130,255,.75)';ctx.beginPath();ctx.arc(x+Math.cos(ang)*rr,y+Math.sin(ang)*rr*.6,18*a+6,0,7);ctx.fill();}}
+        ctx.globalCompositeOperation='source-over';}
       else if(E.st==='wave'){ // big move: a ring of dark mold bursting up under each hero
         if(!hit){ctx.globalAlpha=.35+.4*pre;ctx.strokeStyle='#d18aff';ctx.lineWidth=4;ctx.setLineDash([12,10]);ctx.beginPath();ctx.ellipse(x,y+100,110*pre+30,40*pre+12,0,0,7);ctx.stroke();ctx.setLineDash([]);}
         else{ctx.globalCompositeOperation='lighter';const R=60+(1-a)*160;const g=ctx.createRadialGradient(x,y+60,0,x,y+60,R);g.addColorStop(0,`rgba(220,140,255,${.7*a})`);g.addColorStop(1,'rgba(120,30,200,0)');
@@ -2028,6 +2079,59 @@ function drawEnFx(dt){
   for(let k=EPART.length-1;k>=0;k--){const P=EPART[k];P.life+=dt;if(P.life>P.max){EPART.splice(k,1);continue;}P.x+=P.vx*dt;P.y+=P.vy*dt;P.vy+=500*dt;P.vx*=.96;
     ctx.globalAlpha=1-P.life/P.max;ctx.fillStyle=P.c;ctx.beginPath();ctx.arc(P.x,P.y,P.r,0,7);ctx.fill();}
   ctx.restore();}
+// ================= island 1 enemies (owner 2026-12-20 "เกาะ 1 ครบ 6 โซน"): the enemy API of js/foes_i1.js and its move runner =================
+const foeAtk=f=>{const D=foeDef(f),A=FAI[f.kind]||{};return D.atk/1000*SOLO.atk*numbMul(f)*(1+.1*(f.crown|0))*(1+bfSum(f,'atk'))*(A.atkMul?A.atkMul(f):1);};
+// an enemy loses HP outside a hero hit (the root guard taking half of the queen's damage)
+function foeLoss(j,v,col){const q=foesNow()[j];if(!q||!q.alive||v<=0)return;q.hp=Math.max(0,q.hp-v);q.hitT=performance.now();const [x,y]=foeMid(j);pop(x,y,Math.round(v*800*q.tgh).toLocaleString(),col||'#fff');
+  if(q.hp<=0){q.alive=false;q.fade=1;const ft=setInterval(()=>{q.fade-=.08;if(q.fade<=0)clearInterval(ft);},40);foeDeath(q,j);emit('kill',{i:j,f:q,h:CUR,C:CTX});}}
+// an enemy died: its own last act (spores, splitting grubs, the freed cocoon) and the queen's mold crown
+function foeDeath(f,i){const A=FAI[f.kind];if(A&&A.onDeath)try{A.onDeath(f,i);}catch(e){console.warn(e);}
+  if(boss&&i!==0&&f.kind!=='pink_cocoon'){const Q=BT.boss[0];if(Q&&Q.alive&&Q.kind==='mold_queen'&&(Q.mg|0)<3){Q.mg=(Q.mg|0)+1;const [x,y]=foeMid(0);pop(x,y-120,`👑 พลอยรา ${Q.mg}/3`,'#c99aff',true);}}}
+// wounds enemies leave on heroes (DESIGN_TH: lose HP at the start of the enemy phase, 2 rounds, no ripeness)
+function heroWoundTick(){HERO.forEach(h=>{if(h.hp<=0||!h.hw||!h.hw.length)return;const d=h.hw.reduce((s,w)=>s+w.d,0);h.hw.forEach(w=>w.left--);h.hw=h.hw.filter(w=>w.left>0);
+  if(d>0){BT.anyHW=true;const kA=ATKI;ATKI=null;hurt(h,d,false,true);ATKI=kA;}});}
+Object.assign(FA,{
+  foes:()=>foesNow(),heroes:()=>alive(),idx:f=>foesNow().indexOf(f),queen:()=>{const q=boss&&BT.boss[0];return q&&q.alive&&q.kind==='mold_queen'?q:null;},
+  say:(i,t,c)=>{const [x,y]=foeMid(i<0?0:i);pop(x,y-110,t,c||'#ffe27a',true);},toast:(m,ms)=>toast(m,ms),
+  wound(h,o){if(!h||h.hp<=0)return;const src=o.from||foesNow()[ATKI];const d=(o.d||.3)*(src?foeAtk(src):.06);h.hw=h.hw||[];
+    const w=!o.stack&&h.hw.find(x=>x.nm===o.nm);if(w){w.left=Math.max(w.left,o.left||2);w.d=Math.max(w.d,d);}else h.hw.push({nm:o.nm||'แผล',d,left:o.left||2});
+    const [x,y]=heroPos(h.id);pop(x,y-250,'🩸 '+(o.nm||'แผล'),'#ff8a8a');},
+  slow(h){if(!h||h.hp<=0)return;hmark(h,'hslow',{g:'SLOW',c:'#ffe680',left:2});const [x,y]=heroPos(h.id);pop(x,y-280,'ช้า! รอบหน้าลงมือไม่ได้','#ffe680',true);},
+  drain(h,n){if(!h||h.hp<=0)return;h.en=Math.max(0,h.en-n);const [x,y]=heroPos(h.id);pop(x,y-270,`พลังงาน −${n}`,'#9fb4d8');},
+  lampOut(){const L=HERO.filter(q=>q.lamp&&q.hp>0);if(!L.length)return;const q=L[Math.floor(Math.random()*L.length)];q.lamp=false;const [x,y]=heroPos(q.id);pop(x,y-300,'💡 ไฟดับ!','#9fb4d8',true);},
+  summon(kind,prefer){const F=foesNow(),slots=boss?[1,2,3,4]:[0,1,2,3],ok=j=>{const q=F[j];return !q||q.empty||!q.alive;};
+    const j=(prefer!=null&&slots.includes(prefer)?[prefer,...slots]:slots).find(ok);if(j==null)return -1;
+    const q=mkFoe(kind,boss?j-1:j);q.age=0;if(boss)BT.boss[j]=q;else BT.foes[j]=q;const [x,y]=foeMid(j);pop(x,y-120,'มาช่วยแล้ว!','#ffb07a',true);return j;},
+  swapLane(i){const F=foesNow(),f=F[i];if(!f||!f.alive||f.boss)return;const L=F.map((q,j)=>j).filter(j=>j!==i&&F[j]&&F[j].alive&&!F[j].boss);if(!L.length)return;
+    const j=L[Math.floor(Math.random()*L.length)],q=F[j];[f.lane,q.lane]=[q.lane,f.lane];[f.row,q.row]=[q.row,f.row];F[i]=q;F[j]=f;const [x,y]=foeMid(j);pop(x,y-110,'🐸 กระโดดสลับเลน','#9fe8ff');},
+  healF(f,v){if(!f||!f.alive||v<=0)return;f.hp=Math.min(1,f.hp+v);const i=foesNow().indexOf(f),[x,y]=foeMid(i);pop(x,y-60,'+'+Math.round(v*800*f.tgh),'#8dffa0');},
+  foeShield(f,v){if(!f||!f.alive)return;f.fsh=Math.min(.5,(f.fsh||0)+v);const i=foesNow().indexOf(f),[x,y]=foeMid(i);pop(x,y-140,'🛡 โล่ +'+Math.round(v*100)+'%','#f4f4ff');},
+  armor(f,b){const D=foeDef(f),b0=f.gbn|0,A=f.g*(D.gd+b0),A2=b>b0?Math.min(D.gd+b,A+(b-b0)):Math.min(A,D.gd+b);f.gbn=b;f.g=Math.max(0,A2/(D.gd+b));f.gs=60/(D.gd+b);},
+  mark(f,key,m){f.mk=f.mk||{};if(m)f.mk[key]=Object.assign({left:99},m);else delete f.mk[key];},
+  buff:(q,k,v,left,src)=>addBuff(q,k,v,left,src)});
+// run one planned move of an enemy from js/foes_i1.js (kind one / multi / lane / row / summon / self)
+async function foeDo(f,i,it){const A=FAI[f.kind]||{};
+  if(it.pre){const r=await it.pre(f,i);if(r===false)return;}
+  if(it.kind==='one'||it.kind==='multi'){const n=it.n||(it.kind==='multi'?3:1);let h=it.h;
+    for(let q=0;q<n;q++){if(!f.alive||!alive().length)break;
+      if(it.kind==='multi'){const L=alive();h=L[Math.floor(Math.random()*L.length)];}else if(!h||h.hp<=0)h=alive()[0];
+      const E=emit('aim',{i,f,h,mul:1,redir:false,label:''});let tg=E.h&&E.h.hp>0?E.h:h;
+      const W=wearer(),RG=W&&tg===W?HERO.find(o=>o.rguard&&o.hp>0&&o!==W):null;if(RG){RG.rguard=false;tg=RG;E.mul*=.7;E.redir=true;E.label='👑 ราชองครักษ์!';}
+      if(tg!==h){const [ax,ay]=heroPos(tg.id);pop(ax,ay-320,E.label||'🛡 รับแทน!','#ffe27a',true);}
+      await enemyStrike(i,[tg],false,it.fx);const hp0=tg.hp;
+      hurt(tg,foeAtk(f)*(it.mul||1)*E.mul*(A.hitMul?A.hitMul(f,tg):1)*(.9+Math.random()*.2),false,false,E.redir||tg!==h);
+      const dealt=hp0-tg.hp;if(it.on&&tg.hp>0)it.on(tg,dealt);if(A.onStrike)A.onStrike(f,i,tg,dealt);
+      emit('struck',{i,f,h:tg,aimed:h});await flushLater();
+      if(it.queen)for(const [j,s] of foesNow().entries()){if(s&&s.alive&&s.kind==='mold_soldier'&&tg.hp>0){await enemyStrike(j,[tg],false,'lunge');const kA=ATKI;ATKI=j;hurt(tg,foeAtk(s)*.5);ATKI=kA;const [sx,sy]=foeMid(j);pop(sx,sy-90,'แทงตาม!','#c99aff');emit('struck',{i:j,f:s,h:tg,aimed:tg});await flushLater();}}
+      if(n>1)await wait(140);}
+    await wait(220);renderHUD();await stanceCounter(i);}
+  else if(it.kind==='lane'||it.kind==='row'){
+    let hs=it.kind==='lane'?alive().filter(h=>h.lane===it.lane):alive().filter(h=>h.row==='f');if(!hs.length)hs=alive().slice(0,1);
+    const B=it.big?emit('aimBig',{i,f,hs,mul:1}):{mul:1};await enemyStrike(i,hs,!!it.big,it.fx);
+    hs.forEach(h=>{const hp0=h.hp;hurt(h,foeAtk(f)*(it.mul||1)*B.mul*(A.hitMul?A.hitMul(f,h):1),!!it.big);if(it.on&&h.hp>0)it.on(h,hp0-h.hp);emit('struck',{i,f,h,big:!!it.big});});
+    await flushLater();await wait(260);renderHUD();await stanceCounter(i);}
+  else if(it.kind==='summon'){(it.kinds||[]).forEach(k=>FA.summon(k));await wait(500);}
+  if(it.post)await it.post(f,i);}
 let ATKI=null;
 async function enemyPhase(){
   CUR=null;
@@ -2040,15 +2144,19 @@ async function enemyPhase(){
     if(!tot)return;ticked=true;f.hp=Math.max(0,f.hp-tot);f.hitT=performance.now();const [x,y]=foePos(i);pop(x,y-150,'🩸 '+Math.round(tot*800*f.tgh),'#d6b8ff');
     if(f.hp<=0){f.alive=false;f.fade=1;const ft=setInterval(()=>{f.fade-=.08;if(f.fade<=0)clearInterval(ft);},40);emit('kill',{i,f,h:null,tick:true});}});
   if(ticked){toast('🩸 แผลกัดกิน',800);await wait(700);await flushLater();if(!aliveIdx().length)return;}
-  for(const [i,f] of foesNow().entries()){
+  heroWoundTick();if(!alive().length)return;await wait(BT.anyHW?500:0);BT.anyHW=false;
+  const ORD=foesNow().map((f,i)=>i).sort((a,b)=>((FAI[foesNow()[b].kind]||{}).prio||0)-((FAI[foesNow()[a].kind]||{}).prio||0));
+  for(const i of ORD){const f=foesNow()[i];if(!f)continue;
     ATKI=i;
     if(!f.alive||!f.intent)continue;
     if(!alive().length)break;
     const [x,y]=foePos(i);
     if(f.stun){f.stun=false;pop(x,y-250,f.intent.kind!=='one'?'ท่าถูกขัด!':'ช้า ข้ามตา','#ffe680',true);toast(`${f.name} ช้า ลงมือไม่ได้`,900);await wait(800);continue;}
-    if(f.delayed&&!['one','summon','flee'].includes(f.intent.kind)){f.delayed=false;f.keepBig=true;pop(x,y-250,'ท่าใหญ่เลื่อนไปรอบหน้า','#ffe680',true);toast(`${f.name} ช้า ท่าใหญ่เลื่อน 1 รอบ`,1100);await wait(800);continue;}
+    if(f.delayed&&(f.intent.ai?!!f.intent.big:!['one','summon','flee'].includes(f.intent.kind))){f.delayed=false;f.keepBig=true;pop(x,y-250,'ท่าใหญ่เลื่อนไปรอบหน้า','#ffe680',true);toast(`${f.name} ช้า ท่าใหญ่เลื่อน 1 รอบ`,1100);await wait(800);continue;}
     emit('foeAct',{i,f});await flushLater();if(!f.alive)continue;
     const D=foeDef(f);
+    if(f.intent.ai){toast(`${f.boss?'👑':'⚔'} ${f.name}${f.intent.kind==='one'&&f.intent.h?' โจมตี '+f.intent.h.name:' · '+(f.intent.txt||'')}`,900);await wait(200);
+      await foeDo(f,i,f.intent);renderHUD();await wait(550);continue;}
     if(f.intent.kind==='one'){let h=f.intent.h;if(h.hp<=0)h=alive()[0];toast(`${f.boss?'👑':'⚔'} ${f.name} โจมตี ${h.name}`,800);await wait(200);
       const dmg=(f.boss?.18:D.atk/1000*(1+.1*(f.crown|0)))*SOLO.atk*numbMul(f);
       const n=D.trio?Math.max(1,Math.ceil(f.hp*3-1e-6)):1;
@@ -2076,7 +2184,9 @@ async function enemyPhase(){
 }
 async function endRound(){
   ATKI=null;HERO.forEach(h=>{h.lastDef=h.defend;h.guardBy=null;if(h.taunt>0)h.taunt--;if(h.thorns&&--h.thorns.left<=0)h.thorns=null;else if(h.thorns)h.thorns.n=0;h.defend=false;if(h.wt&&h.stance)wtStance(false);h.stance=false;h.bear=false;h.bearN=0;h.icpt=false;});
-  foesNow().forEach(f=>{if(f.lock>0)f.lock--;if(f.alive)f.age=(f.age|0)+1;});
+  foesNow().forEach(f=>{if(f.lock>0)f.lock--;});
+  foesNow().slice().forEach(f=>{const A=FAI[f.kind];if(f.alive&&A&&A.roundEnd)try{A.roundEnd(f,foesNow().indexOf(f));}catch(e){console.warn(e);}});
+  foesNow().forEach(f=>{if(f.alive)f.age=(f.age|0)+1;});
   lineRoundEnd();await flushLater();await drainExtras();
   if(!aliveIdx().length&&alive().length&&await checkWave())return;
   if(BT.harvest>0)BT.harvest--;if(BT.teamBuff>0)BT.teamBuff--;
@@ -2087,15 +2197,18 @@ async function endRound(){
 async function checkWave(){
   if(!alive().length){BT.phase='over';renderHUD();REC.lose=(REC.lose|0)+1;saveGame(true);renderRec();await showResult('lose');restart();return true;}
   if(aliveIdx().length)return false;
-  if(boss){REC.boss=(REC.boss|0)+1;REC.bestBoss=Math.min(REC.bestBoss||1e9,BT.round);saveGame(true);renderRec();
-    await showResult('boss');restart();return true;}
-  if(BT.wave===3){REC.win=(REC.win|0)+1;REC.best=Math.min(REC.best||1e9,BT.round);saveGame(true);renderRec();
-    await showResult('win');restart();return true;}
-  BT.wave++;toast(`คลื่น ${BT.wave}/3`,1200);await wait(1200);newFoes();fixTarget();return false;
+  const NW=zoneWaves();
+  if(BT.wave>=NW){const st=boss?3:BT.escaped?1:BT.round<=12?3:2,Z=(REC.z=REC.z||{})[ZONE]||(REC.z[ZONE]={});
+    Z.win=(Z.win|0)+1;Z.best=Math.min(Z.best||1e9,BT.round);Z.stars=Math.max(Z.stars|0,st);
+    if(boss){REC.boss=(REC.boss|0)+1;REC.bestBoss=Math.min(REC.bestBoss||1e9,BT.round);}
+    else if(ZONE==='1-1'){REC.win=(REC.win|0)+1;REC.best=Math.min(REC.best||1e9,BT.round);}
+    saveGame(true);renderRec();await showResult(boss?'boss':'win');restart();return true;}
+  BT.wave++;const bw=zoneDef().boss&&BT.wave>zoneDef().waves.length;toast(bw?'‼ บอสมาแล้ว!':`คลื่น ${BT.wave}/${NW}`,1400);await wait(1200);newFoes();fixTarget();return false;
 }
 async function runAction(){
   if(BT.phase!=='plan')return;
   // heroes without an order defend automatically
+  BT.cmds=BT.cmds.filter(c=>!(c.h.mk&&c.h.mk.hslow&&c.k!=='d'));
   alive().forEach(h=>{if(!cmdOf(h))BT.cmds.push({h,k:'d',t:BT.target});});
   BT.phase='act';BT.sel=null;BT.ci=-1;renderHUD();
   emit('roundStart',{});await flushLater();await drainExtras();
@@ -2117,12 +2230,16 @@ $('bFinish').onclick=async()=>{
   BT.phase='plan';if(await checkWave())return;planIntents();renderHUD();
 };
 // ---------- auto planning ----------
+// auto picks a target like a player would: the cocoon that holds pink, then the root guards that shield the queen
+function autoTarget(){const F=foesNow(),A=aliveIdx(),pick=k=>A.find(i=>F[i].kind===k);const c=pick('pink_cocoon');if(c!=null){BT.target=c;return;}
+  if(boss){const r=pick('mold_root_guard');if(r!=null){BT.target=r;return;}}fixTarget();}
 function autoPlan(){
   if(BT.phase!=='plan'||!BT.auto)return;
-  BT.cmds=[];fixTarget();
+  BT.cmds=[];autoTarget();
   if(!isSquad()){const tg=foesNow()[BT.target];let pts=BT.pts;
     alive().forEach(h=>{let k='b';const sk=h.gen&&ROSTER[h.id].m.skill?ROSTER[h.id].m.skill[0]:[];
-      if(kitOf(h.id)){k=aiPick(h,{pts});if(k==='u')pts-=ulCost(h);}
+      if(h.mk&&h.mk.hslow)k='d';
+      else if(kitOf(h.id)){k=aiPick(h,{pts});if(k==='u')pts-=ulCost(h);}
       else if(pts>=ulCost(h)&&(aliveIdx().length>=2||boss)){k='u';pts-=ulCost(h);}
       else if(h.owl){if(h.en>=skCost(h,'s1')&&tg&&wCount(tg)&&wTop(tg).r<3)k='s1';}
       else if(h.en>=skCost(h,'s1')&&(!sk.includes('ฮีล')||alive().some(q=>q.hp<.6)))k='s1';
@@ -2180,22 +2297,23 @@ function showResult(kind){return new Promise(done=>{
   const t=BT.t0?Math.round((Date.now()-BT.t0)/1000):0,tm=t?`${String(t/60|0).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`:'—';
   const ink=win?'#4a3010':'#e9e0f5',ch=rvg('chev2',20,'#6b4300');
   const why=kind==='win'?(stars===3?'ชนะภายใน 12 รอบ ได้ 3 ดาว':stars===2?'เกิน 12 รอบ ได้ 2 ดาว · ภายใน 12 รอบได้ 3 ดาว':'บิ๊กแอนท์หนีไปได้ ได้ 1 ดาว'):kind==='boss'?'ชนะราชินีราเงา':'ฮีโร่ล้มหมด · ลองเปลี่ยนทีมหรือลำดับท่า';
-  const tiles=kind==='boss'?[['ชนะบอส',(REC.boss|0)+' ครั้ง'],['ดีสุด',REC.bestBoss?REC.bestBoss+' รอบ':'—']]:kind==='win'?[['ผ่านด่าน',(REC.win|0)+' ครั้ง'],['ดีสุด',REC.best?REC.best+' รอบ':'—']]:[['แพ้',(REC.lose|0)+' ครั้ง'],['คลื่น',BT.wave+'/3']];
+  const ZR=(REC.z||{})[ZONE]||{},nxt=['1-1','1-2','1-3','1-4','1-5','1-6'][['1-1','1-2','1-3','1-4','1-5','1-6'].indexOf(ZONE)+1];
+  const tiles=kind!=='lose'?[[kind==='boss'?'ชนะบอส':'ผ่านด่าน',(ZR.win|0)+' ครั้ง'],['ดีสุด',ZR.best?ZR.best+' รอบ':'—']]:[['แพ้',(REC.lose|0)+' ครั้ง'],['คลื่น',BT.wave+'/'+zoneWaves()]];
   el.className=win?'':'lose';
   el.innerHTML=`<div class="wg">${win?'<img class="pw l" src="assets/ui/result/wing_l.webp" alt=""><img class="pw r" src="assets/ui/result/wing_r.webp" alt=""><img class="rib" src="assets/ui/result/ribbon.webp" alt="">':''}
     <div class="stars">${kind==='boss'?'<img class="st cr" src="assets/ui/result/crown.webp" alt="" style="animation-delay:.25s">':kind==='lose'?'<img class="lf" src="assets/ui/result/lose_flag.webp" alt="">':[0,1,2].map(i=>`<span style="margin-top:${i===1?0:12}px">${rvStar(i===1?38:30,i<stars,i)}</span>`).join('')}</div>
     <b class="big">${kind==='lose'?'แพ้':kind==='boss'?'ชนะบอส!':'ชนะ!'}</b></div>
-  <div class="zn">${boss?'1-6 ต้นไม้แม่ · ราชินีราเงา':'1-1 สวนบ้าน'}</div>
+  <div class="zn">${ZONE} ${zoneDef().name}${boss?' · ราชินีราเงา':''}</div>
   <div class="meta"><span>${rvg('clock2',18,ink)}${tm}</span><span>${rvg('turn',18,ink)}${BT.round} รอบ</span></div>
   <div class="band">${tiles.map(([a,b])=>`<div class="rt">${a}<b>${b}</b></div>`).join('')}<span class="why">${why}</span></div>
   ${tot?`<div class="shr">${share.map(([h,p])=>`<div class="hc${h===mvp?' mvp':''}">${h===mvp?'<span class="mv">MVP</span>':''}<div class="f" style="${faceCss(h.id,50)}"></div><div class="rbar"><i style="width:${Math.round(p/top*100)}%"></i></div><small>${Math.round(p*100)}%</small></div>`).join('')}</div>`:''}
   <a class="hmd" href="home.html" aria-label="หน้าหลัก">${rvg('home',22,'#fff')}</a>
   <div class="btns"><a class="wp" href="home.html#stages">${rvg('map',18,'#2b2340')}แผนที่</a><a class="wp" href="home.html#team">${rvg('team',18,'#2b2340')}ทีม</a><span class="sp"></span>
-    <button class="gb" id="rvAgain">${win?'เล่นอีกครั้ง':'ลองอีกครั้ง'}</button>${win?`<a class="gb" href="home.html#stages">ด่านต่อไป${ch}</a>`:''}</div>`;
+    <button class="gb" id="rvAgain">${win?'เล่นอีกครั้ง':'ลองอีกครั้ง'}</button>${win?`<a class="gb" href="${nxt?'index.html?zone='+nxt+'&new=1':'home.html#stages'}">ด่านต่อไป${ch}</a>`:''}</div>`;
   el.hidden=false;
   $('rvAgain').onclick=()=>{el.hidden=true;done();};
 });}
-function restart(){rndReset();for(const k in DMG)delete DMG[k];BT.t0=Date.now();BT.escaped=false;BT.round=1;BT.pts=teamIt('ระฆังเตือนภัย')?1:3;BT.wave=1;BT.cmds=[];BT.phase='plan';resetHeroes();newFoes();lineReset();fixTarget();planIntents();selectNext();renderHUD();if(BT.auto)setTimeout(autoPlan,500/BT.spd);}
+function restart(){rndReset();for(const k in DMG)delete DMG[k];BT.t0=Date.now();BT.escaped=false;BT.round=1;BT.pts=teamIt('ระฆังเตือนภัย')?1:3;BT.wave=BT.bossDirect&&zoneDef().boss?zoneDef().waves.length+1:1;BT.cmds=[];BT.phase='plan';resetHeroes();newFoes();lineReset();fixTarget();planIntents();selectNext();renderHUD();if(BT.auto)setTimeout(autoPlan,500/BT.spd);}
 // the battle keeps going while other maps are shown; coming back only redraws the HUD
 function syncMode(){
   const on=mapMode==='clearing';$('hud').style.display=on?'':'none';
@@ -2216,28 +2334,29 @@ const SAVE_KEY='bugsquad_save_v1';
 const REC={};          // records: win / lose / boss = counts, best / bestBoss = fewest rounds
 const DMG={};          // this fight: damage dealt by each hero (result screen)
 let SV=null,saveOK=false; // SV = what is in storage; saveOK turns on after boot so the first restart() cannot wipe a save
-function foeSave(f){return {hp:+f.hp.toFixed(4),g:+f.g.toFixed(4),alive:!!f.alive,lock:f.lock|0,stun:!!f.stun,broke:!!f.broke,lane:f.lane,row:f.row,name:f.name,tgh:f.tgh,boss:!!f.boss,kind:f.kind||null,empty:!!f.empty,gs:f.gs||1,age:f.age|0,crown:f.crown|0,flee:f.flee|0,fled:!!f.fled,numb:f.numb|0,numbN:f.numbN|0,brk:f.brk|0,wds:f.wds||null,mk:f.mk||null,bf:f.bf||null,delayed:!!f.delayed,keepBig:!!f.keepBig,
+function foeSave(f){return {hp:+f.hp.toFixed(4),g:+f.g.toFixed(4),alive:!!f.alive,lock:f.lock|0,stun:!!f.stun,broke:!!f.broke,lane:f.lane,row:f.row,name:f.name,tgh:f.tgh,boss:!!f.boss,kind:f.kind||null,empty:!!f.empty,gs:f.gs||1,age:f.age|0,crown:f.crown|0,flee:f.flee|0,fled:!!f.fled,numb:f.numb|0,numbN:f.numbN|0,ai:{rage:f.rage,anger:f.anger,inf:f.inf,gbn:f.gbn,layers:f.layers,dive:f.dive,hidden:f.hidden,ph:f.ph,back:f.back,mg:f.mg,imgOv:f.imgOv,ph2:f.ph2,fsh:f.fsh},brk:f.brk|0,wds:f.wds||null,mk:f.mk||null,bf:f.bf||null,delayed:!!f.delayed,keepBig:!!f.keepBig,
   intent:f.intent?{kind:f.intent.kind,h:f.intent.h?f.intent.h.id:null,lane:f.intent.lane,row:f.intent.row,txt:f.intent.txt}:null};}
 function foeLoad(o){
-  const f=Object.assign({},o,{fade:o.alive?1:0,intent:null});if(o.wd&&!o.wds)f.wds={owl_witch:{r:o.wd.r,left:o.wd.left,o:'owl_witch',nm:'แผลน้ำแข็ง'}};delete f.wd;if(!f.wds)f.wds={};
+  const f=Object.assign({},o,o.ai||{},{fade:o.alive?1:0,intent:null});delete f.ai;if(o.wd&&!o.wds)f.wds={owl_witch:{r:o.wd.r,left:o.wd.left,o:'owl_witch',nm:'แผลน้ำแข็ง'}};delete f.wd;if(!f.wds)f.wds={};
   if(o.intent){f.intent=Object.assign({},o.intent,{h:o.intent.h?HERO.find(h=>h.id===o.intent.h)||null:null});if(f.intent.kind==='one'&&!f.intent.h)f.intent=null;}
   return f;}
-function snapBattle(){return {escaped:!!BT.escaped,round:BT.round,pts:BT.pts,wave:BT.wave,target:BT.target,
-  heroes:HERO.map(h=>({id:h.id,hp:+h.hp.toFixed(4),en:h.en,lamp:!!h.lamp,guide:!!h.guide,shield:+(+h.shield).toFixed(4),shs:h.shs||[],gb:h.gb|0,bf:h.bf||[],ks:h.ks||{},mk:h.mk||{},stripes:h.stripes|0,grudge:h.grudge|0})),
+function snapBattle(){return {zone:ZONE,escaped:!!BT.escaped,round:BT.round,pts:BT.pts,wave:BT.wave,target:BT.target,
+  heroes:HERO.map(h=>({id:h.id,hp:+h.hp.toFixed(4),en:h.en,lamp:!!h.lamp,guide:!!h.guide,shield:+(+h.shield).toFixed(4),shs:h.shs||[],hw:h.hw||null,gb:h.gb|0,bf:h.bf||[],ks:h.ks||{},mk:h.mk||{},stripes:h.stripes|0,grudge:h.grudge|0})),
   shards:BT.shards|0,crown:BT.crown||null,song:BT.song|0,gx2:BT.gx2|0,lampRest:BT.lampRest|0,
   foes:BT.foes.map(foeSave),bossF:BT.boss.map(foeSave),danger:[...BT.danger]};}
 function saveGame(endFight){
   if(!saveOK)return;
   const d=SV||{v:1};
-  d.at=Date.now();d.opt={map:mapMode,stage:stagePick,boss,fx,shake:SHAKE,spd:BT.spd,fast:!!BT.fast,auto:!!BT.auto,team:HERO.map(h=>h.id),main:BT.main||null};d.rec=REC;
+  d.at=Date.now();d.opt={map:mapMode,stage:stagePick,boss,zone:ZONE,bossDirect:!!BT.bossDirect,fx,shake:SHAKE,spd:BT.spd,fast:!!BT.fast,auto:!!BT.auto,team:HERO.map(h=>h.id),main:BT.main||null};d.rec=REC;
   if(endFight)delete d.bt;else if(BT.phase==='plan')d.bt=snapBattle();
   SV=d;try{localStorage.setItem(SAVE_KEY,JSON.stringify(d));}catch(e){}
 }
 function loadBattle(b){
   try{
-    if(!b||!Array.isArray(b.heroes)||b.heroes.length!==HERO.length||b.heroes.some((q,i)=>!HERO[i]||q.id!==HERO[i].id)||!Array.isArray(b.foes)||b.foes.length!==CL_FOES.length||!Array.isArray(b.bossF)||b.bossF.length!==1)return false;
-    b.heroes.forEach(s=>{const h=HERO.find(q=>q.id===s.id);if(h)Object.assign(h,{hp:Math.max(0,Math.min(1,+s.hp||0)),en:Math.max(0,Math.min(100,+s.en||0)),lamp:!!s.lamp,guide:!!s.guide,shield:Math.max(0,+s.shield||0),shs:Array.isArray(s.shs)?s.shs:(+s.shield>0?[{v:+s.shield,left:2,o:null}]:[]),gb:s.gb|0,bf:Array.isArray(s.bf)?s.bf:[],ks:s.ks||{},mk:s.mk||{},defend:false,stripes:Math.max(0,Math.min(15,s.stripes|0)),grudge:Math.max(0,Math.min(100,s.grudge|0))});});
-    BT.foes=b.foes.map(foeLoad);BT.boss=b.bossF.map(foeLoad);
+    if(!b||!Array.isArray(b.heroes)||b.heroes.length!==HERO.length||b.heroes.some((q,i)=>!HERO[i]||q.id!==HERO[i].id)||!Array.isArray(b.foes)||!Array.isArray(b.bossF)||b.bossF.length<1)return false;
+    if((b.zone||'1-1')!==ZONE)return false;const bw=!!zoneDef().boss&&(b.wave|0)>zoneDef().waves.length;if(!bw&&b.foes.length!==CL_FOES.length)return false;
+    b.heroes.forEach(s=>{const h=HERO.find(q=>q.id===s.id);if(h)Object.assign(h,{hp:Math.max(0,Math.min(1,+s.hp||0)),en:Math.max(0,Math.min(100,+s.en||0)),lamp:!!s.lamp,guide:!!s.guide,shield:Math.max(0,+s.shield||0),hw:Array.isArray(s.hw)?s.hw:null,shs:Array.isArray(s.shs)?s.shs:(+s.shield>0?[{v:+s.shield,left:2,o:null}]:[]),gb:s.gb|0,bf:Array.isArray(s.bf)?s.bf:[],ks:s.ks||{},mk:s.mk||{},defend:false,stripes:Math.max(0,Math.min(15,s.stripes|0)),grudge:Math.max(0,Math.min(100,s.grudge|0))});});
+    BT.foes=b.foes.map(foeLoad);BT.boss=b.bossF.map(foeLoad);boss=bw;
     BT.escaped=!!b.escaped;BT.round=Math.max(1,b.round|0);BT.pts=Math.max(0,Math.min(5,b.pts|0));BT.wave=Math.max(1,Math.min(3,b.wave|0));BT.target=b.target|0;
     BT.cmds=[];BT.phase='plan';BT.danger=new Map(Array.isArray(b.danger)?b.danger:[]);
     BT.shards=b.shards|0;BT.song=b.song|0;BT.gx2=b.gx2|0;BT.lampRest=b.lampRest|0;BT.xq=[];BT.crown=b.crown&&HERO.some(h=>h.id===b.crown.h)?b.crown:null;if(!b.crown)crownInit();
@@ -2266,7 +2385,7 @@ function boot(){
   if(!d||d.v!==1)d=null;
   if(d){
     const o=d.opt||{}; // the map is not restored: only the battle map has the HUD (and the ⚙ menu) on screen
-    boss=!!o.boss;bBoss.classList.toggle('on',boss);
+    if(o.zone&&ZONES[o.zone])ZONE=o.zone;BT.bossDirect=!!o.bossDirect;if(o.boss&&!o.zone){ZONE='1-6';BT.bossDirect=true;}
     fx=o.fx!==false;bFx.classList.toggle('on',fx);
     if(o.stage)setStage(o.stage);
     SHAKE=!!o.shake;$('bShake').classList.toggle('on',SHAKE);
@@ -2279,14 +2398,15 @@ function boot(){
   }
   const qs=new URLSearchParams(location.search),qt=qs.get('team');if(qt)setTeam(qt.split(',')); // a link like ?team=owl_witch,white_tiger opens with that team
   if(qs.get('main'))BT.main=qs.get('main');
-  if(qs.has('boss')){boss=qs.get('boss')==='1';bBoss.classList.toggle('on',boss);setTitle();} // home.html: ?boss=1 = the boss stage
+  if(qs.get('zone')&&ZONES[qs.get('zone')]){ZONE=qs.get('zone');BT.bossDirect=false;} // home.html: ?zone=1-3 starts that zone
+  if(qs.has('boss')){if(qs.get('boss')==='1'){ZONE='1-6';BT.bossDirect=true;}else if(!qs.get('zone'))BT.bossDirect=false;setTitle();} // old links: ?boss=1 = straight to the queen
   const fresh=qs.get('new')==='1'; // home.html starts a stage with ?new=1: skip the saved fight
   const resumed=!fresh&&!!(d&&d.bt&&loadBattle(d.bt));BT.resumed=resumed;
   if(location.search)history.replaceState(null,'',location.pathname); // a reload then resumes from the save
   if(!resumed)restart();
   SV=d;saveOK=true;
   syncMode();renderRec();
-  if(resumed&&mapMode==='clearing')toast(`💾 เล่นต่อจากเซฟ · รอบ ${BT.round} · ${boss?'บอส':'คลื่น '+BT.wave+'/3'}`,2200);
+  if(resumed&&mapMode==='clearing')toast(`💾 เล่นต่อจากเซฟ · ${ZONE} · รอบ ${BT.round} · ${boss?'บอส':'คลื่น '+BT.wave+'/'+zoneWaves()}`,2200);
 }
 boot();
 // this address used to host another game that installed an offline cache (service worker); remove it so it never serves old files

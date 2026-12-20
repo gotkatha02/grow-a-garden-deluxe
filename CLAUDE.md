@@ -156,7 +156,7 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   for the tree and the gem page, "easy to tap, easy to understand", plus every UI a game needs). Hash routes #home #heroes
   #hero-<id> #tree-<id> #team #stages #summon #bag #missions #shop #mail #options #guide (ids with hyphens). Real: heroes,
   moves, effects, gems, items, tree (tap a node → "ลงแต้ม N" takes the shortest path; tap a taken node to refund), 3 build
-  sets per hero, team, island 1 enemies; stage 1-1 and the boss room start the battle. Sample, marked "ตัวอย่าง" on the
+  sets per hero, team, island 1 enemies; every island-1 zone starts the battle (zoneOpen(): 1-1 always, the next zone after a win in the one before, from the battle save rec.z). Sample, marked "ตัวอย่าง" on the
   page and not designed yet: summon, shop, missions, currencies, materials, daily stages, hero level / ascension, gem levels.
   Look (Seven Knights style, 2026-12-20): every screen is a `<section class="sk …">` with topbar() = diamond back · title · sub ·
   "? ช่วย" (HELP texts, modal() box #hlp) · currency pills (+ → shop) · diamond home; glyphs gl() are the boards' filled set
@@ -165,8 +165,8 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   (PLACES); fitWorld() covers the screen. Hero page = .hp-main grid + heroStrip(); team = .slot2 stands + .sheet picker;
   map = .parch + MAPXY + .zsheet; summon = .sum2 (banner feat/norm); bag/missions/shop/mail = .frame (vtabs, .fgrid,
   .fdet, .fgo). Big screens: zoom 1.3. Avoid old class names that still have styles (.tile .go .rc .bar .slot).
-  Own save: localStorage `bugsquad_home_v1`. A stage start writes opt.team / opt.boss into `bugsquad_save_v1`, drops bt,
-  then opens `index.html?team=a,b&boss=0|1&new=1`. Inside an artifact (not github.io / localhost) battle and effect links
+  Own save: localStorage `bugsquad_home_v1`. A stage start writes opt.team / opt.zone (boss:false, bossDirect:false) into `bugsquad_save_v1`, drops bt,
+  then opens `index.html?team=a,b&main=<id>&zone=1-3&new=1`. Inside an artifact (not github.io / localhost) battle and effect links
   open the game site. Test: `python3 tools/test_home.py` (must say 0 problems). Its artifact copy
   (slug 2275a56d-2b6e-4575-be1d-c5a7d9250bf7) holds index.html (from home.html), js/*.js, data/build_th.json,
   effects/effects.json, the hero pictures, assets/enemies/<island 1>.webp, clearing / sky / icon-192: after a change,
@@ -174,7 +174,7 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
 - js/build_core.js = window.BC: build rules (needOk, costs, treeEnergy, keyWhy, validate, pickWhy) copied from
   tools/check_build.py, and tree tools (startOf, pathTo, refund, planNode). Used by skills.html and home.html; tree.html
   still has its own keyWhy().
-- index.html hooks for home.html (2026-12-19): 🏠 button #bHome → home.html; ?boss=1 picks the boss room; ?new=1 skips the
+- index.html hooks for home.html (2026-12-19): 🏠 button #bHome → home.html; ?zone=1-1…1-6 picks the zone; ?boss=1 = zone 1-6 straight into the boss room (bossDirect); ?new=1 skips the
   saved fight; ?main=<id> sets BT.main (★ main hero, saved as opt.main; home.html's team screen picks it); the link options
   are removed from the address after boot (a reload resumes from the save).
 - Builds in battle (owner 2026-12-20): index.html loads js/build_core.js + data/build_th.json (BREADY) and builds BLD[id] from
@@ -195,6 +195,15 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   flushLater() after each move / enemy hit / round start / round end. Kits get the API object G (window.__G in tests).
   js/kits.js = window.KITS_MAKE(G) → kits {desc, b, s1, u, follow, onSignal, onShard, onGrudge, on, init, chips, ai}; doMove0()
   pays costs then calls the kit. Test helpers in the chat's work dir: kt.py (auto teams), xt*.py (extra action / signals).
+- Zones (owner 2026-12-20 "เกาะ 1 ครบ 6 โซน"): js/foes_i1.js = window.FOES_MAKE(F) → {EN, ZONES, AI}: island-1 enemies for 1-2…1-6
+  (numbers from DESIGN_TH.md tables), ZONES[id] = {name, stage, waves, boss:{kind, escort}}, AI[kind] = intent(f,i) + passives (onHit,
+  onBreak, onDeath, roundEnd, atkMul, hitMul, prio, init, mark). Zone 1-1 keeps its old code in index.html. In index.html: FA = the enemy
+  API (filled in the foe block before `let ATKI`), FAPI proxy, zoneDef()/zoneWaves(), ZONE (saved as opt.zone and bt.zone), newFoes()
+  builds waves or the boss stage (mkBossStage: queen BT.boss[0] + escorts 1–4, bossXY() stands her behind them; foePos/foesNow know
+  it), foeDo() runs AI intents (one/multi/lane/row/summon/self), heroWoundTick() = wounds and slow on heroes (h.hw, h.mk.hslow → only
+  defend), autoTarget() hits the cocoon, then root guards. Records per zone: REC.z[zone] {win, best, stars} (REC.win/best stay for 1-1,
+  REC.boss for the boss). Result "ด่านต่อไป" → index.html?zone=<next>&new=1. 1-5 and 1-6 borrow mush_iso / forest_iso until their maps
+  exist (ZONE_STAGE). New enemy kinds need an ATK_STYLE entry. Test: the chat's work dir zt.py "<zones>" "<team>" <max rounds>.
 - Enemy attack effects (owner 2026-12-20): enemyPhase() awaits enemyStrike(i, heroes, big) → damage at impact; styles per
   kind in ATK_STYLE (lunge, charge, hop, pebble, slime, tendril, beam; big move = wave), drawn by drawEnFx() after the units,
   enemy body moves by foeAtkOffset() inside clSlot(). New enemies: add their kind to ATK_STYLE.
@@ -213,7 +222,7 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   hides its own #hud (move name + phase chips) because the battle has mvBanner(). Tests click
   `#cards .hm:nth-child(N) [data-k="..."]`. Keep all of this when changing battle UI.
 - Result screen (board SK_Result, 2026-12-20): checkWave() awaits showResult('win'|'boss'|'lose') → #resv (wings, stars by the
-  stage rule: ≤12 rounds 3, slower 2, big ant escaped 1; crown for the boss; records instead of rewards; DMG = each hero's
+  stage rule, every zone: ≤12 rounds 3, slower 2, big ant escaped 1 (1-1); crown for the boss; records instead of rewards; DMG = each hero's
   damage this fight, counted in hitFoe() for CUR and in the wound tick for the wound's owner f.wd.o; BT.t0 = fight start).
   It waits for the player: #rvAgain restarts, the other buttons open home.html#stages / #team. Auto is saved as opt.auto
   (home.html's team screen can set it). tools/test_save.py taps #rvAgain; tools/test_home.py looks for `.slot2 .mrib`.

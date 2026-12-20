@@ -28,7 +28,8 @@ const LINE_INFO = {
   'มงกุฎ': 'ทั้งทีมดันตัวหลักคนเดียว พลอยมงกุฎครบ 5 เม็ดแล้วได้ลงมือเพิ่ม',
   'รับแทน': 'แท็งก์รับดาเมจแทนเพื่อน สะสม "ความแค้น" แล้วส่งให้ตัวหลักระเบิด'
 };
-// island 1 (DESIGN_TH.md: แผนที่โลก · ศัตรูเกาะ 1). play: which battle the prototype can start
+// island 1 (DESIGN_TH.md: แผนที่โลก · ศัตรูเกาะ 1). Every zone plays in battle since 2026-12-20 (js/foes_i1.js); a zone opens when the
+// one before it is won (battle save rec.z[zone].win) — zoneOpen()
 const ZONES = [
   { id: '1-1', name: 'สวนบ้าน', scene: 'สวนผักผลไม้ของขบวนการ · งานเก็บเกี่ยว', story: 'วันเก็บเกี่ยวที่สวนบ้าน แก๊งมดมาขโมยผลไม้ ขบวนการ 5 สีไล่จับ', heat: 'เบามาก สอนเล่น', meet: 'ขบวนการ 5 สี', foes: ['fruit_ant', 'scout_ant', 'cabbage_slug', 'aphid_trio'], elite: 'big_ant', play: 'normal', x: 12, y: 74 },
   { id: '1-2', name: 'ลานป่า', scene: 'ลานป่า', story: 'ตามแก๊งมดเข้าป่า เจอด้วงอันธพาลหาเรื่อง แก๊งมดสารภาพว่าผลไม้ในป่าเหี่ยวหมด', heat: 'เบา', meet: '—', foes: ['pompadour_beetle', 'turf_wasp', 'speaker_cicada', 'train_millipede', 'scout_ant'], elite: 'brokenhorn_boss', x: 29, y: 46, },
@@ -169,7 +170,9 @@ const bk = hid => S.builds[hid] || (S.builds[hid] = { cur: 0, sets: [recSet(hid)
 const cur = hid => bk(hid).sets[bk(hid).cur];
 // ★ main hero (KITS_TH: the crown starts on this hero; shards, grudge and signals go to it). Default: the first team member
 const mainOf = () => (S.main && S.team.includes(S.main)) ? S.main : S.team[0] || null;
-const winCount = () => { const b = bsave(); return b && b.rec ? (b.rec.win | 0) + (b.rec.boss | 0) : 0; };
+const zrec = id => ((bsave() || {}).rec || {}).z && bsave().rec.z[id] || {};
+const zoneOpen = q => { const i = ZONES.indexOf(q); return i <= 0 || (zrec(ZONES[i - 1].id).win | 0) > 0 || (ZONES[i - 1].id === '1-1' && ((bsave() || {}).rec || {}).win > 0); };
+const winCount = () => { const b = bsave(), r = b && b.rec; if (!r) return 0; const z = r.z ? Object.values(r.z).reduce((a, x) => a + (x.win | 0), 0) : 0; return Math.max(z, (r.win | 0) + (r.boss | 0)); };
 const bossCount = () => { const b = bsave(); return b && b.rec ? b.rec.boss | 0 : 0; };
 const fullBuilds = () => Object.values(S.builds).filter(b => b.sets.some(x => BC.SLOTS.every(s => x.gems[s].every(Boolean)))).length;
 function pay(p) { for (const [k, v] of Object.entries(p)) if ((k === 'ticket' ? S.player.ticket : S.player[k]) < v) return false; for (const [k, v] of Object.entries(p)) S.player[k] -= v; return true; }
@@ -485,10 +488,10 @@ const EEL = { fruit_ant: 'ดิน', scout_ant: 'ลม', cabbage_slug: 'น้
   mushroom_toad_mold: 'น้ำ', giant_mold_worm: 'พิษ', spore_moth: 'พิษ', mold_bat: 'มืด', ice_spider: 'น้ำแข็ง', dark_firefly: 'มืด', armored_centipede: 'มืด', mold_root_guard: 'มืด', mold_soldier: 'มืด', mold_butterfly: 'ลม', mold_queen: 'มืด' };
 const foeFaces = z => `${z.foes.slice(0, 5).map(f => `<span class="fface" style="background-image:url(assets/enemies/${f}.webp)" title="${esc(ENAME[f] || f)}">${eld(EEL[f], 14)}</span>`).join('')}<span class="fface el" style="background-image:url(assets/enemies/${z.elite}.webp)" title="${esc(ENAME[z.elite] || z.elite)}">${eld(EEL[z.elite], 15)}</span>`;
 function fightBtn(z, cls, label) {
-  const why = !S.team.length ? 'ใส่ฮีโร่ในทีมก่อน' : !z.play ? `โซน ${z.id} ยังไม่เปิดในฉากต่อสู้ · เปิดได้ตอนนี้: 1-1 และห้องบอส 1-6` : '';
+  const why = !S.team.length ? 'ใส่ฮีโร่ในทีมก่อน' : !zoneOpen(z) ? `ผ่านโซน ${ZONES[ZONES.indexOf(z) - 1].id} ก่อน แล้วโซน ${z.id} จะเปิด` : '';
   const ch = gl('chev2', 20, '#6b4300');
   if (why) return `<button class="gbtn ${cls} off" data-act="whyToast" data-v="${esc(why)}">${label}${ch}</button>`;
-  return EXT ? `<a class="gbtn ${cls}" href="${battleURL(z.boss)}" target="_blank" rel="noopener">${label}${ch}</a>` : `<button class="gbtn ${cls}" data-act="fight" data-v="${z.id}">${label}${ch}</button>`;
+  return EXT ? `<a class="gbtn ${cls}" href="${battleURL(z)}" target="_blank" rel="noopener">${label}${ch}</a>` : `<button class="gbtn ${cls}" data-act="fight" data-v="${z.id}">${label}${ch}</button>`;
 }
 function vTeam() {
   if (ui.teamSel == null || ui.teamSel > S.team.length || ui.teamSel > 3) ui.teamSel = Math.min(S.team.length, 3);
@@ -517,17 +520,17 @@ function vTeam() {
 }
 
 // ---------- stages: world map (board SK_Map) — parchment on a desk, zone pictures, a sheet with the zone and the start button ----------
-function battleURL(boss) { return (EXT ? PAGES : '') + `index.html?team=${S.team.join(',')}&main=${mainOf() || ''}&boss=${boss ? 1 : 0}&new=1`; }
+function battleURL(z) { return (EXT ? PAGES : '') + `index.html?team=${S.team.join(',')}&main=${mainOf() || ''}&zone=${z && z.id || '1-1'}&new=1`; }
 // landmark points on the painted island map (b2, assets/ui/bg/map.webp), % of the picture: garden, clearing, mushrooms, root stream, cave, mother tree
 const MAPXY = { '1-1': [16, 66], '1-2': [28, 39], '1-3': [46, 65], '1-4': [58, 45], '1-5': [76.5, 71], '1-6': [84, 39] };
 function vStages() {
   const rec = (bsave() || {}).rec || {}, side = ui.mapSide, z = ZONES.find(q => q.id === ui.zone) || ZONES[0];
   const zones = ZONES.map(q => {
-    const [x, y] = MAPXY[q.id], open = !!q.play, sel = q.id === ui.zone;
-    const r = q.boss ? (rec.boss ? `ชนะ ${rec.boss}` : '') : q.id === '1-1' && rec.win ? `ชนะ ${rec.win}${rec.best ? ' · ดีสุด ' + rec.best + ' รอบ' : ''}` : '';
+    const [x, y] = MAPXY[q.id], open = zoneOpen(q), sel = q.id === ui.zone, zr = zrec(q.id);
+    const r = zr.win ? `${'★'.repeat(zr.stars | 0)} ชนะ ${zr.win}${zr.best ? ' · ดีสุด ' + zr.best + ' รอบ' : ''}` : q.boss ? (rec.boss ? `ชนะ ${rec.boss}` : '') : q.id === '1-1' && rec.win ? `ชนะ ${rec.win}${rec.best ? ' · ดีสุด ' + rec.best + ' รอบ' : ''}` : '';
     return `<button class="zn2${open ? '' : ' lock'}${q.boss ? ' boss' : ''}${sel ? ' sel' : ''}" data-act="zone" data-v="${q.id}" style="left:${x}%;top:${y}%" aria-label="โซน ${q.id} ${esc(q.name)}${open ? '' : ' ยังไม่เปิด'}"><span class="mk">${open ? (q.boss ? art('result', 'crown', 26) : `<i>${q.id.split('-')[1]}</i>`) : ''}</span><span class="nm">${q.id} ${esc(q.name)}</span><span class="zrc">${r ? gl('trophy', 12, '#ffd27a') + esc(r) : ''}</span></button>`;
   }).join('');
-  const [px, py] = MAPXY[z.id], nz = rec.win || rec.boss ? ZONES.find(q => !q.play) || ZONES[1] : ZONES[0];
+  const [px, py] = MAPXY[z.id], nz = ZONES.find(q => zoneOpen(q) && !(zrec(q.id).win | 0)) || ZONES[ZONES.length - 1];
   const close = `<button class="dia" data-act="mapSide" data-v="" aria-label="ปิด">${icon('x')}</button>`;
   let panel = '';
   if (side === 'zone') panel = `<aside class="zsheet" data-ks="zs"><div class="zh"><b>${z.id} ${esc(z.name)}</b>${close}</div>
@@ -741,9 +744,9 @@ const ACT = {
   },
   stTab: v => { ui.stTab = v; render(); }, zone: v => { ui.zone = v; ui.mapSide = 'zone'; render(true); }, mapSide: v => { ui.mapSide = v && ui.mapSide !== v ? v : null; render(true); },
   fight: v => {
-    const z = ZONES.find(q => q.id === v); if (!z || !z.play || !S.team.length) return;
-    const d = bsave() || { v: 1 }; d.opt = Object.assign({}, d.opt || {}, { team: S.team.slice(), main: mainOf(), boss: !!z.boss }); delete d.bt; bwrite(d); save();
-    location.href = battleURL(z.boss);
+    const z = ZONES.find(q => q.id === v); if (!z || !zoneOpen(z) || !S.team.length) return;
+    const d = bsave() || { v: 1 }; d.opt = Object.assign({}, d.opt || {}, { team: S.team.slice(), main: mainOf(), boss: false, zone: z.id, bossDirect: false }); delete d.bt; bwrite(d); save();
+    location.href = battleURL(z);
   },
   pull: v => pull(+v), banner: v => { ui.banner = v; render(true); },
   rates: () => modal(`<h3>อัตรา (ตัวอย่าง)</h3><ul><li>แบนเนอร์เพิ่มเรท: ตัวเพิ่มเรท 3% · ฮีโร่ตัวอื่น 6% · ของอื่น 91% (ผงเจม หนังสือ EXP เหรียญ)</li><li>ครั้งที่ 90 ของแบนเนอร์เพิ่มเรทได้ตัวเพิ่มเรทแน่นอน</li><li>ซัมมอนปกติ: ฮีโร่ 9% ไม่นับการันตี</li><li>10 ครั้งได้ฮีโร่อย่างน้อย 1 ตัว</li></ul><p style="font-size:13px;color:#d9cdee;margin-bottom:10px">อัตราและราคายังไม่ได้ตัดสิน</p><button class="gbtn" data-act="hlpClose">ปิด</button>`),
