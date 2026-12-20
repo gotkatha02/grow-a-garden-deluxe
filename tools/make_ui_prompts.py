@@ -152,19 +152,65 @@ CARDS.append(('b7', 'หน้าผลการต่อสู้ · ชิ้�
               '; '.join(d for _, d in RES[1:]) + '. Style: clean 2D chibi game UI art like modern anime gacha game result screens, a bold dark outline, '
               'flat cel shading with crisp highlights, matte colours, light from the top left.'))
 
+# extras asked 2026-12-20 09:57 "UI หน้าอื่นๆ ต้องทำรูปไหม": the small things the 12 cards above do not cover
+STAT = [('แผล', 'a glowing purple wound drop'),
+        ('ชา', 'a yellow zig-zag spark with two tiny stars'),
+        ('มึน', 'three little stars circling in a ring'),
+        ('เกราะแตก', 'a steel armour plate split in two with small pieces falling'),
+        ('มงกุฎมด', 'a small red-and-gold ant-queen crown'),
+        ('ลายเสือ', 'three bold white claw stripes'),
+        ('ท่าตั้ง', 'a sword held upright in a guard with a thin blue aura'),
+        ('จะโจมตี', 'a red sword pointing down-left like an incoming strike'),
+        ('ท่าใหญ่', 'a red-orange warning burst with a bold exclamation shape inside')]
+CARDS.append(('c1', 'สถานะในฉากสู้ 9 อัน', 'ชิปสถานะเหนือหัวศัตรูและฮีโร่ (แผล ชา มึน เกราะแตก มงกุฎมด ลายเสือ ท่าตั้ง) และป้ายเจตนาศัตรู (จะโจมตี ท่าใหญ่) แทนเส้นวาดตอนนี้',
+              'grid', STAT, grid9('status icons for a mobile turn-based battle', STAT,
+                                  'They are shown very small over characters, so each is one very bold simple shape with a thick outline and no tiny details. ')))
+KEYS = [('ทุบไม่ยั้ง', 'orange-red', 'a heavy hammer smashing through an armour plate'),
+        ('ไม่ถอย', 'orange-red', 'a sword thrusting forward in front of a cracked shield'),
+        ('รอจังหวะ', 'golden yellow', 'an hourglass full of gold sand with five small stars above it'),
+        ('เก็บแรง', 'golden yellow', 'a clenched fist filling a glowing energy drop'),
+        ('ผู้คุ้มกัน', 'mint green', 'a shield wrapped in a curling protective leaf'),
+        ('เสียสละ', 'mint green', 'a heart giving half of its glow to a smaller heart'),
+        ('หินผา', 'sandstone brown', 'a massive boulder with a heart carved into it'),
+        ('ยืนรับ', 'sandstone brown', 'a shield planted in the ground with a red target painted on it'),
+        ('ล่าเดี่ยว', 'sky blue', 'a crosshair locked on one single target'),
+        ('ตามไม่ลดละ', 'sky blue', 'two arrows, one chasing right behind the other'),
+        ('พิษซึม', 'violet purple', 'a poison drop seeping into cracked ground'),
+        ('เร่งเพาะ', 'violet purple', 'a purple berry sprouting fast inside a speed swirl')]
+CARDS.append(('c2', 'จุดหลักผังพรสวรรค์ 12 อัน', 'จุดใหญ่ 12 จุดในผังพรสวรรค์ (สีตามเขต) และรายการบิลด์ตอนกดค้างในฉากสู้',
+              'grid12', [(n, d) for n, _, d in KEYS],
+              'Landscape image 3:2, 1536x1024, a sprite sheet of twelve separate talent emblems arranged in a 4x3 grid (four across, three down) '
+              + MAG + ICON_STYLE.replace('all pieces the same size', 'all twelve the same size') +
+              'Each piece is a round medallion with a thick ornate gold rim and an enamel centre in the listed colour, one bold glowing symbol in the middle. '
+              'Pieces in reading order, left to right, top to bottom: ' + '; '.join(f'{i + 1}: {c} medallion, {d}' for i, (_, c, d) in enumerate(KEYS)) +
+              '. Keep every piece clearly different from the others.'))
+ROLE = [('ตัวหลัก', 'a sword with a gold star on the hilt, the icon for the main attacker role'),
+        ('ซับ DPS', 'two crossed daggers, the icon for the second attacker role'),
+        ('ซัพพอร์ต', 'a small war banner flag with sparkles, the icon for the support role'),
+        ('ฮีลเลอร์', 'a green leaf with a white plus sign, the icon for the healer role'),
+        ('แท็งก์', 'a big round shield with a stone rim, the icon for the tank role'),
+        ('ตีธรรมดา', 'one bold curved sword slash, the icon for a basic attack'),
+        ('สกิล', 'a swirling blue energy spark, the icon for a skill'),
+        ('อัลติ', 'a big golden starburst explosion, the icon for an ultimate'),
+        ('พรสวรรค์', 'a calm glowing leaf-shaped rune seal, the icon for a passive talent')]
+CARDS.append(('c3', 'บทบาท 5 + ชนิดท่า 4', 'จุดเริ่มในผังพรสวรรค์ การ์ดฮีโร่ ป้ายแถวท่าในหน้าฮีโร่และแถวช่องเจม (ตีธรรมดา สกิล อัลติ พรสวรรค์)',
+              'grid', ROLE, grid9('role and move-type icons for a mobile game', ROLE)))
+
 for cid, t, use, kind, cells, p in CARDS:
     assert len(p) < 2600, (cid, len(p))
     if kind == 'grid':
         assert len(cells) == 9, cid
 
-GROUPS = [('ใช้ทุกหน้า · ทำก่อน', ['u1', 'u2', 'u3', 'u4', 'u5']), ('ฉากของแต่ละหน้า', ['b1', 'b2', 'b3', 'b4', 'b5', 'b6']), ('หน้าผลการต่อสู้', ['b7'])]
+GROUPS = [('ใช้ทุกหน้า · ทำก่อน', ['u1', 'u2', 'u3', 'u4', 'u5']), ('ฉากของแต่ละหน้า', ['b1', 'b2', 'b3', 'b4', 'b5', 'b6']), ('หน้าผลการต่อสู้', ['b7']),
+          ('เพิ่มเติม · ไอคอนเล็ก ไม่รีบ', ['c1', 'c2', 'c3'])]
 BY = {c[0]: c for c in CARDS}
 assert sorted(sum((g for _, g in GROUPS), [])) == sorted(BY)
 
 md = ['# พรอมต์รูป UI (2026-12-20)', '',
       'เจ้าของขอ 2026-12-20 00:40: "ขอพรอมต์เจนหน้า UI ด้วย" · รูปที่เอามาแทนส่วนที่วาดด้วยโค้ดในหน้าเมนู (home.html) และหน้าผลการต่อสู้',
       'ไอคอนและชิ้นส่วน = พื้นชมพูม่วง #FF00FF (Claude ตัดพื้นเอง) · ฉากหลัง = ภาพเต็ม 16:9 ไม่ต้องตัด · ไม่มีตัวหนังสือในภาพ ตัวหนังสือไทยยังเป็นโค้ด',
-      'เจนแล้วส่งรูปในแชท บอกเลขการ์ด (u1–u5, b1–b7) หรือไม่บอกก็ได้ ผมดูออก · หน้ากดคัดลอก docs/ui_prompts.html · สร้างด้วย tools/make_ui_prompts.py', '']
+      'เพิ่ม 2026-12-20 09:57 ("UI หน้าอื่นๆ ต้องทำรูปไหม"): c1 สถานะในฉากสู้ · c2 จุดหลักผังพรสวรรค์ 12 · c3 บทบาท 5 + ชนิดท่า 4 · หน้าอื่นใช้ชิ้นจาก 12 รูปแรกร่วมกัน',
+      'เจนแล้วส่งรูปในแชท บอกเลขการ์ด (u1–u5, b1–b7, c1–c3) หรือไม่บอกก็ได้ ผมดูออก · หน้ากดคัดลอก docs/ui_prompts.html · สร้างด้วย tools/make_ui_prompts.py', '']
 for gt, ids in GROUPS:
     md += [f'## {gt}', '']
     for cid in ids:
@@ -179,7 +225,7 @@ open('prompts/ui_art.md', 'w', encoding='utf-8').write('\n'.join(md))
 def table(kind, cells):
     if not cells:
         return ''
-    cols = 2 if kind == 'grid4' else 3
+    cols = 2 if kind == 'grid4' else 4 if kind == 'grid12' else 3
     if kind == 'parts':
         rows = [[cells[0][0]], [n for n, _ in cells[1:]]]
         return '<table>' + ''.join('<tr>' + ''.join(f'<td colspan="{5 if len(r) == 1 else 1}"><b>{html.escape(n)}</b></td>' for n in r) + '</tr>' for r in rows) + '</table>'
@@ -208,7 +254,7 @@ table{{width:100%;border-collapse:separate;border-spacing:4px;margin-top:6px;tab
 td b{{font-weight:600}}pre{{white-space:pre-wrap;font-size:12px;color:#bcb4cc;margin:8px 0 0;max-height:4.5em;overflow:hidden}}input{{transform:scale(1.4);margin-right:6px}}#n{{color:#ffcf5a}}</style></head><body>
 <h1>พรอมต์รูป UI · {len(order)} รูป</h1>
 <p>กด <b>คัดลอก</b> → เจนรูป → ส่งรูปในแชท · ติ๊กช่องเมื่อเจนแล้ว (<span id=n></span>) · ไม่มีตัวหนังสือในภาพ ตัวหนังสือไทยยังเป็นโค้ดให้คมทุกจอ</p>
-<p>การ์ดที่พื้น<b>ชมพูม่วง</b>ไม่ต้องลบพื้นเอง ผมตัดให้ · ฉากหลังใช้ทั้งภาพ · เริ่มจาก u1–u5 ก่อน เพราะขึ้นทุกหน้า</p>
+<p>การ์ดที่พื้น<b>ชมพูม่วง</b>ไม่ต้องลบพื้นเอง ผมตัดให้ · ฉากหลังใช้ทั้งภาพ · เริ่มจาก u1–u5 ก่อน เพราะขึ้นทุกหน้า · c1–c3 ไอคอนเล็ก ทำทีหลังได้</p>
 {sections}<script>const P={json.dumps(prompts, ensure_ascii=False)};
 let D={{}};try{{D=JSON.parse(localStorage.getItem('uiArtDone')||'{{}}')}}catch(e){{}}
 const upd=()=>{{let k=0;document.querySelectorAll('input[data-id]').forEach(b=>{{b.checked=!!D[b.dataset.id];b.closest('.c').classList.toggle('done',b.checked);if(b.checked)k++;}});document.getElementById('n').textContent=k+'/'+P.length+' รูป';}};
