@@ -200,6 +200,7 @@
   <button id="bBoss">👑 ห้องบอส</button>
   <button id="bFx" class="on">✨ อนุภาค</button>
   <button id="bShake">📳 สั่นจอ</button>
+  <button id="bSnd" class="on">🔊 เสียง</button>
   <button id="bPanel" style="display:none">🛠 จัดฉาก</button>
   <button id="bTeam">👥 เลือกทีม</button>
   <div id="saveBox"><div id="recTxt">💾 เซฟอัตโนมัติทุกต้นรอบ</div><button id="bNew">↺ เริ่มด่านใหม่</button></div>
@@ -226,6 +227,8 @@
     <button id="bReset">รีเซ็ต</button>
   </div>
 </div>
+<script src="js/sfx.js"></script>
+<script src="js/sfx_battle.js"></script>
 <script src="js/build_core.js"></script>
 <script src="js/level.js"></script>
 <script src="js/story.js"></script>
@@ -1855,6 +1858,7 @@ function cine(h,slot,T,onHit){return new Promise(res=>{
   const hero=boxCss(HBOX[h.id]),allies=HERO.filter(q=>q!==h&&q.hp>0).map(q=>boxCss(HBOX[q.id])).filter(Boolean);
   let done=false;const fin=()=>{if(done)return;done=true;hit();C.res=null;C.onHit=null;C.el.style.opacity=0;C.el.style.visibility='hidden';C.el.style.pointerEvents='none';
     BT.live=false;foesNow().forEach(q=>q.inCine=false);setTimeout(res,120);};
+  if(window.SFXB)SFXB.cine(h,slot); // sound: the move's wind-up (js/sfx_battle.js)
   C.res=fin;C.onHit=hit;BT.live=h.id;C.el.style.visibility='visible';C.el.style.opacity=1;C.el.style.pointerEvents='auto';
   C.el.contentWindow.postMessage({cmd:'play',slot,foes:list,speed:BT.spd,live:true,hero,allies,state:h.wt?{stripes:h.stripes|0,grudge:h.grudge|0}:null},'*');
   setTimeout(fin,24000);});}
@@ -2438,6 +2442,10 @@ function boot(){
   syncMode();renderRec();
   if(resumed&&mapMode==='clearing')toast(`💾 เล่นต่อจากเซฟ · ${ZONE} · รอบ ${BT.round} · ${boss?'บอส':'คลื่น '+BT.wave+'/'+zoneWaves()}`,2200);
 }
+// sound (js/sfx.js + js/sfx_battle.js): the hooks swap a few functions of this script for ones that also play a sound
+if(window.SFX_BATTLE)SFX_BATTLE({BT,ENFX,heroEl,hero:()=>HERO,isBoss:()=>boss,wrap:(n,mk)=>{
+  if(n==='emit')emit=mk(emit);else if(n==='playUlt')playUlt=mk(playUlt);else if(n==='lightLamp')lightLamp=mk(lightLamp);else if(n==='shieldAdd')shieldAdd=mk(shieldAdd);
+  else if(n==='enemyStrike')enemyStrike=mk(enemyStrike);else if(n==='showResult')showResult=mk(showResult);else if(n==='showTip')showTip=mk(showTip);}});
 boot();
 // this address used to host another game that installed an offline cache (service worker); remove it so it never serves old files
 try{

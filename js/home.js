@@ -703,6 +703,7 @@ function vOptions() {
   const tg = (act, on, dis) => `<button class="tg" data-act="${act}" aria-pressed="${on}"${dis ? ' disabled' : ''} aria-label="สลับ"></button>`;
   return `<section class="sk navy pic">${topbar('ตั้งค่า', ['home'], '', false)}<div class="pbody">
   <div class="opt"><div class="tx">ชื่อผู้เล่น<small>แสดงที่หน้าหลัก</small></div><input id="pname" maxlength="16" value="${esc(S.player.name)}" aria-label="ชื่อผู้เล่น"></div>
+  ${sndRows(tg)}
   <div class="opt"><div class="tx">เอฟเฟกต์อนุภาคในฉากต่อสู้<small>ปิดถ้าเครื่องร้อนหรือกระตุก${EXT ? ' · ตั้งได้ในเกมบนเว็บ' : ''}</small></div>${tg('optFx', fx, EXT)}</div>
   <div class="opt"><div class="tx">ความเร็วการต่อสู้ x2<small>ท่าและศัตรูเล่นเร็วขึ้น${EXT ? ' · ตั้งได้ในเกมบนเว็บ' : ''}</small></div>${tg('optSpd', fast, EXT)}</div>
   <div class="opt"><div class="tx">จอสั่น<small>ปิดถาวรตามที่เจ้าของเกมสั่ง</small></div>${tg('', false, true)}</div>
@@ -792,12 +793,12 @@ const ACT = {
   fight: v => {
     const z = ZONES.find(q => q.id === v); if (!z || !zoneOpen(z) || !S.team.length) return;
     const d = bsave() || { v: 1 }; d.opt = Object.assign({}, d.opt || {}, { team: S.team.slice(), main: mainOf(), boss: false, zone: z.id, bossDirect: false }); delete d.bt; bwrite(d); save();
-    location.href = battleURL(z);
+    goFight(battleURL(z));
   },
   dpick: v => { ui.daily = v; render(true); },
   dfight: v => { const z = LV.ZONE[v]; if (!z || !z.daily || !zoneOpen(ZONES[1]) || !S.team.length) return;
     const d = bsave() || { v: 1 }; d.opt = Object.assign({}, d.opt || {}, { team: S.team.slice(), main: mainOf(), boss: false, zone: v, bossDirect: false }); delete d.bt; bwrite(d); save();
-    location.href = battleURL({ id: v }); },
+    goFight(battleURL({ id: v })); },
   pull: v => pull(+v), banner: v => { ui.banner = v; render(true); },
   rates: () => modal(`<h3>อัตรา (ตัวอย่าง)</h3><ul><li>แบนเนอร์เพิ่มเรท: ตัวเพิ่มเรท 3% · ฮีโร่ตัวอื่น 6% · ของอื่น 91% (ผงเจม หนังสือ EXP เหรียญ)</li><li>ครั้งที่ 90 ของแบนเนอร์เพิ่มเรทได้ตัวเพิ่มเรทแน่นอน</li><li>ซัมมอนปกติ: ฮีโร่ 9% ไม่นับการันตี</li><li>10 ครั้งได้ฮีโร่อย่างน้อย 1 ตัว</li></ul><p style="font-size:13px;color:#d9cdee;margin-bottom:10px">อัตราและราคายังไม่ได้ตัดสิน</p><button class="gbtn" data-act="hlpClose">ปิด</button>`),
   bagMat: v => { ui.bagMat = v; render(true); }, shopSel: v => { ui.shopSel = v; render(true); },
@@ -836,6 +837,9 @@ const ACT = {
     if ((S.mat.stone | 0) < c.stone) return toast(`หินทะลวงไม่พอ (มี ${S.mat.stone | 0} ต้องใช้ ${c.stone})`); if (S.player.coin < c.coin) return toast('เหรียญไม่พอ');
     S.mat.stone -= c.stone; S.player.coin -= c.coin; LV.ascend(id); const u = LV.UNLOCK.find(([a]) => a === r.asc + 1); lvShow(id); toast(`ทะลวงขั้น ${r.asc + 1} แล้ว${u ? ' · ปลด' + u[1] : ''}`, 2600); },
   lvMax: () => { LV.setMax(!LV.isMax()); render(true); toast(LV.isMax() ? 'ทุกตัวเลเวล 80 (ทดสอบ)' : 'กลับเป็นเลเวลจริง'); },
+  sndMute: () => { SND.set('mute', !SND.cfg.mute); render(true); SND.play('toggle'); },
+  sndBoard: () => modal(sndBoard()),
+  sndPlay: v => { const [g, i] = v.split('.').map(Number), x = SND.BOARD[g] && SND.BOARD[g][1][i]; if (x) SND.play(x[0], Object.assign({ force: true }, x[2] || {})); },
   dlgNo: () => { $('#dlg').hidden = true; dlgYes = null; }, dlgYes: () => { $('#dlg').hidden = true; const f = dlgYes; dlgYes = null; if (f) f(); }
 };
 document.addEventListener('click', e => {
@@ -849,6 +853,52 @@ addEventListener('keydown', e => { const rb = e.target.closest && e.target.close
 addEventListener('hashchange', () => render());
 window.__home = () => ({ view: view.name, arg: view.arg, team: S.team.slice(), player: Object.assign({}, S.player), builds: Object.keys(S.builds).length, tree: ui.tree && cur(ui.tree.id).tree.length, mat: Object.assign({}, S.mat) });
 
+// ---------- sound (js/sfx.js; owner 2026-12-20 picked "เสียงในเกม") ----------
+// A tap plays the sound of what it did. Actions in SND_OUT compare the state before and after the tap, so a refused tap
+// (not enough stones, a tree node out of reach…) says "no" instead. Music waits for the owner's files (js/sfx.js BGM).
+const SND = window.SFX || { play() { return false; }, set() {}, music() {}, cfg: { mute: true, sfx: 0, bgm: 0 }, BOARD: [], hasMusic: () => false };
+const SND_ACT = { gPut: 'gem', gemRec: 'gem', gTake: 'gem_off', gemClear: 'gem_off', iPut: 'item', tBack: 'node_off', tRec: 'node', treeRec: 'node', pull: 'summon',
+  teamToggle: 'select', pick: 'select', slot: 'select', setMain: 'select', zone: 'select', slotRm: 'close', teamPick: 'tab',
+  heroTab: 'tab', stTab: 'tab', bagTab: 'tab', misTab: 'tab', heroLine: 'tab', teamLine: 'tab', dwLine: 'tab', dwOpen: 'tab', setPick: 'tab', setNext: 'tab',
+  heroLineSet: 'tab', banner: 'tab', mapSide: 'tab', dpick: 'tab', heroMove: 'tab', tz: 'tab', bagMat: 'tab', bagSel: 'tab', bagItem: 'tab', shopSel: 'tab', mail: 'tab',
+  help: 'open', rates: 'open', bagUse: 'open', heroFilter: 'open', lvOpen: 'open', fx: 'open', heroFx: 'open', fxm: 'open', gemPick: 'open', itemPick: 'open',
+  storyPlay: 'open', sndBoard: 'open', whyToast: 'no', bagGo: 'page',
+  hlpClose: 'close', dclose: 'close', fxClose: 'close', dlgNo: 'close', resClose: 'close',
+  optFx: 'toggle', optSpd: 'toggle', optAuto: 'toggle', storyOff: 'toggle', lvMax: 'toggle', sndPlay: null, sndMute: null, fight: null, dfight: null };
+const sndLv = id => { const g = LV.get(id), lv = g.lv, xp = g.exp; return () => { const n = LV.get(id); return n.lv > lv ? 'levelup' : n.exp !== xp ? 'exp' : 'no'; }; };
+const sndGot = ok => { const k = () => JSON.stringify([S.player, S.mat, S.claimed, S.mailGot]), k0 = k(); return () => k() !== k0 ? ok : 'no'; };
+const SND_OUT = {
+  tTake: () => { const n = ui.tree ? cur(ui.tree.id).tree.length : 0; return () => ui.tree && cur(ui.tree.id).tree.length > n ? 'node' : 'no'; },
+  lvBook: v => sndLv(v.split('|')[0]), lvFill: v => sndLv(v), lvAsc: v => { const a = LV.get(v).asc; return () => LV.get(v).asc > a ? 'ascend' : 'no'; },
+  claim: () => sndGot('reward'), mailGet: () => sndGot('reward'), buy: () => sndGot('coin') };
+document.addEventListener('click', e => {
+  const tg = e.target;
+  if (tg.closest('#story')) { SND.play(tg.closest('.ssk') ? 'tap' : 'story'); return; }
+  if (tg.id === 'hlp') { SND.play('close'); return; }
+  const t = tg.closest('[data-go],[data-act],button,a[href]'); if (!t || t.disabled) return;
+  if (t.dataset.go) { SND.play(t.dataset.go === 'home' ? 'back' : 'page'); return; }
+  const a = t.dataset.act, v = t.dataset.v ?? '';
+  if (a && SND_OUT[a]) { const after = SND_OUT[a](v); setTimeout(() => SND.play(after()), 0); return; }
+  if (a && a in SND_ACT) { if (SND_ACT[a]) SND.play(SND_ACT[a]); return; }
+  SND.play('tap');
+}, true);
+document.addEventListener('input', e => { const id = e.target.id; if (id !== 'vSfx' && id !== 'vBgm') return;
+  const v = +e.target.value / 100; SND.set(id === 'vSfx' ? 'sfx' : 'bgm', v); const o = e.target.nextElementSibling; if (o) o.textContent = Math.round(v * 100); });
+document.addEventListener('change', e => { if (e.target.id === 'vSfx') SND.play('select', { force: true }); });
+function goFight(u) { if (SND.play('start', { force: true })) setTimeout(() => { location.href = u; }, 260); else location.href = u; }
+function sndRows(tg) {
+  if (!window.SFX) return ''; const c = SND.cfg, pc = x => Math.round(x * 100), ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  const vol = (id, v, lab) => `<input type="range" class="vol" id="${id}" min="0" max="100" step="5" value="${pc(v)}" aria-label="${lab}"><b class="vv">${pc(v)}</b>`;
+  return `<div class="opt"><div class="tx">เสียง<small>ปิดแล้วเงียบทั้งเกม${ios ? ' · iPhone ที่เปิดโหมดเงียบอยู่จะไม่มีเสียง' : ''}</small></div>${tg('sndMute', !c.mute)}</div>
+  <div class="opt"><div class="tx">เสียงเอฟเฟกต์<small>ปุ่ม สั่งท่า ตีโดน ชนะ แพ้</small></div>${vol('vSfx', c.sfx, 'ระดับเสียงเอฟเฟกต์')}</div>
+  <div class="opt"><div class="tx">เพลง<small>${SND.hasMusic() ? 'หน้าหลัก ฉากสู้ ห้องบอส' : 'ยังไม่มีเพลง รอไฟล์เพลงที่เจนจากพรอมต์'}</small></div>${vol('vBgm', c.bgm, 'ระดับเพลง')}</div>
+  <div class="opt"><div class="tx">ฟังเสียงทั้งหมด<small>แตะฟังทีละเสียง เสียงไหนแปลกบอกชื่อปุ่มได้เลย</small></div><button class="stk dark" data-act="sndBoard">ฟัง</button></div>`;
+}
+function sndBoard() {
+  return `<h3>เสียงในเกม</h3><div class="sbw">${SND.BOARD.map(([g, L], gi) => `<h4>${esc(g)}</h4><div class="sbd">${L.map((x, i) =>
+    `<button class="sbb" data-act="sndPlay" data-v="${gi}.${i}">${esc(x[1])}</button>`).join('')}</div>`).join('')}</div><button class="gbtn" data-act="hlpClose">ปิด</button>`;
+}
+
 // ---------- start ----------
 function start(saved) {
   let st = saved && saved.v === 1 ? saved : null;
@@ -856,7 +906,7 @@ function start(saved) {
   S = sanitize(st);
   const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => S);
   const got = LV.takeInbox(); if (got) { give(got); save(); setTimeout(() => toast('ได้ของจากการต่อสู้: ' + rewardTxt(got), 3600), 300); }   // battle rewards (js/level.js inbox)
-  render();
+  render(); SND.music('lobby');
 }
 Promise.all([fetch('data/build_th.json').then(r => r.json()), fetch('effects/effects.json').then(r => r.json()).catch(() => [])]).then(([d, fx]) => {
   D = d; window.__D = d; BC.init(D); BC.lim = lvLim; fx.forEach(e => (FX[e.id] = e));
