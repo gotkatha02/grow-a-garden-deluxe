@@ -88,9 +88,17 @@ const icon = (k, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="
 const GLY = {"sword":"<path d=\"M20.6 3.4 19.7 8.1 10.6 17.2 6.8 13.4 15.9 4.3z\" fill=\"{c}\"/><path d=\"M5 11.7l7.3 7.3\" stroke=\"{c}\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M7.7 16.3 3.6 20.4\" stroke=\"{c}\" stroke-width=\"3\" stroke-linecap=\"round\"/>","snow":"<path d=\"M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.3 3.9 12 6.4l2.7-2.5M9.3 20.1 12 17.6l2.7 2.5\" stroke=\"{c}\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","blizzard":"<path d=\"M20.5 9A8.6 8.6 0 1 0 12 20.6a5.6 5.6 0 1 0-5.3-7.3 2.9 2.9 0 1 0 5.4 2\" stroke=\"{c}\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"19.5\" cy=\"17.5\" r=\"1.6\" fill=\"{c}\"/><circle cx=\"4.5\" cy=\"5\" r=\"1.3\" fill=\"{c}\"/>","stance":"<path d=\"M5 19.5 17 7.5\" stroke=\"{c}\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M15.5 4.5l4 4\" stroke=\"{c}\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M3.5 12.5a8.5 8.5 0 0 1 8-8.5M20.5 11.5a8.5 8.5 0 0 1-8 8.5\" stroke=\"{c}\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-dasharray=\"2.4 2.6\"/>","claw":"<path d=\"M6.5 3.5c3.2 4.6 3.2 11.8 0 17M12 2.5c3.2 5 3.2 14 0 19M17.5 3.5c3.2 4.6 3.2 11.8 0 17\" stroke=\"{c}\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>","crown":"<path d=\"M2.5 19.5 4.4 6.2l5.7 5.7L12 3l1.9 8.9 5.7-5.7 1.9 13.3z\" fill=\"{c}\"/>","roar":"<circle cx=\"12\" cy=\"12\" r=\"4.4\" fill=\"{c}\"/><path d=\"M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4M4.8 4.8l2.4 2.4M16.8 16.8l2.4 2.4M4.8 19.2l2.4-2.4M16.8 7.2l2.4-2.4\" stroke=\"{c}\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>","sting":"<path d=\"M5.2 20.5C3.6 14.4 6 8.2 11.9 6.6c3.1-.8 5.3.2 6.6 2.2L21 6.2l-.6 5.7-4.9-1.8 2-1.4c-1-1.2-2.5-1.7-4.4-1.2C9.3 8.6 7.6 13.5 8.8 20z\" fill=\"{c}\"/><path d=\"M19.6 14.2c1 1.4 1.5 2.4 1.5 3.2a1.5 1.5 0 0 1-3 0c0-.8.5-1.8 1.5-3.2z\" fill=\"{c}\"/>","king":"<path d=\"M4 9.5 5.3 3.5l3.2 3.2L12 2l3.5 4.7 3.2-3.2L20 9.5z\" fill=\"{c}\"/><path d=\"M7 22c-1.2-4.6.6-9.2 5-10.4 2.3-.6 4 .2 5 1.6l1.9-1.9-.5 4.3-3.7-1.4 1.5-1c-.8-.9-1.9-1.3-3.3-.9-3.1.9-4.4 4.6-3.5 9.6z\" fill=\"{c}\"/>","shield":"<path d=\"M12 2.5 20 5.8v5.3c0 4.8-3.4 8.3-8 10.2-4.6-1.9-8-5.4-8-10.2V5.8z\" stroke=\"{c}\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/>","home":"<path d=\"M3.5 11.5 12 4.2l8.5 7.3M6 9.6V20h4.6v-5.6h2.8V20H18V9.6\" stroke=\"{c}\" stroke-width=\"2.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","gear":"<circle cx=\"12\" cy=\"12\" r=\"7.2\" stroke=\"{c}\" stroke-width=\"3.6\" fill=\"none\" stroke-dasharray=\"2.9 2.75\"/><circle cx=\"12\" cy=\"12\" r=\"5.2\" stroke=\"{c}\" stroke-width=\"2.2\" fill=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.8\" fill=\"{c}\"/>","auto":"<path d=\"M19.6 9A8.2 8.2 0 0 0 4.6 8.2M4.4 15a8.2 8.2 0 0 0 15 .8\" stroke=\"{c}\" stroke-width=\"2.3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M19.8 3.8V9h-5.2M4.2 20.2V15h5.2\" stroke=\"{c}\" stroke-width=\"2.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9.2 14.6 12 8.4l2.8 6.2M10.2 12.6h3.6\" stroke=\"{c}\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","fast":"<path d=\"M2.5 5.5v13l8.5-6.5zM12 5.5v13l8.5-6.5z\" fill=\"{c}\"/>","chest":"<path d=\"M3.5 10.2h17v9.3h-17zM3.5 10.2C3.5 6.6 6.4 4.5 12 4.5s8.5 2.1 8.5 5.7\" stroke=\"{c}\" stroke-width=\"2.1\" fill=\"none\" stroke-linejoin=\"round\"/><path d=\"M10.4 11.6h3.2v3.6h-3.2z\" fill=\"{c}\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7\" stroke=\"{c}\" stroke-width=\"3.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","turn":"<path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3\" stroke=\"{c}\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M19.6 3.6v4.6H15\" stroke=\"{c}\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","leaf":"<path d=\"M5 19.5C5 11 10 5 20 4c-.8 10-7 15.5-15 15.5zM5 19.5l8.5-8.5\" stroke=\"{c}\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","slash3":"<path d=\"M5.5 18.5 12 5.5M10 20l6.5-13M14.5 20.5l4.5-9\" stroke=\"{c}\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/>","drop":"<path d=\"M12 2.9c4.8 6.2 7.2 9.8 7.2 12.7a7.2 7.2 0 0 1-14.4 0c0-2.9 2.4-6.5 7.2-12.7z\" fill=\"{c}\"/>","stripes":"<path d=\"M5 6h14M3.5 12h17M5 18h14\" stroke=\"{c}\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\" stroke=\"{c}\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M12 7.2V12l3.4 2.2\" stroke=\"{c}\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>","back":"<path d=\"M15 4.5 7.5 12l7.5 7.5\" stroke=\"{c}\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","heroes":"<circle cx=\"12\" cy=\"7.5\" r=\"4\" fill=\"{c}\"/><path d=\"M4 21c0-4.6 3.6-7.6 8-7.6s8 3 8 7.6z\" fill=\"{c}\"/>","team":"<circle cx=\"8\" cy=\"8\" r=\"3.2\" fill=\"{c}\"/><circle cx=\"16.5\" cy=\"8\" r=\"3.2\" fill=\"{c}\"/><path d=\"M1.8 20c0-4 2.8-6.4 6.2-6.4s6.2 2.4 6.2 6.4zM10.6 20c.2-3.9 2.7-6.4 5.9-6.4 3.4 0 5.7 2.4 5.7 6.4z\" fill=\"{c}\"/>","bag":"<path d=\"M5 9h14l-1.2 11.5H6.2z\" fill=\"{c}\"/><path d=\"M8.5 9V7a3.5 3.5 0 0 1 7 0v2\" stroke=\"{c}\" stroke-width=\"2\" fill=\"none\"/>","book":"<path d=\"M4 4.5h6.5c1 0 1.5.6 1.5 1.5v14c0-.9-.6-1.5-1.5-1.5H4zM20 4.5h-6.5c-1 0-1.5.6-1.5 1.5v14c0-.9.6-1.5 1.5-1.5H20z\" fill=\"{c}\"/>","mail":"<path d=\"M3 6h18v12.5H3z\" fill=\"{c}\"/><path d=\"M3.5 6.8 12 13l8.5-6.2\" stroke=\"#2a1b47\" stroke-width=\"1.6\" fill=\"none\"/>","gem":"<path d=\"M6.5 4h11L22 9.5 12 21 2 9.5z\" fill=\"{c}\"/><path d=\"M2.4 9.5h19.2M9 4.2 12 20.5 15 4.2M6.5 4.2 9 9.5 12 4.3 15 9.5l2.5-5.3\" stroke=\"rgba(255,255,255,.6)\" stroke-width=\"1\" fill=\"none\" stroke-linejoin=\"round\"/>","tree":"<circle cx=\"12\" cy=\"4.6\" r=\"2.6\" fill=\"{c}\"/><circle cx=\"5\" cy=\"13\" r=\"2.6\" fill=\"{c}\"/><circle cx=\"19\" cy=\"13\" r=\"2.6\" fill=\"{c}\"/><circle cx=\"12\" cy=\"19.6\" r=\"2.6\" fill=\"{c}\"/><path d=\"M12 4.6 5 13l7 6.6 7-6.6z\" stroke=\"{c}\" stroke-width=\"1.8\" fill=\"none\"/>","play":"<path d=\"M7.5 4.5v15l12-7.5z\" fill=\"{c}\"/>","star":"<path d=\"M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z\" fill=\"{c}\"/>","filter":"<path d=\"M3.5 5h17l-6.6 8v6l-3.8 1.6V13z\" fill=\"{c}\"/>","lock":"<path d=\"M6 10.5h12v10H6z\" fill=\"{c}\"/><path d=\"M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5\" stroke=\"{c}\" stroke-width=\"2.2\" fill=\"none\"/>","summon":"<path d=\"M12 1.8l2.1 6.6 6.6 2.1-6.6 2.1-2.1 6.6-2.1-6.6-6.6-2.1 6.6-2.1z\" fill=\"{c}\"/><path d=\"M19 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z\" fill=\"{c}\"/>","shop":"<path d=\"M3 9.5 5 4h14l2 5.5c0 1.4-1.2 2.5-2.7 2.5s-2.6-1.1-2.6-2.5c0 1.4-1.2 2.5-2.7 2.5S9.3 10.9 9.3 9.5C9.3 10.9 8.2 12 6.7 12S3 10.9 3 9.5z\" fill=\"{c}\"/><path d=\"M5 13v7.5h14V13\" stroke=\"{c}\" stroke-width=\"2\" fill=\"none\"/>","mission":"<path d=\"M5 3.5h14v17H5z\" fill=\"{c}\"/><path d=\"M8 8.5l1.6 1.6L12.5 7M8 14.5l1.6 1.6 2.9-3.1M14 9h2.6M14 15h2.6\" stroke=\"#2a1b47\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","map":"<path d=\"M2.5 5.5 8.5 3l7 2.5 6-2.5v15.5l-6 2.5-7-2.5-6 2.5z\" fill=\"{c}\"/><path d=\"M8.5 3v15.5M15.5 5.5V21\" stroke=\"#2a1b47\" stroke-width=\"1.4\"/>","swap":"<path d=\"M4 8h13l-3.5-3.5M20 16H7l3.5 3.5\" stroke=\"{c}\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","calendar":"<path d=\"M3.5 6h17v14.5h-17z\" fill=\"{c}\"/><path d=\"M3.5 10.5h17\" stroke=\"#2a1b47\" stroke-width=\"1.6\"/><path d=\"M8 3.5v4M16 3.5v4\" stroke=\"{c}\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>","trophy":"<path d=\"M7 3.5h10v6a5 5 0 0 1-10 0z\" fill=\"{c}\"/><path d=\"M7 5.5H3.5c0 3 1.5 5 3.8 5.3M17 5.5h3.5c0 3-1.5 5-3.8 5.3\" stroke=\"{c}\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M10.5 14h3v3.5h3.5v3h-10v-3h3.5z\" fill=\"{c}\"/>","fang":"<path d=\"M5 3.5c0 7 2.5 12.5 7 17 4.5-4.5 7-10 7-17-2.2 1.6-4.5 2.4-7 2.4S7.2 5.1 5 3.5z\" fill=\"{c}\"/>","clock2":"<circle cx=\"12\" cy=\"12.5\" r=\"8.5\" stroke=\"{c}\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M12 7.5v5l3.2 2\" stroke=\"{c}\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>","chev2":"<path d=\"M5 5l7 7-7 7M12 5l7 7-7 7\" stroke=\"{c}\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"};
 const ELG = {"ไฟ":"<path d=\"M7 1.5c2.6 2.6 3.8 4.8 3.8 6.7a3.8 3.8 0 0 1-7.6 0c0-1.3.6-2.5 1.6-3.4.2 1.2.8 1.9 1.4 2.1C5.8 5.3 6.2 3.4 7 1.5z\" fill=\"{c}\"/>","ลม":"<path d=\"M1.7 5.3h7a2.1 2.1 0 1 0-2.1-2.1M1.7 9h9.2a2.1 2.1 0 1 1-2.1 2.1\" stroke=\"{c}\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/>","พิษ":"<path d=\"M2 8.5a3 3 0 1 0 6 0a3 3 0 1 0-6 0M7.3 5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0\" fill=\"{c}\"/>","ดิน":"<path d=\"M1.4 12 5.5 4.2l2.7 4.3 1.7-2.4L12.6 12z\" fill=\"{c}\"/>","น้ำแข็ง":"<path d=\"M7 1.5v11M2.2 4.2l9.6 5.6M2.2 9.8l9.6-5.6\" stroke=\"{c}\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/>","น้ำ":"<path d=\"M7 1.7c2.8 3.6 4.2 5.7 4.2 7.4a4.2 4.2 0 0 1-8.4 0c0-1.7 1.4-3.8 4.2-7.4z\" fill=\"{c}\"/>","แสง":"<path d=\"M4.4 7a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0M7 1v2M7 11v2M1 7h2M11 7h2M2.8 2.8l1.4 1.4M9.8 9.8l1.4 1.4M2.8 11.2l1.4-1.4M9.8 4.2l1.4-1.4\" stroke=\"{c}\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\"/>","สายฟ้า":"<path d=\"M8 1 3 8h3.5L5.5 13 11 5.5H7.5z\" fill=\"{c}\"/>","มืด":"<path d=\"M9.5 1.8a5.2 5.2 0 1 0 2.7 8.9A4.4 4.4 0 0 1 9.5 1.8z\" fill=\"{c}\"/>"};
 const gl = (k, s, c = '#fff', st = '') => `<svg class="gl" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"${st ? ` style="${st}"` : ''}>${(GLY[k] || '').replace(/\{c\}/g, c)}</svg>`;
-const eld = (el, s = 16) => EL[el] ? `<span class="eld" style="width:${s}px;height:${s}px;background:${EL[el]}"><svg width="${Math.round(s * .72)}" height="${Math.round(s * .72)}" viewBox="0 0 14 14" aria-hidden="true">${ELG[el].replace(/\{c\}/g, '#1b1226')}</svg></span>` : '';
-const CRYS = s => `<svg class="gl" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 9 12 22 4 9z" fill="#5fb6ff"/><path d="M4 9h16M12 2v20" stroke="#d9f0ff" stroke-width="1"/></svg>`;
-const TICK = s => `<svg class="gl" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z" fill="#c79cff"/><path d="M9 7.5v9" stroke="#fff" stroke-width="1.4" stroke-dasharray="1.6 1.6"/></svg>`;
+// painted UI art (owner's 15 pictures 2026-12-20, cut by tools/cut_ui_sheets.py into assets/ui/<folder>/<name>.webp)
+const art = (f, n, sz, cls = '') => `<img class="ua${cls ? ' ' + cls : ''}" src="assets/ui/${f}/${n}.webp" width="${sz}" height="${sz}" alt="" decoding="async" draggable="false">`;
+const ELID = { 'ไฟ': 'fire', 'ลม': 'wind', 'พิษ': 'poison', 'ดิน': 'earth', 'สายฟ้า': 'thunder', 'น้ำแข็ง': 'ice', 'น้ำ': 'water', 'แสง': 'light', 'มืด': 'dark' };
+const LID = { 'แผล': 'wound', 'ส่งไม้': 'relay', 'ทุบเกราะ': 'break', 'มงกุฎ': 'crown', 'รับแทน': 'guard', 'ขบวนการ': 'squad' };
+const ROLEID = { 'ตัวหลัก': 'carry', 'ซับ DPS': 'sub', 'ซัพพอร์ต': 'support', 'ฮีลเลอร์': 'healer', 'แท็งก์': 'tank' };
+const MATP = { dust: 'gemdust', exp1: 'exp_s', exp2: 'exp_m', exp3: 'exp_l', stone: 'breakstone' };
+const eld = (el, s = 16) => ELID[el] ? art('el', ELID[el], s, 'eld eli') : '';
+const lineIco = (l, s) => LID[l] ? art('line', LID[l], s) : gl('star', s, LC[LK[l]] || '#fff');
+const CRYS = s => art('cur', 'crystal', s);
+const TICK = s => art('cur', 'ticket', s);
+const COIN = s => art('cur', 'coin', s);
 // hero picture sizes (px) and face spots (x, y, head height as parts of the picture; same numbers as the battle's FACEP)
 const HSIZE = {"red":[318,560],"blue":[365,560],"green":[326,560],"yellow":[430,560],"owl_witch":[303,311],"bat":[241,520],"spider":[361,448],"scorpion":[397,520],"hyena":[442,520],"dragonfly_fairy":[472,520],"shark":[460,520],"owl_sage":[248,520],"peacock":[378,520],"octopus_captain":[404,520],"swan":[521,520],"bear_bass":[467,520],"crane_samurai":[302,520],"drill_ram":[328,520],"stag_beetle":[513,520],"rhino":[435,520],"giraffe":[425,520],"tiger":[465,520],"crow_tengu":[261,520],"kitsune":[411,520],"wolf":[376,520],"lace_lady":[372,520],"lion":[416,520],"phoenix":[412,520],"ox_samurai":[345,520],"white_tiger":[360,448],"armadillo":[387,520],"bull":[486,520],"jellyfish":[329,520],"pearl":[494,520],"betta":[457,520]};
 const FACEP = { owl_witch: [.58, .44, .30], white_tiger: [.55, .27, .30], lion: [.52, .25, .31], scorpion: [.57, .29, .30], bat: [.55, .25, .26], dragonfly_fairy: [.58, .17, .24],
@@ -116,7 +124,7 @@ const HELP = {
 function modal(h) { $('#hlpB').innerHTML = h; $('#hlp').hidden = false; }
 function showHelp(k) { modal(`<h3>วิธีใช้หน้านี้</h3><ul>${(HELP[k] || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="gbtn" data-act="hlpClose">เข้าใจแล้ว</button>`); }
 const shadeHex = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = x => Math.round(Math.max(0, Math.min(255, x * k))); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; };
-const curPills = (items = ['coin', 'crystal']) => `<div class="cps">${items.map(k => `<button class="cp" data-go="shop" aria-label="${k === 'coin' ? 'เหรียญ' : k === 'crystal' ? 'คริสตัล' : 'ตั๋วซัมมอน'} · เติมที่ร้านค้า">${k === 'coin' ? '<span class="coin"></span>' : k === 'crystal' ? CRYS(20) : TICK(20)}<b>${fmt(k === 'ticket' ? S.player.ticket : S.player[k])}</b><span class="pl">+</span></button>`).join('')}</div>`;
+const curPills = (items = ['coin', 'crystal']) => `<div class="cps">${items.map(k => `<button class="cp" data-go="shop" aria-label="${k === 'coin' ? 'เหรียญ' : k === 'crystal' ? 'คริสตัล' : 'ตั๋วซัมมอน'} · เติมที่ร้านค้า">${k === 'coin' ? COIN(22) : k === 'crystal' ? CRYS(22) : TICK(22)}<b>${fmt(k === 'ticket' ? S.player.ticket : S.player[k])}</b><span class="pl">+</span></button>`).join('')}</div>`;
 const heroSrc = id => id === 'owl_witch' ? 'assets/owl_witch.webp' : ['red', 'blue', 'green', 'yellow', 'pink'].includes(id) ? `assets/${id}.webp` : `assets/heroes/${id}.webp`;
 
 let D, FX = {}, ORDER = [], REGNAME = {}, S, ui = { heroLine: 'ทั้งหมด', heroTab: 'over', bagTab: 'gem', misTab: 'day', stTab: 'story', zone: '1-1', teamLine: 'ทั้งหมด' }, view = { name: 'home', arg: null }, post = null;
@@ -226,7 +234,9 @@ const GPIECE = [['back', 260, -95, 370, .2, '52.7% 98.6%', 6, 0], ['corner_tl', 
   ['corner_bl', -70, 500, 470, 1.1, '14.3% 93.8%', 4.2, 1], ['front', 500, 726, 250, 1.4, '49.7% 86%', 3.6, 1], ['corner_br', 1202, 541, 420, .7, '94.9% 95.2%', 5.4, 1]];
 const GPW = { back: 2000 / 629, corner_tl: 900 / 911, corner_bl: 900 / 865, front: 1100 / 414, corner_br: 900 / 763 };
 const LSPOT = [[825, 622], [560, 548], [1075, 548], [1300, 458]]; // feet points: main hero front centre, then the rest
-const PLACES = [['shop', 'ร้านค้า', 'shop', 330, 250], ['missions', 'ภารกิจ', 'check', 855, 172], ['summon', 'ซัมมอน', 'summon', 1150, 205]];
+// buildings on the garden (b1): [go, label, picture, feet x, feet y, height] in world px; depth = feet y like the heroes
+const PLACES = [['shop', 'ร้านค้า', 'shop', 330, 462, 250], ['missions', 'ภารกิจ', 'missions', 885, 290, 228], ['summon', 'ซัมมอน', 'summon', 1195, 305, 246], ['stages', 'ออกผจญภัย', 'gate', 1458, 445, 212]];
+const BLDW = { shop: 463 / 480, missions: 422 / 480, summon: 464 / 480, gate: 480 / 458 };
 const pc = (v, of) => (v / of * 100).toFixed(2) + '%';
 function fitWorld() {
   const el = $('#world'); if (!el) return;
@@ -242,21 +252,21 @@ function vHome() {
   const heroes = team.map((id, i) => {
     const [x, y] = LSPOT[i], k = (.72 + .28 * (y - 400) / 215) * (id === 'owl_witch' ? .8 : 1), hh = 300 * k, [w, h] = HSIZE[id] || [400, 520], ww = hh * w / h;
     return `<span class="lsh" style="left:${pc(x, GW)};top:${pc(y, GH)};width:${pc(ww * .85, GW)};height:${pc(hh * .1, GH)}"></span>
-      <button class="lh" data-go="hero" data-arg="${id}" aria-label="${esc(BC.H[id].name)}" style="left:${pc(x, GW)};top:${pc(y, GH)};width:${pc(ww, GW)};height:${pc(hh, GH)};--dl:${-i * .8}s"><img src="${heroSrc(id)}" alt=""></button>`;
+      <button class="lh" data-go="hero" data-arg="${id}" aria-label="${esc(BC.H[id].name)}" style="left:${pc(x, GW)};top:${pc(y, GH)};width:${pc(ww, GW)};height:${pc(hh, GH)};--dl:${-i * .8}s;z-index:${y}"><img src="${heroSrc(id)}" alt=""></button>`;
   }).join('');
   const motes = [[560, 640, 7, 0, 14], [760, 520, 8, 2.5, -10], [980, 600, 6.5, 1.2, 18], [1240, 470, 9, 4, -16], [420, 470, 7.5, 3.1, 12], [1120, 700, 8.5, 5.2, -8]]
     .map(([x, y, d, dl, dx]) => `<i class="mote" style="left:${pc(x, GW)};top:${pc(y, GH)};--d:${d}s;--dl:${dl}s;--dx:${dx}px"></i>`).join('');
-  const places = PLACES.map(([g, t, i, x, y]) => `<button class="place" data-go="${g}" style="left:${pc(x, GW)};top:${pc(y, GH)}"><b><span class="dm">${gl(i, 13, INK)}</span>${t}${g === 'missions' && claim ? '<i class="rdot" style="right:-6px;top:-6px"></i>' : ''}</b></button>`).join('');
+  const places = PLACES.map(([g, t, i, x, y, h]) => `<button class="bld" data-go="${g}" aria-label="${t}" style="left:${pc(x, GW)};top:${pc(y, GH)};width:${pc(h * BLDW[i], GW)};height:${pc(h, GH)};z-index:${Math.round(y)}"><img src="assets/ui/lobby/${i}.webp" alt=""><b>${t}${g === 'missions' && claim ? '<i class="rdot" style="right:-6px;top:-6px"></i>' : ''}</b></button>`).join('');
   const m = MIS.day.find(q => !S.claimed[q.id]), z = ZONES.find(q => q.id === ui.zone) || ZONES[0];
-  const goal = m ? `<button class="goal" data-go="missions">${gl('mission', 16, '#ffd27a')}<em>วันนี้</em><span class="t">${esc(m.t)}</span><b>${Math.min(m.prog(), m.goal)}/${m.goal}</b><span class="gt">${gl('chev2', 13)}</span>${m.prog() >= m.goal ? '<i class="rdot"></i>' : ''}</button>`
-    : `<button class="goal" data-go="missions">${gl('mission', 16, '#ffd27a')}<span class="t">ภารกิจวันนี้รับครบแล้ว</span><span class="gt">${gl('chev2', 13)}</span></button>`;
+  const goal = m ? `<button class="goal" data-go="missions">${art('menu', 'missions', 24)}<em>วันนี้</em><span class="t">${esc(m.t)}</span><b>${Math.min(m.prog(), m.goal)}/${m.goal}</b><span class="gt">${gl('chev2', 13)}</span>${m.prog() >= m.goal ? '<i class="rdot"></i>' : ''}</button>`
+    : `<button class="goal" data-go="missions">${art('menu', 'missions', 24)}<span class="t">ภารกิจวันนี้รับครบแล้ว</span><span class="gt">${gl('chev2', 13)}</span></button>`;
   post = fitWorld;
   return `<section class="sk lob">
-  <div class="world" id="world"><img class="base" src="assets/maps/garden_iso/base.webp" alt="">${GPIECE.filter(p => !p[7]).map(piece).join('')}${heroes}${GPIECE.filter(p => p[7]).map(piece).join('')}${motes}${places}</div>
+  <div class="world" id="world"><img class="base" src="assets/maps/garden_iso/base.webp" alt="">${GPIECE.filter(p => !p[7]).map(piece).join('')}${heroes}${places}${GPIECE.filter(p => p[7]).map(piece).join('')}${motes}</div>
   <button class="me" data-go="options" aria-label="ผู้เล่น ${esc(S.player.name)} เลเวล ${S.player.lv}"><span class="av" style="${faceBg(lead, 46)}"><span class="lv">${S.player.lv}</span></span><span class="nm">${esc(S.player.name)}</span></button>
   <div class="tr">${curPills()}</div>
-  <div class="rcol"><button class="rb" data-go="mail" aria-label="จดหมาย">${gl('mail', 21)}${mail ? '<i class="rdot"></i>' : ''}<span class="lb">จดหมาย</span></button><button class="rb" data-go="options" aria-label="ตั้งค่า">${gl('gear', 21)}<span class="lb">ตั้งค่า</span></button></div>
-  <nav class="dias" aria-label="เมนู">${[['heroes', 'heroes', 'ฮีโร่'], ['team', 'team', 'จัดทีม'], ['bag', 'bag', 'กระเป๋า'], ['guide', 'book', 'คู่มือ']].map(([g, i, t]) => `<button class="dia big" data-go="${g}" aria-label="${t}">${gl(i, 25)}<span class="lb">${t}</span></button>`).join('')}</nav>
+  <div class="rcol"><button class="rb" data-go="mail" aria-label="จดหมาย">${art('menu', 'mail', 32)}${mail ? '<i class="rdot"></i>' : ''}<span class="lb">จดหมาย</span></button><button class="rb" data-go="options" aria-label="ตั้งค่า">${art('menu', 'options', 32)}<span class="lb">ตั้งค่า</span></button></div>
+  <nav class="dias" aria-label="เมนู">${[['heroes', 'heroes', 'ฮีโร่'], ['team', 'team', 'จัดทีม'], ['bag', 'bag', 'กระเป๋า'], ['guide', 'guide', 'คู่มือ']].map(([g, i, t]) => `<button class="dia big" data-go="${g}" aria-label="${t}">${art('menu', i, 40, 'dmi')}<span class="lb">${t}</span></button>`).join('')}</nav>
   ${resume ? `<a class="wpill resume" href="index.html">${gl('play', 16, '#2b2340')}สู้ต่อจากเซฟ</a>` : ''}
   ${goal}
   <button class="gbtn gogo" data-go="stages"><span>ออกรบ<small>${z.id} ${esc(z.name)}</small></span>${gl('chev2', 22, '#6b4300')}</button>
@@ -291,12 +301,12 @@ function vHero(id) {
   const h = BC.H[id], el = (FX[id] || {}).element, b = bk(id), inT = S.team.includes(id), tab = ui.heroTab, isMain = mainOf() === id;
   const c = cur(id), v = BC.validate(h, c, c.tree, (D.builds[id] || {}).skill_rare), k = v.c, l0 = h.lines[0], lc = LC[LK[l0]] || '#b98aff';
   const gems = BC.SLOTS.reduce((n, s) => n + BC.gemsOf(c, s).length, 0);
-  const stats = [[eld(el, 18) || gl('star', 17), 'ธาตุ', esc(el || '—')], [gl(LGLY[l0] || 'star', 17, lc), 'สาย', esc(h.lines.join(' + '))], [gl('summon', 17, '#7fc8ff'), 'สกิลใช้พลังงาน', k.skill],
-    [gl('star', 17, '#ffd24a'), 'อัลติใช้แต้มทีม', k.tp + (k.ue ? ` · พลังงาน ${k.ue}` : '')], [gl('gem', 17, '#c79cff'), 'เจม', `${gems}/4${c.unique ? ' · ไอเทม 1' : ''}`]];
+  const stats = [[eld(el, 22) || gl('star', 17), 'ธาตุ', esc(el || '—')], [lineIco(l0, 22), 'สาย', esc(h.lines.join(' + '))], [art('line', 'energy', 22), 'สกิลใช้พลังงาน', k.skill],
+    [art('line', 'teampt', 22), 'อัลติใช้แต้มทีม', k.tp + (k.ue ? ` · พลังงาน ${k.ue}` : '')], [gl('gem', 17, '#c79cff'), 'เจม', `${gems}/4${c.unique ? ' · ไอเทม 1' : ''}`]];
   const body = tab === 'gems' ? heroGems(id, v) : tab === 'tree' ? heroTree(id) : heroMoves(id);
   post = () => { const e = document.querySelector('.hstrip .hcd.on'); if (e) e.scrollIntoView({ block: 'nearest', inline: 'center' }); };
-  return `<section class="sk pur hpg">${mcirc('47%', '56%', 'min(76vh,340px)', .22)}<div class="hz" style="top:68%"></div>
-  ${sparks([['8%', '62%', 12, .5, 0], ['36%', '16%', 10, .6, .7], ['57%', '12%', 14, .5, 1.4], ['30%', '54%', 9, .4, 2], ['59%', '57%', 10, .5, .4]])}
+  return `<section class="sk pur hpg pic">
+  ${sparks([['36%', '16%', 10, .6, .7], ['57%', '12%', 14, .5, 1.4], ['30%', '40%', 9, .4, 2]])}
   ${topbar('ฮีโร่', ['home'], '', true, '', 'hero')}
   <div class="hp-main">
     <div class="hp-l"><button class="rb" data-act="heroFx" data-v="${id}" aria-label="ดูท่า">${gl('play', 22)}<span class="lb">ดูท่า</span></button>
@@ -304,7 +314,7 @@ function vHero(id) {
       <button class="rb" data-act="setNext" data-v="${id}" aria-label="สลับชุดบิลด์">${gl('gem', 22)}<span class="lb">ชุด ${b.cur + 1}/3</span></button></div>
     <div class="hp-id"><span class="lnp" style="--c1:${lc};--c2:${shadeHex(lc, .55)}">${eld(el, 16)}สาย${esc(l0)}${el ? ' · ' + esc(el) : ''}</span>
       <div class="npl"><i class="a"></i><b>${esc(h.name)}</b><i class="z"></i></div>
-      <span class="role">${esc(h.role || '')}</span>${isMain ? '<span class="mainb">★ ตัวหลักของทีม</span>' : ''}
+      <span class="role">${ROLEID[h.start] ? art('role', ROLEID[h.start], 22) : ''}${esc(h.role || '')}</span>${isMain ? '<span class="mainb">★ ตัวหลักของทีม</span>' : ''}
       <span class="stars">${gl('star', 16, '#ffd24a').repeat(6)}</span><span class="lvt">Lv. 80/80 <span class="sample2">ตัวอย่าง</span></span><div class="maxb">MAX</div></div>
     <div class="hp-fig"><span class="ring" style="--rc:#d9b8ff"></span><div class="fig"><img src="${heroSrc(id)}" alt="${esc(h.name)}"></div></div>
     <aside class="hp-r">${tab === 'over' ? `<div class="stats">${stats.map(([g, t, x]) => `<div>${g}<span>${t}</span><b>${x}</b></div>`).join('')}</div>` : ''}
@@ -332,7 +342,7 @@ function showMove(id, slot) {
 }
 function heroGems(id, v) {
   const h = BC.H[id], c = cur(id), k = v.c, it = c.unique && BC.U[c.unique], errs = [];
-  const row = slot => `<div class="gsl">${mvTile(id, slot, 24)}<div class="ss">${c.gems[slot].map((n, i) => {
+  const row = slot => `<div class="gsl"><span class="mtile mt2" title="${BC.SLOT_TH[slot]}">${art('role', slot === 'basic' ? 'basic' : slot === 'skill' ? 'skill' : 'ult', 40)}</span><div class="ss">${c.gems[slot].map((n, i) => {
       const bad = v.sock[slot + ':' + i]; if (bad && n) errs.push(`${n}: ${bad}`);
       if (!n) return `<button class="sk2 e" data-act="gemPick" data-v="${id}|${slot}|${i}" aria-label="ใส่เจม${BC.SLOT_TH[slot]} ช่อง ${i + 1}">＋ เจม</button>`;
       const g = BC.G[n]; return `<button class="sk2${bad ? ' bad' : ''}" data-act="gemPick" data-v="${id}|${slot}|${i}">${gemIcon(g, 32)}<span>${esc(n)}${starOn(g, h) ? '<i class="star">★</i>' : ''}</span></button>`; }).join('')}</div></div>`;
@@ -357,7 +367,7 @@ const hexPts = (x, y, r) => [0, 1, 2, 3, 4, 5].map(j => { const a = (-90 + 60 * 
 function treeSVG(h, ids, sel, preview) {
   const T = D.talent_tree, st = BC.startOf(h), A = new Set(ids), on = i => i === st || A.has(i), pv = new Set(preview);
   if (preview.length) pv.add(sel);
-  let s = T.regions.map(r => { const a = r.angle * Math.PI / 180; return `<text class="rg" x="${f1(610 * Math.cos(a))}" y="${f1(610 * Math.sin(a))}" fill="${COL[r.id]}">${esc(r.name)}</text>`; }).join('');
+  let s = '<defs><filter id="kdim"><feColorMatrix type="saturate" values=".25"/></filter></defs>' + T.regions.map(r => { const a = r.angle * Math.PI / 180; return `<text class="rg" x="${f1(610 * Math.cos(a))}" y="${f1(610 * Math.sin(a))}" fill="${COL[r.id]}">${esc(r.name)}</text>`; }).join('');
   let lit = '', dim = '', pl = '';
   for (const [a, b] of T.edges) {
     const P = BC.N[a], Q = BC.N[b], l = `<line x1="${P.x}" y1="${P.y}" x2="${Q.x}" y2="${Q.y}"/>`;
@@ -379,16 +389,16 @@ function treeSVG(h, ids, sel, preview) {
       s += `<text class="nm" x="${x}" y="${y + 38}">${esc(n.name)}</text>`;
     } else if (n.kind === 'key') {
       const why = BC.keyWhy(n.needs, h, c0);
-      if (o) s += `<polygon points="${hexPts(x, y, 42)}" fill="${c}" opacity=".25"/>`;
-      s += `<polygon points="${hexPts(x, y, 28)}" fill="${o ? c : '#2b1f3c'}" stroke="${c}" stroke-width="3"${why ? ' stroke-dasharray="6 5" stroke-opacity=".5"' : ''}/>`;
-      s += `<path transform="translate(${f1(x - 12.6)} ${f1(y - 12.6)}) scale(1.05)" d="${KICON[n.region]}" fill="${n.region === 'hunt' ? 'none' : o ? '#170f22' : c}" stroke="${o ? '#170f22' : c}" stroke-width="${n.region === 'hunt' ? 2.6 : 0}" opacity="${why ? .4 : 1}"/>`;
-      if (isSel) s += `<polygon points="${hexPts(x, y, 38)}" fill="none" stroke="#fff" stroke-width="4"/>`;
+      if (o) s += `<circle cx="${x}" cy="${y}" r="46" fill="${c}" opacity=".3"/>`;
+      s += `<image href="assets/ui/key/${n.id.replace('.', '_')}.webp" x="${x - 33}" y="${y - 33}" width="66" height="66" opacity="${why ? .35 : o ? 1 : .72}"${o ? '' : ' filter="url(#kdim)"'}/>`;
+      if (why) s += `<circle cx="${x}" cy="${y}" r="35" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="6 5" stroke-opacity=".6"/>`;
+      if (isSel) s += `<circle cx="${x}" cy="${y}" r="40" fill="none" stroke="#fff" stroke-width="4"/>`;
       s += `<text class="kn" x="${x}" y="${y + 50}" fill="${c}">${esc(n.name)}</text>`;
     } else {
       const mine = n.id === st;
-      s += `<circle cx="${x}" cy="${y}" r="22" fill="${mine ? '#e8c27a' : '#2b1f3c'}" stroke="#e8c27a" stroke-width="3" stroke-opacity="${mine ? 1 : .45}"/>`;
-      if (!mine) s += `<path d="M${x - 8} ${y - 8}L${x + 8} ${y + 8}M${x + 8} ${y - 8}L${x - 8} ${y + 8}" stroke="#e8c27a" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>`;
-      if (isSel) s += `<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#fff" stroke-width="4"/>`;
+      if (mine) s += `<circle cx="${x}" cy="${y}" r="36" fill="#e8c27a" opacity=".3"/>`;
+      s += `<image href="assets/ui/role/${n.id.split('.')[1]}.webp" x="${x - 27}" y="${y - 27}" width="54" height="54" opacity="${mine ? 1 : .38}"${mine ? '' : ' filter="url(#kdim)"'}/>`;
+      if (isSel) s += `<circle cx="${x}" cy="${y}" r="33" fill="none" stroke="#fff" stroke-width="4"/>`;
     }
   }
   return s + `<text class="cn" x="0" y="-12">${esc(h.start)}</text><text class="cs" x="0" y="20">${ids.length}/${BC.POINTS}</text>`;
@@ -493,10 +503,10 @@ function vTeam() {
   }).join('');
   const cnt = {}; S.team.forEach(id => BC.H[id].lines.forEach(l => (cnt[l] = (cnt[l] || 0) + 1)));
   const squad = ['red', 'blue', 'green', 'yellow'].every(id => S.team.includes(id));
-  const lines = Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([l, n]) => `<p>${gl(LGLY[l] || 'star', 16, LC[LK[l]])}${esc(l)}<b style="color:${LC[LK[l]]}">${n}</b></p>`).join('') || '<p style="font-size:12px">ยังไม่มีฮีโร่</p>';
+  const lines = Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([l, n]) => `<p>${lineIco(l, 20)}${esc(l)}<b style="color:${LC[LK[l]]}">${n}</b></p>`).join('') || '<p style="font-size:12px">ยังไม่มีฮีโร่</p>';
   const list = ORDER.filter(x => ui.teamLine === 'ทั้งหมด' || BC.H[x].lines.includes(ui.teamLine));
   const sheet = ui.teamPick ? `<div class="sheet" role="dialog" aria-label="เลือกฮีโร่"><div class="sh"><b>เลือกฮีโร่ใส่ช่อง ${ui.teamSel + 1}</b>${S.team[ui.teamSel] ? `<button class="wpill" data-act="slotRm" data-v="${ui.teamSel}">เอาออก</button>` : ''}<button class="dia" data-act="teamPick" aria-label="ปิด">${icon('x')}</button></div>${lineChips(ui.teamLine, 'teamLine')}<div class="pk" data-ks="tpick">${list.map(x => hcard(x, S.team.includes(x), `data-act="pick" data-v="${x}"`)).join('')}</div></div>` : '';
-  return `<section class="sk pur tm">${mcirc('50%', '54%', 'min(88vh,380px)', .2)}<div class="hz" style="top:61%"></div>
+  return `<section class="sk pur tm pic">
   ${topbar('ทีม', ['home'], '', true, `${z.id} ${esc(z.name)}`, 'team')}
   <div class="tfoes">ศัตรู${foeFaces(z)}</div>
   <div class="tstage">${stands}</div>
@@ -508,16 +518,14 @@ function vTeam() {
 
 // ---------- stages: world map (board SK_Map) — parchment on a desk, zone pictures, a sheet with the zone and the start button ----------
 function battleURL(boss) { return (EXT ? PAGES : '') + `index.html?team=${S.team.join(',')}&main=${mainOf() || ''}&boss=${boss ? 1 : 0}&new=1`; }
-const MAPXY = { '1-1': [15.3, 62], '1-2': [33.2, 31], '1-3': [51.2, 63], '1-4': [67.1, 30], '1-5': [81.4, 63], '1-6': [90.1, 27] };
-const PIN = '<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 4 10a8 8 0 1 1 16 0z" fill="#ffcf4a" stroke="#2b160e" stroke-width="1.6"/><circle cx="12" cy="9.5" r="3.2" fill="#2b160e"/></svg>';
+// landmark points on the painted island map (b2, assets/ui/bg/map.webp), % of the picture: garden, clearing, mushrooms, root stream, cave, mother tree
+const MAPXY = { '1-1': [16, 66], '1-2': [28, 39], '1-3': [46, 65], '1-4': [58, 45], '1-5': [76.5, 71], '1-6': [84, 39] };
 function vStages() {
   const rec = (bsave() || {}).rec || {}, side = ui.mapSide, z = ZONES.find(q => q.id === ui.zone) || ZONES[0];
-  const path = ZONES.map((q, i) => (i ? 'L' : 'M') + MAPXY[q.id][0] + ' ' + MAPXY[q.id][1]).join(' ');
   const zones = ZONES.map(q => {
     const [x, y] = MAPXY[q.id], open = !!q.play, sel = q.id === ui.zone;
-    const pic = !open ? '' : q.boss ? `background-image:url(assets/enemies/${q.elite}.webp)` : 'background-image:url(assets/maps/garden_iso/base.webp);background-size:300%;background-position:62% 4%';
     const r = q.boss ? (rec.boss ? `ชนะ ${rec.boss}` : '') : q.id === '1-1' && rec.win ? `ชนะ ${rec.win}${rec.best ? ' · ดีสุด ' + rec.best + ' รอบ' : ''}` : '';
-    return `<button class="zn2${open ? '' : ' lock'}${q.boss ? ' boss' : ''}${sel ? ' sel' : ''}" data-act="zone" data-v="${q.id}" style="left:${x}%;top:${y}%" aria-label="โซน ${q.id} ${esc(q.name)}${open ? '' : ' ยังไม่เปิด'}"><span class="ov" style="${pic}">${open ? '' : `<span>${gl('lock', 18, '#f1ece4')}</span>`}</span><span class="nm">${q.id} ${esc(q.name)}</span><span class="zrc">${r ? gl('trophy', 12, '#a8741a') + esc(r) : ''}</span></button>`;
+    return `<button class="zn2${open ? '' : ' lock'}${q.boss ? ' boss' : ''}${sel ? ' sel' : ''}" data-act="zone" data-v="${q.id}" style="left:${x}%;top:${y}%" aria-label="โซน ${q.id} ${esc(q.name)}${open ? '' : ' ยังไม่เปิด'}"><span class="mk">${open ? (q.boss ? art('result', 'crown', 26) : `<i>${q.id.split('-')[1]}</i>`) : ''}</span><span class="nm">${q.id} ${esc(q.name)}</span><span class="zrc">${r ? gl('trophy', 12, '#ffd27a') + esc(r) : ''}</span></button>`;
   }).join('');
   const [px, py] = MAPXY[z.id], nz = rec.win || rec.boss ? ZONES.find(q => !q.play) || ZONES[1] : ZONES[0];
   const close = `<button class="dia" data-act="mapSide" data-v="" aria-label="ปิด">${icon('x')}</button>`;
@@ -533,7 +541,7 @@ function vStages() {
     panel = `<aside class="zsheet"><div class="zh"><b>ด่านท้าทายรายสัปดาห์</b>${close}</div><p>กฎหมุนทุกสัปดาห์ ผ่านแล้วเลือกไอเทมยูนีคเองสัปดาห์ละ 1 ชิ้น</p><p class="sub"><span class="sample2">ยังไม่เปิด</span></p>
     <div class="dlist">${WEEKLY.map((r, i) => `<div class="li2${i === wk ? ' now' : ''}">${gl(i === wk ? 'star' : 'calendar', 18, i === wk ? '#ffd27a' : '#d9cdee')}<div class="tx">${i === wk ? 'สัปดาห์นี้' : 'กฎหมุนเวียน'}<small>${esc(r)}</small></div></div>`).join('')}</div></aside>`; }
   return `<section class="sk wood mapg">${topbar('แผนที่', ['home'], '', true, '', 'stages')}
-  <div class="parch" data-act="mapSide" data-v=""><svg class="pth" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" fill="none" stroke="#8a5a2a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M2 90 C 18 82, 26 96, 42 88 S 66 80, 76 90 S 92 95, 98 88" stroke="#6aa6c8" stroke-width="5" fill="none" opacity=".45" vector-effect="non-scaling-stroke"/></svg>${zones}<span class="pin" style="left:${px}%;top:calc(${py}% - 46px)">${PIN}</span></div>
+  <div class="parch" data-act="mapSide" data-v=""><div class="pmap">${zones}<span class="pin" style="left:${px}%;top:calc(${py}% - 26px)">${art('kit', 'pin', 34)}</span></div></div>
   <button class="story" data-act="zone" data-v="${nz.id}">${gl('chev2', 16, '#3b2a14')}<em>เนื้อเรื่อง</em>ไป ${nz.id}</button>
   <div class="mapl"><button class="rb on" data-act="whyToast" data-v="เกาะ 1 · เกาะพงไพร" aria-label="เกาะ 1">${gl('map', 21, INK)}<span class="lb">เกาะ 1</span></button><button class="rb off" data-act="whyToast" data-v="เกาะ 2 ยังไม่เปิด" aria-label="เกาะ 2 ยังไม่เปิด">${gl('lock', 20)}<span class="lb">เกาะ 2</span></button></div>
   <div class="mapr"><button class="rb${side === 'daily' ? ' on' : ''}" data-act="mapSide" data-v="daily" aria-label="ด่านประจำวัน">${gl('calendar', 21, side === 'daily' ? INK : '#fff')}<span class="lb">ประจำวัน</span></button><button class="rb${side === 'weekly' ? ' on' : ''}" data-act="mapSide" data-v="weekly" aria-label="ด่านท้าทาย">${gl('trophy', 21, side === 'weekly' ? INK : '#fff')}<span class="lb">ท้าทาย</span></button></div>
@@ -547,7 +555,7 @@ function vSummon() {
     ? `<span class="rib">เพิ่มเรท</span><img src="${heroSrc(others[0])}" alt="" style="left:3%;height:84%;opacity:.92"><img src="${heroSrc(others[1])}" alt="" style="right:22%;height:62%;bottom:24%;opacity:.85"><img src="${heroSrc(others[2])}" alt="" style="right:2%;height:86%;opacity:.92"><img class="f0" src="${heroSrc(FEAT)}" alt="${esc(f.name)}"><span class="tag">${eld((FX[FEAT] || {}).element, 20)}${esc(f.name)}</span>`
     : `${ORDER.slice(0, 5).map((x, i) => `<img src="${heroSrc(x)}" alt="" style="left:${2 + i * 19}%;height:${78 + (i % 2) * 14}%">`).join('')}<span class="tag">ฮีโร่ทุกตัว</span>`;
   const cost = n => S.player.ticket >= n ? TICK(16) + n : CRYS(16) + fmt(160 * n);
-  return `<section class="sk sum2"><img class="bgp" src="assets/clearing.webp" alt=""><div class="bgs"></div>${mcirc('calc(150px + var(--sl))', '86%', 'min(60vh,270px)', .45, '#d6b8ff')}
+  return `<section class="sk sum2"><img class="bgp" src="assets/ui/bg/summon.webp" alt=""><div class="bgs"></div>${mcirc('calc(150px + var(--sl))', '86%', 'min(60vh,270px)', .45, '#d6b8ff')}
   <div class="keeper"><img src="${heroSrc('owl_witch')}" alt="แม่มดนกฮูก ผู้เฝ้าซัมมอน"></div>
   ${topbar('ซัมมอน', ['home'], '', true, 'ตัวอย่าง', 'summon', ['ticket', 'crystal'])}
   <div class="stabs2"><button class="ctab on">${gl('heroes', 18, INK)}ฮีโร่</button><button class="ctab" data-act="whyToast" data-v="ซัมมอนเจมยังไม่เปิด">${gl('gem', 18, '#e9e0f5')}เจม${gl('lock', 14, '#bdb3cf')}</button></div>
@@ -600,12 +608,12 @@ function vBag() {
     btn = `<button class="gbtn fgo" data-act="bagUse">ให้ฮีโร่ถือ${ch}</button>`;
   } else {
     const mats = [...Object.entries(MAT).map(([k, [t, d]]) => [k, t, d, S.mat[k]]), ['ticket', 'ตั๋วซัมมอน', 'ซัมมอนได้ 1 ครั้งต่อใบ', S.player.ticket]];
-    const sel = mats.find(m => m[0] === ui.bagMat) || mats[0], mi = k => k === 'ticket' ? TICK(30) : gl(MATG[k][0], 30, MATG[k][1]);
+    const sel = mats.find(m => m[0] === ui.bagMat) || mats[0], mi = (k, z = 40) => k === 'ticket' ? TICK(z) : art('cur', MATP[k], z);
     grid = mats.map(([k, t, d, n]) => `<button class="ft${k === sel[0] ? ' on' : ''}" data-act="bagMat" data-v="${k}">${mi(k)}<span>${esc(t)}</span><span class="cnt">×${fmt(n)}</span></button>`).join('');
-    det = `<div class="dh"><span class="dico">${mi(sel[0])}</span><div><h2>${esc(sel[1])}</h2><div class="chips3"><span>มี ${fmt(sel[3])}</span></div></div></div><p>${esc(sel[2])}</p><p class="m"><span class="sample2" style="color:#7a4a00;border-color:#7a4a0099">ตัวอย่าง</span> จำนวนและที่มายังไม่ได้ตัดสิน · ได้จากด่านประจำวัน ร้านค้า ภารกิจ</p>`;
+    det = `<div class="dh"><span class="dico">${mi(sel[0], 58)}</span><div><h2>${esc(sel[1])}</h2><div class="chips3"><span>มี ${fmt(sel[3])}</span></div></div></div><p>${esc(sel[2])}</p><p class="m"><span class="sample2" style="color:#7a4a00;border-color:#7a4a0099">ตัวอย่าง</span> จำนวนและที่มายังไม่ได้ตัดสิน · ได้จากด่านประจำวัน ร้านค้า ภารกิจ</p>`;
     btn = `<button class="gbtn fgo" data-go="${sel[0] === 'ticket' ? 'summon' : 'shop'}">${sel[0] === 'ticket' ? 'ไปซัมมอน' : 'ไปร้านค้า'}${ch}</button>`;
   }
-  return `<section class="sk navy bagg">${topbar('กระเป๋า', ['home'], '', true, '', 'bag')}<div class="frame">${vt}<div class="fl2" data-ks="bag-${tab}"><div class="fgrid">${grid}</div></div><div class="fdet">${det}</div></div>${btn}</section>`;
+  return `<section class="sk navy pic bagg">${topbar('กระเป๋า', ['home'], '', true, '', 'bag')}<div class="frame">${vt}<div class="fl2" data-ks="bag-${tab}"><div class="fgrid">${grid}</div></div><div class="fdet">${det}</div></div>${btn}</section>`;
 }
 
 // ---------- missions ----------
@@ -624,15 +632,15 @@ function vMissions() {
   const vt = vtabs(tab, 'misTab', [['day', 'calendar', 'รายวัน', hot('day')], ['week', 'trophy', 'รายสัปดาห์', hot('week')]], '<p style="font-size:12px;color:#d9cdee;margin-top:4px"><span class="sample2">ตัวอย่าง</span> ยังไม่รีเซ็ตตามวัน ของรางวัลเป็นตัวอย่าง</p>');
   const rows = list.map(m => { const p = Math.min(m.prog(), m.goal), done = p >= m.goal, got = S.claimed[m.id];
     return `<div class="mrow"><div class="tx"><b>${esc(m.t)}</b><small>รางวัล ${esc(rewardTxt(m.r))}</small><div class="bar2"><i style="width:${Math.round(p / m.goal * 100)}%"></i></div></div><span class="pg">${p}/${m.goal}</span>${got ? '<span class="okk">✓ รับแล้ว</span>' : done ? `<button class="gbtn" data-act="claim" data-v="${m.id}">รับ</button>` : `<button class="wpill" data-go="${m.go}">ไปทำ</button>`}</div>`; }).join('');
-  return `<section class="sk navy">${topbar('ภารกิจ', ['home'])}<div class="frame two">${vt}<div class="fl2" data-ks="mis">${rows}</div></div></section>`;
+  return `<section class="sk navy pic">${topbar('ภารกิจ', ['home'])}<div class="frame two">${vt}<div class="fl2" data-ks="mis">${rows}</div></div></section>`;
 }
 // ---------- shop ----------
 function vShop() {
-  const sel = SHOP.find(s => s.id === ui.shopSel) || SHOP[0], ic = s => s.g.ticket ? TICK(30) : gl(MATG[Object.keys(s.g)[0]][0], 30, MATG[Object.keys(s.g)[0]][1]);
-  const price = s => `${s.p.coin ? '<span class="coin" style="width:15px;height:15px"></span>' : CRYS(15)}${fmt(s.p.coin || s.p.crystal)}`;
+  const sel = SHOP.find(s => s.id === ui.shopSel) || SHOP[0], ic = (s, z = 40) => s.g.ticket ? TICK(z) : art('cur', MATP[Object.keys(s.g)[0]] || 'chest', z);
+  const price = s => `${s.p.coin ? COIN(17) : CRYS(17)}${fmt(s.p.coin || s.p.crystal)}`;
   const grid = SHOP.map(s => `<button class="ft${s === sel ? ' on' : ''}" data-act="shopSel" data-v="${s.id}">${ic(s)}<span>${esc(s.t)}</span><span style="display:flex;gap:3px;align-items:center;font-size:12px;font-weight:600">${price(s)}</span></button>`).join('');
   const det = `<div class="dh"><span class="dico">${ic(sel)}</span><div><h2>${esc(sel.t)}</h2><div class="chips3"><span>${esc(sel.d)}</span></div></div></div><p style="display:flex;gap:4px;align-items:center">ราคา ${price(sel)}</p><p class="m"><span class="sample2" style="color:#7a4a00;border-color:#7a4a0099">ตัวอย่าง</span> ราคายังไม่ได้ตัดสิน · ไม่มีเติมเงินจริงในต้นแบบ · เกมไม่ขายเจมหรือไอเทมยูนีคด้วยเงินจริง</p>`;
-  return `<section class="sk navy">${topbar('ร้านค้า', ['home'], '', true, 'ตัวอย่าง', '', ['ticket', 'coin', 'crystal'])}<div class="frame lr"><div class="fl2"><div class="fgrid" style="grid-template-columns:repeat(auto-fill,minmax(112px,1fr))">${grid}</div></div><div class="fdet">${det}</div></div><button class="gbtn fgo" data-act="buy" data-v="${sel.id}">ซื้อ${gl('chev2', 20, '#6b4300')}</button></section>`;
+  return `<section class="sk navy pic">${topbar('ร้านค้า', ['home'], '', true, 'ตัวอย่าง', '', ['ticket', 'coin', 'crystal'])}<div class="frame lr"><div class="fl2"><div class="fgrid" style="grid-template-columns:repeat(auto-fill,minmax(112px,1fr))">${grid}</div></div><div class="fdet">${det}</div></div><button class="gbtn fgo" data-act="buy" data-v="${sel.id}">ซื้อ${gl('chev2', 20, '#6b4300')}</button></section>`;
 }
 // ---------- mail ----------
 function vMail() {
@@ -640,13 +648,13 @@ function vMail() {
   if (!S.mailRead[sel.id]) { S.mailRead[sel.id] = 1; }
   const rows = MAIL.map(m => `<button class="mrow${m === sel ? ' unread' : ''}" data-act="mail" data-v="${m.id}" style="width:100%;text-align:left;color:#fff">${gl('mail', 22, S.mailRead[m.id] ? '#9a8fb5' : '#ffd27a')}<span class="tx"><b>${esc(m.t)}</b><small>${m.r ? (S.mailGot[m.id] ? 'รับของแล้ว' : 'มีของแนบ') : 'ข่าว'} · 19 ธ.ค. 2569</small></span>${S.mailRead[m.id] ? '' : '<i class="rdot"></i>'}</button>`).join('');
   const got = S.mailGot[sel.id], det = `<h2>${esc(sel.t)}</h2><p>${esc(sel.body)}</p>${sel.r ? `<p class="m">${got ? 'รับแล้ว' : 'ของแนบ'}: ${esc(rewardTxt(sel.r))}</p>` : ''}`;
-  return `<section class="sk navy">${topbar('จดหมาย', ['home'])}<div class="frame lr"><div class="fl2">${rows}</div><div class="fdet">${det}</div></div>${sel.r && !got ? `<button class="gbtn fgo" data-act="mailGet" data-v="${sel.id}">รับของ${gl('chev2', 20, '#6b4300')}</button>` : ''}</section>`;
+  return `<section class="sk navy pic">${topbar('จดหมาย', ['home'])}<div class="frame lr"><div class="fl2">${rows}</div><div class="fdet">${det}</div></div>${sel.r && !got ? `<button class="gbtn fgo" data-act="mailGet" data-v="${sel.id}">รับของ${gl('chev2', 20, '#6b4300')}</button>` : ''}</section>`;
 }
 // ---------- options ----------
 function vOptions() {
   const bt = bsave(), o = (bt && bt.opt) || {}, fx = o.fx !== false, fast = o.spd === 2;
   const tg = (act, on, dis) => `<button class="tg" data-act="${act}" aria-pressed="${on}"${dis ? ' disabled' : ''} aria-label="สลับ"></button>`;
-  return `<section class="sk navy">${topbar('ตั้งค่า', ['home'], '', false)}<div class="pbody">
+  return `<section class="sk navy pic">${topbar('ตั้งค่า', ['home'], '', false)}<div class="pbody">
   <div class="opt"><div class="tx">ชื่อผู้เล่น<small>แสดงที่หน้าหลัก</small></div><input id="pname" maxlength="16" value="${esc(S.player.name)}" aria-label="ชื่อผู้เล่น"></div>
   <div class="opt"><div class="tx">เอฟเฟกต์อนุภาคในฉากต่อสู้<small>ปิดถ้าเครื่องร้อนหรือกระตุก${EXT ? ' · ตั้งได้ในเกมบนเว็บ' : ''}</small></div>${tg('optFx', fx, EXT)}</div>
   <div class="opt"><div class="tx">ความเร็วการต่อสู้ x2<small>ท่าและศัตรูเล่นเร็วขึ้น${EXT ? ' · ตั้งได้ในเกมบนเว็บ' : ''}</small></div>${tg('optSpd', fast, EXT)}</div>
@@ -660,7 +668,7 @@ function vOptions() {
 // ---------- guide ----------
 function vGuide() {
   const cyc = ['ไฟ', 'ลม', 'พิษ', 'ดิน', 'สายฟ้า', 'น้ำแข็ง', 'น้ำ', 'ไฟ'];
-  return `<section class="sk navy">${topbar('คู่มือ', ['home'], '', false)}<div class="pbody gd">
+  return `<section class="sk navy pic">${topbar('คู่มือ', ['home'], '', false)}<div class="pbody gd">
   <h3 style="margin-top:0">การต่อสู้ 1 รอบ</h3><ul><li>วางแผน: สั่งฮีโร่ทีละตัว ตีธรรมดา สกิล อัลติ หรือตั้งรับ</li><li>กด ACTION: ฮีโร่ลงมือตามลำดับที่สั่ง ลำดับจึงสำคัญมาก</li><li>ช่วงศัตรู แล้วจบรอบ · บอสประกาศท่าใหญ่ล่วงหน้า</li><li>ตัวที่ไม่ได้สั่งจะตั้งรับเอง ตั้งรับรับดาเมจครึ่งเดียว</li></ul>
   <h3>พลังงานและแต้มทีม</h3><ul><li>ตีธรรมดาได้พลังงาน 20 · สกิลใช้พลังงานของตัวเอง 30</li><li>ความเร็วให้พลังงานตอนเริ่มด่าน</li><li>อัลติใช้แต้มทีม 3 แต้ม แต้มทีมเริ่ม 3 ได้ +1 ทุกรอบ เก็บได้สูงสุด 5</li></ul>
   <h3>ธาตุ</h3><div class="cyc">${cyc.map((e, i) => `<span style="border-color:${EL[e]};color:${EL[e]}">${e}</span>${i < cyc.length - 1 ? '→' : ''}`).join('')}</div><p class="hint">ลูกศรชี้ไปตัวที่แพ้ · แสง ⇄ มืด ชนะกันและกัน · ได้เปรียบ ×1.25 เสียเปรียบ ×0.8 · ไม่มีปฏิกิริยาธาตุ</p>

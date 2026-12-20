@@ -49,6 +49,7 @@ button.chip.on,.chip.on{background:var(--gold);border-color:var(--gold);color:#1
 @media (max-width:620px){.skh .cps{display:none}.skh .ttl{font-size:18px}}
 @media (max-height:430px){:root{--tb:46px}.tb h1{font-size:18px}.cur span{font-size:13px}}
 </style>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gdefs"></defs></svg>
@@ -490,6 +491,48 @@ img.pi{display:block;border-radius:24%;box-shadow:0 0 0 2px var(--lc,#e8c27a);ba
 @media (orientation:portrait){.frame,.frame.two,.frame.lr{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;overflow:auto}.vtabs{flex-direction:row}.vtabs .ctab{flex:1;justify-content:center}.fdet{padding-bottom:12px}.fgo{width:auto;left:calc(10px + var(--sl))}}
 
 @media (orientation:portrait){.lob .dias{bottom:calc(160px + var(--sb))}.lob .goal{width:auto;left:calc(10px + var(--sl));bottom:calc(104px + var(--sb))}.lob .gogo{width:auto;left:calc(10px + var(--sl))}.lob .resume{right:calc(10px + var(--sr));bottom:calc(150px + var(--sb))}}
+</style>
+<style id="art">
+/* painted UI art (owner's 15 pictures 2026-12-20, cut into assets/ui/ by tools/cut_ui_sheets.py) */
+img.ua{display:block;flex:none;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+img.ua.eli{display:inline-block;vertical-align:middle;border-radius:50%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.sk.pic{background-color:#1d1233;background-repeat:no-repeat;background-size:cover;background-position:50% 100%}
+.sk.pic::before{display:none}
+.sk.hpg.pic{background-image:linear-gradient(rgba(18,10,36,.08),rgba(18,10,36,.40)),url(assets/ui/bg/hero.webp)}
+.sk.tm.pic{background-image:linear-gradient(rgba(18,10,36,.05),rgba(18,10,36,.32)),url(assets/ui/bg/team.webp)}
+.sk.navy.pic{background-image:linear-gradient(rgba(10,10,30,.28),rgba(10,10,30,.5)),url(assets/ui/bg/store.webp);background-position:50% 50%}
+.sum2 .bgp{object-position:30% 100%}
+.sum2 .bgs{background:linear-gradient(90deg,rgba(12,6,26,.1),rgba(12,6,26,.08) 40%,rgba(26,10,48,.5))}
+/* lobby: buildings on the garden (PLACES), painted menu icons */
+.bld{position:absolute;transform:translate(-50%,-100%);display:block;padding:0;background:none;border:0;cursor:pointer}
+.bld img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 8px rgba(60,30,0,.35));transform-origin:50% 100%;transition:transform .12s;pointer-events:none}
+.bld:active img{transform:scale(.96)}
+.bld b{position:absolute;left:50%;top:100%;transform:translate(-50%,-6px);display:flex;align-items:center;height:26px;padding:0 11px;border-radius:8px;background:rgba(18,12,30,.84);border:1px solid rgba(255,232,180,.55);font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.45);color:#fff}
+.dias .dia .dmi{position:relative;z-index:1;width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.rb img.ua{width:32px;height:32px}
+/* map: the painted island (b2) keeps its shape; zone marks sit on its landmarks (MAPXY) */
+.sk.mapg .parch{transform:none;background:none;box-shadow:none;border-radius:0;container-type:size;display:grid;place-items:center}
+.pmap{position:relative;width:min(100cqw,calc(100cqh * 1672 / 941));aspect-ratio:1672/941;background:url(assets/ui/bg/map.webp) 0 0/100% 100% no-repeat;border-radius:14px;box-shadow:0 0 0 3px rgba(60,35,15,.55),0 10px 28px rgba(0,0,0,.55)}
+.zn2 .mk{width:42px;height:42px;display:grid;place-items:center;background:url(assets/ui/kit/round.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+.zn2 .mk i{font-style:normal;font-weight:800;font-size:18px;color:#ffe9a8;text-shadow:0 1px 0 #000,0 0 4px #000}
+.zn2.lock .mk{background-image:url(assets/ui/kit/lock.webp)}
+.zn2.sel .mk{filter:drop-shadow(0 0 5px #ffd27a) drop-shadow(0 0 10px #ffd27a)}
+.zn2 .zrc{color:#ffe7b0;text-shadow:0 1px 2px #000}
+.pin img.ua{width:34px;height:34px}
+/* painted button faces and frames (u5) */
+.dia::before{inset:0;transform:none;border:0;border-radius:0;background:url(assets/ui/kit/dia.webp) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.dia.big::before{inset:0}
+.rb:not(.on){background:url(assets/ui/kit/round.webp) center/contain no-repeat;border-color:transparent;box-shadow:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.rb.off{filter:grayscale(.7) brightness(.7) drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.hcd{border-color:transparent}
+.hcd::after{content:"";position:absolute;inset:0;background:url(assets/ui/kit/card_frame.webp) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.hcd.on{border-color:transparent;box-shadow:0 0 0 2px #ffd27a,0 0 12px rgba(255,210,122,.9)}
+.npl::before{inset:0;background:none;border-radius:0;box-shadow:none;border-style:solid;border-color:transparent;border-width:0 22px;border-image:url(assets/ui/kit/plaque.webp) 0 112 fill / 0 22px stretch;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.npl i{display:none}
+.npl b{color:#ffeec8;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.6)}
+.fdet{background:url(assets/ui/kit/corner.webp) 3px 3px/38px auto no-repeat,url(assets/ui/kit/corner_r.webp) right 3px top 3px/38px auto no-repeat,linear-gradient(#ece7f6,#d9d1ea)}
+.gsl .mt2{background:none;border:0;box-shadow:none}
+.hp-id .role{display:flex;align-items:center;gap:5px}
 </style>
 
 <div id="app"><section class="scr"><div class="body"><p class="mute">กำลังโหลด…</p></div></section></div>
