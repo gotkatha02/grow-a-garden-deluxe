@@ -137,6 +137,13 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   cine.html keeps the battle's positions (fix 2026-12-20, owner saw enemies jump to the bottom when red attacked): it sets e.x0/e.y0 to the
   enemy's real spot and wraps CHAR.reset to put enemies back there and the hero back to HERO0's x/y/size, because some engines reset to their
   practice ground (e.y = e.y0 or 560) or HERO.sc = 1. Test: `python3 tools/test_cine_pos.py` (all heroes' basic/skill/ult, 0 problems).
+- GPU effect layer (owner 2026-12-20 chose it over moving to Godot; DESIGN_TH.md "เอฟเฟกต์สกิลใช้การ์ดจอ"): effects/gpu.js is loaded right
+  after hero.js on every effect page and in cine.html. It replaces the engine's global render() with one that runs the 2D frame
+  (P.bloom held at .011 so the glow buffer fills but the blocky 2D bloom is not added), then draws the frame through WebGL with a
+  3-level blurred bloom, shock-wave bending (wraps fxShock / fxRing / cineImpact) and RGB split (cineImpact / impactFrame / crits).
+  Off with ?gpu=0 or localStorage vfx_gpu="0"; falls back to 2D by itself without WebGL or below 24 fps for 2 s. Tests: ?gputest=1 or
+  localStorage vfx_gpu="test" (keeps frames for screenshots, no speed fallback; the sandbox has only software GL). The bundlers in the
+  effect chat (make_effects.py, tools/*_bundle.py) write the gpu.js tag into new pages.
 - effects/ = the skill effects from the effect chat: effects/<hero_id>/<basic|skill|ult|talent>.html (each opens alone, with
   its tuning panel), effects/<hero_id>/KIT.md, effects/index.html (list page), effects/effects.json (hero → effect files,
   durations, hit times for wiring them into the battle), effects/README.md, enemies in effects/enemies/<id>/.
