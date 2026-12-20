@@ -221,6 +221,15 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   open after the first 1-1 win. waveHTML() draws as many dots as the zone has waves (boss mark at the end for 1-6).
   Tests: `python3 tools/test_level.py` (must say 0 problems); test_home.py turns the test switch on first. Balance sims in the chat's
   work dir: bal.py <zone> <team> <lv> <asc> <max rounds> [runs] [spd] (sets __B.BT.spd = 8), bossl.py (boss log).
+- Story scenes (owner 2026-12-20; DESIGN_TH.md "ฉากเล่าเรื่องเกาะ 1" has every line): js/story.js = window.STORY, loaded by index.html
+  and home.html. SC[zone] = {title, pre, post (+ boss, ph2, free, ph3 for 1-6)} of [speaker, text]; WHO = speaker → [name, colour, picture,
+  side L/R] (Pink = a drawn butterfly until she has a picture). STORY.play(z, part) → Promise (its own overlay #story + injected CSS: two
+  standing pictures, name plate, text box with letters running in, tap = next, ข้าม = skip); need(z, part) = has it, not seen, not
+  switched off, not an automated browser (tests skip scenes unless localStorage bugsquad_story_v1.force or ?story=1);
+  storage bugsquad_story_v1 = {v:1, seen:{'1-3:pre':1}, off}. Battle: storyRun()/storyQ() before checkWave() (BT.storyHold stops
+  autoPlan); boot() plays pre (+ boss in the boss room), checkWave() plays boss when the queen's wave starts and post before the result,
+  the queen / cocoon AI queue ph2 / free / ph3 with FA.story() and runAction() plays the queue after each move. home.js: book button
+  in the zone sheet (ACT storyPlay, ending only after a win), options switch (ACT storyOff). Test: `python3 tools/test_story.py`.
 - Enemy attack effects (owner 2026-12-20): enemyPhase() awaits enemyStrike(i, heroes, big) → damage at impact; styles per
   kind in ATK_STYLE (lunge, charge, hop, pebble, slime, tendril, beam; big move = wave), drawn by drawEnFx() after the units,
   enemy body moves by foeAtkOffset() inside clSlot(). New enemies: add their kind to ATK_STYLE.

@@ -119,7 +119,7 @@ AI.mold_root_guard={intent:()=>one({fx:'tendril',mul:.8})};
 AI.mold_soldier={intent:()=>one({fx:'lunge'})};
 AI.mold_butterfly={intent:()=>one({fx:'spore'}),roundEnd:()=>{const Q=F.queen();if(Q){F.foeShield(Q,.1);}}};
 AI.pink_cocoon={intent:()=>({none:true}),
-  onDeath:(f,i)=>{const Q=F.queen();F.toast('💗 ชมพูเป็นอิสระ! ราชินีเสียโล่และมึน 1 รอบ',2200);F.say(i,'ชมพูเป็นอิสระ!','#ffb0d8');if(Q){Q.fsh=0;Q.stun=true;}}};
+  onDeath:(f,i)=>{const Q=F.queen();F.toast('💗 ชมพูเป็นอิสระ! ราชินีเสียโล่และมึน 1 รอบ',2200);F.say(i,'ชมพูเป็นอิสระ!','#ffb0d8');if(Q){Q.fsh=0;Q.stun=true;}F.story('free');}};
 AI.mold_queen={
   init:f=>{f.ph=1;f.mg=0;},
   intent(f){const pw=f.mg>=3?1.3:1;
@@ -128,8 +128,8 @@ AI.mold_queen={
     if(f.ph===1&&at(f,3,1))return {ai:true,kind:'summon',kinds:['mold_soldier'],txt:'👑 เรียกองครักษ์'};
     if(at(f,2,0))return {ai:true,kind:'row',mul:.6,fx:'spore',txt:'🍄 สปอร์ราชินี',on:h=>F.wound(h,{nm:'แผลรา',d:.35})};
     return one({mul:1.2,fx:'beam',queen:true});},
-  onHit(f,i){if(f.ph===1&&f.hp<.6){f.ph=2;f.back=true;F.summon('pink_cocoon',4);F.toast('ราชินีถอยไปหลัง · ดักแด้ที่ขังชมพูโผล่ขึ้นมา! ทุบให้แตก',2600);}
-    if(f.ph<3&&f.hp<.3){f.ph=3;f.back=false;f.imgOv='mold_queen_bloom';F.toast('‼ ราชินีราเงาบานเต็มร่าง! ท่าใหญ่ทุก 2 รอบ',2400);}},
+  onHit(f,i){if(f.ph===1&&f.hp<.6){f.ph=2;f.back=true;F.summon('pink_cocoon',4);F.toast('ราชินีถอยไปหลัง · ดักแด้ที่ขังชมพูโผล่ขึ้นมา! ทุบให้แตก',2600);F.story('ph2');}
+    if(f.ph<3&&f.hp<.3){f.ph=3;f.back=false;f.imgOv='mold_queen_bloom';F.toast('‼ ราชินีราเงาบานเต็มร่าง! ท่าใหญ่ทุก 2 รอบ',2400);F.story('ph3');}},
   roundEnd(f){if(f.ph===2){const c=F.foes().find(q=>q.alive&&q.kind==='pink_cocoon');if(c)F.foeShield(f,.15);}},
   mark:f=>f.mg?{g:'CROWN',c:'#c99aff',n:f.mg+'/3'}:null};
 return {EN,ZONES,AI};};

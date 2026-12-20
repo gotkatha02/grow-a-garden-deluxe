@@ -228,6 +228,7 @@
 </div>
 <script src="js/build_core.js"></script>
 <script src="js/level.js"></script>
+<script src="js/story.js"></script>
 <script src="js/kits.js"></script>
 <script src="js/foes_i1.js"></script>
 <script>
@@ -2108,6 +2109,7 @@ Object.assign(FA,{
   wound(h,o){if(!h||h.hp<=0)return;const src=o.from||foesNow()[ATKI];const d=(o.d||.3)*(src?foeAtk(src):.06);h.hw=h.hw||[];
     const w=!o.stack&&h.hw.find(x=>x.nm===o.nm);if(w){w.left=Math.max(w.left,o.left||2);w.d=Math.max(w.d,d);}else h.hw.push({nm:o.nm||'แผล',d,left:o.left||2});
     const [x,y]=heroPos(h.id);pop(x,y-250,'🩸 '+(o.nm||'แผล'),'#ff8a8a');},
+  story(part){(BT.storyQ=BT.storyQ||[]).push(part);},   // a story moment (js/story.js), played after the current move
   slow(h){if(!h||h.hp<=0)return;hmark(h,'hslow',{g:'SLOW',c:'#ffe680',left:2});const [x,y]=heroPos(h.id);pop(x,y-280,'ช้า! รอบหน้าลงมือไม่ได้','#ffe680',true);},
   drain(h,n){if(!h||h.hp<=0)return;h.en=Math.max(0,h.en-n);const [x,y]=heroPos(h.id);pop(x,y-270,`พลังงาน −${n}`,'#9fb4d8');},
   lampOut(){const L=HERO.filter(q=>q.lamp&&q.hp>0);if(!L.length)return;const q=L[Math.floor(Math.random()*L.length)];q.lamp=false;const [x,y]=heroPos(q.id);pop(x,y-300,'💡 ไฟดับ!','#9fb4d8',true);},
@@ -2207,6 +2209,12 @@ async function endRound(){
   planIntents();selectNext();renderHUD();
   if(BT.auto)setTimeout(autoPlan,500/BT.spd);
 }
+// story scenes (js/story.js, owner 2026-12-20): the zone's opening before its first fight, the queen's entrance, boss moments
+// (queued by the enemy code with FA.story and played after the move that caused them), the ending after the first win.
+// While a scene shows, BT.storyHold stops auto; the scene covers the screen, so nothing else can be tapped.
+async function storyRun(z,part){if(!window.STORY||!STORY.need(z,part))return;BT.storyHold=true;try{await STORY.play(z,part);}finally{BT.storyHold=false;}}
+async function storyQ(){while(BT.storyQ&&BT.storyQ.length)await storyRun(ZONE,BT.storyQ.shift());}
+window.__story={q:()=>BT.storyQ||[],run:()=>storyQ(),hold:()=>!!BT.storyHold};   // tests
 async function checkWave(){
   if(!alive().length){BT.phase='over';renderHUD();REC.lose=(REC.lose|0)+1;saveGame(true);renderRec();await showResult('lose');restart();return true;}
   if(aliveIdx().length)return false;
@@ -2217,8 +2225,8 @@ async function checkWave(){
     BT.lvRes=window.LV&&BDATA?LV.win(HERO.map(h=>h.id).filter(id=>BC.H[id]),ZONE,first):null;
     if(boss){REC.boss=(REC.boss|0)+1;REC.bestBoss=Math.min(REC.bestBoss||1e9,BT.round);}
     else if(ZONE==='1-1'){REC.win=(REC.win|0)+1;REC.best=Math.min(REC.best||1e9,BT.round);}
-    saveGame(true);renderRec();await showResult(boss?'boss':'win');restart();return true;}
-  BT.wave++;const bw=zoneDef().boss&&BT.wave>zoneDef().waves.length;toast(bw?'‼ บอสมาแล้ว!':`คลื่น ${BT.wave}/${NW}`,1400);await wait(1200);newFoes();fixTarget();return false;
+    saveGame(true);renderRec();await storyRun(ZONE,'post');await showResult(boss?'boss':'win');restart();return true;}
+  BT.wave++;const bw=zoneDef().boss&&BT.wave>zoneDef().waves.length;toast(bw?'‼ บอสมาแล้ว!':`คลื่น ${BT.wave}/${NW}`,1400);await wait(1200);newFoes();fixTarget();if(boss)await storyRun(ZONE,'boss');return false;
 }
 async function runAction(){
   if(BT.phase!=='plan')return;
@@ -2228,7 +2236,7 @@ async function runAction(){
   BT.phase='act';BT.sel=null;BT.ci=-1;renderHUD();
   emit('roundStart',{});await flushLater();await drainExtras();
   const late=BT.cmds.filter(c=>It(c.h,'นาฬิกาเดินกลับ')&&c.k!=='d'),L=BT.cmds.filter(c=>!late.includes(c));
-  for(let i=0;i<L.length;i++){const c=L[i];BT.ci=BT.cmds.indexOf(c);if(!aliveIdx().length)break;await doMove(c.h,c.k,c.t);await drainExtras();if(!aliveIdx().length)break;}
+  for(let i=0;i<L.length;i++){const c=L[i];BT.ci=BT.cmds.indexOf(c);if(!aliveIdx().length)break;await doMove(c.h,c.k,c.t);await drainExtras();await storyQ();if(!aliveIdx().length)break;}
   BT.ci=BT.cmds.length;
   if(await checkWave())return;
   if(aliveIdx().length){await enemyPhase();await flushLater();await drainExtras();if(await checkWave())return;}
@@ -2252,6 +2260,7 @@ function autoTarget(){const F=foesNow(),A=aliveIdx(),pick=k=>A.find(i=>F[i].kind
   if(boss){for(const k of ['mold_butterfly','mold_root_guard']){const r=pick(k);if(r!=null){BT.target=r;return;}}if(F[0]&&F[0].alive&&!F[0].hidden&&F[0].kind==='mold_queen'){BT.target=0;return;}}fixTarget();}
 function autoPlan(){
   if(BT.phase!=='plan'||!BT.auto)return;
+  if(BT.storyHold){setTimeout(autoPlan,400);return;}   // wait while a story scene is on screen
   BT.cmds=[];autoTarget();
   if(!isSquad()){const tg=foesNow()[BT.target];let pts=BT.pts;
     alive().forEach(h=>{let k='b';const sk=h.gen&&ROSTER[h.id].m.skill?ROSTER[h.id].m.skill[0]:[];
@@ -2424,6 +2433,7 @@ function boot(){
   const resumed=!fresh&&!!(d&&d.bt&&loadBattle(d.bt));BT.resumed=resumed;
   if(location.search)history.replaceState(null,'',location.pathname); // a reload then resumes from the save
   if(!resumed)restart();
+  if(!resumed)(async()=>{await storyRun(ZONE,'pre');if(boss)await storyRun(ZONE,'boss');})();   // a new fight: the zone's opening (and the queen when it starts in her room)
   SV=d;saveOK=true;
   syncMode();renderRec();
   if(resumed&&mapMode==='clearing')toast(`💾 เล่นต่อจากเซฟ · ${ZONE} · รอบ ${BT.round} · ${boss?'บอส':'คลื่น '+BT.wave+'/'+zoneWaves()}`,2200);

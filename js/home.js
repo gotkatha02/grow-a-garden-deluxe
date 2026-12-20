@@ -118,7 +118,7 @@ const HELP = {
   home: ['แตะฮีโร่ที่ยืนในสวนเพื่อดูข้อมูลฮีโร่', 'ป้ายในสวน: ร้านค้า · ภารกิจ · ซัมมอน', 'ปุ่มเพชรซ้ายล่าง: ฮีโร่ · จัดทีม · กระเป๋า · คู่มือ', 'ปุ่มทองขวาล่าง: ออกรบ'],
   hero: ['แตะเลเวลใต้ชื่อ: ใช้หนังสือ EXP อัปเลเวล ถึงเพดานแล้วทะลวงขั้นด้วยหินทะลวง · ชนะด่านได้ EXP ทุกตัวในทีม', 'แตะไอคอนท่าเพื่อดูชื่อท่า ค่าพลังงาน และดูท่า', 'แท็บ เจม: แตะช่องเพื่อใส่เจม · แท็บ ผัง: ลงแต้มผังพรสวรรค์', 'แถบล่าง: แตะเพื่อเปลี่ยนฮีโร่ · ปุ่มกรวย: เลือกสาย', 'ปุ่มซ้าย: ดูท่า · ใส่หรือเอาออกจากทีม · สลับชุดบิลด์ 1–3'],
   team: ['แตะฮีโร่หรือช่องว่างเพื่อเลือกช่อง แล้วกด เปลี่ยนฮีโร่', 'แตะดาวเพื่อเลือกตัวหลัก (★ ทอง)', 'ซ้ายไปขวา = ลำดับยืนในฉากต่อสู้', 'ปุ่มทองขวาล่าง: เริ่มสู้ด่านที่เลือกไว้'],
-  stages: ['แตะโซนบนแผนที่เพื่อดูศัตรูและเริ่มสู้', 'โซนสีเทามีกุญแจ = ยังไม่เปิด แตะเพื่อดูเหตุผล', 'ขวา: ด่านประจำวัน · ด่านท้าทายรายสัปดาห์'],
+  stages: ['ปุ่มหนังสือในแผ่นโซน = ดูเนื้อเรื่องของโซนนั้น (ตอนจบดูได้หลังชนะ)', 'แตะโซนบนแผนที่เพื่อดูศัตรูและเริ่มสู้', 'โซนสีเทามีกุญแจ = ยังไม่เปิด แตะเพื่อดูเหตุผล', 'ขวา: ด่านประจำวัน · ด่านท้าทายรายสัปดาห์'],
   summon: ['ซัมมอนยังเป็นตัวอย่าง อัตราและราคายังไม่ได้ตัดสิน', 'x1 ใช้ตั๋ว 1 ใบหรือคริสตัล 160 · x10 ใช้ตั๋ว 10 ใบหรือคริสตัล 1,600', 'ครบ 90 ครั้งได้ตัวเพิ่มเรทแน่นอน'],
   bag: ['แท็บซ้าย: เจม · ไอเทมยูนีค · วัตถุดิบ', 'แตะของเพื่อดูรายละเอียดทางขวา', 'ปุ่มทอง: ไปใส่ให้ฮีโร่']
 };
@@ -577,7 +577,7 @@ function vStages() {
   const [px, py] = MAPXY[z.id], nz = ZONES.find(q => zoneOpen(q) && !(zrec(q.id).win | 0)) || ZONES[ZONES.length - 1];
   const close = `<button class="dia" data-act="mapSide" data-v="" aria-label="ปิด">${icon('x')}</button>`;
   let panel = '';
-  if (side === 'zone') panel = `<aside class="zsheet" data-ks="zs"><div class="zh"><b>${z.id} ${esc(z.name)}</b>${close}</div>
+  if (side === 'zone') panel = `<aside class="zsheet" data-ks="zs"><div class="zh"><b>${z.id} ${esc(z.name)}</b>${window.STORY && STORY.has(z.id, 'pre') ? `<button class="dia" data-act="storyPlay" data-v="${z.id}" aria-label="ดูเนื้อเรื่อง">${art('menu', 'guide', 30)}</button>` : ''}${close}</div>
     <p class="sub">เกาะ 1 · เกาะพงไพร · ${esc(z.scene)} · ความเข้ม ${esc(z.heat)}</p><p>${esc(z.story)} <span class="sample2">เรื่องร่าง</span></p>
     <div class="zfoes">${foeFaces(z)}</div><p class="sub">หัวหน้า: ${esc(ENAME[z.elite] || '')} · พบฮีโร่: ${esc(z.meet)}</p>
     ${LV.ZONE[z.id] ? `<p class="sub">เลเวลแนะนำ <b class="zlv${S.team.length && S.team.reduce((a, id) => a + LV.get(id).lv, 0) / S.team.length < LV.ZONE[z.id].lv ? ' low' : ''}">Lv ${LV.ZONE[z.id].lv}</b> · ทีม Lv ${S.team.map(id => LV.get(id).lv).join('/') || '—'} · ชนะได้ EXP ${fmt(LV.ZONE[z.id].xp)} ทุกตัว · ${(zrec(z.id).win | 0) ? 'ได้อีก' : 'ครั้งแรก'}: ${esc(rewardTxt((zrec(z.id).win | 0) ? LV.ZONE[z.id].again : LV.ZONE[z.id].first))}</p>` : ''}
@@ -707,6 +707,7 @@ function vOptions() {
   <div class="opt"><div class="tx">ความเร็วการต่อสู้ x2<small>ท่าและศัตรูเล่นเร็วขึ้น${EXT ? ' · ตั้งได้ในเกมบนเว็บ' : ''}</small></div>${tg('optSpd', fast, EXT)}</div>
   <div class="opt"><div class="tx">จอสั่น<small>ปิดถาวรตามที่เจ้าของเกมสั่ง</small></div>${tg('', false, true)}</div>
   <div class="opt"><div class="tx">หน้าดูข้อมูลแยก<small>ผังพรสวรรค์และหน้าปรับแต่งสกิลแบบหน้าเว็บ</small></div><a class="stk dark" href="${EXT ? PAGES : ''}tree.html" ${EXT ? 'target="_blank" rel="noopener"' : ''}>ผัง</a><a class="stk dark" href="${EXT ? PAGES : ''}skills.html" ${EXT ? 'target="_blank" rel="noopener"' : ''}>เจม</a></div>
+  ${window.STORY ? `<div class="opt"><div class="tx">เนื้อเรื่องก่อนสู้<small>เล่นครั้งแรกของแต่ละโซน · ดูซ้ำได้ที่แผนที่ (ปุ่มหนังสือในแผ่นโซน)</small></div>${tg('storyOff', !STORY.isOff())}</div>` : ''}
   <div class="opt"><div class="tx">ทดสอบ: ฮีโร่ทุกตัวเลเวล 80<small>ทะลวงขั้น 6 ใช้ผังและเจมครบ ไว้ลองชุดสกิล · ปิดแล้วกลับเป็นเลเวลจริง</small></div>${tg('lvMax', LV.isMax())}</div>
   <div class="opt"><div class="tx">เริ่มหน้าหลักใหม่<small>ล้างบิลด์ ทีม ภารกิจ และของตัวอย่างในหน้านี้</small></div><button class="stk dark" data-act="resetHome">ล้าง</button></div>
   ${EXT ? '' : `<div class="opt"><div class="tx">ลบเซฟการต่อสู้<small>ล้างด่านที่เล่นค้างและสถิติชนะแพ้</small></div><button class="stk dark" data-act="resetBattle">ลบ</button></div>`}
@@ -820,6 +821,9 @@ const ACT = {
   heroFilter: () => modal(`<h3>เลือกสาย</h3><div class="lchips">${['ทั้งหมด', ...LINE_ORDER].map(l => `<button class="ctab${ui.heroLine === l ? ' on' : ''}" data-act="heroLineSet" data-v="${l}">${l === 'ทั้งหมด' ? 'ทั้งหมด' : 'สาย' + l}</button>`).join('')}</div>`),
   heroLineSet: v => { ui.heroLine = v; $('#hlp').hidden = true; render(true); },
   treeRec: v => { cur(v).tree = recSet(v).tree; save(); render(true); toast('ลงแต้มตามทางแนะนำแล้ว'); },
+  // story scenes (js/story.js): replay a zone's scenes; the ending only after a win (no spoilers)
+  storyPlay: v => { if (!window.STORY) return; STORY.playAll(v, STORY.parts(v, (zrec(v).win | 0) > 0)); },
+  storyOff: () => { STORY.setOff(!STORY.isOff()); render(true); toast(STORY.isOff() ? 'ปิดเนื้อเรื่องก่อนสู้แล้ว · ดูซ้ำได้ที่แผนที่' : 'เปิดเนื้อเรื่องก่อนสู้แล้ว'); },
   lvOpen: v => lvShow(v),
   lvBook: v => { const [id, k] = v.split('|'); if (!(S.mat[k] > 0)) return toast('ไม่มี' + MAT[k][0]); if (!LV.room(id)) return toast('ถึงเพดานเลเวลแล้ว ทะลวงขั้นก่อน');
     S.mat[k]--; const g = LV.gain(id, LV.BOOK[k]); lvShow(id); toast(g.lv > g.lv0 ? `เลเวลอัปเป็น ${g.lv}!` : `EXP +${fmt(LV.BOOK[k])}`) ; },
