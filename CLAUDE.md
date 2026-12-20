@@ -147,6 +147,10 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   Speed (owner 2026-12-20 "เล่นลื่นๆ"): "light" mode by default = the 2D canvas stays on screen and the GL canvas (half size,
   mix-blend-mode plus-lighter / screen) adds only the bloom; "full" mode (whole frame uploaded, bent, split) only while RIP or SPLIT
   is active. Not started on software renderers (SwiftShader, llvmpipe). cine.html caps devicePixelRatio at 1.25 for the effect layer.
+  Whole game (owner 2026-12-20 "ได้"): frame() in index.html and the cine.html frame bridge draw at most 60 frames a second (FCAP; 90/120 Hz
+  phones drew twice as often); battle HUD buttons have no backdrop blur (re-blurred every frame over the moving canvas); while #resv is
+  shown the battle picture is held still (its blur stays cheap); the map pin bounces with translate, not margin. Measured: lobby/menus
+  were already light; the battle cost is the stage pictures (maps/battle chat's, not touched).
 - effects/ = the skill effects from the effect chat: effects/<hero_id>/<basic|skill|ult|talent>.html (each opens alone, with
   its tuning panel), effects/<hero_id>/KIT.md, effects/index.html (list page), effects/effects.json (hero → effect files,
   durations, hit times for wiring them into the battle), effects/README.md, enemies in effects/enemies/<id>/.

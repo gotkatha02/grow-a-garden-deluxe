@@ -296,7 +296,7 @@ img.pi{display:block;border-radius:24%;box-shadow:0 0 0 2px var(--lc,#e8c27a);ba
 @keyframes breath{50%{transform:translateY(-2.5%) scaleY(1.01)}}
 .lsh{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(60,30,0,.45),rgba(60,30,0,0) 70%);pointer-events:none}
 .place{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;padding-top:6px;z-index:3;animation:pfl 3.2s ease-in-out infinite}
-@keyframes pfl{50%{margin-top:-5px}}
+@keyframes pfl{50%{translate:0 -5px}}  /* translate, not margin: no page layout every frame */
 .place b{position:relative;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 6px;border-radius:8px;background:rgba(18,12,30,.84);border:1px solid rgba(255,232,180,.55);font-size:15px;font-weight:500;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .place .dm{width:22px;height:22px;transform:rotate(45deg);border-radius:5px;background:linear-gradient(135deg,#ffe9a8,#c98a12);display:grid;place-items:center}.place .dm .gl{transform:rotate(-45deg)}
 .place::after{content:"";border-left:7px solid transparent;border-right:7px solid transparent;border-top:8px solid rgba(255,232,180,.85)}

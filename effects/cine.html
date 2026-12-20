@@ -77,8 +77,12 @@ html,body,#stage{background:transparent!important}
 <script>
 /* battle bridge (index.html): the engine only runs while a move is playing, so it costs nothing in between */
 (function(){const raf=window.requestAnimationFrame.bind(window);let pend=[];window.__run=true;
- window.requestAnimationFrame=cb=>{if(window.__run)return raf(cb);pend.push(cb);return 0;};
- window.__pause=()=>{window.__run=false;};window.__resume=()=>{window.__run=true;const p=pend;pend=[];p.forEach(cb=>raf(cb));};})();
+ /* at most 60 frames a second on 90/120 Hz phone screens (owner 2026-12-20 "ลื่นทั้งเกม") */
+ let q=[],next=0,ticking=0;const tick=now=>{if(now<next-2){raf(tick);return;}ticking=0;next=Math.max(next+1000/60,now-4);const c=q;q=[];
+   c.forEach(cb=>{try{cb(now);}catch(e){setTimeout(()=>{throw e;});}});};
+ const gated=cb=>{q.push(cb);if(!ticking){ticking=1;raf(tick);}return 0;};
+ window.requestAnimationFrame=cb=>{if(window.__run)return gated(cb);pend.push(cb);return 0;};
+ window.__pause=()=>{window.__run=false;};window.__resume=()=>{window.__run=true;const p=pend;pend=[];p.forEach(cb=>gated(cb));};})();
 </script>
 <script>
 // effects/cine.html?id=<hero_id>&spr=<battle sprite url> : loads that hero's effect engine
