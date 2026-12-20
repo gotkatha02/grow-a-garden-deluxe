@@ -81,13 +81,13 @@
   "element": "สายฟ้า",
   "kit": "effects/blue/KIT.md",
   "kit_original": true,
-  "version": "2026-12-18",
+  "version": "2026-12-19",
   "effects": [
    {
     "slot": "basic",
     "name": "Pincer Slash",
     "file": "effects/blue/basic.html",
-    "duration_s": 1.92,
+    "duration_s": 1.72,
     "hit_times_s": [
      0.48
     ]
@@ -105,23 +105,44 @@
     "slot": "ult",
     "name": "Thunder Pincer",
     "file": "effects/blue/ult.html",
-    "duration_s": 8.5,
+    "duration_s": 8.28,
     "hit_times_s": [
-     3.33,
-     4.48,
-     4.8,
-     5.08
+     3.12,
+     4.27,
+     4.58,
+     4.87
     ]
    },
    {
     "slot": "talent",
     "name": "Rival",
     "file": "effects/blue/talent.html",
-    "duration_s": 2.5,
+    "duration_s": 2.58,
     "hit_times_s": [
      0.55,
-     1.05
+     1.13
     ]
+   },
+   {
+    "slot": "hurt",
+    "name": "Hit · hurt pose",
+    "file": "effects/blue/hurt.html",
+    "duration_s": 1.68,
+    "hit_times_s": []
+   },
+   {
+    "slot": "death",
+    "name": "Knocked out · death pose",
+    "file": "effects/blue/death.html",
+    "duration_s": 3.08,
+    "hit_times_s": []
+   },
+   {
+    "slot": "buff",
+    "name": "Buffed · buff pose",
+    "file": "effects/blue/buff.html",
+    "duration_s": 2.65,
+    "hit_times_s": []
    }
   ]
  },
