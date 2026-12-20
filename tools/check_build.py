@@ -130,7 +130,7 @@ def check_tree(hid, h, b, errors):
     for k in keys:
         if not key_ok(NODE[k]['needs'], h, b): errors.append(f'{hid}: keystone {NODE[k]["name"]} cannot work for this build')
 
-HIT_ENERGY = 10  # a hero is hit about once a round
+HIT_ENERGY = 5   # a hero is hit about once a round; +5 energy per hit (owner 2026-12-20)
 
 def basics_between_skills(c):
     return -(-c['skill_cost'] // (c['basic_gain'] + HIT_ENERGY))

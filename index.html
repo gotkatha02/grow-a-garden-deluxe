@@ -2008,7 +2008,7 @@ function hurt(h,d,label,shared,redir){
   if(T&&!T.icpt&&d>0&&h.hp-d<=0){d*=.5;T.icpt=true;T.stripes=Math.min(15,(T.stripes|0)+1);T.grudge=Math.min(100,(T.grudge|0)+10);
     const [ix,iy]=heroPos(h.id);pop(ix,iy-300,'🐯 สกัด! −50%','#cfe2ff',true);toast('🐯 เสือขาวสกัดท่าถึงตาย · ลายเสือ +1',1100);}
   const dy=d>0&&h.hp-d<=0?emit('dying',{h,d,revive:0}):null;
-  h.hp=Math.max(0,h.hp-d);if(!(h.defend&&FORT))gainEn(h,10);
+  h.hp=Math.max(0,h.hp-d);if(!(h.defend&&FORT))gainEn(h,5);   // owner 2026-12-20 "ก": hit energy 10 → 5
   if(dy&&dy.revive>0&&h.hp<=0){h.hp=dy.revive;d=0;}
   if(!shared&&!h.wt&&hasGrudge(h)&&(redir||h.taunt>0||h.defend||soaked>0))grudgeAdd(h,10);
   if(h.owl&&d>0){if(h.hp<=0)owlPlay('death',{hold:true});else owlPlay('hurt');}

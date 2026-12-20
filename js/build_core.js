@@ -18,7 +18,7 @@
     'สกิลหรืออัลติ': 'ใส่ได้เฉพาะสกิลหรืออัลติ', 'มีเกจความแค้น': 'เฉพาะฮีโร่ที่มีเกจความแค้น', 'สมาชิกขบวนการ': 'เฉพาะสมาชิกขบวนการ'
   };
   const ITEM_SKILL = { 'เงาตามติด': 20 }, ITEM_BASIC_CAP = { 'กลองสัญญาณ': 10 };
-  BC.HIT_ENERGY = 10;
+  BC.HIT_ENERGY = 5;   // energy per hit taken (owner 2026-12-20: 10 → 5)
 
   BC.init = function (D) {
     BC.D = D; BC.H = {}; BC.G = {}; BC.U = {}; BC.N = {}; BC.ADJ = {}; BC.START = {};
