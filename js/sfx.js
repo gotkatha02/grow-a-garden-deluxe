@@ -248,7 +248,7 @@
   }
 
   // ---------- music: files the owner generates (prompts/music.md); null = not here yet, nothing is fetched ----------
-  const BGM = { lobby: null, battle: null, boss: null };   // e.g. lobby: ['assets/audio/bgm/lobby.m4a', loopStart s, loopEnd s]
+  const BGM = { lobby: null, battle: null, boss: null, story: null };   // e.g. lobby: ['assets/audio/bgm/lobby.m4a', loopStart s, loopEnd s]
   let want = null, curName = null, curSrc = null, curGain = null; const bufs = {};
   async function applyMusic() {
     if (!ctx || ctx.state !== 'running') return; const name = want; if (name === curName) return;
@@ -263,7 +263,11 @@
     const g = ctx.createGain(); g.gain.value = 0; s.connect(g); g.connect(bgmBus); s.start(); g.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.5);
     curSrc = s; curGain = g;
   }
-  function music(name) { want = name || null; applyMusic(); }
+  // a track without a file keeps what is playing; story scenes (js/story.js) borrow the 'story' track while they run
+  function music(name) { if (name && !BGM[name]) return; want = name || null; applyMusic(); }
+  function storyHook() { const ST = window.STORY; if (!ST || ST.__snd) return; const p = ST.play; ST.__snd = true;
+    ST.play = function () { if (!BGM.story) return p.apply(this, arguments); const back = want; music('story'); return p.apply(this, arguments).then(r => { music(back); return r; }); }; }
+  addEventListener('DOMContentLoaded', storyHook); storyHook();
 
   function set(k, v) {
     if (k === 'mute') cfg.mute = !!v; else if (k === 'sfx' || k === 'bgm') cfg[k] = clamp(+v || 0, 0, 1); else return;
@@ -278,6 +282,6 @@
     const Xo = bundle(oc, cin), op = Object.assign({}, o, { vol: (o.vol == null ? 1 : o.vol) * (VOL[name] || 1) }); def[1](builder(Xo, .01, op), op); return oc.startRendering();
   }
 
-  window.SFX = { play, music, set, render, unlock, get cfg() { return Object.assign({}, cfg); }, get ready() { return !!ctx && ctx.state === 'running'; },
+  window.SFX = { play, music, set, render, unlock, hookStory: storyHook, track: (n, def) => { BGM[n] = def; }, get cfg() { return Object.assign({}, cfg); }, get ready() { return !!ctx && ctx.state === 'running'; }, get playing() { return curSrc ? curName : null; },
     names: () => Object.keys(R), BOARD, hasMusic: n => !!(n ? BGM[n] : Object.values(BGM).some(Boolean)) };
 })();

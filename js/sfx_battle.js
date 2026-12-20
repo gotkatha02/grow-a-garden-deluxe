@@ -6,6 +6,7 @@
 window.SFX_BATTLE = function (A) {
   if (!window.SFX) return;
   const S = SFX, BT = A.BT, ENFX = A.ENFX, heroEl = A.heroEl;
+  S.hookStory();                                       // js/story.js loads after js/sfx.js on this page
   const EID = { 'ไฟ': 'fire', 'ลม': 'wind', 'พิษ': 'poison', 'ดิน': 'earth', 'สายฟ้า': 'thunder', 'น้ำแข็ง': 'ice', 'น้ำ': 'water', 'แสง': 'light', 'มืด': 'dark' };
   const LAMP = { red: 0, blue: 1, green: 2, yellow: 3, pink: 4 };
   const HURT = { slime: 'hurt_slime', pebble: 'hurt_pebble', beam: 'hurt_beam', wave: 'hurt_beam', tendril: 'hurt_tendril', spore: 'hurt_spore', sound: 'hurt_sound' };
