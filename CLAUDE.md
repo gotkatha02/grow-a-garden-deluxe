@@ -144,6 +144,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   Off with ?gpu=0 or localStorage vfx_gpu="0"; falls back to 2D by itself without WebGL or below 24 fps for 2 s. Tests: ?gputest=1 or
   localStorage vfx_gpu="test" (keeps frames for screenshots, no speed fallback; the sandbox has only software GL). The bundlers in the
   effect chat (make_effects.py, tools/*_bundle.py) write the gpu.js tag into new pages.
+  Speed (owner 2026-12-20 "เล่นลื่นๆ"): "light" mode by default = the 2D canvas stays on screen and the GL canvas (half size,
+  mix-blend-mode plus-lighter / screen) adds only the bloom; "full" mode (whole frame uploaded, bent, split) only while RIP or SPLIT
+  is active. Not started on software renderers (SwiftShader, llvmpipe). cine.html caps devicePixelRatio at 1.25 for the effect layer.
 - effects/ = the skill effects from the effect chat: effects/<hero_id>/<basic|skill|ult|talent>.html (each opens alone, with
   its tuning panel), effects/<hero_id>/KIT.md, effects/index.html (list page), effects/effects.json (hero → effect files,
   durations, hit times for wiring them into the battle), effects/README.md, enemies in effects/enemies/<id>/.

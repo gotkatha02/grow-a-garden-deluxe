@@ -17,6 +17,8 @@ glc.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;pointer
 let TEST=/[?&]gputest=1\b/.test(location.search); try{ if(localStorage.getItem("vfx_gpu")==="test") TEST=true; }catch(e){}   // tests: keep the drawing buffer for screenshots, never fall back for speed
 const gl=glc.getContext("webgl",{premultipliedAlpha:true,alpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:TEST});
 if(!gl) return;
+// software graphics (no real graphics card): the layer would only slow the page down
+if(!TEST){ try{ const di=gl.getExtension("WEBGL_debug_renderer_info"), rn=di?String(gl.getParameter(di.UNMASKED_RENDERER_WEBGL)):""; if(/swiftshader|llvmpipe|software|basic render/i.test(rn)) return; }catch(e){} }
 
 /* ---- shaders ---- */
 const VS="attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
@@ -26,13 +28,15 @@ const BLUR="precision mediump float;varying vec2 v;uniform sampler2D t;uniform v
 const COPY="precision mediump float;varying vec2 v;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,v);}";
 const NR=8;
 const FINAL="precision highp float;varying vec2 v;uniform sampler2D s,g0,g1,g2,g3;uniform vec2 res;uniform vec4 rip["+NR+"];uniform float ripA["+NR+"];"+
-  "uniform float bloom,split;uniform vec2 flip;"+
+  "uniform float bloom,split,full;"+
   "void main(){vec2 uv=vec2(v.x,1.-v.y);vec2 px=uv*res;vec2 off=vec2(0.);"+
   "for(int i=0;i<"+NR+";i++){vec4 r=rip[i];if(ripA[i]>0.){vec2 dv=px-r.xy;float dd=length(dv);float x=(dd-r.z)/r.w;float f=exp(-x*x)*x;off+=(dd>.5?dv/dd:vec2(0.))*f*ripA[i];}}"+
-  "vec2 o=off/res;float sp=length(off)*.012+split;vec2 sd=(uv-.5)*sp*.02+o*sp*.6;"+
-  "vec4 c=texture2D(s,uv+o);float r=texture2D(s,uv+o+sd).r;float b=texture2D(s,uv+o-sd).b;c.r=mix(c.r,r,clamp(sp*2.,0.,1.));c.b=mix(c.b,b,clamp(sp*2.,0.,1.));"+
+  "vec2 o=off/res;"+
   "vec3 bl=texture2D(g0,uv+o).rgb*.35+texture2D(g1,uv+o).rgb*.75+texture2D(g2,uv).rgb*.9+texture2D(g3,uv).rgb*1.1;bl*=bloom;"+
   "bl=bl/(1.+max(bl.r,max(bl.g,bl.b))*.35);"+
+  "if(full<.5){gl_FragColor=vec4(bl,clamp(max(bl.r,max(bl.g,bl.b)),0.,1.));return;}"+
+  "float sp=length(off)*.012+split;vec2 sd=(uv-.5)*sp*.02+o*sp*.6;"+
+  "vec4 c=texture2D(s,uv+o);float r=texture2D(s,uv+o+sd).r;float b=texture2D(s,uv+o-sd).b;c.r=mix(c.r,r,clamp(sp*2.,0.,1.));c.b=mix(c.b,b,clamp(sp*2.,0.,1.));"+
   "gl_FragColor=vec4(c.rgb+bl*(1.-c.rgb*.5),c.a);}";
 function sh(type,src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
 function prog(fs){ const p=gl.createProgram(); gl.attachShader(p,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs)); gl.bindAttribLocation(p,0,"p"); gl.linkProgram(p);
@@ -77,7 +81,9 @@ setTimeout(()=>{ const root=document.getElementById("controls"); if(!root||root.
 
 /* ---- put the GPU canvas over the 2D one ---- */
 cv.parentNode.insertBefore(glc,cv.nextSibling);
-cv.style.opacity="0";
+const BLEND=(window.CSS&&CSS.supports&&CSS.supports("mix-blend-mode","plus-lighter"))?"plus-lighter":"screen";
+let MODE=""; function mode(m){ if(m===MODE) return; MODE=m; if(m==="full"){ cv.style.opacity="0"; glc.style.mixBlendMode="normal"; } else { cv.style.opacity="1"; glc.style.mixBlendMode=BLEND; } }
+mode("light");
 let lost=false;
 glc.addEventListener("webglcontextlost",e=>{ e.preventDefault(); lost=true; cv.style.opacity="1"; glc.style.display="none"; });
 const hiddenFrame=()=>{ try{ const f=window.frameElement; return !!(f&&f.style.visibility==="hidden"); }catch(e){ return false; } };
@@ -94,9 +100,17 @@ render=function(){
   try{ render0(); } finally { P.bloom=b; }
   if(hiddenFrame()){ fLast=0; return; }
   slowGuard();
-  const W=cv.width, H=cv.height; if(glc.width!==W||glc.height!==H){ glc.width=W; glc.height=H; }
+  const W=cv.width, H=cv.height;
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tScene); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+  // the whole frame goes through the GPU only while a shock wave or RGB split is on screen (a few tenths of a second per impact);
+  // the rest of the time the 2D canvas stays on screen and the GPU canvas only adds the bloom light over it (a small upload)
+  { const now0=T(); for(let i=RIP.length-1;i>=0;i--){ const r=RIP[i], k=(now0-r.t0)/r.life; if(k>=1||k<0) RIP.splice(i,1); } }
+  const full=RIP.length>0||SPLIT>.01;
+  if(!full&&!useB){ mode("light"); gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); SPLIT=0; return; }
+  mode(full?"full":"light");
+  // bloom light alone is soft: draw it at half size and let the page stretch it (a quarter of the pixels)
+  const GW=full?W:Math.ceil(W/2), GH=full?H:Math.ceil(H/2); if(glc.width!==GW||glc.height!==GH){ glc.width=GW; glc.height=GH; }
+  if(full){ gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tScene); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv); }
   gl.disable(gl.BLEND);
   const gw=gcv.width, gh=gcv.height; levels(gw,gh);
   if(useB){
@@ -115,11 +129,11 @@ render=function(){
   for(let i=n;i<NR;i++) ripAU[i]=0;
   SPLIT=Math.max(0,SPLIT-1/60*3.2);
   // final picture
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,W,H); gl.useProgram(PF.p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,GW,GH); gl.useProgram(PF.p);
   const bind=(unit,t,name)=>{ gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXTURE_2D,t); gl.uniform1i(PF.u(name),unit); };
   bind(0,tScene,"s"); bind(1,useB?tGlow:tScene,"g0"); bind(2,L[0][0].t,"g1"); bind(3,L[1][0].t,"g2"); bind(4,L[2][0].t,"g3");
   gl.uniform2f(PF.u("res"),W,H); gl.uniform4fv(PF.u("rip"),ripU); gl.uniform1fv(PF.u("ripA"),ripAU);
-  gl.uniform1f(PF.u("bloom"),useB?b*P.gpuBloom*.62:0); gl.uniform1f(PF.u("split"),SPLIT*P.gpuSplit*.5);
+  gl.uniform1f(PF.u("bloom"),useB?b*P.gpuBloom*.62:0); gl.uniform1f(PF.u("split"),SPLIT*P.gpuSplit*.5); gl.uniform1f(PF.u("full"),full?1:0);
   gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
 };
 window.__gpu={on:true,RIP,gl};

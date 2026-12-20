@@ -82,6 +82,8 @@ html,body,#stage{background:transparent!important}
 </script>
 <script>
 // effects/cine.html?id=<hero_id>&spr=<battle sprite url> : loads that hero's effect engine
+// speed (owner 2026-12-20 "เล่นลื่นๆ"): the effect layer over the battle draws at most 1.25 device pixels per CSS pixel
+try{ const d0=window.devicePixelRatio||1; if(d0>1.25) Object.defineProperty(window,'devicePixelRatio',{get:()=>1.25,configurable:true}); }catch(e){}
 const CINE_ID=(new URLSearchParams(location.search).get('id')||'owl_witch').replace(/[^a-z_]/g,'');
 const CINE_SPR=new URLSearchParams(location.search).get('spr')||'';
 document.write('<script src="'+CINE_ID+'/hero.js"><\/script>');
