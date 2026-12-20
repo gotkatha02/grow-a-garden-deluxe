@@ -1073,7 +1073,10 @@ function drawIso(dt){
 // ---------- ult camera test ----------
 let ult=null;
 function updateUlt(dt){
-  if(!ult){const A=mapMode==='clearing'?46:18;cam.x+=(Math.sin(t*.22)*A-cam.x)*dt*2;cam.y+=(Math.sin(t*.17)*A*.4-cam.y)*dt*2;cam.z+=(1-cam.z)*dt*3;return;}
+  // owner 2026-12-20: "ตัวละครควรอยู่กับที่ ... ไม่ใช่ขยับตามฉาก" — no idle camera drift any more: the stand spots stay still on screen
+  // (the drift also made the effect layer's snapshot of positions differ from the battle, so heroes jumped back after a move).
+  // Plants, glows and motes keep their own motion.
+  if(!ult){const k=Math.min(1,dt*3);cam.x-=cam.x*k;cam.y-=cam.y*k;cam.z+=(1-cam.z)*k;if(Math.abs(cam.x)<.05)cam.x=0;if(Math.abs(cam.y)<.05)cam.y=0;return;}
   ult.t+=dt;const u=ult.t;
   // timeline
   if(u<1.1){cam.dim=Math.min(1,u*3);cut={k:u/1.1};}

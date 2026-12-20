@@ -93,7 +93,8 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   built from the owner's 6 separate pieces (assets/maps/garden_iso/, prompts/maps_island1_iso.md; cellPx = stand points in picture px; glows = lantern flicker). Decided: iso for every stage. Iso forest (1-2, also the boss room for now): STAGES.forest_iso, assets/maps/forest_iso/. Iso root stream (1-4): STAGES.stream_iso (living water: S.water mask → drawWater() strip refraction + caustics +
   ripples, S.fall → drawFall() waterfall streaks; masks made from the pictures, any water stage can use them). Iso mushroom field (1-3): STAGES.mush_iso,
   assets/maps/mush_iso/. Key new pieces with tools/key_piece.py (border-connected background, so purple on magenta stays solid).
-  Lots of motion (Seven Knights). **No screen shake.**
+  Lots of motion (Seven Knights). **No screen shake.** **No idle camera drift** (owner 2026-12-20: heroes stay on their stand spot,
+  go out to attack and come back; updateUlt() eases cam to 0,0,1 when idle). Plants / glows / motes keep their own motion.
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
 - Gem and unique-item icons (owner asked 2026-12-20): 7 sheets of 3×3 from tools/make_gem_item_prompts.py → prompts/gem_item_icons.md
   and docs/gem_item_prompts.html (copy page). Gem cut = kind (hexagon reshape, diamond condition, round add), colour = line.
