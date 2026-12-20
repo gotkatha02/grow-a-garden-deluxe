@@ -134,6 +134,9 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   A link can pick the team: index.html?team=owl_witch,white_tiger.
   Hero pictures: assets/heroes/<id>.webp (cut from the effect files; replace when new sprites come). Rules for the effect
   chat: effects/HANDOFF_TH.md.
+  cine.html keeps the battle's positions (fix 2026-12-20, owner saw enemies jump to the bottom when red attacked): it sets e.x0/e.y0 to the
+  enemy's real spot and wraps CHAR.reset to put enemies back there and the hero back to HERO0's x/y/size, because some engines reset to their
+  practice ground (e.y = e.y0 or 560) or HERO.sc = 1. Test: `python3 tools/test_cine_pos.py` (all heroes' basic/skill/ult, 0 problems).
 - effects/ = the skill effects from the effect chat: effects/<hero_id>/<basic|skill|ult|talent>.html (each opens alone, with
   its tuning panel), effects/<hero_id>/KIT.md, effects/index.html (list page), effects/effects.json (hero → effect files,
   durations, hit times for wiring them into the battle), effects/README.md, enemies in effects/enemies/<id>/.

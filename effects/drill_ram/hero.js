@@ -836,7 +836,7 @@ function fxSpiralColumn(x,yb,H,life,col,o={}){ const R=o.r??80; return addFx({la
     for(let s=0;s<4;s++) for(let i=0;i<28;i++){ const u0=i/28, u1=(i+1)/28, r0=R*(1-u0*.7), r1=R*(1-u1*.7), a0=ph+s*PI/2+u0*TAU*3, a1=ph+s*PI/2+u1*TAU*3, z=Math.cos((a0+a1)/2);
       c.globalAlpha=fade*(.3+.7*(z+1)/2)*(1-u0*.6); c.strokeStyle=z>0?mix(col,"#ffffff",.45):col; c.lineWidth=(z>0?3.2:2.2)*(1-u0*.5); c.beginPath(); c.moveTo(Math.sin(a0)*r0,-u0*h); c.lineTo(Math.sin(a1)*r1,-u1*h); c.stroke(); }
     for(let i=0;i<5;i++){ const u=(t*1.8+i/5)%1, r=R*(1.15-u*.7); c.globalAlpha=fade*(1-u)*.9; c.strokeStyle=col; c.lineWidth=3; c.beginPath(); c.ellipse(0,-u*h,r,r*.26,0,0,TAU); c.stroke(); } }}); }
-function launch(e,h,dur=.5){ anim(dur,k=>{ e.y=560-h*4*k*(1-k); },E.lin,()=>{ e.y=560; shake(.12); FX.smoke(e.x,568,4,{col:"#a08868",w:40}); }); }
+function launch(e,h,dur=.5){ const g=e.y0||560; anim(dur,k=>{ e.y=g-h*4*k*(1-k); },E.lin,()=>{ e.y=g; shake(.12); FX.smoke(e.x,g+8,4,{col:"#a08868",w:40}); }); } // lands on its own ground (y0), like rhino's
 
 /* ---------- Heat ---------- */
 function heatUp(v,o={}){ const before=RM.heat; RM.heat=Math.min(8,RM.heat+v); for(let i=Math.floor(before);i<Math.floor(RM.heat);i++) RM.pops[i]=1; if(o.text!==false&&RM.heat>before) popText(HERO.x-160,200,"HEAT +"+(RM.heat-before),{size:15,col:C.heat,life:.9});

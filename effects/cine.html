@@ -117,6 +117,14 @@ document.write('<script src="'+CINE_ID+'/hero.js"><\/script>');
   window.drawEnemyUI=function(){};
   // live mode: the engine draws on a transparent layer over the battle, at the battle's own positions
   let LIVE=false,hitSent=false;const HOME={x:HERO0.x,y:HERO0.y,sc:HERO0.sc},SHK=P.shake,HERO0size=HERO0.size;
+  // live mode: the battle's positions must survive the engine's own reset at the start of every move. Some engines put the practice
+  // dummies back on their own ground line (red, green, rhino, drill ram: e.y = e.y0 or 560) or the hero back to size 1 (armadillo,
+  // crane samurai, drill ram), so the enemies jumped down to the bottom of the screen and the hero ran there to hit them (owner
+  // 2026-12-20 "มันย้ายที่ศัตรูและกระโดดไปตีตรงนั้น"). x0 / y0 = the enemy's own spot, for engines that land a launched enemy on it.
+  let LIVEP=null;
+  const rsFn=CHAR.reset;CHAR.reset=function(){const r=rsFn?rsFn.apply(this,arguments):undefined;
+    if(LIVE){if(LIVEP)LIVEP.forEach((q,i)=>{const e=enemies[i];if(e&&q){e.x=q[0];e.y=q[1];e.x0=q[0];e.y0=q[1];}});HERO.x=HERO0.x;HERO.y=HERO0.y;HERO.sc=HERO0.sc;}
+    return r;};
   const allyFn=window.drawAlly;window.drawAlly=function(){if(!LIVE)return allyFn.apply(this,arguments);};
   // the engine's own ally hp bars / team-point widgets would sit on top of the battle HUD
   ['drawAllyUI','drawTeamSP'].forEach(n=>{const f=window[n];if(typeof f==='function')window[n]=function(){if(!LIVE)return f.apply(this,arguments);};});
@@ -143,8 +151,9 @@ document.write('<script src="'+CINE_ID+'/hero.js"><\/script>');
       LIVE=!!m.live;window.__live=LIVE;bgDirty=true;
       // screen (css px) -> engine world
       const W2=(x,y)=>[(x*view.dpr-view.ox)/view.s,(y*view.dpr-view.oy)/view.s],S2=h=>h*view.dpr/view.s;
+      LIVEP=m.live?[]:null;
       (m.foes||[]).forEach((f,i)=>{const e=enemies[i];if(!e)return;e.img=f?f.img:'none';e.ih=f?(m.live?S2(f.h):f.h):240;e.wound=f&&f.w?f.w:0;e.useWound=!!(f&&f.w);
-        if(m.live&&f){const [x,y]=W2(f.x,f.y);e.x=x;e.y=y;} else if(!m.live){e.x=[870,1015,1160][i];e.y=560;}});
+        if(m.live&&f){const [x,y]=W2(f.x,f.y);e.x=x;e.y=y;e.x0=x;e.y0=y;LIVEP[i]=[x,y];} else if(!m.live){e.x=[870,1015,1160][i];e.y=560;}});
       if(m.live&&m.hero){const [bx,by]=W2(m.hero.x,m.hero.y);let pos;
         // frames from clips: CHAR.anim.ref = {h: idle height, feet: [x,y]} in key px (the owl witch's defaults: 354 tall, feet at 433)
         if(CHAR.anim){const A=CHAR.anim,R=A.ref||{h:354,feet:[A.cx,433]},kk=S2(m.hero.h)/R.h;pos={x:bx-(R.feet[0]-A.cx)*kk,y:by-(R.feet[1]-A.cy)*kk,sc:kk*A.size0/(A.k*HERO0size)};}
