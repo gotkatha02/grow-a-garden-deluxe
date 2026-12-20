@@ -105,6 +105,13 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   for map / summon / hero / team / storeroom, b7 result pieces on magenta). Parts for the approved SK layout, not whole-screen
   mockups; no text in pictures. When sheets arrive: key and cut into assets/ui/, swap gl() glyphs, CSS button faces and screen
   backgrounds in home.html and #resv in index.html; re-measure MAPXY on the b2 map; place b1 buildings at PLACES.
+  DONE 2026-12-20 10:15 (all 15 arrived): tools/cut_ui_sheets.py <card>=<picture> → assets/ui/{menu,cur,el,line,kit,lobby,status,key,role,
+  result,bg}/<name>.webp (names in its GRID table; kit/card_frame = hollow card, kit/corner_r = mirrored corner). home.js: art(folder,
+  name, size) img helper, eld() = painted element badge, lineIco(), CRYS/TICK/COIN, MATP materials, ROLEID role icons; PLACES = buildings
+  [go, label, picture, feet x, feet y, height] with z-index = feet y; MAPXY = landmark % of the map picture inside .pmap (container
+  query keeps the picture shape); .sk.pic + hpg/tm/navy = painted backgrounds; style block <style id="art"> sits AFTER <style id="sk">
+  (it must win). Talent tree draws key/<node id with _>.webp and role/<start>.webp. index.html: UIART/UIIMG/uiDraw() — glyph() and
+  elIcon() draw the painted picture when loaded (old paths are the fallback); result screen uses result/*.webp; .dia faces = kit/dia.
 
 ## Files
 - index.html = the battle page; home.html is the lobby (canvas 1920×1080 world, cover-scaled; HUD in HTML). assets/*.webp = pictures.
