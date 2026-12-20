@@ -1,0 +1,203 @@
+file	source (pack/file)	length s
+click_0.m4a	meta/corpora/oculus-audio-pack/ogg/UIClick_CasualPopsConfirm_OS_01.ogg	0.27
+tab_0.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/select_003.ogg	0.27
+tab_1.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/select_004.ogg	0.27
+page_0.m4a	meta/corpora/oculus-audio-pack/ogg/WHSH_WhooshSmall_OS_01.ogg	0.17
+page_1.m4a	meta/corpora/oculus-audio-pack/ogg/WHSH_WhooshSmall_OS_02.ogg	0.14
+page_2.m4a	meta/corpora/oculus-audio-pack/ogg/WHSH_WhooshSmall_OS_03.ogg	0.22
+back_0.m4a	meta/corpora/oculus-audio-pack/ogg/UIClick_MagicalBack_OS_01.ogg	0.80
+open_0.m4a	meta/corpora/oculus-audio-pack/ogg/UIClick_MagicalOpen_OS_01.ogg	1.00
+close_0.m4a	meta/corpora/oculus-audio-pack/ogg/UIClick_MagicalClose_OS_01.ogg	0.80
+err_0.m4a	meta/corpora/oculus-audio-pack/ogg/UIAlert_MagicalError_OS_01.ogg	0.90
+ok_0.m4a	meta/corpora/oculus-audio-pack/ogg/UIClick_MagicalConfirm_OS_01.ogg	1.00
+switch_0.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/switch_001.ogg	0.18
+switch_1.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/switch_002.ogg	0.19
+switch_2.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/switch_003.ogg	0.26
+tip_0.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/question_001.ogg	0.49
+gem_0.m4a	man/oga-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/item_gem_01.ogg	0.25
+gem_1.m4a	man/oga-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/item_gem_02.ogg	0.15
+gem_2.m4a	man/oga-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/item_gem_03.ogg	0.23
+gem_3.m4a	man/oga-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/item_gem_04.ogg	0.56
+equip_0.m4a	kenney/50-rpg-sound-effects/RPGsounds_Kenney/OGG/beltHandle1.ogg	0.26
+equip_1.m4a	kenney/50-rpg-sound-effects/RPGsounds_Kenney/OGG/beltHandle2.ogg	0.46
+glass_0.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/glass_001.ogg	0.28
+glass_1.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/glass_002.ogg	0.12
+glass_2.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/glass_003.ogg	0.12
+book_0.m4a	kenney/50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookFlip1.ogg	0.60
+book_1.m4a	kenney/50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookFlip2.ogg	0.43
+book_2.m4a	kenney/50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookFlip3.ogg	0.23
+coins_0.m4a	meta/corpora/oculus-audio-pack/ogg/OBJCoin_CoinDrop_OS_01.ogg	0.54
+coins_1.m4a	kenney/50-rpg-sound-effects/RPGsounds_Kenney/OGG/handleCoins.ogg	0.76
+coins_2.m4a	kenney/50-rpg-sound-effects/RPGsounds_Kenney/OGG/handleCoins2.ogg	0.34
+bell_up_0.m4a	meta/corpora/oculus-audio-pack/ogg/UIMisc_BelltreeUp_OS_01.ogg	2.00
+lvup_0.m4a	meta/corpora/oculus-audio-pack/ogg/MUSCStngr_LevelUpMallet_OS_01.ogg	2.34
+lvup_big_0.m4a	meta/corpora/oculus-audio-pack/ogg/MUSCStngr_LevelUpOrchestral_OS_01.ogg	1.82
+spell_0.m4a	meta/corpora/oculus-audio-pack/ogg/MAGSpel_MagicSpell_OS_01.ogg	2.00
+spell_1.m4a	meta/corpora/oculus-audio-pack/ogg/MAGSpel_MagicSpell_OS_02.ogg	2.00
+snare_0.m4a	meta/corpora/oculus-audio-pack/ogg/MUSCStngr_MarchingSnare_OS_01.ogg	2.00
+pick_0.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/pluck_001.ogg	0.10
+pick_1.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/pluck_002.ogg	0.16
+pick_2.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/select_005.ogg	0.27
+pick_ult_0.m4a	kenney/interface-sounds/kenney_interfaceSounds/Audio/confirmation_001.ogg	0.29
+cancel_0.m4a	meta/corpora/oculus-audio-pack/ogg/UIClick_CasualPopsBack_OS_01.ogg	0.29
+unsheath_0.m4a	meta/corpora/oculus-audio-pack/ogg/WEAPSwrd_SwordScrape_OS_01.ogg	0.76
+unsheath_1.m4a	meta/corpora/oculus-audio-pack/ogg/WEAPSwrd_SwordScrape_OS_02.ogg	0.86
+swoosh_0.m4a	meta/corpora/oculus-audio-pack/ogg/SWSH_Swoosh_OS_01.ogg	0.44
+swoosh_1.m4a	meta/corpora/oculus-audio-pack/ogg/SWSH_Swoosh_OS_02.ogg	0.50
+swoosh_2.m4a	meta/corpora/oculus-audio-pack/ogg/SWSH_Swoosh_OS_03.ogg	0.46
+swoosh_3.m4a	meta/corpora/oculus-audio-pack/ogg/SWSH_Swoosh_OS_04.ogg	0.46
+swoosh_4.m4a	meta/corpora/oculus-audio-pack/ogg/SWSH_Swoosh_OS_05.ogg	0.48
+swoosh_5.m4a	meta/corpora/oculus-audio-pack/ogg/SWSH_Swoosh_OS_06.ogg	0.48
+whoosh_0.m4a	meta/corpora/oculus-audio-pack/ogg/WHSH_WhooshMedium_OS_01.ogg	0.22
+whoosh_1.m4a	meta/corpora/oculus-audio-pack/ogg/WHSH_WhooshMedium_OS_02.ogg	0.24
+whoosh_2.m4a	meta/corpora/oculus-audio-pack/ogg/WHSH_WhooshMedium_OS_03.ogg	0.27
+whoosh_s_0.m4a	meta/corpora/oculus-audio-pack/ogg/WHSH_WhooshSmall_OS_01.ogg	0.17
+whoosh_s_1.m4a	meta/corpora/oculus-audio-pack/ogg/WHSH_WhooshSmall_OS_02.ogg	0.14
+whoosh_s_2.m4a	meta/corpora/oculus-audio-pack/ogg/WHSH_WhooshSmall_OS_03.ogg	0.22
+cast_0.m4a	man/oga-11/magic-spell-sfx/magical_1_0.ogg	1.20
+cast_1.m4a	man/oga-11/magic-spell-sfx/magical_2.ogg	1.20
+cast_2.m4a	man/oga-11/magic-spell-sfx/magical_3.ogg	1.20
+cast_3.m4a	man/oga-11/magic-spell-sfx/magical_4.ogg	1.20
+cast_4.m4a	man/oga-11/magic-spell-sfx/magical_5.ogg	1.20
+cast_5.m4a	man/oga-11/magic-spell-sfx/magical_6_0.ogg	1.11
+charge_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Retro Charge Magic 11_s05.wav	1.20
+charge_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Retro Charge StereoUP 01_s05.wav	1.20
+shieldhit_0.m4a	man/oga-9/10-impactshield-blocks/impact_-_starninjas/impact.1.ogg	0.60
+shieldhit_1.m4a	man/oga-9/10-impactshield-blocks/impact_-_starninjas/impact.10.ogg	0.57
+shieldhit_2.m4a	man/oga-9/10-impactshield-blocks/impact_-_starninjas/impact.2.ogg	0.38
+shieldhit_3.m4a	man/oga-9/10-impactshield-blocks/impact_-_starninjas/impact.3.ogg	0.60
+shieldhit_4.m4a	man/oga-9/10-impactshield-blocks/impact_-_starninjas/impact.4.ogg	0.60
+shieldhit_5.m4a	man/oga-9/10-impactshield-blocks/impact_-_starninjas/impact.5.ogg	0.60
+punch_0.m4a	meta/corpora/oculus-audio-pack/ogg/FGHTImpt_PunchRegular_OS_01.ogg	0.50
+punch_1.m4a	meta/corpora/oculus-audio-pack/ogg/FGHTImpt_PunchRegular_OS_02.ogg	0.47
+punch_2.m4a	meta/corpora/oculus-audio-pack/ogg/FGHTImpt_PunchRegular_OS_03.ogg	0.40
+punch_3.m4a	meta/corpora/oculus-audio-pack/ogg/FGHTImpt_PunchRegular_OS_04.ogg	0.48
+punch_4.m4a	meta/corpora/oculus-audio-pack/ogg/FGHTImpt_PunchRegular_OS_05.ogg	0.39
+punch_5.m4a	meta/corpora/oculus-audio-pack/ogg/FGHTImpt_PunchRegular_OS_06.ogg	0.50
+punch_h_0.m4a	meta/corpora/oculus-audio-pack/ogg/FGHTImpt_PunchHarder_OS_01.ogg	0.54
+punch_h_1.m4a	meta/corpora/oculus-audio-pack/ogg/FGHTImpt_PunchHarder_OS_02.ogg	0.48
+punch_h_2.m4a	meta/corpora/oculus-audio-pack/ogg/FGHTImpt_PunchHarder_OS_03.ogg	0.43
+punch_h_3.m4a	meta/corpora/oculus-audio-pack/ogg/FGHTImpt_PunchHarder_OS_04.ogg	0.60
+punch_x_0.m4a	meta/corpora/oculus-audio-pack/ogg/FGHTImpt_PunchHardest_OS_01.ogg	0.64
+punch_x_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/01_combat_melee/impact_punch_heavy_000_48kHz_16bit_0.65s_8fb58ba7_s02.wav	0.54
+punch_x_2.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/01_combat_melee/impact_punch_heavy_001_48kHz_16bit_0.54s_fb104b0a_s02.wav	0.46
+punch_x_3.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/01_combat_melee/impact_punch_heavy_002_48kHz_16bit_0.46s_565485a1_s02.wav	0.42
+punch_x_4.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/01_combat_melee/impact_punch_heavy_003_48kHz_16bit_0.47s_2546df80_s02.wav	0.42
+punch_x_5.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/01_combat_melee/impact_punch_heavy_004_48kHz_16bit_0.54s_b437d453_s02.wav	0.46
+clash_0.m4a	meta/corpora/oculus-audio-pack/ogg/WEAPSwrd_SwordClash_OS_01.ogg	0.70
+clash_1.m4a	man/oga-9/20-sword-sound-effects-attacks-and-clashes/sword_clash_-_starninjas_0/sword_clash.1.ogg	0.70
+clash_2.m4a	man/oga-9/20-sword-sound-effects-attacks-and-clashes/sword_clash_-_starninjas_0/sword_clash.2.ogg	0.64
+clash_3.m4a	man/oga-9/20-sword-sound-effects-attacks-and-clashes/sword_clash_-_starninjas_0/sword_clash.3.ogg	0.70
+clash_4.m4a	man/oga-9/20-sword-sound-effects-attacks-and-clashes/sword_clash_-_starninjas_0/sword_clash.4.ogg	0.61
+boom_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/03_explosions_destruction/low_frequency_explosion_000_48kHz_16bit_2s_84586419_s04.wav	1.40
+boom_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/03_explosions_destruction/low_frequency_explosion_001_48kHz_16bit_1s_a63b8c61_s04.wav	1.00
+boom_2.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/03_explosions_destruction/BlastImpact_01_s01.wav	0.47
+boom_3.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/03_explosions_destruction/BlastImpact_02_s01.wav	0.55
+boom_4.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/03_explosions_destruction/BlastImpact_03_s01.wav	0.47
+fire_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Fire Spell Impact 1_s06.wav	1.00
+fire_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Fire Spell Impact 2_s06.wav	1.00
+fire_2.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Fire Spell Impact 3_s06.wav	1.00
+fire_3.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Fire Spell Impact 4_s06.wav	1.00
+fire_4.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Fire Spell Impact 5_s06.wav	1.00
+wind_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Wind Spell Impact 1_s07.wav	1.00
+wind_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Wind Spell Impact 2_s07.wav	1.00
+wind_2.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Wind Spell Impact 3_s07.wav	1.00
+wind_3.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Wind Spell Impact 4_s07.wav	1.00
+wind_4.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Wind Spell Impact 5_s07.wav	1.00
+poison_0.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_01.ogg	0.36
+poison_1.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_02.ogg	0.34
+poison_2.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_03.ogg	0.55
+poison_3.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_04.ogg	0.35
+poison_4.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_05.ogg	0.42
+poison_5.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_06.ogg	0.40
+earth_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Earth Spell Impact 1_s07.wav	1.00
+earth_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Earth Spell Impact 2_s07.wav	1.00
+earth_2.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Earth Spell Impact 3_s07.wav	1.00
+earth_3.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Earth Spell Impact 4_s07.wav	1.00
+earth_4.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Earth Spell Impact 5_s07.wav	1.00
+thunder_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Lightning Spell Impact 1_s06.wav	1.00
+thunder_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Lightning Spell Impact 2_s06.wav	1.00
+thunder_2.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Lightning Spell Impact 3_s06.wav	1.00
+thunder_3.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Lightning Spell Impact 4_s06.wav	1.00
+thunder_4.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Lightning Spell Impact 5_s06.wav	1.00
+ice_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Ice Spell Impact 1_s06.wav	1.00
+ice_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Ice Spell Impact 2_s06.wav	1.00
+ice_2.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Ice Spell Impact 3_s06.wav	1.00
+ice_3.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Ice Spell Impact 4_s06.wav	1.00
+ice_4.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Ice Spell Impact 5_s06.wav	1.00
+water_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Water Spell Impact 1_s06.wav	1.00
+water_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Water Spell Impact 2_s06.wav	1.00
+water_2.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Water Spell Impact 3_s06.wav	1.00
+water_3.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Water Spell Impact 4_s06.wav	1.00
+water_4.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Water Spell Impact 5_s06.wav	1.00
+light_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Healing Spell Impact 10_s08.wav	1.00
+light_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Healing Spell Impact 11_s08.wav	1.00
+light_2.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Healing Spell Impact 12_s08.wav	1.00
+light_3.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Healing Spell Impact 13_s08.wav	1.00
+light_4.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/Healing Spell Impact 14_s08.wav	1.00
+dark_0.m4a	man/oga-12/3-dark-magic-spells/dark_magic/dark_magic/fout-01.flac	1.20
+dark_1.m4a	man/oga-12/3-dark-magic-spells/dark_magic/dark_magic/fout-02.flac	1.12
+dark_2.m4a	man/oga-12/3-dark-magic-spells/dark_magic/dark_magic/fout-03.flac	1.20
+collapse_0.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_falling_01.ogg	0.96
+collapse_1.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_falling_02.ogg	0.96
+collapse_2.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_falling_03.ogg	0.64
+collapse_3.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_falling_04.ogg	1.00
+shatter_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/03_explosions_destruction/BreakGlass_01_s01.wav	0.29
+shatter_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/03_explosions_destruction/BreakGlass_02_s01.wav	0.31
+shatter_2.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/03_explosions_destruction/BreakGlass_03_s01.wav	0.29
+shatter_3.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/03_explosions_destruction/Break_01_s01.wav	0.15
+shatter_4.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/03_explosions_destruction/Break_02_s01.wav	0.22
+slice_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/01_combat_melee/knife_slice2_48kHz_16bit_0.56s_d1b73212_s03.wav	0.49
+slice_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/01_combat_melee/knife_slice_48kHz_16bit_0.51s_9438a1db_s03.wav	0.43
+slice_2.m4a	kenney/50-rpg-sound-effects/RPGsounds_Kenney/OGG/knifeSlice.ogg	0.43
+slice_3.m4a	kenney/50-rpg-sound-effects/RPGsounds_Kenney/OGG/knifeSlice2.ogg	0.49
+bubble_0.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/bubble_01.ogg	0.59
+bubble_1.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/bubble_02.ogg	0.29
+bubble_2.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/bubble_03.ogg	0.55
+blade_0.m4a	man/oga-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/blade_01.ogg	0.28
+blade_1.m4a	man/oga-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/blade_02.ogg	0.31
+blade_2.m4a	man/oga-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/blade_03.ogg	0.32
+cure_0.m4a	man/oga-8/cure-magic/curemagic/Cure1.wav	1.11
+cure_1.m4a	man/oga-8/cure-magic/curemagic/Cure2.wav	1.04
+cure_2.m4a	man/oga-8/cure-magic/curemagic/Cure3.wav	1.09
+cure_3.m4a	man/oga-8/cure-magic/curemagic/Cure4.wav	1.04
+cure_4.m4a	man/oga-8/cure-magic/curemagic/Cure5.wav	1.18
+cure_5.m4a	man/oga-8/cure-magic/curemagic/Cure6.wav	1.45
+powerup_0.m4a	meta/corpora/oculus-audio-pack/ogg/UIMisc_Powerup_OS_01.ogg	1.43
+powerup_1.m4a	meta/corpora/oculus-audio-pack/ogg/UIMisc_Powerup_OS_02.ogg	1.13
+growl_0.m4a	meta/corpora/oculus-audio-pack/ogg/CREAMnstr_CreatureCreepy_OS_01.ogg	1.60
+growl_1.m4a	meta/corpora/oculus-audio-pack/ogg/CREAMnstr_CreatureCreepy_OS_02.ogg	1.60
+growl_2.m4a	meta/corpora/oculus-audio-pack/ogg/CREAMnstr_CreatureCreepy_OS_03.ogg	1.60
+boing_0.m4a	meta/corpora/oculus-audio-pack/ogg/TOONBoing_BounceCartoony_OS_01.ogg	0.60
+boing_1.m4a	meta/corpora/oculus-audio-pack/ogg/TOONBoing_BounceCartoony_OS_02.ogg	0.60
+boing_2.m4a	meta/corpora/oculus-audio-pack/ogg/TOONBoing_BounceCartoony_OS_03.ogg	0.60
+boing_3.m4a	meta/corpora/oculus-audio-pack/ogg/TOONBoing_BounceCartoony_OS_04.ogg	0.60
+slime_0.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_07.ogg	0.40
+slime_1.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_08.ogg	0.45
+slime_2.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_09.ogg	0.62
+slime_3.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_10.ogg	0.48
+slime_4.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_11.ogg	0.39
+slime_5.m4a	man/oga-10/40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_12.ogg	0.23
+chain_0.m4a	man/oga-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/chain_01.ogg	0.46
+chain_1.m4a	man/oga-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/chain_02.ogg	0.41
+chain_2.m4a	man/oga-10/80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/chain_03.ogg	0.80
+beam_0.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/EnergyZap_s01.wav	0.32
+beam_1.m4a	man/oga/150-combat-sound-effects/150gameeffectsounds/04_magic_spells/HeavyZap_s01.wav	0.61
+insect_0.m4a	man/oga-3/insect-sounds/insect/insect0.ogg	0.77
+insect_1.m4a	man/oga-3/insect-sounds/insect/insect1.ogg	0.39
+insect_2.m4a	man/oga-3/insect-sounds/insect/insect2.ogg	0.63
+insect_3.m4a	man/oga-3/insect-sounds/insect/insect3.ogg	0.44
+insect_4.m4a	man/oga-3/insect-sounds/insect/insect4.ogg	0.36
+insect_5.m4a	man/oga-3/insect-sounds/insect/insect5.ogg	0.49
+rockhit_0.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_rock_hit_01.ogg	0.12
+rockhit_1.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_hit_01.ogg	0.53
+rockhit_2.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_hit_02.ogg	0.60
+rockhit_3.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_hit_03.ogg	0.28
+rockhit_4.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_hit_04.ogg	0.23
+fall_0.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_falling_05.ogg	0.73
+fall_1.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_falling_06.ogg	0.54
+fall_2.m4a	man/oga-10/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_falling_07.ogg	0.99
+win_0.m4a	meta/corpora/oculus-audio-pack/ogg/MUSCStngr_VictoryOrchestral_OS_01.ogg	2.56
+win_big_0.m4a	meta/corpora/oculus-audio-pack/ogg/MUSCStngr_VictoryOrchestral_OS_02.ogg	3.52
+win_big_1.m4a	meta/corpora/oculus-audio-pack/ogg/MUSCStngr_VictoryOrchestral_OS_03.ogg	5.64
+lose_0.m4a	meta/corpora/oculus-audio-pack/ogg/MUSCStngr_LossOrchestral_OS_01.ogg	2.82

@@ -1,5 +1,5 @@
-// Sound for the game (owner 2026-12-20 picked "เสียงในเกม"): every sound effect is synthesised live with WebAudio (no sound
-// files), music comes from files the owner generates (BGM below, empty until they arrive). window.SFX:
+// Sound for the game (owner 2026-12-20 picked "เสียงในเกม"): sound effects are real recordings (js/sfx_smp.js, assets/audio/sfx/,
+// owner 2026-12-20 "อยากได้เสียงที่สมจริง") with the synthesised recipes in R as the fallback while they load; music comes from files the owner generates (BGM below, empty until they arrive). window.SFX:
 //   SFX.play(name, {pan, vol, pitch, rand, crit, big, n, col, stars, up})  one sound (names in R; SFX.BOARD = the test board)
 //   SFX.music('lobby' | 'battle' | 'boss' | null)                          background music (crossfades; waits for a file)
 //   SFX.cfg / SFX.set('sfx' | 'bgm' | 'mute', v)                           settings, saved in localStorage bugsquad_audio_v1
@@ -231,9 +231,42 @@
       try { const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0); } catch (e) {}
       ctx.resume().then(applyMusic).catch(() => {});
     }
+    startSamples();
   }
   ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, unlock, { capture: true, passive: true }));
   document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => {}); else ctx.resume().then(applyMusic).catch(() => {}); });
+
+  // ---------- recorded sounds (owner 2026-12-20 "อยากได้เสียงที่สมจริง"): js/sfx_smp.js lists them, made by tools/make_sfx_samples.py ----------
+  // A sound with recorded layers plays them once its files are loaded; until then (or if a file fails) the synthesised recipe plays.
+  const SMP = window.SFX_SMP || null, SB = {};          // SB[key] = [AudioBuffer per variant]
+  let smpOn = true, smpStarted = false;
+  try { smpOn = localStorage.getItem('bugsquad_sfx_real') !== '0'; } catch (e) {}
+  async function loadKey(c, k, store) {
+    const n = SMP.keys[k], out = [];
+    for (let i = 0; i < n; i++) { try { const r = await fetch(SMP.dir + k + '_' + i + '.m4a'); if (!r.ok) continue; out.push(await c.decodeAudioData(await r.arrayBuffer())); } catch (e) {} }
+    if (out.length) store[k] = out;
+  }
+  async function loadSamples(c, store, only) {
+    const ks = only || Object.keys(SMP.keys); let i = 0;
+    const worker = async () => { while (i < ks.length) { const k = ks[i++]; if (!store[k]) await loadKey(c, k, store); } };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+  }
+  function startSamples() { if (smpStarted || !SMP || !ctx) return; smpStarted = true; loadSamples(ctx, SB); }
+  const condOk = (w, o) => !w || (w === 'big' ? !!o.big : w === 'crit' ? !!o.crit : w === 'nobig' ? !o.big : true);
+  function smpReady(name, o, store) { const lay = SMP && smpOn && SMP.lay[name]; if (!lay) return null;
+    const use = lay.filter(l => condOk(l[2], o)); return use.length && use.every(l => store[l[0]]) ? use : null; }
+  // plays the layers on context c into dest; returns the longest length
+  function playLayers(c, dest, use, store, t0, o) {
+    let len = 0; const vol = o.vol == null ? 1 : o.vol, pm = (o.pitch || 1) * (1 + rnd(-.035, .035) + (o.rand ? rnd(-o.rand, o.rand) : 0));
+    use.forEach(([k, g, , at]) => { const v = store[k], b = v[Math.floor(Math.random() * v.length)], t = t0 + (at || 0);
+      const s = c.createBufferSource(); s.buffer = b; s.playbackRate.value = pm; const G = c.createGain(); G.gain.value = g * vol * (o.big && !at ? 1.15 : 1);
+      s.connect(G); let d = dest; if (o.pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = clamp(o.pan, -1, 1); p.connect(dest); d = p; }
+      G.connect(d); s.start(t); len = Math.max(len, (at || 0) + b.duration / pm); });
+    return len;
+  }
+  // a recorded sound that also keeps its synth part: the win fanfare keeps the stars ringing in one by one
+  function synPart(name, B, o) { if (name === 'win') { for (let i = 0; i < (o.stars == null ? 3 : o.stars); i++) B.chime(N(['E6', 'G6', 'C7'][i]), { dur: .55, g: .07, at: .45 + i * .18, rv: .35 }); }
+    else R[name][1](B, o); }
 
   function play(name, o) {
     o = o || {}; const def = R[name]; if (!def || !ctx || cfg.mute || cfg.sfx <= 0) return false;
@@ -241,9 +274,12 @@
     if (now - (last[name] || -9) < gap) return false; last[name] = now;
     for (let i = active.length - 1; i >= 0; i--) if (active[i] < now) active.splice(i, 1);
     if (active.length >= 16 && !o.force) return false;
-    active.push(now + def[0]);
     const op = Object.assign({}, o, { vol: (o.vol == null ? 1 : o.vol) * (VOL[name] || 1) }); if (o.rand) op.pitch = (o.pitch || 1) * (1 + rnd(-o.rand, o.rand));
-    try { def[1](builder(X, now + .005, op), op); } catch (e) { console.warn('sfx', name, e); }
+    const use = smpReady(name, o, SB);
+    try {
+      if (use) { active.push(now + playLayers(ctx, X.out, use, SB, now + .005, o)); if (SMP.syn[name]) synPart(name, builder(X, now + .005, op), op); }
+      else { active.push(now + def[0]); def[1](builder(X, now + .005, op), op); }
+    } catch (e) { console.warn('sfx', name, e); }
     return true;
   }
 
@@ -276,12 +312,21 @@
   }
 
   // ---------- offline render (tests) ----------
+  // o.synth = render the synthesised version even when recorded files exist
+  const RB = {};
   async function render(name, o) {
     o = o || {}; const def = R[name]; if (!def) return null; const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    const sr = 44100, oc = new OAC(2, Math.ceil((def[0] + .8) * sr), sr), [cin, cout] = chain(oc); cout.connect(oc.destination);
-    const Xo = bundle(oc, cin), op = Object.assign({}, o, { vol: (o.vol == null ? 1 : o.vol) * (VOL[name] || 1) }); def[1](builder(Xo, .01, op), op); return oc.startRendering();
+    const lay = !o.synth && SMP && smpOn && SMP.lay[name] ? SMP.lay[name].filter(l => condOk(l[2], o)) : null;
+    if (lay) await loadSamples(new OAC(1, 1, 44100), RB, lay.map(l => l[0]));
+    const use = lay && smpReady(name, o, RB), sr = 44100;
+    const len = use ? Math.max(...use.map(l => (l[3] || 0) + Math.max(...RB[l[0]].map(b => b.duration)) * 1.04)) : def[0];
+    const oc = new OAC(2, Math.ceil((Math.max(len, SMP && SMP.syn[name] ? def[0] : 0) + .8) * sr), sr), [cin, cout] = chain(oc); cout.connect(oc.destination);
+    const Xo = bundle(oc, cin), op = Object.assign({}, o, { vol: (o.vol == null ? 1 : o.vol) * (VOL[name] || 1) });
+    if (use) { playLayers(oc, cin, use, RB, .01, o); if (SMP.syn[name]) synPart(name, builder(Xo, .01, op), op); } else def[1](builder(Xo, .01, op), op);
+    const buf = await oc.startRendering(); buf.recorded = !!use; return buf;
   }
 
   window.SFX = { play, music, set, render, unlock, hookStory: storyHook, track: (n, def) => { BGM[n] = def; }, get cfg() { return Object.assign({}, cfg); }, get ready() { return !!ctx && ctx.state === 'running'; }, get playing() { return curSrc ? curName : null; },
-    names: () => Object.keys(R), BOARD, hasMusic: n => !!(n ? BGM[n] : Object.values(BGM).some(Boolean)) };
+    names: () => Object.keys(R), BOARD, get real() { return smpOn; }, setReal(v) { smpOn = !!v; try { localStorage.setItem('bugsquad_sfx_real', v ? '1' : '0'); } catch (e) {} if (v) startSamples(); },
+    loaded: () => Object.keys(SB).length, recorded: n => !!(SMP && SMP.lay[n]), hasMusic: n => !!(n ? BGM[n] : Object.values(BGM).some(Boolean)) };
 })();

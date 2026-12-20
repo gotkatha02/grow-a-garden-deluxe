@@ -248,8 +248,8 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   autoPlan); boot() plays pre (+ boss in the boss room), checkWave() plays boss when the queen's wave starts and post before the result,
   the queen / cocoon AI queue ph2 / free / ph3 with FA.story() and runAction() plays the queue after each move. home.js: book button
   in the zone sheet (ACT storyPlay, ending only after a win), options switch (ACT storyOff). Test: `python3 tools/test_story.py`.
-- Sound (owner 2026-12-20 picked "เสียงในเกม"; DESIGN_TH.md "เสียงในเกม"): js/sfx.js = window.SFX, every sound effect synthesised live with
-  WebAudio (no sound files): R = {name: [length, recipe(B, o), min gap]} drawn with builder B (tone, nz, bell, chime, pluck, grains, thump,
+- Sound (owner 2026-12-20 picked "เสียงในเกม"; DESIGN_TH.md "เสียงในเกม"): js/sfx.js = window.SFX, synthesised recipes (fallback) with
+  WebAudio: R = {name: [length, recipe(B, o), min gap]} drawn with builder B (tone, nz, bell, chime, pluck, grains, thump,
   boom, arp), VOL = level trims (measured as a phone speaker plays them: 350 Hz–9 kHz, keep mids in every hit), chain = trim → compressor
   → tanh soft clip; SFX.play(name, {pan, vol, pitch, rand, crit, big, n, col, stars, force}), SFX.set(sfx|bgm|mute) saved in localStorage
   bugsquad_audio_v1, SFX.BOARD = the test board, SFX.render() = offline render for tests. Sound starts after the first tap of a page.
@@ -259,6 +259,12 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   Battle: js/sfx_battle.js = window.SFX_BATTLE(A), called inside the battle script just before boot() with A.wrap() (swaps emit,
   playUlt, lightLamp, shieldAdd, enemyStrike, showResult, showTip for versions that also play sounds) and A.BT/hero()/heroEl/ENFX/isBoss();
   one line in cine() calls SFXB.cine(h, slot) for the wind-up (the kits keep their own copy of cine). ⚙ menu #bSnd = sound on/off.
+  Real recordings (owner 2026-12-20 "อยากได้เสียงที่สมจริง"): tools/make_sfx_samples.py <packs folder> trims, levels (phone band) and encodes
+  free packs (Kenney / OpenGameArt CC0, Meta "Oculus Audio Pack 01" CC BY 4.0 — its credit must stay in CREDITS_AUDIO.md and the sound board)
+  into assets/audio/sfx/<key>_<n>.m4a + js/sfx_smp.js (keys, layers per sound [key, gain, when big/crit, at], syn = keep the synth part too);
+  sfx.js loads them after the first tap and plays layers when loaded, else the synth recipe; ⚙ options switch "เสียงจริง" (localStorage
+  bugsquad_sfx_real). tools/level_sfx.py re-levels against the synth (writes tools/sfx_trim.json, rebuilds). Packs are cloned from GitHub
+  (zuujis-cc0/opengameart-*sound-effect*, facebookincubator/meta-open-sound) — kenney.nl / opengameart.org are not reachable from the sandbox.
   Menus: the sound block in js/home.js (SND_ACT = sound per action, SND_OUT = before/after checks that say "no" when a tap did nothing,
   sndRows() in options, sndBoard(), goFight() waits 260 ms so the start sound is heard). Test: `python3 tools/test_sfx.py` (0 problems).
 - Enemy attack effects (owner 2026-12-20): enemyPhase() awaits enemyStrike(i, heroes, big) → damage at impact; styles per

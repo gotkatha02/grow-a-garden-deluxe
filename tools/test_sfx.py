@@ -1,5 +1,6 @@
 """Sound test (js/sfx.js, js/sfx_battle.js, the sound part of js/home.js). Serve the repo on :8765 first.
-1. every sound renders offline: not silent, no NaN, peak below 1.0; every test-board entry names a sound
+1. every sound renders offline: not silent, no NaN, peak below 1.0, recorded files used; every test-board entry names a sound;
+   every recorded file loads in the live page
 2. battle: commands, cancel, ACTION, a round of moves and enemy attacks ask for the right kinds of sound; a win plays the jingle
 3. menus: page / back / open / close / settings (volume and mute are saved in bugsquad_audio_v1)
 Prints "... 0 problems" when all is well."""
@@ -21,10 +22,15 @@ async def main():
         await pg.goto(URL + 'home.html#options'); await pg.wait_for_timeout(1500)
         r = await pg.evaluate("""async()=>{const out={};for(const n of SFX.names()){const buf=await SFX.render(n,{});let pk=0,nan=0;
             for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<d.length;i++){const v=d[i];if(v!==v)nan++;else if(Math.abs(v)>pk)pk=Math.abs(v);}}
-            out[n]=[pk,nan];}
+            out[n]=[pk,nan,SFX.recorded(n)&&!buf.recorded];}
           const miss=SFX.BOARD.flatMap(g=>g[1]).filter(x=>!SFX.names().includes(x[0])).map(x=>x[0]);return {out,miss};}""")
-        for n, (pk, nan) in r['out'].items():
+        for n, (pk, nan, nofile) in r['out'].items():
             if nan or pk < .01 or pk >= 1: bad.append(f'sound {n}: peak {pk:.3f} nan {nan}')
+            if nofile: bad.append(f'sound {n}: its recorded files did not load')
+        # every recorded file loads and decodes in the live page after the first tap
+        await pg.mouse.click(5, 5); await pg.wait_for_timeout(4000)
+        ld = await pg.evaluate("[SFX.loaded(), Object.keys(SFX_SMP.keys).length]")
+        if ld[0] != ld[1]: bad.append(f'recorded sounds loaded {ld[0]} of {ld[1]} kinds')
         if r['miss']: bad.append('board names missing sounds: ' + ', '.join(r['miss']))
         await pg.close()
 

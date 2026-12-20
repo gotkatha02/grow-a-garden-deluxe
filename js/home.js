@@ -839,6 +839,7 @@ const ACT = {
   lvMax: () => { LV.setMax(!LV.isMax()); render(true); toast(LV.isMax() ? 'ทุกตัวเลเวล 80 (ทดสอบ)' : 'กลับเป็นเลเวลจริง'); },
   sndMute: () => { SND.set('mute', !SND.cfg.mute); render(true); SND.play('toggle'); },
   sndBoard: () => modal(sndBoard()),
+  sndReal: () => { SND.setReal(!SND.real); render(true); SND.play('toggle'); },
   sndPlay: v => { const [g, i] = v.split('.').map(Number), x = SND.BOARD[g] && SND.BOARD[g][1][i]; if (x) SND.play(x[0], Object.assign({ force: true }, x[2] || {})); },
   dlgNo: () => { $('#dlg').hidden = true; dlgYes = null; }, dlgYes: () => { $('#dlg').hidden = true; const f = dlgYes; dlgYes = null; if (f) f(); }
 };
@@ -864,7 +865,7 @@ const SND_ACT = { gPut: 'gem', gemRec: 'gem', gTake: 'gem_off', gemClear: 'gem_o
   help: 'open', rates: 'open', bagUse: 'open', heroFilter: 'open', lvOpen: 'open', fx: 'open', heroFx: 'open', fxm: 'open', gemPick: 'open', itemPick: 'open',
   storyPlay: 'open', sndBoard: 'open', whyToast: 'no', bagGo: 'page',
   hlpClose: 'close', dclose: 'close', fxClose: 'close', dlgNo: 'close', resClose: 'close',
-  optFx: 'toggle', optSpd: 'toggle', optAuto: 'toggle', storyOff: 'toggle', lvMax: 'toggle', sndPlay: null, sndMute: null, fight: null, dfight: null };
+  optFx: 'toggle', optSpd: 'toggle', optAuto: 'toggle', storyOff: 'toggle', lvMax: 'toggle', sndPlay: null, sndMute: null, sndReal: null, fight: null, dfight: null };
 const sndLv = id => { const g = LV.get(id), lv = g.lv, xp = g.exp; return () => { const n = LV.get(id); return n.lv > lv ? 'levelup' : n.exp !== xp ? 'exp' : 'no'; }; };
 const sndGot = ok => { const k = () => JSON.stringify([S.player, S.mat, S.claimed, S.mailGot]), k0 = k(); return () => k() !== k0 ? ok : 'no'; };
 const SND_OUT = {
@@ -891,12 +892,13 @@ function sndRows(tg) {
   const vol = (id, v, lab) => `<input type="range" class="vol" id="${id}" min="0" max="100" step="5" value="${pc(v)}" aria-label="${lab}"><b class="vv">${pc(v)}</b>`;
   return `<div class="opt"><div class="tx">เสียง<small>ปิดแล้วเงียบทั้งเกม${ios ? ' · iPhone ที่เปิดโหมดเงียบอยู่จะไม่มีเสียง' : ''}</small></div>${tg('sndMute', !c.mute)}</div>
   <div class="opt"><div class="tx">เสียงเอฟเฟกต์<small>ปุ่ม สั่งท่า ตีโดน ชนะ แพ้</small></div>${vol('vSfx', c.sfx, 'ระดับเสียงเอฟเฟกต์')}</div>
+  ${'real' in SND ? `<div class="opt"><div class="tx">เสียงจริง<small>${SND.real ? 'เสียงอัดจริง (ตีโดน เวทธาตุ ดาบ เหรียญ ฯลฯ)' : 'ปิดอยู่: ใช้เสียงสังเคราะห์แบบเดิม'}</small></div>${tg('sndReal', SND.real)}</div>` : ''}
   <div class="opt"><div class="tx">เพลง<small>${SND.hasMusic() ? 'หน้าหลัก ฉากสู้ ห้องบอส' : 'ยังไม่มีเพลง รอไฟล์เพลงที่เจนจากพรอมต์'}</small></div>${vol('vBgm', c.bgm, 'ระดับเพลง')}</div>
   <div class="opt"><div class="tx">ฟังเสียงทั้งหมด<small>แตะฟังทีละเสียง เสียงไหนแปลกบอกชื่อปุ่มได้เลย</small></div><button class="stk dark" data-act="sndBoard">ฟัง</button></div>`;
 }
 function sndBoard() {
   return `<h3>เสียงในเกม</h3><div class="sbw">${SND.BOARD.map(([g, L], gi) => `<h4>${esc(g)}</h4><div class="sbd">${L.map((x, i) =>
-    `<button class="sbb" data-act="sndPlay" data-v="${gi}.${i}">${esc(x[1])}</button>`).join('')}</div>`).join('')}</div><button class="gbtn" data-act="hlpClose">ปิด</button>`;
+    `<button class="sbb" data-act="sndPlay" data-v="${gi}.${i}">${esc(x[1])}</button>`).join('')}</div>`).join('')}<p class="sndcr">เสียงจริงจากชุดเสียงฟรี CC0 (Kenney, OpenGameArt) และ "Oculus Audio Pack 01" by Oculus VR, LLC, CC BY 4.0 · รายละเอียดใน CREDITS_AUDIO.md</p></div><button class="gbtn" data-act="hlpClose">ปิด</button>`;
 }
 
 // ---------- start ----------
