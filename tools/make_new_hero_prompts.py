@@ -6,13 +6,15 @@ import html, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-LOOK = ("an original chibi black-panther ninja boy (anthropomorphic black panther, short glossy black fur, round panther ears "
-        "with a small notch in the left ear, a long black tail with a curled tip). Face: cool, calm and a little dangerous — sharp, "
-        "slightly narrowed golden-amber eyes with vertical slit pupils and a faint ember glow, a thin vertical scar across the right "
-        "eye, a small confident smirk; a short charcoal cloth mask pulled down around his neck. Outfit: fitted dark-indigo shinobi "
-        "suit, one matte-black lacquered shoulder plate on the left shoulder with a small pale-gold crescent-moon emblem, charcoal "
-        "forearm and shin wraps, black split-toe tabi boots, a wide charcoal sash with a kunai pouch, and a long dark-indigo scarf "
-        "whose frayed ends fade into ember orange and drift behind him")
+LOOK = ("an original chibi ninja boy with black-panther traits: round black panther ears (a small notch in the left ear) and a long "
+        "black panther tail with a curled tip. Hair: SHORT, messy black hair swept up and back, one ember-orange streak at the front, "
+        "the whole face visible (no hair over the eyes). Face: cool, calm and a little dangerous — both eyes visible, sharp golden-amber "
+        "eyes with vertical slit pupils and a faint ember glow, a thin vertical scar across the right eyebrow, a small confident smirk; "
+        "a dark-indigo cloth mask pulled down around his neck. Outfit: a fitted sleeveless dark-indigo ninja vest with a hood resting "
+        "on his shoulders, black long sleeves under it, ONE small black shoulder guard on the left shoulder with a pale-gold crescent "
+        "emblem, charcoal forearm and shin wraps, slim black pants, black split-toe tabi boots, a wide charcoal sash with a kunai "
+        "pouch, and a long dark-indigo scarf whose frayed ends fade into ember orange and drift behind him. Silhouette: light, slim "
+        "and agile, like a shadow — no long hair, no red armour, no armour plates on the chest or skirt, no long coat")
 WEAPON = ("a straight-bladed ninjato held in a reverse grip, its edge glowing faint ember orange, a plain black sheath across his "
           "back, and three small black kunai tucked in the sash")
 
@@ -20,10 +22,10 @@ HEROES = [{
     'id': 'shadow_panther',
     'name': 'โอโบโระ เสือดำเงา (Oboro, the Shadow Panther)',
     'picture': f"""Character design sheet picture, ONE character, full body, for a 2D turn-based mobile game.
-Style: chibi, about 2.5 heads tall, thin clean outline, flat cel shading, matte colours, medium detail — same style, proportions and detail level as the attached scorpion boy reference.
+Style: chibi, about 2.5 heads tall, thin clean outline, flat cel shading, matte colours, medium detail — same style, proportions and detail level as the attached scorpion boy reference (use the reference ONLY for style, not for the character's design).
 Character: {LOOK}.
 Weapon: {WEAPON}.
-Colours: black and dark indigo as the main colours, charcoal grey, ember-orange glow only on the blade edge, eyes and scarf ends, one small pale-gold accent (the crescent emblem).
+Colours: black and dark indigo as the main colours, charcoal grey, ember orange only on the blade edge, eyes, hair streak and scarf ends, one small pale-gold accent (the crescent emblem). No red anywhere.
 Pose: standing ready, body turned three-quarters to face RIGHT, weight on the back foot, blade arm low behind him, free hand forming a ninja hand sign at chest height, scarf drifting back.
 Background: solid pure green #00FF00, flat, no gradient, no floor shadow, no glow or smoke around the body, nothing else in the picture.
 No text, no logo, no watermark, no frame.""",
@@ -121,7 +123,7 @@ Buttons:
 - Follow effects/HANDOFF_TH.md in the game repo (keep the dummies on their own spot: use e.y0, never a fixed ground line; never set the hero's size to a fixed value)""",
 }]
 
-HOW = ("ขั้นที่ 1: ก๊อปพรอมต์รูปตัวละครไปเจนรูป แนบรูปเด็กแมงป่องเป็นแบบ แล้วส่งรูปมา · ขั้นที่ 2 (หลังได้รูปที่ชอบ): ก๊อปพรอมต์เอฟเฟกต์ไปให้แชทเอฟเฟกต์ "
+HOW = ("ขั้นที่ 1: ก๊อปพรอมต์รูปตัวละครไปเจนรูป แนบแค่รูปเด็กแมงป่องเป็นแบบลายเส้น (ไม่ต้องแนบรูปตัวละครอื่น) แล้วส่งรูปมา · ขั้นที่ 2 (หลังได้รูปที่ชอบ): ก๊อปพรอมต์เอฟเฟกต์ไปให้แชทเอฟเฟกต์ "
        "แนบรูปตัวละครไปด้วย · ติ๊กช่องเมื่อทำแล้ว (จำไว้ในเครื่องนี้)")
 
 
