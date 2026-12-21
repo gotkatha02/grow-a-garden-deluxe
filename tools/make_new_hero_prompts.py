@@ -18,16 +18,15 @@ LOOK = ("an original chibi ninja boy with black-panther traits: round black pant
 WEAPON = ("a straight-bladed ninjato held in a reverse grip, its edge glowing faint ember orange, a plain black sheath across his "
           "back, and three small black kunai tucked in the sash")
 
-MLOOK = ("an original chibi ninja boy with chameleon traits: a small jade-scaled crest on top of his head, faint jade scales on his "
-         "cheeks and the backs of his hands, and a long jade-and-grey chameleon tail curled at the end. Hair: short, spiky slate-grey "
-         "hair peeking out around the mask. Face: hidden behind a smooth bone-white full-face mask shaped like a stylised chameleon "
-         "head, with ONE thin horizontal eye slit glowing pale teal and three thin jade ink stripes on the left cheek of the mask (no "
-         "spiral, no single round eye hole). Outfit: a short layered slate-grey hooded mantle (hood down, ends at the waist) with a "
-         "jade-green inner lining and small leaf-shaped tassels, a fitted charcoal ninja suit, jade forearm wraps, a grey sash tied "
-         "at the side, slim pants with charcoal shin wraps, and grey split-toe tabi boots. Mysterious, quiet and playful-eerie — "
-         "no long cloak, no cloud patterns, no black-and-red colours")
-MWEAPON = ("a short staff of dark wood with a jade ring at the top that hums with wind, and a few folded paper talismans (blank, no "
-           "writing) tucked in the sash")
+MLOOK = ("an original chibi ninja boy with shadow-dragon traits: two sleek swept-back silver dragon horns, a few small silver "
+         "scales along his cheekbones and the backs of his hands, and a long charcoal dragon tail ending in a teal fin. Hair: messy "
+         "silver-white hair, medium short, falling around the horns. Face: the upper half is hidden behind a sleek matte-black mask "
+         "shaped like an angular dragon brow, with two narrow teal glowing eye slits; the lower face is visible with a calm, faint, "
+         "confident smile. Outfit: a fitted charcoal high-collar ninja top, a knee-length asymmetric dark-charcoal haori with torn "
+         "edges and a thin silver wind-line pattern along the hem (sleeves pushed back), black fingerless gloves, silver-studded "
+         "forearm guards, a teal sash with a silver dragon-scale buckle, slim dark pants with wraps, and black tabi boots. Cool, "
+         "mysterious and powerful — like a dragon hiding in the wind. No spiral mask, no cloud patterns, no black-and-red colours")
+MWEAPON = ("a black staff topped with a silver dragon claw that grips a small glowing teal wind orb")
 
 HEROES = [{
     'id': 'shadow_panther',
@@ -133,14 +132,14 @@ Buttons:
 - Split the code into one function per move, using the same structure as the other characters' VFX files, so it can be reused
 - Follow effects/HANDOFF_TH.md in the game repo (keep the dummies on their own spot: use e.y0, never a fixed ground line; never set the hero's size to a fixed value)""",
 }, {
-    'id': 'masked_chameleon',
-    'name': 'มุเมย์ กิ้งก่าไร้นาม (Mumei, the Nameless Chameleon)',
+    'id': 'shadow_dragon',
+    'name': 'มุเมย์ มังกรเงาไร้นาม (Mumei, the Nameless Dragon)',
     'picture': f"""Character design sheet picture, ONE character, full body, for a 2D turn-based mobile game.
 Style: chibi, about 2.5 heads tall, thin clean outline, flat cel shading, matte colours, medium detail — same style, proportions and detail level as the attached scorpion boy reference (use the reference ONLY for style, not for the character's design).
 Character: {MLOOK}.
 Weapon: {MWEAPON}.
-Colours: slate grey and soft charcoal as the main colours, bone white for the mask, jade green accents (scales, stripes, staff ring), a little pale teal for the wind glow. No red, no orange, no black-and-red cloak.
-Pose: standing relaxed but eerie, body turned three-quarters to face RIGHT, head tilted slightly, one hand raised beside the mask with two fingers up, the staff held loosely behind him, tail curled behind.
+Colours: charcoal and black as the main colours, silver for the hair, horns, scales and trims, teal for the eye slits, sash, tail fin and wind orb. No red, no orange.
+Pose: standing tall and calm, body turned three-quarters to face RIGHT, chin slightly down so the mask's eye slits look forward, one hand raised at chest height with two fingers up, the staff planted beside him, haori and tail drifting back.
 Background: solid pure magenta #FF00FF, flat, no gradient, no floor shadow, no glow or smoke around the body, nothing else in the picture.
 No text, no logo, no watermark, no frame.""",
     'vfx': f"""Build an HSR-style (Honkai: Star Rail) VFX showcase page for a turn-based game.
@@ -149,7 +148,7 @@ No text, no logo, no watermark, no frame.""",
 - Must run smoothly on mobile at 60fps
 
 [CHARACTER]
-Name: Mumei, the Nameless Chameleon
+Name: Mumei, the Nameless Dragon
 Element: Wind
 Role: Support (Signal sender for follow-up attacks)
 Look: {MLOOK}
@@ -158,7 +157,7 @@ Weapon: {MWEAPON}
 Sprite:
 - Use the attached image as the sprite
 - Remove the magenta background with chroma key in code
-- Idle: his tail curls and uncurls slowly; his body edges shimmer faintly as if half-invisible; a tiny breeze lifts the mantle
+- Idle: his tail sways slowly; the haori hem and his hair drift in a breeze; the wind orb on the staff spins with tiny teal streaks; the mask's eye slits pulse
 
 Scene:
 - A "Signal" icon (a small lightning-note badge) can appear over allies who get a signal
@@ -166,36 +165,36 @@ Scene:
 - Ally side: 2 placeholder allies that do a quick follow-up slash when they get a signal
 
 [COLORS]
-Slate grey and bone white as the main colors
-Jade green for scales, stripes and portal rims
-Pale teal for wind
+Charcoal and silver as the main colors
+Teal for wind, eye glow and portal rims
+White-silver highlights on slashes
 A touch of violet in the portal centre
 
 [EFFECT RULES — apply to every move]
 Every move must have all 5 phases: wind-up → cast → travel → impact → smoke fade.
 Must include all of these: hit-stop, screen flash, bloom/glow, particles, bouncing damage numbers (crits big and orange-gold).
 NO camera shake and no screen shake at all (the game does not use it).
-Portals are flat oval rifts with a jade rim and a soft violet-teal inside, edged by thin wind streaks — they bend the picture behind them slightly. No spirals.
-His vanishing must look like a chameleon fading into the air (body becomes see-through with a ripple), never a smoke puff.
-Each signal: a jade wind ribbon flies from him to an ally and a lightning-note badge pops over that ally, then the ally does its follow-up.
+Portals are flat oval rifts with a teal rim and a soft violet-teal inside, edged by thin wind streaks — they bend the picture behind them slightly. No spirals.
+His vanishing must look like his body unravelling into teal-silver wind streaks and re-forming from them, never a smoke puff. A faint silhouette of a long wind dragon can coil behind him on big moves.
+Each signal: a teal wind ribbon flies from him to an ally and a lightning-note badge pops over that ally, then the ally does its follow-up.
 
 [MOVES]
 1. Basic – Void Palm
-   - He turns invisible, reappears in front of the target and pushes a palm; a burst of wind and jade sparks hits the target (2 hits), then he fades back to his spot
+   - He turns invisible, reappears in front of the target and pushes a palm; a burst of wind shaped like a dragon's head hits the target (2 hits), then he scatters into wind and re-forms at his spot
 
 2. Skill – Swallowing Rift
    - He raises the staff; a portal opens under the target and pulls it in with a wind vortex (target 3 hits), the rift edge clips the enemies beside it (1 hit each)
-   - Two jade wind ribbons fly to 2 allies: they get a Signal and follow up at once
+   - Two teal wind ribbons fly to 2 allies: they get a Signal and follow up at once
 
 3. Ultimate – Mirror Realm
-   (1) Cut-in: a slate-and-jade stripe, the mask in close-up with its eye slit glowing, plus a bold title
+   (1) Cut-in: a charcoal-and-silver stripe, the mask in close-up with its eye slits glowing teal, plus a bold title
    (2) The background folds like paper into a pale mirror world with floating square fragments
-   (3) All enemies are pulled into floating fragments and hit by crossing wind blades (every enemy, 4 hits)
+   (3) A long silver-teal wind dragon swims through the mirror world; every enemy is pulled into floating fragments and cut by its passing body (every enemy, 4 hits)
    (4) Ribbons fly to EVERY ally: each gets a Signal and follows up one by one
-   (5) The mirror world shatters into jade shards and the normal scene returns
+   (5) The mirror world shatters into silver shards and the normal scene returns
 
 4. Talent – No One's Mask
-   - Test button "enemy hits him": the first hit each round passes through him — his body ripples see-through, a "PHASE" text pops, no damage number
+   - Test button "enemy hits him": the first hit each round passes through him — his body splits into wind streaks and re-forms, a "PHASE" text pops, no damage number
    - Then a wind ribbon flies to the main hero (marked with a star) and gives a Signal
 
 [TUNING PANEL]
@@ -207,7 +206,7 @@ General:
 - Bloom
 - Hit-stop duration
 - Particle count
-- Color pickers: slate / jade / wind teal / portal violet
+- Color pickers: charcoal / silver / wind teal / portal violet
 - Low-performance mode
 
 Per move:
