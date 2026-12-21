@@ -113,3 +113,108 @@ Buttons:
 - Split the code into one function per move, using the same structure as the other characters' VFX files, so it can be reused
 - Follow effects/HANDOFF_TH.md in the game repo (keep the dummies on their own spot: use e.y0, never a fixed ground line; never set the hero's size to a fixed value)
 ```
+
+## มุเมย์ กิ้งก่าไร้นาม (Mumei, the Nameless Chameleon)
+
+### 1. รูปตัวละคร
+
+```text
+Character design sheet picture, ONE character, full body, for a 2D turn-based mobile game.
+Style: chibi, about 2.5 heads tall, thin clean outline, flat cel shading, matte colours, medium detail — same style, proportions and detail level as the attached scorpion boy reference (use the reference ONLY for style, not for the character's design).
+Character: an original chibi ninja boy with chameleon traits: a small jade-scaled crest on top of his head, faint jade scales on his cheeks and the backs of his hands, and a long jade-and-grey chameleon tail curled at the end. Hair: short, spiky slate-grey hair peeking out around the mask. Face: hidden behind a smooth bone-white full-face mask shaped like a stylised chameleon head, with ONE thin horizontal eye slit glowing pale teal and three thin jade ink stripes on the left cheek of the mask (no spiral, no single round eye hole). Outfit: a short layered slate-grey hooded mantle (hood down, ends at the waist) with a jade-green inner lining and small leaf-shaped tassels, a fitted charcoal ninja suit, jade forearm wraps, a grey sash tied at the side, slim pants with charcoal shin wraps, and grey split-toe tabi boots. Mysterious, quiet and playful-eerie — no long cloak, no cloud patterns, no black-and-red colours.
+Weapon: a short staff of dark wood with a jade ring at the top that hums with wind, and a few folded paper talismans (blank, no writing) tucked in the sash.
+Colours: slate grey and soft charcoal as the main colours, bone white for the mask, jade green accents (scales, stripes, staff ring), a little pale teal for the wind glow. No red, no orange, no black-and-red cloak.
+Pose: standing relaxed but eerie, body turned three-quarters to face RIGHT, head tilted slightly, one hand raised beside the mask with two fingers up, the staff held loosely behind him, tail curled behind.
+Background: solid pure magenta #FF00FF, flat, no gradient, no floor shadow, no glow or smoke around the body, nothing else in the picture.
+No text, no logo, no watermark, no frame.
+```
+
+### 2. เอฟเฟกต์สกิล (แชทเอฟเฟกต์)
+
+```text
+Build an HSR-style (Honkai: Star Rail) VFX showcase page for a turn-based game.
+- One HTML file only (PixiJS or Canvas/WebGL)
+- Must open directly in a browser
+- Must run smoothly on mobile at 60fps
+
+[CHARACTER]
+Name: Mumei, the Nameless Chameleon
+Element: Wind
+Role: Support (Signal sender for follow-up attacks)
+Look: an original chibi ninja boy with chameleon traits: a small jade-scaled crest on top of his head, faint jade scales on his cheeks and the backs of his hands, and a long jade-and-grey chameleon tail curled at the end. Hair: short, spiky slate-grey hair peeking out around the mask. Face: hidden behind a smooth bone-white full-face mask shaped like a stylised chameleon head, with ONE thin horizontal eye slit glowing pale teal and three thin jade ink stripes on the left cheek of the mask (no spiral, no single round eye hole). Outfit: a short layered slate-grey hooded mantle (hood down, ends at the waist) with a jade-green inner lining and small leaf-shaped tassels, a fitted charcoal ninja suit, jade forearm wraps, a grey sash tied at the side, slim pants with charcoal shin wraps, and grey split-toe tabi boots. Mysterious, quiet and playful-eerie — no long cloak, no cloud patterns, no black-and-red colours
+Weapon: a short staff of dark wood with a jade ring at the top that hums with wind, and a few folded paper talismans (blank, no writing) tucked in the sash
+
+Sprite:
+- Use the attached image as the sprite
+- Remove the magenta background with chroma key in code
+- Idle: his tail curls and uncurls slowly; his body edges shimmer faintly as if half-invisible; a tiny breeze lifts the mantle
+
+Scene:
+- A "Signal" icon (a small lightning-note badge) can appear over allies who get a signal
+- Enemy side: 3 target dummies with HP bars
+- Ally side: 2 placeholder allies that do a quick follow-up slash when they get a signal
+
+[COLORS]
+Slate grey and bone white as the main colors
+Jade green for scales, stripes and portal rims
+Pale teal for wind
+A touch of violet in the portal centre
+
+[EFFECT RULES — apply to every move]
+Every move must have all 5 phases: wind-up → cast → travel → impact → smoke fade.
+Must include all of these: hit-stop, screen flash, bloom/glow, particles, bouncing damage numbers (crits big and orange-gold).
+NO camera shake and no screen shake at all (the game does not use it).
+Portals are flat oval rifts with a jade rim and a soft violet-teal inside, edged by thin wind streaks — they bend the picture behind them slightly. No spirals.
+His vanishing must look like a chameleon fading into the air (body becomes see-through with a ripple), never a smoke puff.
+Each signal: a jade wind ribbon flies from him to an ally and a lightning-note badge pops over that ally, then the ally does its follow-up.
+
+[MOVES]
+1. Basic – Void Palm
+   - He turns invisible, reappears in front of the target and pushes a palm; a burst of wind and jade sparks hits the target (2 hits), then he fades back to his spot
+
+2. Skill – Swallowing Rift
+   - He raises the staff; a portal opens under the target and pulls it in with a wind vortex (target 3 hits), the rift edge clips the enemies beside it (1 hit each)
+   - Two jade wind ribbons fly to 2 allies: they get a Signal and follow up at once
+
+3. Ultimate – Mirror Realm
+   (1) Cut-in: a slate-and-jade stripe, the mask in close-up with its eye slit glowing, plus a bold title
+   (2) The background folds like paper into a pale mirror world with floating square fragments
+   (3) All enemies are pulled into floating fragments and hit by crossing wind blades (every enemy, 4 hits)
+   (4) Ribbons fly to EVERY ally: each gets a Signal and follows up one by one
+   (5) The mirror world shatters into jade shards and the normal scene returns
+
+4. Talent – No One's Mask
+   - Test button "enemy hits him": the first hit each round passes through him — his body ripples see-through, a "PHASE" text pops, no damage number
+   - Then a wind ribbon flies to the main hero (marked with a star) and gives a Signal
+
+[TUNING PANEL]
+Must be collapsible and easy to use on mobile.
+
+General:
+- Time speed (0.25x–2x)
+- Overall intensity
+- Bloom
+- Hit-stop duration
+- Particle count
+- Color pickers: slate / jade / wind teal / portal violet
+- Low-performance mode
+
+Per move:
+- Basic: invisible fade time, palm burst size
+- Skill: portal size, vortex pull strength
+- Ultimate: fragment count, mirror world brightness, cut-in on/off
+- Talent: ripple strength, ribbon speed
+
+Buttons:
+- Play each move
+- Trigger "enemy hits him" (talent)
+- Toggle the second phase-out in the same round (shows a normal hit)
+- Loop playback
+- Reset values
+- Export/import settings as a JSON preset
+
+[REQUIREMENTS]
+- All effects procedural, in code. No external files except the character image
+- Split the code into one function per move, using the same structure as the other characters' VFX files, so it can be reused
+- Follow effects/HANDOFF_TH.md in the game repo (keep the dummies on their own spot: use e.y0, never a fixed ground line; never set the hero's size to a fixed value)
+```

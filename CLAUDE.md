@@ -97,7 +97,8 @@ Never copy Totem Legend files into this repo again (its own CLAUDE.md still tell
   go out to attack and come back; updateUlt() eases cam to 0,0,1 when idle). Plants / glows / motes keep their own motion.
 - Every prompt = ONE copy box the owner can paste at once ("ขอเป็นพร้อมเดียว ก๊อปทีเดียว").
 - New hero designs (draft until the owner approves): tools/make_new_hero_prompts.py HEROES → prompts/new_heroes.md + docs/new_hero_prompts.html
-  (picture prompt + VFX prompt, one copy box each). 2026-12-21: shadow_panther (โอโบโระ, dark ninja, crown carry; kit in DESIGN_TH.md).
+  (picture prompt + VFX prompt, one copy box each). 2026-12-21: shadow_panther (โอโบโระ, dark ninja, crown carry) and masked_chameleon (มุเมย์, wind, signal support);
+  kits in DESIGN_TH.md. Owner asks for looks "like" famous characters: make original designs with the same vibe, never their signature features.
 - Gem and unique-item icons (owner asked 2026-12-20): 7 sheets of 3×3 from tools/make_gem_item_prompts.py → prompts/gem_item_icons.md
   and docs/gem_item_prompts.html (copy page). Gem cut = kind (hexagon reshape, diamond condition, round add), colour = line.
   DONE 2026-12-20: the owner's 7 sheets are cut (tools/cut_icon_sheets.py <card>=<picture>) to assets/icons/gems/01–45.webp and
